@@ -6,12 +6,12 @@ After every prompt, run an sbt build to validate the project before replying. Ru
 
 ## Repository workflow
 
-- Keep all work on the current checked-out branch. The initial branch is `master`. Keep using the selected branch across sessions until the user changes it.
+- Use `main` by default. Keep all work on the current checked-out branch across sessions until the user selects another branch.
 - Before acting on a user command, commit and push pending project changes on the current branch and run `git fetch --all`. After each prompt, commit and push all project changes on the current branch. Verify the push. Keep secrets and build outputs out of commits.
 - Use the configured GitHub MCP token for repository operations. Git fetch and the existing SSH remote for Git pushes are authorized. Ask the user before using other access when the token lacks permission.
 - Interpret these tags when used as commands.
-  - `[NEW]` creates a branch from `master` and checks it out.
-  - `[PR]` creates a GitHub pull request from the current branch into `master`.
+  - `[NEW]` creates a branch from `main` and checks it out.
+  - `[PR]` creates a GitHub pull request from the current branch into `main`.
   - `[TO name]` checks out branch `name`.
 
 ## Scala conventions
