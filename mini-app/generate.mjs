@@ -1,7 +1,22 @@
 import assert from 'node:assert/strict'
 
 export function miniApps(html, { emit, scalar, ident, params, strip, pascal }) {
-  const write = (name, ...lines) => emit('miniapp', name, 'https://core.telegram.org/bots/webapps', ...lines)
+  const reference = 'https://core.telegram.org/bots/webapps'
+  const anchors = {
+    WebApp: 'initializing-mini-apps', OpenLinkOptions: 'initializing-mini-apps',
+    ColorScheme: 'initializing-mini-apps', InlineChatType: 'initializing-mini-apps',
+    PopupButtonType: 'popupbutton', BottomButtonType: 'bottombutton',
+    ButtonPosition: 'bottombutton', BottomButtonParams: 'bottombutton',
+    BiometricType: 'biometricmanager', ChatType: 'webappchat', LaunchChatType: 'webappinitdata',
+    ImpactStyle: 'hapticfeedback', NotificationType: 'hapticfeedback',
+    ServerlessError: 'serverless', JsonValue: 'serverless'
+  }
+  function write(name, ...lines) {
+    const anchor = anchors[name] ?? (models.has(name) ? name.toLowerCase() : 'events-available-for-mini-apps')
+    assert(html.includes('name="' + anchor + '"'), name)
+    emit('miniapp', name, reference,
+      '/** [Telegram Mini Apps · ' + name + '](' + reference + '#' + anchor + ') */', ...lines)
+  }
   const models = new Map()
   const events = new Map()
   let section
@@ -85,6 +100,7 @@ export function miniApps(html, { emit, scalar, ident, params, strip, pascal }) {
       const key = rawKey.replace(/ NEW$/, '')
       const optional = /^Optional\./.test(desc) || /null if|Not defined for/.test(desc)
       const t = fieldType(name, key, type)
+      if (optional && t.startsWith('Map[')) return ident(key) + ': ' + t + ' = Map.empty'
       return ident(key) + ': ' + (optional ? 'Option[' + t + '] = None' : t)
     })
     write(name, 'final case class ' + name + params(fields))

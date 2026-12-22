@@ -1,6 +1,7 @@
 package stelegram.polling
 
 import cats.MonadThrow
+import cats.data.OptionT
 import cats.effect.std.Env
 import cats.syntax.all.*
 import stelegram.types.{AllowedUpdates, Limit, Timeout, Token}
@@ -15,16 +16,16 @@ final case class BotSettings(
     s"BotSettings(allowedUpdates=$allowedUpdates, timeout=$timeout, limit=$limit)"
 
   private[polling] def validate: Either[IllegalArgumentException, Unit] =
-    for
-      _ <- Either.cond(token.value.trim.nonEmpty, (), new IllegalArgumentException("Missing TELEGRAM_BOT_TOKEN"))
-      _ <- Either.cond(timeout.value > 0, (), new IllegalArgumentException("Polling timeout must be positive"))
-      _ <- Either.cond((1 to 100).contains(limit.value), (), new IllegalArgumentException("Limit must be 1-100"))
-    yield ()
+    Either.raiseUnless(token.value.trim.nonEmpty)(BotSettings.missingToken) >>
+      Either.raiseUnless(timeout.value > 0)(new IllegalArgumentException("Polling timeout must be positive")) >>
+      Either.raiseUnless((1 to 100).contains(limit.value))(new IllegalArgumentException("Limit must be 1-100"))
 
 object BotSettings:
+  private def missingToken = new IllegalArgumentException("Missing TELEGRAM_BOT_TOKEN")
+
   def fromEnv[F[_]: {MonadThrow, Env as env}](allowedUpdates: Vector[AllowedUpdates]): F[BotSettings] =
-    env.get("TELEGRAM_BOT_TOKEN").flatMap { value =>
-      value.map(_.trim).filter(_.nonEmpty)
-        .liftTo[F](new IllegalArgumentException("Missing TELEGRAM_BOT_TOKEN"))
-        .map(token => BotSettings(Token(token), allowedUpdates))
-    }
+    OptionT(env.get("TELEGRAM_BOT_TOKEN"))
+      .map(_.trim)
+      .filter(_.nonEmpty)
+      .getOrRaise(missingToken)
+      .map(token => BotSettings(Token(token), allowedUpdates))

@@ -1,20 +1,34 @@
 package stelegram.example
 
-import cats.Applicative
+import cats.{Applicative, Monad}
 import cats.syntax.all.*
-import stelegram.api.{SendMessageRequest, TextService}
-import stelegram.bot.Update
-import stelegram.polling.UpdateHandler
+import stelegram.api.syntax.*
+import stelegram.api.messaging.delivery.text.TextService
+import stelegram.bot.MessageContent
+import stelegram.polling.{BotF, UpdateHandler}
+import stelegram.polling.syntax.*
+import stelegram.types.{Command, Text}
 
-final class EchoHandler[F[_]: Applicative](messages: TextService[F]) extends UpdateHandler[F]:
-  def handle(update: Update): F[Unit] =
-    update.message.filterNot(_.from.exists(_.is_bot.value)).traverse_ { message =>
-      message.text.filter(_.value.nonEmpty).traverse_ { text =>
-        messages.sendMessage(SendMessageRequest(
-          text = text,
-          chat_id = Some(message.chat.id),
-          message_thread_id = message.is_topic_message.flatMap(_ => message.message_thread_id),
-          direct_messages_topic_id = message.direct_messages_topic.map(_.topic_id)
-        ))
-      }
+object EchoHandler:
+  val incoming = UpdateHandler.onMessage | UpdateHandler.onBusinessMessage
+
+  def routes[F[_]: Monad](using TextService[BotF[F]]): UpdateHandler[BotF[F]] =
+    val start = incoming.botCommand[F](Command("start")) { message =>
+      message.reply(bold"Welcome!" + tg" Send me some text and I'll echo it.").void
+    }
+    val help = incoming.botCommand[F](Command("help")) { message =>
+      message.reply(tg"Send any text or try " + code"/echo hello" + tg" to echo formatted text.").void
+    }
+    val repeat = incoming.botCommand[F](Command("echo")) { (original, args) =>
+      val body = args match
+        case MessageContent.Text(text, entities, _) => Some(FormattedText(text, entities))
+        case media: MessageContent.Captioned => media.caption.map(c => FormattedText(Text(c.text.value), c.entities))
+        case _ => None
+      original.reply(body.getOrElse(tg"Try " + code"/echo hello")).void
+    }
+    (start |+| help |+| repeat |+| EchoHandler[BotF[F]]).ignoreSelf
+
+  def apply[F[_]: {Applicative, TextService}]: UpdateHandler[F] =
+    incoming.filter(_.text.exists(_.value.nonEmpty)).noCommand[F] { message =>
+      message.text.traverse_(message.reply[F](_))
     }

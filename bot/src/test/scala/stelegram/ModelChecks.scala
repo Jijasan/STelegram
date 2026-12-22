@@ -1,6 +1,6 @@
 package stelegram
 
-@main def checkModels(): Unit =
+@main def checkModels: Unit =
   import scala.compiletime.testing.typeChecks
   val id = types.UserId(5000000000L)
   val user = bot.User(id, is_bot = types.IsBot(false), first_name = types.FirstName("Ada"))
@@ -9,6 +9,24 @@ package stelegram
   assert(!typeChecks("stelegram.tl.Peer.PeerUser(stelegram.types.ChatId(1L))"))
   assert(typeChecks("stelegram.tl.Peer.PeerUser(stelegram.types.UserId(1L))"))
   assert(user.username.isEmpty)
+  val data: bot.MessageContent.Data = bot.MessageContent.Text(types.Text("hello"))
+  assert(!typeChecks("type Wire = bot.TelegramMessage"))
+  assert(!typeChecks("type Wire = bot.messaging.messages.TelegramMessage"))
+  assert(typeChecks("summon[io.circe.Decoder[bot.MessageContent]]"))
+  assert(typeChecks("summon[io.circe.Decoder[bot.MessageContent.Data]]"))
+  val message: bot.MessageContent = bot.Message(types.MessageId(7), date = types.Date(42),
+    chat = bot.Chat(types.ChatId(3), types.Type("private")), content = data)
+  assert(data.text.contains(types.Text("hello")) && message.text == data.text)
+  assert(!typeChecks("val dataOnly: bot.MessageContent.Data = message"))
+  assert(!typeChecks("val source: bot.MessageContent = data"))
+  assert(!typeChecks("bot.UpdateEvent.MessageReceived(data)"))
+  assert(!typeChecks("message.copy(text = Some(types.Text(\"hello\")))"))
+  assert(!typeChecks("bot.MessageContent.Text(types.Text(\"hello\"), sticker = None)"))
+  val received = bot.UpdateEvent.MessageReceived(message)
+  val edited = bot.UpdateEvent.MessageEdited(message)
+  assert(bot.Update(types.UpdateId(1), Some(received)).event.contains(received))
+  assert(!typeChecks("bot.Update(types.UpdateId(1), Some(received), Some(edited))"))
+  assert(!typeChecks("bot.Update(types.UpdateId(1), message = Some(message), edited_message = Some(message))"))
   val origin: bot.MessageOrigin = bot.MessageOriginUser(date = types.Date(42), sender_user = user)
   assert(origin match
     case bot.MessageOriginUser("user", _, sender) => sender.id == id

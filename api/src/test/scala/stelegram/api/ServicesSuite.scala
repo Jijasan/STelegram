@@ -9,7 +9,27 @@ import org.http4s.*
 import org.http4s.circe.*
 import org.http4s.client.Client
 import org.http4s.implicits.*
+import scala.compiletime.testing.typeChecks
 import stelegram.{bot, types as nt}
+import stelegram.api.commands.CommandsService
+import stelegram.api.commands.domain.requests.{GetMyCommandsRequest, SetMyCommandsRequest}
+import stelegram.api.commands.domain.responses.SetMyCommandsResponse
+import stelegram.api.invites.domain.requests.CreateChatSubscriptionInviteLinkRequest
+import stelegram.api.managedbots.ManagedBotsService
+import stelegram.api.managedbots.domain.requests.GetManagedBotTokenRequest
+import stelegram.api.media.MediaService
+import stelegram.api.media.domain.requests.{SendMediaGroupRequest, SendPhotoRequest}
+import stelegram.api.members.MembersService
+import stelegram.api.members.domain.requests.{GetChatMemberCountRequest, GetChatMemberRequest}
+import stelegram.api.members.domain.responses.GetChatMemberCountResponse
+import stelegram.api.session.SessionService
+import stelegram.api.session.domain.requests.GetMeRequest
+import stelegram.api.session.domain.responses.GetMeResponse
+import stelegram.api.text.TextService
+import stelegram.api.text.domain.requests.SendMessageRequest
+import stelegram.api.text.domain.responses.SendMessageResponse
+import stelegram.api.updates.UpdatesService
+import stelegram.api.updates.domain.requests.GetUpdatesRequest
 
 class ServicesSuite extends CatsEffectSuite:
   private val chat = Json.obj("id" -> 5000000000L.asJson, "type" -> "private".asJson)
@@ -32,11 +52,107 @@ class ServicesSuite extends CatsEffectSuite:
       assertEquals(requests, Vector((Method.POST, uri"https://api.telegram.org/bot123:test" / method, params)))
       response
 
+  test("a service passes its typed request unchanged to another interpreter") {
+    val expected = SendMessageRequest(nt.Text("hello"), chat_id = Some(nt.ChatId(5)))
+    type Trace[A] = (nt.BotMethodName, Boolean)
+    val trace = new BotApi[Trace]:
+      def call[Q, A](request: Q)(using method: BotMethod[Q, A]): Trace[A] =
+        (method.name, request == expected)
+
+    assertEquals(TextService(trace).sendMessage(expected), (nt.BotMethodName("sendMessage"), true))
+    assert(typeChecks("summon[BotMethod[SendMessageRequest, SendMessageResponse]]"))
+    assert(!typeChecks("summon[BotMethod[SendMessageRequest, GetMeResponse]]"))
+  }
+
+  test("method scalars prevent swapping flags and passing untyped media references") {
+    assert(typeChecks("SendMessageRequest(nt.Text(\"hi\"), disable_notification = Some(nt.DisableNotification(true)))"))
+    assert(!typeChecks("SendMessageRequest(nt.Text(\"hi\"), disable_notification = Some(nt.ProtectContent(true)))"))
+    assert(!typeChecks("SendMessageRequest(nt.Text(\"hi\"), disable_notification = Some(true))"))
+    assert(!typeChecks("SendPhotoRequest(\"id\")"))
+    assert(!typeChecks("GetChatMemberCountResponse(1L)"))
+    assert(!typeChecks("""BotMethod[SendMessageRequest, SendMessageResponse]("sendMessage")"""))
+  }
+
+  test("fixed request and success values use Telegram literals") {
+    val request = CreateChatSubscriptionInviteLinkRequest(nt.ChatId(5), subscription_price = nt.SubscriptionPrice(10))
+    assertEquals(request.asJson.hcursor.get[Long]("subscription_period"), Right(2592000L))
+    assert(!typeChecks("CreateChatSubscriptionInviteLinkRequest(nt.ChatId(5), 1L, nt.SubscriptionPrice(10))"))
+    assert(!typeChecks("SetMyCommandsResponse(false)"))
+    assert(Json.obj("result" -> Json.False).as[SetMyCommandsResponse].isLeft)
+  }
+
+  test("implicit Circe codecs encode requests and decode Telegram response envelopes") {
+    val request = GetChatMemberCountRequest(nt.ChatIdString("@group"))
+    assertEquals(request.asJson, Json.obj("chat_id" -> "@group".asJson))
+    val envelope = Json.obj("ok" -> true.asJson, "result" -> 42.asJson)
+    assertEquals(envelope.as[GetChatMemberCountResponse], Right(GetChatMemberCountResponse(nt.ChatMemberCount(42L))))
+  }
+
+  test("companions supply method metadata, scalar and union codecs without imports") {
+    val method = summon[BotMethod[SendMessageRequest, SendMessageResponse]]
+    assertEquals(method.name, nt.BotMethodName("sendMessage"))
+    assertEquals(nt.Text("hello").asJson.as[nt.Text], Right(nt.Text("hello")))
+    val rich: bot.RichText = bot.RichText.Sequence(Vector(bot.RichText.Plain(nt.Text("hello"))))
+    assertEquals(rich.asJson.as[bot.RichText], Right(rich))
+    val reaction: bot.ReactionType = bot.ReactionTypeEmoji(emoji = nt.Emoji("👍"))
+    assertEquals(reaction.asJson.as[bot.ReactionType], Right(reaction))
+    assertEquals(message.as[bot.MessageContent].map(_.message_id), Right(nt.MessageId(19)))
+  }
+
+  test("optional collections default to empty without weakening required or malformed fields") {
+    val empty = message.as[bot.MessageContent].fold(error => fail(error.getMessage), identity)
+    assertEquals(empty.content, bot.MessageContent.Empty)
+    assert(empty.entities.isEmpty)
+    for value <- List(Json.arr(), Json.Null) do
+      assertEquals(message.deepMerge(Json.obj("entities" -> value)).as[bot.MessageContent], Right(empty))
+    assert(message.deepMerge(Json.obj("entities" -> Json.arr(Json.obj()))).as[bot.MessageContent].isLeft)
+    assert(Json.obj().as[bot.InlineKeyboardMarkup].isLeft)
+    assertEquals(bot.InputPollOption(nt.Text("yes")).asJson.deepDropNullValues, Json.obj("text" -> "yes".asJson))
+    assertEquals(SetMyCommandsRequest(Vector.empty).asJson.deepDropNullValues, Json.obj("commands" -> Json.arr()))
+  }
+
+  test("omitted update filters differ from an explicit reset") {
+    assertEquals(GetUpdatesRequest().asJson.deepDropNullValues, Json.obj())
+    assertEquals(GetUpdatesRequest(allowed_updates = Some(Vector.empty)).asJson.deepDropNullValues,
+      Json.obj("allowed_updates" -> Json.arr()))
+  }
+
+  test("message transformation preserves nested content, chat events and reply markup") {
+    val button = bot.InlineKeyboardButton(nt.Text("Open"), callback_data = Some(nt.CallbackData("open")))
+    val markup = bot.InlineKeyboardMarkup(Vector(Vector(button)))
+    val pinned = message.deepMerge(Json.obj("text" -> "Welcome".asJson, "reply_markup" -> markup.asJson))
+    val event = message.deepMerge(Json.obj("message_id" -> 20.asJson, "pinned_message" -> pinned))
+    val decoded = event.as[bot.MessageContent].fold(error => fail(error.getMessage), identity)
+    assertEquals(decoded.message_id, nt.MessageId(20))
+    decoded.content match
+      case bot.MessageContent.PinnedMessage(post: bot.MessageContent) =>
+        assertEquals(post.text, Some(nt.Text("Welcome")))
+        assertEquals(post.reply_markup, Some(markup))
+      case _ => fail("Missing pinned message")
+  }
+
+  test("chat transformation preserves settings and rejects missing required fields") {
+    val profile = chat.deepMerge(Json.obj("accent_color_id" -> 2.asJson, "max_reaction_count" -> 3.asJson))
+    val gifts = bot.AcceptedGiftTypes(
+      nt.UnlimitedGifts(true), nt.LimitedGifts(false), nt.UniqueGifts(true),
+      nt.PremiumSubscription(false), nt.GiftsFromChannels(true)
+    )
+    val info = profile.deepMerge(Json.obj("accepted_gift_types" -> gifts.asJson, "slow_mode_delay" -> 30.asJson))
+    val decoded = info.as[bot.ChatFullInfo].fold(error => fail(error.getMessage), identity)
+    assertEquals(decoded.id, nt.ChatFullInfoId(5000000000L))
+    assertEquals(decoded.accepted_gift_types, gifts)
+    assertEquals(decoded.slow_mode_delay, Some(nt.SlowModeDelay(30)))
+    assertEquals(decoded.available_reactions, None)
+    val restricted = info.deepMerge(Json.obj("available_reactions" -> Json.arr()))
+    assertEquals(restricted.as[bot.ChatFullInfo].map(_.available_reactions), Right(Some(Vector.empty)))
+    assert(profile.as[bot.ChatFullInfo].isLeft)
+  }
+
   test("text service encodes optional fields and returns a full message with nested content") {
     val request = SendMessageRequest(
       text = nt.Text("hello"),
       chat_id = Some(nt.ChatIdString("@destination")),
-      disable_notification = Some(false),
+      disable_notification = Some(nt.DisableNotification(false)),
       reply_markup = Some(bot.InlineKeyboardMarkup(Vector(Vector(
         bot.InlineKeyboardButton(nt.Text("go"), callback_data = Some(nt.CallbackData("go")))
       ))))
@@ -53,7 +169,7 @@ class ServicesSuite extends CatsEffectSuite:
     jsonCall("sendMessage", params, result)(api => TextService(api).sendMessage(request)).map { response =>
       assertEquals(response.result.chat.id.value, 5000000000L)
       assertEquals(response.result.reply_to_message.map(_.message_id.value), Some(19L))
-      assertEquals(response.result.entities.toVector.flatten.map(_.`type`.value), Vector("bold"))
+      assertEquals(response.result.entities.map(_.`type`.value), Vector("bold"))
     }
   }
 
@@ -68,6 +184,29 @@ class ServicesSuite extends CatsEffectSuite:
     )
     jsonCall("setMyCommands", params, Json.True)(api => CommandsService(api).setMyCommands(request))
       .map(response => assertEquals(response, SetMyCommandsResponse(true)))
+  }
+
+  test("nested rich text keeps Telegram's unwrapped strings, sequences and tags") {
+    val rich: bot.RichText = bot.RichText.Sequence(Vector(
+      bot.RichText.Plain(nt.Text("Hello ")),
+      bot.RichTextBold(text = bot.RichText.Plain(nt.Text("world")))
+    ))
+    val request = SendMessageRequest(
+      text = nt.Text("reply"),
+      chat_id = Some(nt.ChatId(5)),
+      reply_parameters = Some(bot.ReplyParameters(
+        message_id = Some(nt.MessageId(7)), quote_rich_texts = Vector(rich)
+      ))
+    )
+    val parts = Json.arr(Json.arr("Hello ".asJson, Json.obj("type" -> "bold".asJson, "text" -> "world".asJson)))
+    val params = Json.obj(
+      "text" -> "reply".asJson, "chat_id" -> 5.asJson,
+      "reply_parameters" -> Json.obj("message_id" -> 7.asJson, "quote_rich_texts" -> parts)
+    )
+    val quote = Json.obj("text" -> "Hello world".asJson, "position" -> 0.asJson, "rich_texts" -> parts)
+    jsonCall("sendMessage", params, message.mapObject(_.add("quote", quote))) { api =>
+      TextService(api).sendMessage(request)
+    }.map(response => assertEquals(response.result.quote.map(_.rich_texts), Some(Vector(rich))))
   }
 
   test("members service selects the variant by status and rejects unknown tags") {
@@ -124,7 +263,7 @@ class ServicesSuite extends CatsEffectSuite:
   test("file references stay in JSON") {
     val params = Json.obj("chat_id" -> 3.asJson, "photo" -> "existing-file".asJson)
     jsonCall("sendPhoto", params, message) { api =>
-      MediaService(api).sendPhoto(SendPhotoRequest("existing-file", chat_id = Some(nt.ChatId(3))))
+      MediaService(api).sendPhoto(SendPhotoRequest(nt.Media("existing-file"), chat_id = Some(nt.ChatId(3))))
     }.map(response => assertEquals(response.result.message_id.value, 19L))
   }
 
@@ -155,7 +294,7 @@ class ServicesSuite extends CatsEffectSuite:
     val album = SendMediaGroupRequest(
       nt.ChatId(3),
       Vector(bot.InputMediaPhoto(media = nt.Media("attach://first")), bot.InputMediaPhoto(media = nt.Media("file-id"))),
-      attachments = Map("first" -> upload)
+      attachments = Map(nt.AttachmentName("first") -> upload)
     )
     multipart(Json.arr(message, message))(api => MediaService(api).sendMediaGroup(album)).map { wire =>
       assert(wire.contains("name=\"first\""))
@@ -164,8 +303,29 @@ class ServicesSuite extends CatsEffectSuite:
     }
   }
 
-  test("polling decodes a non-message update without an echo-specific decoder") {
+  test("polling preserves the event kind for an edited message") {
     val result = Json.arr(Json.obj("update_id" -> 2.asJson, "edited_message" -> message))
     jsonCall("getUpdates", Json.obj(), result)(api => UpdatesService(api).getUpdates(GetUpdatesRequest()))
-      .map(r => assertEquals(r.result.flatMap(_.edited_message.map(_.message_id.value)), Vector(19L)))
+      .map { response =>
+        val ids = response.result.flatMap(_.event).collect {
+          case bot.UpdateEvent.MessageEdited(edited) => edited.message_id.value
+        }
+        assertEquals(ids, Vector(19L))
+      }
+  }
+
+  test("an update cannot contain two event fields, even with compatible payloads") {
+    val invalid = Json.obj("update_id" -> 1.asJson, "message" -> message, "edited_message" -> message)
+    assert(invalid.as[bot.Update].left.exists(_.message.contains("at most one")))
+    val invalidBatch = Json.obj("result" -> Json.arr(invalid))
+    assert(invalidBatch.as[stelegram.api.updates.domain.responses.GetUpdatesResponse].isLeft)
+  }
+
+  test("empty and unknown events preserve their update id while malformed known events fail") {
+    val envelope = Json.obj("update_id" -> 42.asJson)
+    val empty = Right(bot.Update(nt.UpdateId(42)))
+    assertEquals(envelope.as[bot.Update], empty)
+    assertEquals(envelope.deepMerge(Json.obj("future_event" -> message)).as[bot.Update], empty)
+    assert(envelope.deepMerge(Json.obj("message" -> Json.obj())).as[bot.Update].isLeft)
+    assert(Json.obj("message" -> message).as[bot.Update].isLeft)
   }
