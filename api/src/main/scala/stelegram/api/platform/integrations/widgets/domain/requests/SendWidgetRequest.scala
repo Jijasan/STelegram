@@ -3,6 +3,8 @@
 package stelegram.api.platform.integrations.widgets.domain.requests
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.api.BotMethod
 import stelegram.api.platform.integrations.widgets.domain.responses.SendWidgetResponse
 import stelegram.bot
@@ -10,29 +12,29 @@ import stelegram.types as nt
 
 /** Parameters for [sendWidget](https://core.telegram.org/bots/api#sendwidget). */
 final case class SendWidgetRequest(
-  chat_id: nt.ChatId | nt.ChatIdString,
+  chatId: nt.ChatId | nt.ChatIdString,
   html: nt.Html,
-  message_thread_id: Option[nt.MessageThreadId] = None,
+  messageThreadId: Option[nt.MessageThreadId] = None,
   width: Option[nt.Width] = None,
   height: Option[nt.Height] = None,
-  public_data: Option[nt.PublicData] = None,
-  chat_data: Option[nt.ChatData] = None,
+  publicData: Option[nt.PublicData] = None,
+  chatData: Option[nt.ChatData] = None,
   caption: Option[nt.Caption] = None,
-  parse_mode: Option[nt.ParseMode] = None,
-  caption_entities: Vector[bot.MessageEntity] = Vector.empty,
-  show_caption_above_media: Option[nt.ShowCaptionAboveMedia] = None,
-  allow_queries: Option[nt.AllowQueries] = None,
-  is_shared: Option[nt.IsShared] = None,
-  disable_notification: Option[nt.DisableNotification] = None,
-  protect_content: Option[nt.ProtectContent] = None,
-  allow_paid_broadcast: Option[nt.AllowPaidBroadcast] = None,
-  message_effect_id: Option[nt.EffectId] = None,
-  reply_parameters: Option[bot.ReplyParameters] = None,
-  reply_markup: Option[bot.InlineKeyboardMarkup | bot.ReplyKeyboardMarkup | bot.ReplyKeyboardRemove | bot.ForceReply] = None
+  parseMode: Option[nt.ParseMode] = None,
+  captionEntities: Vector[bot.MessageEntity] = Vector.empty,
+  showCaptionAboveMedia: Option[nt.ShowCaptionAboveMedia] = None,
+  allowQueries: Option[nt.AllowQueries] = None,
+  isShared: Option[nt.IsShared] = None,
+  disableNotification: Option[nt.DisableNotification] = None,
+  protectContent: Option[nt.ProtectContent] = None,
+  allowPaidBroadcast: Option[nt.AllowPaidBroadcast] = None,
+  messageEffectId: Option[nt.EffectId] = None,
+  replyParameters: Option[bot.ReplyParameters] = None,
+  replyMarkup: Option[bot.InlineKeyboardMarkup | bot.ReplyKeyboardMarkup | bot.ReplyKeyboardRemove | bot.ForceReply] = None
 )
 
 object SendWidgetRequest:
-  private given caption_entitiesEncoder: Encoder[Vector[bot.MessageEntity]] = stelegram.OptionalVector.encoder
-  given encoder: Encoder.AsObject[SendWidgetRequest] = Encoder.AsObject.derived
+  private given captionEntitiesEncoder: Encoder[Vector[bot.MessageEntity]] = stelegram.OptionalVector.encoder
+  given encoder: Encoder.AsObject[SendWidgetRequest] = ConfiguredEncoder.derived
   given method: BotMethod[SendWidgetRequest, SendWidgetResponse] =
     BotMethod(nt.BotMethodName("sendWidget"))

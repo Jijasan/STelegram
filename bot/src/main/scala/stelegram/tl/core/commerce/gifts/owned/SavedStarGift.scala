@@ -10,30 +10,31 @@ import stelegram.types as nt
 sealed trait SavedStarGift extends stelegram.tl.core.platform.common.TlObject
 
 object SavedStarGift:
+
   /** [Telegram TL constructor · savedStarGift](https://core.telegram.org/constructor/savedStarGift) */
   final case class SavedStarGift(
-    name_hidden: nt.NameHidden = nt.NameHidden(false),
+    nameHidden: nt.NameHidden = nt.NameHidden(false),
     unsaved: nt.Unsaved = nt.Unsaved(false),
     refunded: nt.Refunded = nt.Refunded(false),
-    can_upgrade: nt.CanUpgrade = nt.CanUpgrade(false),
-    pinned_to_top: nt.PinnedToTopBoolean = nt.PinnedToTopBoolean(false),
-    upgrade_separate: nt.UpgradeSeparate = nt.UpgradeSeparate(false),
-    from_id: Option[tl.Peer] = None,
+    canUpgrade: nt.CanUpgrade = nt.CanUpgrade(false),
+    pinnedToTop: nt.PinnedToTopBoolean = nt.PinnedToTopBoolean(false),
+    upgradeSeparate: nt.UpgradeSeparate = nt.UpgradeSeparate(false),
+    fromId: Option[tl.Peer] = None,
     date: nt.DateInt,
     gift: tl.StarGift,
     message: Option[tl.TextWithEntities] = None,
-    msg_id: Option[nt.MsgId] = None,
-    saved_id: Option[nt.SavedId] = None,
-    convert_stars: Option[nt.ConvertStars] = None,
-    upgrade_stars: Option[nt.UpgradeStars] = None,
-    can_export_at: Option[nt.CanExportAt] = None,
-    transfer_stars: Option[nt.TransferStars] = None,
-    can_transfer_at: Option[nt.CanTransferAt] = None,
-    can_resell_at: Option[nt.CanResellAt] = None,
-    collection_id: Option[Vector[nt.CollectionId]] = None,
-    prepaid_upgrade_hash: Option[nt.PrepaidUpgradeHash] = None,
-    drop_original_details_stars: Option[nt.DropOriginalDetailsStars] = None,
-    gift_num: Option[nt.GiftNum] = None,
-    can_craft_at: Option[nt.CanCraftAt] = None
+    msgId: Option[nt.MsgId] = None,
+    savedId: Option[nt.SavedId] = None,
+    convertStars: Option[nt.ConvertStars] = None,
+    upgradeStars: Option[nt.UpgradeStars] = None,
+    canExportAt: Option[nt.CanExportAt] = None,
+    transferStars: Option[nt.TransferStars] = None,
+    canTransferAt: Option[nt.CanTransferAt] = None,
+    canResellAt: Option[nt.CanResellAt] = None,
+    collectionId: Option[Vector[nt.CollectionId]] = None,
+    prepaidUpgradeHash: Option[nt.PrepaidUpgradeHash] = None,
+    dropOriginalDetailsStars: Option[nt.DropOriginalDetailsStars] = None,
+    giftNum: Option[nt.GiftNum] = None,
+    canCraftAt: Option[nt.CanCraftAt] = None
   ) extends stelegram.tl.core.commerce.gifts.owned.SavedStarGift:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1105150972)

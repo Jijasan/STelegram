@@ -10,8 +10,9 @@ import stelegram.types as nt
 sealed trait WebViewMessageSent extends stelegram.tl.core.platform.common.TlObject
 
 object WebViewMessageSent:
+
   /** [Telegram TL constructor · webViewMessageSent](https://core.telegram.org/constructor/webViewMessageSent) */
   final case class WebViewMessageSent(
-    msg_id: Option[tl.InputBotInlineMessageID] = None
+    msgId: Option[tl.InputBotInlineMessageID] = None
   ) extends stelegram.tl.core.platform.apps.WebViewMessageSent:
     val constructorId: nt.ConstructorId = nt.ConstructorId(211046684)

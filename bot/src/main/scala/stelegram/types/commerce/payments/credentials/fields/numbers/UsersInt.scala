@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package commerce.payments.credentials
+package commerce.payments.credentials.fields.numbers
 
 object UsersIntHolder:
   opaque type UsersInt = Int
@@ -13,5 +13,4 @@ object UsersIntHolder:
   extension (v: UsersInt)
     def value: Int = v
 
-type UsersInt = UsersIntHolder.UsersInt
-val UsersInt: UsersIntHolder.UsersInt.type = UsersIntHolder.UsersInt
+export UsersIntHolder.UsersInt

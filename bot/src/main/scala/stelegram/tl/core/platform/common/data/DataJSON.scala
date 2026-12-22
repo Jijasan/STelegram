@@ -10,6 +10,7 @@ import stelegram.types as nt
 sealed trait DataJSON extends stelegram.tl.core.platform.common.TlObject
 
 object DataJSON:
+
   /** [Telegram TL constructor · dataJSON](https://core.telegram.org/constructor/dataJSON) */
   final case class DataJSON(
     data: nt.Data

@@ -17,5 +17,4 @@ object CommunityIdHolder:
   extension (v: CommunityId)
     def value: Long = v
 
-type CommunityId = CommunityIdHolder.CommunityId
-val CommunityId: CommunityIdHolder.CommunityId.type = CommunityIdHolder.CommunityId
+export CommunityIdHolder.CommunityId

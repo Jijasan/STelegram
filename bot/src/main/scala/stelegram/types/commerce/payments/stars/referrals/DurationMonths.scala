@@ -13,5 +13,4 @@ object DurationMonthsHolder:
   extension (v: DurationMonths)
     def value: Int = v
 
-type DurationMonths = DurationMonthsHolder.DurationMonths
-val DurationMonths: DurationMonthsHolder.DurationMonths.type = DurationMonthsHolder.DurationMonths
+export DurationMonthsHolder.DurationMonths

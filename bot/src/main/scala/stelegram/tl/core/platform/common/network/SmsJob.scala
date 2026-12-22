@@ -10,10 +10,11 @@ import stelegram.types as nt
 sealed trait SmsJob extends stelegram.tl.core.platform.common.TlObject
 
 object SmsJob:
+
   /** [Telegram TL constructor · smsJob](https://core.telegram.org/constructor/smsJob) */
   final case class SmsJob(
-    job_id: nt.JobId,
-    phone_number: nt.PhoneNumber,
+    jobId: nt.JobId,
+    phoneNumber: nt.PhoneNumber,
     text: nt.Text
   ) extends stelegram.tl.core.platform.common.network.SmsJob:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-425595208)

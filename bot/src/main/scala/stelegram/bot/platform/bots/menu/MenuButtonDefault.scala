@@ -5,6 +5,9 @@ package bot
 package platform.bots.menu
 
 import io.circe.{Decoder, Encoder}
+import io.circe.derivation.ConfiguredDecoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 
 /** [Telegram Bot API · MenuButtonDefault](https://core.telegram.org/bots/api#menubuttondefault) */
 final case class MenuButtonDefault(
@@ -12,5 +15,5 @@ final case class MenuButtonDefault(
 )
 
 object MenuButtonDefault:
-  given encoder: Encoder.AsObject[MenuButtonDefault] = Encoder.AsObject.derived
-  given decoder: Decoder[MenuButtonDefault] = Decoder.derived
+  given encoder: Encoder.AsObject[MenuButtonDefault] = ConfiguredEncoder.derived
+  given decoder: Decoder[MenuButtonDefault] = ConfiguredDecoder.derived

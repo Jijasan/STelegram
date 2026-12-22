@@ -10,9 +10,10 @@ import stelegram.types as nt
 sealed trait StoriesStealthMode extends stelegram.tl.core.platform.common.TlObject
 
 object StoriesStealthMode:
+
   /** [Telegram TL constructor · storiesStealthMode](https://core.telegram.org/constructor/storiesStealthMode) */
   final case class StoriesStealthMode(
-    active_until_date: Option[nt.ActiveUntilDate] = None,
-    cooldown_until_date: Option[nt.CooldownUntilDate] = None
+    activeUntilDate: Option[nt.ActiveUntilDate] = None,
+    cooldownUntilDate: Option[nt.CooldownUntilDate] = None
   ) extends stelegram.tl.core.media.stories.StoriesStealthMode:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1898850301)

@@ -17,5 +17,4 @@ object CodecHolder:
   extension (v: Codec)
     def value: String = v
 
-type Codec = CodecHolder.Codec
-val Codec: CodecHolder.Codec.type = CodecHolder.Codec
+export CodecHolder.Codec

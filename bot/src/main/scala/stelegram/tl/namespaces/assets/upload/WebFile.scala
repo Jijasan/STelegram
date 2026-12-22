@@ -9,11 +9,12 @@ import stelegram.types as nt
 sealed trait WebFile extends stelegram.tl.core.platform.common.TlObject
 
 object WebFile:
+
   /** [Telegram TL constructor · upload.webFile](https://core.telegram.org/constructor/upload.webFile) */
   final case class WebFile(
     size: nt.SizeInt,
-    mime_type: nt.MimeType,
-    file_type: tl.storage.FileType,
+    mimeType: nt.MimeType,
+    fileType: tl.storage.FileType,
     mtime: nt.Mtime,
     bytes: nt.Bytes
   ) extends stelegram.tl.namespaces.assets.upload.WebFile:

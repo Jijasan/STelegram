@@ -10,16 +10,17 @@ import stelegram.types as nt
 sealed trait SecureValue extends stelegram.tl.core.platform.common.TlObject
 
 object SecureValue:
+
   /** [Telegram TL constructor · secureValue](https://core.telegram.org/constructor/secureValue) */
   final case class SecureValue(
     `type`: tl.SecureValueType,
     data: Option[tl.SecureData] = None,
-    front_side: Option[tl.SecureFile] = None,
-    reverse_side: Option[tl.SecureFile] = None,
+    frontSide: Option[tl.SecureFile] = None,
+    reverseSide: Option[tl.SecureFile] = None,
     selfie: Option[tl.SecureFile] = None,
     translation: Option[Vector[tl.SecureFile]] = None,
     files: Option[Vector[tl.SecureFile]] = None,
-    plain_data: Option[tl.SecurePlainData] = None,
+    plainData: Option[tl.SecurePlainData] = None,
     hash: nt.HashBytes
   ) extends stelegram.tl.core.platform.identity.passport.SecureValue:
     val constructorId: nt.ConstructorId = nt.ConstructorId(411017418)

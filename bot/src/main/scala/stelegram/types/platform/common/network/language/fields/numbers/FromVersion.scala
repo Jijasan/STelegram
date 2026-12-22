@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package platform.common.network.language
+package platform.common.network.language.fields.numbers
 
 object FromVersionHolder:
   opaque type FromVersion = Int
@@ -13,5 +13,4 @@ object FromVersionHolder:
   extension (v: FromVersion)
     def value: Int = v
 
-type FromVersion = FromVersionHolder.FromVersion
-val FromVersion: FromVersionHolder.FromVersion.type = FromVersionHolder.FromVersion
+export FromVersionHolder.FromVersion

@@ -9,6 +9,7 @@ import stelegram.types as nt
 sealed trait SendAsPeers extends stelegram.tl.core.platform.common.TlObject
 
 object SendAsPeers:
+
   /** [Telegram TL constructor · channels.sendAsPeers](https://core.telegram.org/constructor/channels.sendAsPeers) */
   final case class SendAsPeers(
     peers: Vector[tl.SendAsPeer],

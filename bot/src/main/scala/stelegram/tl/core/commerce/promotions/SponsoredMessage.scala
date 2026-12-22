@@ -10,11 +10,12 @@ import stelegram.types as nt
 sealed trait SponsoredMessage extends stelegram.tl.core.platform.common.TlObject
 
 object SponsoredMessage:
+
   /** [Telegram TL constructor · sponsoredMessage](https://core.telegram.org/constructor/sponsoredMessage) */
   final case class SponsoredMessage(
     recommended: nt.Recommended = nt.Recommended(false),
-    can_report: nt.CanReport = nt.CanReport(false),
-    random_id: nt.RandomIdBytes,
+    canReport: nt.CanReport = nt.CanReport(false),
+    randomId: nt.RandomIdBytes,
     url: nt.Url,
     title: nt.Title,
     message: nt.Message,
@@ -22,10 +23,10 @@ object SponsoredMessage:
     photo: Option[tl.Photo] = None,
     media: Option[tl.MessageMedia] = None,
     color: Option[tl.PeerColor] = None,
-    button_text: nt.ButtonText,
-    sponsor_info: Option[nt.SponsorInfo] = None,
-    additional_info: Option[nt.AdditionalInfo] = None,
-    min_display_duration: Option[nt.MinDisplayDuration] = None,
-    max_display_duration: Option[nt.MaxDisplayDuration] = None
+    buttonText: nt.ButtonText,
+    sponsorInfo: Option[nt.SponsorInfo] = None,
+    additionalInfo: Option[nt.AdditionalInfo] = None,
+    minDisplayDuration: Option[nt.MinDisplayDuration] = None,
+    maxDisplayDuration: Option[nt.MaxDisplayDuration] = None
   ) extends stelegram.tl.core.commerce.promotions.SponsoredMessage:
     val constructorId: nt.ConstructorId = nt.ConstructorId(2109703795)

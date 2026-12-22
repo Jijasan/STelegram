@@ -5,6 +5,8 @@ package bot
 package messaging.content.inline.inputs.places
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · InputVenueMessageContent](https://core.telegram.org/bots/api#inputvenuemessagecontent) */
@@ -13,11 +15,11 @@ final case class InputVenueMessageContent(
   longitude: nt.Longitude,
   title: nt.Title,
   address: nt.Address,
-  foursquare_id: Option[nt.FoursquareId] = None,
-  foursquare_type: Option[nt.FoursquareType] = None,
-  google_place_id: Option[nt.GooglePlaceId] = None,
-  google_place_type: Option[nt.GooglePlaceType] = None
+  foursquareId: Option[nt.FoursquareId] = None,
+  foursquareType: Option[nt.FoursquareType] = None,
+  googlePlaceId: Option[nt.GooglePlaceId] = None,
+  googlePlaceType: Option[nt.GooglePlaceType] = None
 )
 
 object InputVenueMessageContent:
-  given encoder: Encoder.AsObject[InputVenueMessageContent] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[InputVenueMessageContent] = ConfiguredEncoder.derived

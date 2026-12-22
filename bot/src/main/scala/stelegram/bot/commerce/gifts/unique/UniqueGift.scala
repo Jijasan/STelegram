@@ -5,23 +5,25 @@ package bot
 package commerce.gifts.unique
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · UniqueGift](https://core.telegram.org/bots/api#uniquegift) */
 final case class UniqueGift(
-  gift_id: nt.GiftId,
-  base_name: nt.BaseName,
+  giftId: nt.GiftId,
+  baseName: nt.BaseName,
   name: nt.Name,
   number: nt.Number,
   model: UniqueGiftModel,
   symbol: UniqueGiftSymbol,
   backdrop: UniqueGiftBackdrop,
-  is_premium: Option[true] = None,
-  is_burned: Option[true] = None,
-  is_from_blockchain: Option[true] = None,
+  isPremium: Option[true] = None,
+  isBurned: Option[true] = None,
+  isFromBlockchain: Option[true] = None,
   colors: Option[UniqueGiftColors] = None,
-  publisher_chat: Option[Chat] = None
+  publisherChat: Option[Chat] = None
 )
 
 object UniqueGift:
-  given decoder: Decoder[UniqueGift] = Decoder.derived
+  given decoder: Decoder[UniqueGift] = ConfiguredDecoder.derived

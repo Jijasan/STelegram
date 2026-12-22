@@ -13,5 +13,4 @@ object DataHashBytesHolder:
   extension (v: DataHashBytes)
     def value: Vector[Byte] = v
 
-type DataHashBytes = DataHashBytesHolder.DataHashBytes
-val DataHashBytes: DataHashBytesHolder.DataHashBytes.type = DataHashBytesHolder.DataHashBytes
+export DataHashBytesHolder.DataHashBytes

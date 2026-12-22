@@ -5,6 +5,8 @@ package bot
 package messaging.content.inline.inputs
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · InputInvoiceMessageContent](https://core.telegram.org/bots/api#inputinvoicemessagecontent) */
@@ -12,25 +14,25 @@ final case class InputInvoiceMessageContent(
   title: nt.Title,
   description: nt.Description,
   payload: nt.Payload,
-  provider_token: Option[nt.ProviderToken] = None,
+  providerToken: Option[nt.ProviderToken] = None,
   currency: nt.Currency,
   prices: Vector[LabeledPrice],
-  max_tip_amount: Option[nt.MaxTipAmount] = None,
-  suggested_tip_amounts: Vector[nt.SuggestedTipAmounts] = Vector.empty,
-  provider_data: Option[nt.ProviderData] = None,
-  photo_url: Option[nt.PhotoUrl] = None,
-  photo_size: Option[nt.PhotoSize] = None,
-  photo_width: Option[nt.PhotoWidth] = None,
-  photo_height: Option[nt.PhotoHeight] = None,
-  need_name: Option[nt.NeedName] = None,
-  need_phone_number: Option[nt.NeedPhoneNumber] = None,
-  need_email: Option[nt.NeedEmail] = None,
-  need_shipping_address: Option[nt.NeedShippingAddress] = None,
-  send_phone_number_to_provider: Option[nt.SendPhoneNumberToProvider] = None,
-  send_email_to_provider: Option[nt.SendEmailToProvider] = None,
-  is_flexible: Option[nt.IsFlexible] = None
+  maxTipAmount: Option[nt.MaxTipAmount] = None,
+  suggestedTipAmounts: Vector[nt.SuggestedTipAmounts] = Vector.empty,
+  providerData: Option[nt.ProviderData] = None,
+  photoUrl: Option[nt.PhotoUrl] = None,
+  photoSize: Option[nt.PhotoSize] = None,
+  photoWidth: Option[nt.PhotoWidth] = None,
+  photoHeight: Option[nt.PhotoHeight] = None,
+  needName: Option[nt.NeedName] = None,
+  needPhoneNumber: Option[nt.NeedPhoneNumber] = None,
+  needEmail: Option[nt.NeedEmail] = None,
+  needShippingAddress: Option[nt.NeedShippingAddress] = None,
+  sendPhoneNumberToProvider: Option[nt.SendPhoneNumberToProvider] = None,
+  sendEmailToProvider: Option[nt.SendEmailToProvider] = None,
+  isFlexible: Option[nt.IsFlexible] = None
 )
 
 object InputInvoiceMessageContent:
-  private given suggested_tip_amountsEncoder: Encoder[Vector[nt.SuggestedTipAmounts]] = stelegram.OptionalVector.encoder
-  given encoder: Encoder.AsObject[InputInvoiceMessageContent] = Encoder.AsObject.derived
+  private given suggestedTipAmountsEncoder: Encoder[Vector[nt.SuggestedTipAmounts]] = stelegram.OptionalVector.encoder
+  given encoder: Encoder.AsObject[InputInvoiceMessageContent] = ConfiguredEncoder.derived

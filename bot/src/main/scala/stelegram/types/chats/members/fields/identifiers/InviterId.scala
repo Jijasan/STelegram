@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package chats.members
+package chats.members.fields.identifiers
 
 object InviterIdHolder:
   opaque type InviterId = Long
@@ -13,5 +13,4 @@ object InviterIdHolder:
   extension (v: InviterId)
     def value: Long = v
 
-type InviterId = InviterIdHolder.InviterId
-val InviterId: InviterIdHolder.InviterId.type = InviterIdHolder.InviterId
+export InviterIdHolder.InviterId

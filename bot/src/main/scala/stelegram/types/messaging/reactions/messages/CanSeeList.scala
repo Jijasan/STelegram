@@ -13,5 +13,4 @@ object CanSeeListHolder:
   extension (v: CanSeeList)
     def value: Boolean = v
 
-type CanSeeList = CanSeeListHolder.CanSeeList
-val CanSeeList: CanSeeListHolder.CanSeeList.type = CanSeeListHolder.CanSeeList
+export CanSeeListHolder.CanSeeList

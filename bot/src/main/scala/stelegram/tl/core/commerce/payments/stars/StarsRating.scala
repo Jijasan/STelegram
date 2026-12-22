@@ -10,11 +10,12 @@ import stelegram.types as nt
 sealed trait StarsRating extends stelegram.tl.core.platform.common.TlObject
 
 object StarsRating:
+
   /** [Telegram TL constructor · starsRating](https://core.telegram.org/constructor/starsRating) */
   final case class StarsRating(
     level: nt.LevelInt,
-    current_level_stars: nt.CurrentLevelStars,
+    currentLevelStars: nt.CurrentLevelStars,
     stars: nt.Stars,
-    next_level_stars: Option[nt.NextLevelStars] = None
+    nextLevelStars: Option[nt.NextLevelStars] = None
   ) extends stelegram.tl.core.commerce.payments.stars.StarsRating:
     val constructorId: nt.ConstructorId = nt.ConstructorId(453922567)

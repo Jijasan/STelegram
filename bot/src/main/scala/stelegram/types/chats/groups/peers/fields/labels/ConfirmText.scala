@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package chats.groups.peers
+package chats.groups.peers.fields.labels
 
 object ConfirmTextHolder:
   opaque type ConfirmText = String
@@ -13,5 +13,4 @@ object ConfirmTextHolder:
   extension (v: ConfirmText)
     def value: String = v
 
-type ConfirmText = ConfirmTextHolder.ConfirmText
-val ConfirmText: ConfirmTextHolder.ConfirmText.type = ConfirmTextHolder.ConfirmText
+export ConfirmTextHolder.ConfirmText

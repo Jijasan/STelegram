@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.content.polls.options
+package messaging.content.polls.options.fields.numbers
 
 import io.circe.Decoder
 
@@ -17,5 +17,4 @@ object AdditionDateHolder:
   extension (v: AdditionDate)
     def value: Long = v
 
-type AdditionDate = AdditionDateHolder.AdditionDate
-val AdditionDate: AdditionDateHolder.AdditionDate.type = AdditionDateHolder.AdditionDate
+export AdditionDateHolder.AdditionDate

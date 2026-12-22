@@ -10,6 +10,7 @@ import stelegram.types as nt
 sealed trait AttachMenuBotIcon extends stelegram.tl.core.platform.common.TlObject
 
 object AttachMenuBotIcon:
+
   /** [Telegram TL constructor · attachMenuBotIcon](https://core.telegram.org/constructor/attachMenuBotIcon) */
   final case class AttachMenuBotIcon(
     name: nt.Name,

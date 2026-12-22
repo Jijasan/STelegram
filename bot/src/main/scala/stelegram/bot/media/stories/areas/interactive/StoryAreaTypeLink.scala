@@ -5,6 +5,8 @@ package bot
 package media.stories.areas.interactive
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · StoryAreaTypeLink](https://core.telegram.org/bots/api#storyareatypelink) */
@@ -14,4 +16,4 @@ final case class StoryAreaTypeLink(
 )
 
 object StoryAreaTypeLink:
-  given encoder: Encoder.AsObject[StoryAreaTypeLink] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[StoryAreaTypeLink] = ConfiguredEncoder.derived

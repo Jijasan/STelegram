@@ -9,6 +9,7 @@ import stelegram.types as nt
 sealed trait ChannelParticipants extends stelegram.tl.core.platform.common.TlObject
 
 object ChannelParticipants:
+
   /** [Telegram TL constructor · channels.channelParticipants](https://core.telegram.org/constructor/channels.channelParticipants) */
   final case class ChannelParticipants(
     count: nt.Count,
@@ -17,6 +18,7 @@ object ChannelParticipants:
     users: Vector[tl.User]
   ) extends stelegram.tl.namespaces.conversations.channels.ChannelParticipants:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1699676497)
+
   /** [Telegram TL constructor · channels.channelParticipantsNotModified](https://core.telegram.org/constructor/channels.channelParticipantsNotModified) */
   case object ChannelParticipantsNotModified extends stelegram.tl.namespaces.conversations.channels.ChannelParticipants:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-266911767)

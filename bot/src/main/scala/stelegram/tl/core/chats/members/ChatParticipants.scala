@@ -10,15 +10,17 @@ import stelegram.types as nt
 sealed trait ChatParticipants extends stelegram.tl.core.platform.common.TlObject
 
 object ChatParticipants:
+
   /** [Telegram TL constructor · chatParticipantsForbidden](https://core.telegram.org/constructor/chatParticipantsForbidden) */
   final case class ChatParticipantsForbidden(
-    chat_id: nt.ChatId,
-    self_participant: Option[tl.ChatParticipant] = None
+    chatId: nt.ChatId,
+    selfParticipant: Option[tl.ChatParticipant] = None
   ) extends stelegram.tl.core.chats.members.ChatParticipants:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-2023500831)
+
   /** [Telegram TL constructor · chatParticipants](https://core.telegram.org/constructor/chatParticipants) */
   final case class ChatParticipants(
-    chat_id: nt.ChatId,
+    chatId: nt.ChatId,
     participants: Vector[tl.ChatParticipant],
     version: nt.Version
   ) extends stelegram.tl.core.chats.members.ChatParticipants:

@@ -10,11 +10,13 @@ import stelegram.types as nt
 sealed trait InputCollectible extends stelegram.tl.core.platform.common.TlObject
 
 object InputCollectible:
+
   /** [Telegram TL constructor · inputCollectibleUsername](https://core.telegram.org/constructor/inputCollectibleUsername) */
   final case class InputCollectibleUsername(
     username: nt.Username
   ) extends stelegram.tl.core.commerce.gifts.settings.InputCollectible:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-476815191)
+
   /** [Telegram TL constructor · inputCollectiblePhone](https://core.telegram.org/constructor/inputCollectiblePhone) */
   final case class InputCollectiblePhone(
     phone: nt.Phone

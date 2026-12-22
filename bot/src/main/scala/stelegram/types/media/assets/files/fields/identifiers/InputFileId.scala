@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.assets.files
+package media.assets.files.fields.identifiers
 
 object InputFileIdHolder:
   opaque type InputFileId = Long
@@ -13,5 +13,4 @@ object InputFileIdHolder:
   extension (v: InputFileId)
     def value: Long = v
 
-type InputFileId = InputFileIdHolder.InputFileId
-val InputFileId: InputFileIdHolder.InputFileId.type = InputFileIdHolder.InputFileId
+export InputFileIdHolder.InputFileId

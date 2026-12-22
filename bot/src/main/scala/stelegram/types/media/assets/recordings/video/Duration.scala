@@ -18,5 +18,4 @@ object DurationHolder:
   extension (v: Duration)
     def value: Long = v
 
-type Duration = DurationHolder.Duration
-val Duration: DurationHolder.Duration.type = DurationHolder.Duration
+export DurationHolder.Duration

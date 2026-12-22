@@ -10,27 +10,30 @@ import stelegram.types as nt
 sealed trait StoryView extends stelegram.tl.core.platform.common.TlObject
 
 object StoryView:
+
   /** [Telegram TL constructor · storyView](https://core.telegram.org/constructor/storyView) */
   final case class StoryView(
     blocked: nt.Blocked = nt.Blocked(false),
-    blocked_my_stories_from: nt.BlockedMyStoriesFrom = nt.BlockedMyStoriesFrom(false),
-    user_id: nt.UserId,
+    blockedMyStoriesFrom: nt.BlockedMyStoriesFrom = nt.BlockedMyStoriesFrom(false),
+    userId: nt.UserId,
     date: nt.DateInt,
     reaction: Option[tl.Reaction] = None
   ) extends stelegram.tl.core.media.stories.views.StoryView:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1329730875)
+
   /** [Telegram TL constructor · storyViewPublicForward](https://core.telegram.org/constructor/storyViewPublicForward) */
   final case class StoryViewPublicForward(
     blocked: nt.Blocked = nt.Blocked(false),
-    blocked_my_stories_from: nt.BlockedMyStoriesFrom = nt.BlockedMyStoriesFrom(false),
+    blockedMyStoriesFrom: nt.BlockedMyStoriesFrom = nt.BlockedMyStoriesFrom(false),
     message: tl.Message
   ) extends stelegram.tl.core.media.stories.views.StoryView:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1870436597)
+
   /** [Telegram TL constructor · storyViewPublicRepost](https://core.telegram.org/constructor/storyViewPublicRepost) */
   final case class StoryViewPublicRepost(
     blocked: nt.Blocked = nt.Blocked(false),
-    blocked_my_stories_from: nt.BlockedMyStoriesFrom = nt.BlockedMyStoriesFrom(false),
-    peer_id: tl.Peer,
+    blockedMyStoriesFrom: nt.BlockedMyStoriesFrom = nt.BlockedMyStoriesFrom(false),
+    peerId: tl.Peer,
     story: tl.StoryItem
   ) extends stelegram.tl.core.media.stories.views.StoryView:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1116418231)

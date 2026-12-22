@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.assets.stickers.inputs
+package media.assets.stickers.inputs.fields.labels
 
 object ShortNameHolder:
   opaque type ShortName = String
@@ -13,5 +13,4 @@ object ShortNameHolder:
   extension (v: ShortName)
     def value: String = v
 
-type ShortName = ShortNameHolder.ShortName
-val ShortName: ShortNameHolder.ShortName.type = ShortNameHolder.ShortName
+export ShortNameHolder.ShortName

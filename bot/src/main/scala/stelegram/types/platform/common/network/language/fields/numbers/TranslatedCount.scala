@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package platform.common.network.language
+package platform.common.network.language.fields.numbers
 
 object TranslatedCountHolder:
   opaque type TranslatedCount = Int
@@ -13,5 +13,4 @@ object TranslatedCountHolder:
   extension (v: TranslatedCount)
     def value: Int = v
 
-type TranslatedCount = TranslatedCountHolder.TranslatedCount
-val TranslatedCount: TranslatedCountHolder.TranslatedCount.type = TranslatedCountHolder.TranslatedCount
+export TranslatedCountHolder.TranslatedCount

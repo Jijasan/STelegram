@@ -5,16 +5,18 @@ package bot
 package chats.forums
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · ForumTopic](https://core.telegram.org/bots/api#forumtopic) */
 final case class ForumTopic(
-  message_thread_id: nt.MessageThreadId,
+  messageThreadId: nt.MessageThreadId,
   name: nt.Name,
-  icon_color: nt.IconColor,
-  icon_custom_emoji_id: Option[nt.IconCustomEmojiId] = None,
-  is_name_implicit: Option[true] = None
+  iconColor: nt.IconColor,
+  iconCustomEmojiId: Option[nt.IconCustomEmojiId] = None,
+  isNameImplicit: Option[true] = None
 )
 
 object ForumTopic:
-  given decoder: Decoder[ForumTopic] = Decoder.derived
+  given decoder: Decoder[ForumTopic] = ConfiguredDecoder.derived

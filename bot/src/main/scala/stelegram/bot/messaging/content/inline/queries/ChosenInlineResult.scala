@@ -5,16 +5,18 @@ package bot
 package messaging.content.inline.queries
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · ChosenInlineResult](https://core.telegram.org/bots/api#choseninlineresult) */
 final case class ChosenInlineResult(
-  result_id: nt.ResultId,
+  resultId: nt.ResultId,
   from: User,
   location: Option[Location] = None,
-  inline_message_id: Option[nt.InlineMessageId] = None,
+  inlineMessageId: Option[nt.InlineMessageId] = None,
   query: nt.Query
 )
 
 object ChosenInlineResult:
-  given decoder: Decoder[ChosenInlineResult] = Decoder.derived
+  given decoder: Decoder[ChosenInlineResult] = ConfiguredDecoder.derived

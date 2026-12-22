@@ -18,5 +18,4 @@ object ValignHolder:
   extension (v: Valign)
     def value: String = v
 
-type Valign = ValignHolder.Valign
-val Valign: ValignHolder.Valign.type = ValignHolder.Valign
+export ValignHolder.Valign

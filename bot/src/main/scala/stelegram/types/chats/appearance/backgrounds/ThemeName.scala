@@ -17,5 +17,4 @@ object ThemeNameHolder:
   extension (v: ThemeName)
     def value: String = v
 
-type ThemeName = ThemeNameHolder.ThemeName
-val ThemeName: ThemeNameHolder.ThemeName.type = ThemeNameHolder.ThemeName
+export ThemeNameHolder.ThemeName

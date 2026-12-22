@@ -10,17 +10,18 @@ import stelegram.types as nt
 sealed trait AttachMenuBot extends stelegram.tl.core.platform.common.TlObject
 
 object AttachMenuBot:
+
   /** [Telegram TL constructor · attachMenuBot](https://core.telegram.org/constructor/attachMenuBot) */
   final case class AttachMenuBot(
     inactive: nt.Inactive = nt.Inactive(false),
-    has_settings: nt.HasSettings = nt.HasSettings(false),
-    request_write_access: nt.RequestWriteAccess = nt.RequestWriteAccess(false),
-    show_in_attach_menu: nt.ShowInAttachMenu = nt.ShowInAttachMenu(false),
-    show_in_side_menu: nt.ShowInSideMenu = nt.ShowInSideMenu(false),
-    side_menu_disclaimer_needed: nt.SideMenuDisclaimerNeeded = nt.SideMenuDisclaimerNeeded(false),
-    bot_id: nt.BotId,
-    short_name: nt.ShortName,
-    peer_types: Option[Vector[tl.AttachMenuPeerType]] = None,
+    hasSettings: nt.HasSettings = nt.HasSettings(false),
+    requestWriteAccess: nt.RequestWriteAccess = nt.RequestWriteAccess(false),
+    showInAttachMenu: nt.ShowInAttachMenu = nt.ShowInAttachMenu(false),
+    showInSideMenu: nt.ShowInSideMenu = nt.ShowInSideMenu(false),
+    sideMenuDisclaimerNeeded: nt.SideMenuDisclaimerNeeded = nt.SideMenuDisclaimerNeeded(false),
+    botId: nt.BotId,
+    shortName: nt.ShortName,
+    peerTypes: Option[Vector[tl.AttachMenuPeerType]] = None,
     icons: Vector[tl.AttachMenuBotIcon]
   ) extends stelegram.tl.core.platform.bots.attachments.AttachMenuBot:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-653423106)

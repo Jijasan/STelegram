@@ -5,9 +5,11 @@ package bot
 package messaging.messages.posts.charges
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 
 /** [Telegram Bot API · PaidMessagesWaived](https://core.telegram.org/bots/api#paidmessageswaived) */
 final case class PaidMessagesWaived()
 
 object PaidMessagesWaived:
-  given decoder: Decoder[PaidMessagesWaived] = Decoder.derived
+  given decoder: Decoder[PaidMessagesWaived] = ConfiguredDecoder.derived

@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.content.rich.pages.layout
+package messaging.content.rich.pages.layout.fields.flags
 
 object HeaderHolder:
   opaque type Header = Boolean
@@ -13,5 +13,4 @@ object HeaderHolder:
   extension (v: Header)
     def value: Boolean = v
 
-type Header = HeaderHolder.Header
-val Header: HeaderHolder.Header.type = HeaderHolder.Header
+export HeaderHolder.Header

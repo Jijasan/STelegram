@@ -10,80 +10,88 @@ import stelegram.types as nt
 sealed trait InputStorePaymentPurpose extends stelegram.tl.core.platform.common.TlObject
 
 object InputStorePaymentPurpose:
+
   /** [Telegram TL constructor · inputStorePaymentPremiumSubscription](https://core.telegram.org/constructor/inputStorePaymentPremiumSubscription) */
   final case class InputStorePaymentPremiumSubscription(
     restore: nt.Restore = nt.Restore(false),
     upgrade: nt.Upgrade = nt.Upgrade(false)
   ) extends stelegram.tl.core.commerce.payments.credentials.InputStorePaymentPurpose:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1502273946)
+
   /** [Telegram TL constructor · inputStorePaymentGiftPremium](https://core.telegram.org/constructor/inputStorePaymentGiftPremium) */
   final case class InputStorePaymentGiftPremium(
-    user_id: tl.InputUser,
+    userId: tl.InputUser,
     currency: nt.Currency,
     amount: nt.Amount
   ) extends stelegram.tl.core.commerce.payments.credentials.InputStorePaymentPurpose:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1634697192)
+
   /** [Telegram TL constructor · inputStorePaymentPremiumGiftCode](https://core.telegram.org/constructor/inputStorePaymentPremiumGiftCode) */
   final case class InputStorePaymentPremiumGiftCode(
     users: Vector[tl.InputUser],
-    boost_peer: Option[tl.InputPeer] = None,
+    boostPeer: Option[tl.InputPeer] = None,
     currency: nt.Currency,
     amount: nt.Amount,
     message: Option[tl.TextWithEntities] = None
   ) extends stelegram.tl.core.commerce.payments.credentials.InputStorePaymentPurpose:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-75955309)
+
   /** [Telegram TL constructor · inputStorePaymentPremiumGiveaway](https://core.telegram.org/constructor/inputStorePaymentPremiumGiveaway) */
   final case class InputStorePaymentPremiumGiveaway(
-    only_new_subscribers: nt.OnlyNewSubscribers = nt.OnlyNewSubscribers(false),
-    winners_are_visible: nt.WinnersAreVisible = nt.WinnersAreVisible(false),
-    boost_peer: tl.InputPeer,
-    additional_peers: Option[Vector[tl.InputPeer]] = None,
-    countries_iso2: Option[Vector[nt.CountriesIso2]] = None,
-    prize_description: Option[nt.PrizeDescription] = None,
-    random_id: nt.RandomId,
-    until_date: nt.UntilDateInt,
+    onlyNewSubscribers: nt.OnlyNewSubscribers = nt.OnlyNewSubscribers(false),
+    winnersAreVisible: nt.WinnersAreVisible = nt.WinnersAreVisible(false),
+    boostPeer: tl.InputPeer,
+    additionalPeers: Option[Vector[tl.InputPeer]] = None,
+    countriesIso2: Option[Vector[nt.CountriesIso2]] = None,
+    prizeDescription: Option[nt.PrizeDescription] = None,
+    randomId: nt.RandomId,
+    untilDate: nt.UntilDateInt,
     currency: nt.Currency,
     amount: nt.Amount
   ) extends stelegram.tl.core.commerce.payments.credentials.InputStorePaymentPurpose:
     val constructorId: nt.ConstructorId = nt.ConstructorId(369444042)
+
   /** [Telegram TL constructor · inputStorePaymentStarsTopup](https://core.telegram.org/constructor/inputStorePaymentStarsTopup) */
   final case class InputStorePaymentStarsTopup(
     stars: nt.Stars,
     currency: nt.Currency,
     amount: nt.Amount,
-    spend_purpose_peer: Option[tl.InputPeer] = None
+    spendPurposePeer: Option[tl.InputPeer] = None
   ) extends stelegram.tl.core.commerce.payments.credentials.InputStorePaymentPurpose:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-106780981)
+
   /** [Telegram TL constructor · inputStorePaymentStarsGift](https://core.telegram.org/constructor/inputStorePaymentStarsGift) */
   final case class InputStorePaymentStarsGift(
-    user_id: tl.InputUser,
+    userId: tl.InputUser,
     stars: nt.Stars,
     currency: nt.Currency,
     amount: nt.Amount
   ) extends stelegram.tl.core.commerce.payments.credentials.InputStorePaymentPurpose:
     val constructorId: nt.ConstructorId = nt.ConstructorId(494149367)
+
   /** [Telegram TL constructor · inputStorePaymentStarsGiveaway](https://core.telegram.org/constructor/inputStorePaymentStarsGiveaway) */
   final case class InputStorePaymentStarsGiveaway(
-    only_new_subscribers: nt.OnlyNewSubscribers = nt.OnlyNewSubscribers(false),
-    winners_are_visible: nt.WinnersAreVisible = nt.WinnersAreVisible(false),
+    onlyNewSubscribers: nt.OnlyNewSubscribers = nt.OnlyNewSubscribers(false),
+    winnersAreVisible: nt.WinnersAreVisible = nt.WinnersAreVisible(false),
     stars: nt.Stars,
-    boost_peer: tl.InputPeer,
-    additional_peers: Option[Vector[tl.InputPeer]] = None,
-    countries_iso2: Option[Vector[nt.CountriesIso2]] = None,
-    prize_description: Option[nt.PrizeDescription] = None,
-    random_id: nt.RandomId,
-    until_date: nt.UntilDateInt,
+    boostPeer: tl.InputPeer,
+    additionalPeers: Option[Vector[tl.InputPeer]] = None,
+    countriesIso2: Option[Vector[nt.CountriesIso2]] = None,
+    prizeDescription: Option[nt.PrizeDescription] = None,
+    randomId: nt.RandomId,
+    untilDate: nt.UntilDateInt,
     currency: nt.Currency,
     amount: nt.Amount,
     users: nt.UsersInt
   ) extends stelegram.tl.core.commerce.payments.credentials.InputStorePaymentPurpose:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1964968186)
+
   /** [Telegram TL constructor · inputStorePaymentAuthCode](https://core.telegram.org/constructor/inputStorePaymentAuthCode) */
   final case class InputStorePaymentAuthCode(
     restore: nt.Restore = nt.Restore(false),
-    phone_number: nt.PhoneNumber,
-    phone_code_hash: nt.PhoneCodeHash,
-    premium_days: nt.PremiumDays,
+    phoneNumber: nt.PhoneNumber,
+    phoneCodeHash: nt.PhoneCodeHash,
+    premiumDays: nt.PremiumDays,
     currency: nt.Currency,
     amount: nt.Amount
   ) extends stelegram.tl.core.commerce.payments.credentials.InputStorePaymentPurpose:

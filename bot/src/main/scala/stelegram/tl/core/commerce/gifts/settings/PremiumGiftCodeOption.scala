@@ -10,12 +10,13 @@ import stelegram.types as nt
 sealed trait PremiumGiftCodeOption extends stelegram.tl.core.platform.common.TlObject
 
 object PremiumGiftCodeOption:
+
   /** [Telegram TL constructor · premiumGiftCodeOption](https://core.telegram.org/constructor/premiumGiftCodeOption) */
   final case class PremiumGiftCodeOption(
     users: nt.UsersInt,
     months: nt.Months,
-    store_product: Option[nt.StoreProduct] = None,
-    store_quantity: Option[nt.StoreQuantity] = None,
+    storeProduct: Option[nt.StoreProduct] = None,
+    storeQuantity: Option[nt.StoreQuantity] = None,
     currency: nt.Currency,
     amount: nt.Amount
   ) extends stelegram.tl.core.commerce.gifts.settings.PremiumGiftCodeOption:

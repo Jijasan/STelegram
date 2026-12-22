@@ -10,6 +10,7 @@ import stelegram.types as nt
 sealed trait PendingSuggestion extends stelegram.tl.core.platform.common.TlObject
 
 object PendingSuggestion:
+
   /** [Telegram TL constructor · pendingSuggestion](https://core.telegram.org/constructor/pendingSuggestion) */
   final case class PendingSuggestion(
     suggestion: nt.Suggestion,

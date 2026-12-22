@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.content.inline.inputs
+package messaging.content.inline.inputs.fields.numbers
 
 import io.circe.Encoder
 
@@ -17,5 +17,4 @@ object SuggestedTipAmountsHolder:
   extension (v: SuggestedTipAmounts)
     def value: Long = v
 
-type SuggestedTipAmounts = SuggestedTipAmountsHolder.SuggestedTipAmounts
-val SuggestedTipAmounts: SuggestedTipAmountsHolder.SuggestedTipAmounts.type = SuggestedTipAmountsHolder.SuggestedTipAmounts
+export SuggestedTipAmountsHolder.SuggestedTipAmounts

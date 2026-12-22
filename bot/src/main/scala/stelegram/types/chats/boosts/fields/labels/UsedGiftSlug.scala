@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package chats.boosts
+package chats.boosts.fields.labels
 
 object UsedGiftSlugHolder:
   opaque type UsedGiftSlug = String
@@ -13,5 +13,4 @@ object UsedGiftSlugHolder:
   extension (v: UsedGiftSlug)
     def value: String = v
 
-type UsedGiftSlug = UsedGiftSlugHolder.UsedGiftSlug
-val UsedGiftSlug: UsedGiftSlugHolder.UsedGiftSlug.type = UsedGiftSlugHolder.UsedGiftSlug
+export UsedGiftSlugHolder.UsedGiftSlug

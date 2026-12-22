@@ -5,6 +5,8 @@ package bot
 package chats.members.roles.restrictions
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 
 /** [Telegram Bot API · ChatMemberLeft](https://core.telegram.org/bots/api#chatmemberleft) */
 final case class ChatMemberLeft(
@@ -13,4 +15,4 @@ final case class ChatMemberLeft(
 )
 
 object ChatMemberLeft:
-  given decoder: Decoder[ChatMemberLeft] = Decoder.derived
+  given decoder: Decoder[ChatMemberLeft] = ConfiguredDecoder.derived

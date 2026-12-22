@@ -10,15 +10,17 @@ import stelegram.types as nt
 sealed trait InputBotApp extends stelegram.tl.core.platform.common.TlObject
 
 object InputBotApp:
+
   /** [Telegram TL constructor · inputBotAppID](https://core.telegram.org/constructor/inputBotAppID) */
   final case class InputBotAppID(
     id: nt.InputBotAppId,
-    access_hash: nt.AccessHash
+    accessHash: nt.AccessHash
   ) extends stelegram.tl.core.platform.bots.applications.InputBotApp:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1457472134)
+
   /** [Telegram TL constructor · inputBotAppShortName](https://core.telegram.org/constructor/inputBotAppShortName) */
   final case class InputBotAppShortName(
-    bot_id: tl.InputUser,
-    short_name: nt.ShortName
+    botId: tl.InputUser,
+    shortName: nt.ShortName
   ) extends stelegram.tl.core.platform.bots.applications.InputBotApp:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1869872121)

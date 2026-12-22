@@ -10,13 +10,14 @@ import stelegram.types as nt
 sealed trait StarGiftAuctionUserState extends stelegram.tl.core.platform.common.TlObject
 
 object StarGiftAuctionUserState:
+
   /** [Telegram TL constructor · starGiftAuctionUserState](https://core.telegram.org/constructor/starGiftAuctionUserState) */
   final case class StarGiftAuctionUserState(
     returned: nt.Returned = nt.Returned(false),
-    bid_amount: Option[nt.BidAmount] = None,
-    bid_date: Option[nt.BidDate] = None,
-    min_bid_amount: Option[nt.MinBidAmount] = None,
-    bid_peer: Option[tl.Peer] = None,
-    acquired_count: nt.AcquiredCount
+    bidAmount: Option[nt.BidAmount] = None,
+    bidDate: Option[nt.BidDate] = None,
+    minBidAmount: Option[nt.MinBidAmount] = None,
+    bidPeer: Option[tl.Peer] = None,
+    acquiredCount: nt.AcquiredCount
   ) extends stelegram.tl.core.commerce.gifts.auctions.states.StarGiftAuctionUserState:
     val constructorId: nt.ConstructorId = nt.ConstructorId(787403204)

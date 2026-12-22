@@ -13,5 +13,4 @@ object ExcludeSelectedHolder:
   extension (v: ExcludeSelected)
     def value: Boolean = v
 
-type ExcludeSelected = ExcludeSelectedHolder.ExcludeSelected
-val ExcludeSelected: ExcludeSelectedHolder.ExcludeSelected.type = ExcludeSelectedHolder.ExcludeSelected
+export ExcludeSelectedHolder.ExcludeSelected

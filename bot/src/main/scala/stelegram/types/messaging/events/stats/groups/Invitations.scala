@@ -13,5 +13,4 @@ object InvitationsHolder:
   extension (v: Invitations)
     def value: Int = v
 
-type Invitations = InvitationsHolder.Invitations
-val Invitations: InvitationsHolder.Invitations.type = InvitationsHolder.Invitations
+export InvitationsHolder.Invitations

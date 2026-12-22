@@ -10,6 +10,7 @@ import stelegram.types as nt
 sealed trait MediaAreaCoordinates extends stelegram.tl.core.platform.common.TlObject
 
 object MediaAreaCoordinates:
+
   /** [Telegram TL constructor · mediaAreaCoordinates](https://core.telegram.org/constructor/mediaAreaCoordinates) */
   final case class MediaAreaCoordinates(
     x: nt.X,

@@ -10,17 +10,20 @@ import stelegram.types as nt
 sealed trait InputAiComposeTone extends stelegram.tl.core.platform.common.TlObject
 
 object InputAiComposeTone:
+
   /** [Telegram TL constructor · inputAiComposeToneDefault](https://core.telegram.org/constructor/inputAiComposeToneDefault) */
   final case class InputAiComposeToneDefault(
     tone: nt.Tone
   ) extends stelegram.tl.core.messaging.messages.composition.ai.InputAiComposeTone:
     val constructorId: nt.ConstructorId = nt.ConstructorId(535407039)
+
   /** [Telegram TL constructor · inputAiComposeToneID](https://core.telegram.org/constructor/inputAiComposeToneID) */
   final case class InputAiComposeToneID(
     id: nt.InputAiComposeToneId,
-    access_hash: nt.AccessHash
+    accessHash: nt.AccessHash
   ) extends stelegram.tl.core.messaging.messages.composition.ai.InputAiComposeTone:
     val constructorId: nt.ConstructorId = nt.ConstructorId(125026432)
+
   /** [Telegram TL constructor · inputAiComposeToneSlug](https://core.telegram.org/constructor/inputAiComposeToneSlug) */
   final case class InputAiComposeToneSlug(
     slug: nt.Slug

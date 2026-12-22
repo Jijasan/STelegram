@@ -10,17 +10,20 @@ import stelegram.types as nt
 sealed trait InputWallPaper extends stelegram.tl.core.platform.common.TlObject
 
 object InputWallPaper:
+
   /** [Telegram TL constructor · inputWallPaper](https://core.telegram.org/constructor/inputWallPaper) */
   final case class InputWallPaper(
     id: nt.InputWallPaperId,
-    access_hash: nt.AccessHash
+    accessHash: nt.AccessHash
   ) extends stelegram.tl.core.media.assets.photos.wallpapers.InputWallPaper:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-433014407)
+
   /** [Telegram TL constructor · inputWallPaperSlug](https://core.telegram.org/constructor/inputWallPaperSlug) */
   final case class InputWallPaperSlug(
     slug: nt.Slug
   ) extends stelegram.tl.core.media.assets.photos.wallpapers.InputWallPaper:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1913199744)
+
   /** [Telegram TL constructor · inputWallPaperNoFile](https://core.telegram.org/constructor/inputWallPaperNoFile) */
   final case class InputWallPaperNoFile(
     id: nt.InputWallPaperId

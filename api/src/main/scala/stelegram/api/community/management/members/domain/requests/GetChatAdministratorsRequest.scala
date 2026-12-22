@@ -3,17 +3,19 @@
 package stelegram.api.community.management.members.domain.requests
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.api.BotMethod
 import stelegram.api.community.management.members.domain.responses.GetChatAdministratorsResponse
 import stelegram.types as nt
 
 /** Parameters for [getChatAdministrators](https://core.telegram.org/bots/api#getchatadministrators). */
 final case class GetChatAdministratorsRequest(
-  chat_id: nt.ChatId | nt.ChatIdString,
-  return_bots: Option[nt.ReturnBots] = None
+  chatId: nt.ChatId | nt.ChatIdString,
+  returnBots: Option[nt.ReturnBots] = None
 )
 
 object GetChatAdministratorsRequest:
-  given encoder: Encoder.AsObject[GetChatAdministratorsRequest] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[GetChatAdministratorsRequest] = ConfiguredEncoder.derived
   given method: BotMethod[GetChatAdministratorsRequest, GetChatAdministratorsResponse] =
     BotMethod(nt.BotMethodName("getChatAdministrators"))

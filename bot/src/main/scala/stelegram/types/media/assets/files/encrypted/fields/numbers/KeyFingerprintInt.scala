@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.assets.files.encrypted
+package media.assets.files.encrypted.fields.numbers
 
 object KeyFingerprintIntHolder:
   opaque type KeyFingerprintInt = Int
@@ -13,5 +13,4 @@ object KeyFingerprintIntHolder:
   extension (v: KeyFingerprintInt)
     def value: Int = v
 
-type KeyFingerprintInt = KeyFingerprintIntHolder.KeyFingerprintInt
-val KeyFingerprintInt: KeyFingerprintIntHolder.KeyFingerprintInt.type = KeyFingerprintIntHolder.KeyFingerprintInt
+export KeyFingerprintIntHolder.KeyFingerprintInt

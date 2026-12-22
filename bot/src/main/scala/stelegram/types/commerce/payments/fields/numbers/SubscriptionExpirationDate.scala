@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package commerce.payments
+package commerce.payments.fields.numbers
 
 import io.circe.Decoder
 
@@ -17,5 +17,4 @@ object SubscriptionExpirationDateHolder:
   extension (v: SubscriptionExpirationDate)
     def value: Long = v
 
-type SubscriptionExpirationDate = SubscriptionExpirationDateHolder.SubscriptionExpirationDate
-val SubscriptionExpirationDate: SubscriptionExpirationDateHolder.SubscriptionExpirationDate.type = SubscriptionExpirationDateHolder.SubscriptionExpirationDate
+export SubscriptionExpirationDateHolder.SubscriptionExpirationDate

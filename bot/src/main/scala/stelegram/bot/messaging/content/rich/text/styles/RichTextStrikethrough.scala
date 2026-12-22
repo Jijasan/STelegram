@@ -5,6 +5,9 @@ package bot
 package messaging.content.rich.text.styles
 
 import io.circe.{Decoder, Encoder}
+import io.circe.derivation.ConfiguredDecoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 
 /** [Telegram Bot API · RichTextStrikethrough](https://core.telegram.org/bots/api#richtextstrikethrough) */
 final case class RichTextStrikethrough(
@@ -13,5 +16,5 @@ final case class RichTextStrikethrough(
 )
 
 object RichTextStrikethrough:
-  given encoder: Encoder.AsObject[RichTextStrikethrough] = Encoder.AsObject.derived
-  given decoder: Decoder[RichTextStrikethrough] = Decoder.derived
+  given encoder: Encoder.AsObject[RichTextStrikethrough] = ConfiguredEncoder.derived
+  given decoder: Decoder[RichTextStrikethrough] = ConfiguredDecoder.derived

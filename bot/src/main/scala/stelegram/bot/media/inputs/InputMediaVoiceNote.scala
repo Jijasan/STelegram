@@ -5,6 +5,8 @@ package bot
 package media.inputs
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · InputMediaVoiceNote](https://core.telegram.org/bots/api#inputmediavoicenote) */
@@ -12,11 +14,11 @@ final case class InputMediaVoiceNote(
   `type`: "voice_note" = "voice_note",
   media: nt.Media,
   caption: Option[nt.Caption] = None,
-  parse_mode: Option[nt.ParseMode] = None,
-  caption_entities: Vector[MessageEntity] = Vector.empty,
+  parseMode: Option[nt.ParseMode] = None,
+  captionEntities: Vector[MessageEntity] = Vector.empty,
   duration: Option[nt.Duration] = None
 )
 
 object InputMediaVoiceNote:
-  private given caption_entitiesEncoder: Encoder[Vector[MessageEntity]] = stelegram.OptionalVector.encoder
-  given encoder: Encoder.AsObject[InputMediaVoiceNote] = Encoder.AsObject.derived
+  private given captionEntitiesEncoder: Encoder[Vector[MessageEntity]] = stelegram.OptionalVector.encoder
+  given encoder: Encoder.AsObject[InputMediaVoiceNote] = ConfiguredEncoder.derived

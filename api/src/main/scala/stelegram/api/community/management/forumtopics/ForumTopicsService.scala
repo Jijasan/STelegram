@@ -7,30 +7,43 @@ import stelegram.api.community.management.forumtopics.domain.requests.*
 import stelegram.api.community.management.forumtopics.domain.responses.*
 
 trait ForumTopicsService[F[_]]:
+
   /** [Telegram Bot API · getForumTopicIconStickers](https://core.telegram.org/bots/api#getforumtopiciconstickers) */
   def getForumTopicIconStickers(request: GetForumTopicIconStickersRequest): F[GetForumTopicIconStickersResponse]
+
   /** [Telegram Bot API · createForumTopic](https://core.telegram.org/bots/api#createforumtopic) */
   def createForumTopic(request: CreateForumTopicRequest): F[CreateForumTopicResponse]
+
   /** [Telegram Bot API · editForumTopic](https://core.telegram.org/bots/api#editforumtopic) */
   def editForumTopic(request: EditForumTopicRequest): F[EditForumTopicResponse]
+
   /** [Telegram Bot API · closeForumTopic](https://core.telegram.org/bots/api#closeforumtopic) */
   def closeForumTopic(request: CloseForumTopicRequest): F[CloseForumTopicResponse]
+
   /** [Telegram Bot API · reopenForumTopic](https://core.telegram.org/bots/api#reopenforumtopic) */
   def reopenForumTopic(request: ReopenForumTopicRequest): F[ReopenForumTopicResponse]
+
   /** [Telegram Bot API · deleteForumTopic](https://core.telegram.org/bots/api#deleteforumtopic) */
   def deleteForumTopic(request: DeleteForumTopicRequest): F[DeleteForumTopicResponse]
+
   /** [Telegram Bot API · unpinAllForumTopicMessages](https://core.telegram.org/bots/api#unpinallforumtopicmessages) */
   def unpinAllForumTopicMessages(request: UnpinAllForumTopicMessagesRequest): F[UnpinAllForumTopicMessagesResponse]
+
   /** [Telegram Bot API · editGeneralForumTopic](https://core.telegram.org/bots/api#editgeneralforumtopic) */
   def editGeneralForumTopic(request: EditGeneralForumTopicRequest): F[EditGeneralForumTopicResponse]
+
   /** [Telegram Bot API · closeGeneralForumTopic](https://core.telegram.org/bots/api#closegeneralforumtopic) */
   def closeGeneralForumTopic(request: CloseGeneralForumTopicRequest): F[CloseGeneralForumTopicResponse]
+
   /** [Telegram Bot API · reopenGeneralForumTopic](https://core.telegram.org/bots/api#reopengeneralforumtopic) */
   def reopenGeneralForumTopic(request: ReopenGeneralForumTopicRequest): F[ReopenGeneralForumTopicResponse]
+
   /** [Telegram Bot API · hideGeneralForumTopic](https://core.telegram.org/bots/api#hidegeneralforumtopic) */
   def hideGeneralForumTopic(request: HideGeneralForumTopicRequest): F[HideGeneralForumTopicResponse]
+
   /** [Telegram Bot API · unhideGeneralForumTopic](https://core.telegram.org/bots/api#unhidegeneralforumtopic) */
   def unhideGeneralForumTopic(request: UnhideGeneralForumTopicRequest): F[UnhideGeneralForumTopicResponse]
+
   /** [Telegram Bot API · unpinAllGeneralForumTopicMessages](https://core.telegram.org/bots/api#unpinallgeneralforumtopicmessages) */
   def unpinAllGeneralForumTopicMessages(request: UnpinAllGeneralForumTopicMessagesRequest): F[UnpinAllGeneralForumTopicMessagesResponse]
 

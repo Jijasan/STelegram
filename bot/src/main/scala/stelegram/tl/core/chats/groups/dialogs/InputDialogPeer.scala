@@ -10,13 +10,15 @@ import stelegram.types as nt
 sealed trait InputDialogPeer extends stelegram.tl.core.platform.common.TlObject
 
 object InputDialogPeer:
+
   /** [Telegram TL constructor · inputDialogPeer](https://core.telegram.org/constructor/inputDialogPeer) */
   final case class InputDialogPeer(
     peer: tl.InputPeer
   ) extends stelegram.tl.core.chats.groups.dialogs.InputDialogPeer:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-55902537)
+
   /** [Telegram TL constructor · inputDialogPeerFolder](https://core.telegram.org/constructor/inputDialogPeerFolder) */
   final case class InputDialogPeerFolder(
-    folder_id: nt.FolderId
+    folderId: nt.FolderId
   ) extends stelegram.tl.core.chats.groups.dialogs.InputDialogPeer:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1684014375)

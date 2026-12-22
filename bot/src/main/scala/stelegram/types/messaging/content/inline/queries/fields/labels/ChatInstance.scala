@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.content.inline.queries
+package messaging.content.inline.queries.fields.labels
 
 import io.circe.Decoder
 
@@ -17,5 +17,4 @@ object ChatInstanceHolder:
   extension (v: ChatInstance)
     def value: String = v
 
-type ChatInstance = ChatInstanceHolder.ChatInstance
-val ChatInstance: ChatInstanceHolder.ChatInstance.type = ChatInstanceHolder.ChatInstance
+export ChatInstanceHolder.ChatInstance

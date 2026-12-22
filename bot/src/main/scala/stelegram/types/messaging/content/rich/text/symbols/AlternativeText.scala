@@ -18,5 +18,4 @@ object AlternativeTextHolder:
   extension (v: AlternativeText)
     def value: String = v
 
-type AlternativeText = AlternativeTextHolder.AlternativeText
-val AlternativeText: AlternativeTextHolder.AlternativeText.type = AlternativeTextHolder.AlternativeText
+export AlternativeTextHolder.AlternativeText

@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package platform.identity.security.privacy
+package platform.identity.security.privacy.fields.numbers
 
 object NoncontactPeersPaidStarsHolder:
   opaque type NoncontactPeersPaidStars = Long
@@ -13,5 +13,4 @@ object NoncontactPeersPaidStarsHolder:
   extension (v: NoncontactPeersPaidStars)
     def value: Long = v
 
-type NoncontactPeersPaidStars = NoncontactPeersPaidStarsHolder.NoncontactPeersPaidStars
-val NoncontactPeersPaidStars: NoncontactPeersPaidStarsHolder.NoncontactPeersPaidStars.type = NoncontactPeersPaidStarsHolder.NoncontactPeersPaidStars
+export NoncontactPeersPaidStarsHolder.NoncontactPeersPaidStars

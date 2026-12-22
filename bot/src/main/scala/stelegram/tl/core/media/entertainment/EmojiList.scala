@@ -10,12 +10,14 @@ import stelegram.types as nt
 sealed trait EmojiList extends stelegram.tl.core.platform.common.TlObject
 
 object EmojiList:
+
   /** [Telegram TL constructor · emojiListNotModified](https://core.telegram.org/constructor/emojiListNotModified) */
   case object EmojiListNotModified extends stelegram.tl.core.media.entertainment.EmojiList:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1209970170)
+
   /** [Telegram TL constructor · emojiList](https://core.telegram.org/constructor/emojiList) */
   final case class EmojiList(
     hash: nt.HashLong,
-    document_id: Vector[nt.DocumentId]
+    documentId: Vector[nt.DocumentId]
   ) extends stelegram.tl.core.media.entertainment.EmojiList:
     val constructorId: nt.ConstructorId = nt.ConstructorId(2048790993)

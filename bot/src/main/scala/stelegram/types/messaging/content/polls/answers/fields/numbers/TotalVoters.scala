@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.content.polls.answers
+package messaging.content.polls.answers.fields.numbers
 
 object TotalVotersHolder:
   opaque type TotalVoters = Int
@@ -13,5 +13,4 @@ object TotalVotersHolder:
   extension (v: TotalVoters)
     def value: Int = v
 
-type TotalVoters = TotalVotersHolder.TotalVoters
-val TotalVoters: TotalVotersHolder.TotalVoters.type = TotalVotersHolder.TotalVoters
+export TotalVotersHolder.TotalVoters

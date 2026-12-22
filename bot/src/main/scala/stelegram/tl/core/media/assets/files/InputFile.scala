@@ -10,14 +10,16 @@ import stelegram.types as nt
 sealed trait InputFile extends stelegram.tl.core.platform.common.TlObject
 
 object InputFile:
+
   /** [Telegram TL constructor · inputFile](https://core.telegram.org/constructor/inputFile) */
   final case class InputFile(
     id: nt.InputFileId,
     parts: nt.Parts,
     name: nt.Name,
-    md5_checksum: nt.Md5Checksum
+    md5Checksum: nt.Md5Checksum
   ) extends stelegram.tl.core.media.assets.files.InputFile:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-181407105)
+
   /** [Telegram TL constructor · inputFileBig](https://core.telegram.org/constructor/inputFileBig) */
   final case class InputFileBig(
     id: nt.InputFileId,
@@ -25,6 +27,7 @@ object InputFile:
     name: nt.Name
   ) extends stelegram.tl.core.media.assets.files.InputFile:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-95482955)
+
   /** [Telegram TL constructor · inputFileStoryDocument](https://core.telegram.org/constructor/inputFileStoryDocument) */
   final case class InputFileStoryDocument(
     id: tl.InputDocument

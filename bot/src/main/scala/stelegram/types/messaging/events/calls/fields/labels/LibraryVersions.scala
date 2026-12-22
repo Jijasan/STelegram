@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.events.calls
+package messaging.events.calls.fields.labels
 
 object LibraryVersionsHolder:
   opaque type LibraryVersions = String
@@ -13,5 +13,4 @@ object LibraryVersionsHolder:
   extension (v: LibraryVersions)
     def value: String = v
 
-type LibraryVersions = LibraryVersionsHolder.LibraryVersions
-val LibraryVersions: LibraryVersionsHolder.LibraryVersions.type = LibraryVersionsHolder.LibraryVersions
+export LibraryVersionsHolder.LibraryVersions

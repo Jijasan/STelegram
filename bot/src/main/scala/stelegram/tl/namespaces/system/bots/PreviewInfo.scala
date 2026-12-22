@@ -9,9 +9,10 @@ import stelegram.types as nt
 sealed trait PreviewInfo extends stelegram.tl.core.platform.common.TlObject
 
 object PreviewInfo:
+
   /** [Telegram TL constructor · bots.previewInfo](https://core.telegram.org/constructor/bots.previewInfo) */
   final case class PreviewInfo(
     media: Vector[tl.BotPreviewMedia],
-    lang_codes: Vector[nt.LangCodes]
+    langCodes: Vector[nt.LangCodes]
   ) extends stelegram.tl.namespaces.system.bots.PreviewInfo:
     val constructorId: nt.ConstructorId = nt.ConstructorId(212278628)

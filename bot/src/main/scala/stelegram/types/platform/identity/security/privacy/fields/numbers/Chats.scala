@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package platform.identity.security.privacy
+package platform.identity.security.privacy.fields.numbers
 
 object ChatsHolder:
   opaque type Chats = Long
@@ -13,5 +13,4 @@ object ChatsHolder:
   extension (v: Chats)
     def value: Long = v
 
-type Chats = ChatsHolder.Chats
-val Chats: ChatsHolder.Chats.type = ChatsHolder.Chats
+export ChatsHolder.Chats

@@ -5,6 +5,8 @@ package bot
 package media.inputs.places
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · InputMediaLocation](https://core.telegram.org/bots/api#inputmedialocation) */
@@ -12,8 +14,8 @@ final case class InputMediaLocation(
   `type`: "location" = "location",
   latitude: nt.Latitude,
   longitude: nt.Longitude,
-  horizontal_accuracy: Option[nt.HorizontalAccuracy] = None
+  horizontalAccuracy: Option[nt.HorizontalAccuracy] = None
 )
 
 object InputMediaLocation:
-  given encoder: Encoder.AsObject[InputMediaLocation] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[InputMediaLocation] = ConfiguredEncoder.derived

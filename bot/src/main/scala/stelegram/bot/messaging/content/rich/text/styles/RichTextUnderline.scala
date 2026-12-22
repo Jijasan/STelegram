@@ -5,6 +5,9 @@ package bot
 package messaging.content.rich.text.styles
 
 import io.circe.{Decoder, Encoder}
+import io.circe.derivation.ConfiguredDecoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 
 /** [Telegram Bot API · RichTextUnderline](https://core.telegram.org/bots/api#richtextunderline) */
 final case class RichTextUnderline(
@@ -13,5 +16,5 @@ final case class RichTextUnderline(
 )
 
 object RichTextUnderline:
-  given encoder: Encoder.AsObject[RichTextUnderline] = Encoder.AsObject.derived
-  given decoder: Decoder[RichTextUnderline] = Decoder.derived
+  given encoder: Encoder.AsObject[RichTextUnderline] = ConfiguredEncoder.derived
+  given decoder: Decoder[RichTextUnderline] = ConfiguredDecoder.derived

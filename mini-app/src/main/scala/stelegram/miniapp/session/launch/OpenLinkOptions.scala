@@ -7,4 +7,4 @@ package session.launch
 import stelegram.types as nt
 
 /** [Telegram Mini Apps · OpenLinkOptions](https://core.telegram.org/bots/webapps#initializing-mini-apps) */
-final case class OpenLinkOptions(try_instant_view: Option[nt.TryInstantView] = None)
+final case class OpenLinkOptions(tryInstantView: Option[nt.TryInstantView] = None)

@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.messages.composition
+package messaging.messages.composition.fields.numbers
 
 object TimeInViewMsHolder:
   opaque type TimeInViewMs = Int
@@ -13,5 +13,4 @@ object TimeInViewMsHolder:
   extension (v: TimeInViewMs)
     def value: Int = v
 
-type TimeInViewMs = TimeInViewMsHolder.TimeInViewMs
-val TimeInViewMs: TimeInViewMsHolder.TimeInViewMs.type = TimeInViewMsHolder.TimeInViewMs
+export TimeInViewMsHolder.TimeInViewMs

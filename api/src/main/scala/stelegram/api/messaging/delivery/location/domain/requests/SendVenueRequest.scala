@@ -3,6 +3,8 @@
 package stelegram.api.messaging.delivery.location.domain.requests
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.api.BotMethod
 import stelegram.api.messaging.delivery.location.domain.responses.SendVenueResponse
 import stelegram.bot
@@ -14,25 +16,25 @@ final case class SendVenueRequest(
   longitude: nt.Longitude,
   title: nt.Title,
   address: nt.Address,
-  business_connection_id: Option[nt.BusinessConnectionId] = None,
-  chat_id: Option[nt.ChatId | nt.ChatIdString] = None,
-  message_thread_id: Option[nt.MessageThreadId] = None,
-  direct_messages_topic_id: Option[nt.TopicId] = None,
-  ephemeral_message_parameters: Option[bot.EphemeralMessageParameters] = None,
-  foursquare_id: Option[nt.FoursquareId] = None,
-  foursquare_type: Option[nt.FoursquareType] = None,
-  google_place_id: Option[nt.GooglePlaceId] = None,
-  google_place_type: Option[nt.GooglePlaceType] = None,
-  disable_notification: Option[nt.DisableNotification] = None,
-  protect_content: Option[nt.ProtectContent] = None,
-  allow_paid_broadcast: Option[nt.AllowPaidBroadcast] = None,
-  message_effect_id: Option[nt.EffectId] = None,
-  suggested_post_parameters: Option[bot.SuggestedPostParameters] = None,
-  reply_parameters: Option[bot.ReplyParameters] = None,
-  reply_markup: Option[bot.InlineKeyboardMarkup | bot.ReplyKeyboardMarkup | bot.ReplyKeyboardRemove | bot.ForceReply] = None
+  businessConnectionId: Option[nt.BusinessConnectionId] = None,
+  chatId: Option[nt.ChatId | nt.ChatIdString] = None,
+  messageThreadId: Option[nt.MessageThreadId] = None,
+  directMessagesTopicId: Option[nt.TopicId] = None,
+  ephemeralMessageParameters: Option[bot.EphemeralMessageParameters] = None,
+  foursquareId: Option[nt.FoursquareId] = None,
+  foursquareType: Option[nt.FoursquareType] = None,
+  googlePlaceId: Option[nt.GooglePlaceId] = None,
+  googlePlaceType: Option[nt.GooglePlaceType] = None,
+  disableNotification: Option[nt.DisableNotification] = None,
+  protectContent: Option[nt.ProtectContent] = None,
+  allowPaidBroadcast: Option[nt.AllowPaidBroadcast] = None,
+  messageEffectId: Option[nt.EffectId] = None,
+  suggestedPostParameters: Option[bot.SuggestedPostParameters] = None,
+  replyParameters: Option[bot.ReplyParameters] = None,
+  replyMarkup: Option[bot.InlineKeyboardMarkup | bot.ReplyKeyboardMarkup | bot.ReplyKeyboardRemove | bot.ForceReply] = None
 )
 
 object SendVenueRequest:
-  given encoder: Encoder.AsObject[SendVenueRequest] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[SendVenueRequest] = ConfiguredEncoder.derived
   given method: BotMethod[SendVenueRequest, SendVenueResponse] =
     BotMethod(nt.BotMethodName("sendVenue"))

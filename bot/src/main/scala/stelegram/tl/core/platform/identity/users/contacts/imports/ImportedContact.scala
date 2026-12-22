@@ -10,9 +10,10 @@ import stelegram.types as nt
 sealed trait ImportedContact extends stelegram.tl.core.platform.common.TlObject
 
 object ImportedContact:
+
   /** [Telegram TL constructor · importedContact](https://core.telegram.org/constructor/importedContact) */
   final case class ImportedContact(
-    user_id: nt.UserId,
-    client_id: nt.ClientId
+    userId: nt.UserId,
+    clientId: nt.ClientId
   ) extends stelegram.tl.core.platform.identity.users.contacts.imports.ImportedContact:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1052885936)

@@ -5,6 +5,8 @@ package bot
 package messaging.content.inline.queries
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · InlineQuery](https://core.telegram.org/bots/api#inlinequery) */
@@ -13,9 +15,9 @@ final case class InlineQuery(
   from: User,
   query: nt.Query,
   offset: nt.OffsetString,
-  chat_type: Option[nt.ChatType] = None,
+  chatType: Option[nt.ChatType] = None,
   location: Option[Location] = None
 )
 
 object InlineQuery:
-  given decoder: Decoder[InlineQuery] = Decoder.derived
+  given decoder: Decoder[InlineQuery] = ConfiguredDecoder.derived

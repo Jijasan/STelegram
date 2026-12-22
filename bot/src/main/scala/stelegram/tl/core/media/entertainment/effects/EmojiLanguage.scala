@@ -10,8 +10,9 @@ import stelegram.types as nt
 sealed trait EmojiLanguage extends stelegram.tl.core.platform.common.TlObject
 
 object EmojiLanguage:
+
   /** [Telegram TL constructor · emojiLanguage](https://core.telegram.org/constructor/emojiLanguage) */
   final case class EmojiLanguage(
-    lang_code: nt.LangCode
+    langCode: nt.LangCode
   ) extends stelegram.tl.core.media.entertainment.effects.EmojiLanguage:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1275374751)

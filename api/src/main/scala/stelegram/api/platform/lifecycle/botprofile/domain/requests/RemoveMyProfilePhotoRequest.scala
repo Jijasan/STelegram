@@ -3,6 +3,8 @@
 package stelegram.api.platform.lifecycle.botprofile.domain.requests
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.api.BotMethod
 import stelegram.api.platform.lifecycle.botprofile.domain.responses.RemoveMyProfilePhotoResponse
 import stelegram.types as nt
@@ -11,6 +13,6 @@ import stelegram.types as nt
 final case class RemoveMyProfilePhotoRequest()
 
 object RemoveMyProfilePhotoRequest:
-  given encoder: Encoder.AsObject[RemoveMyProfilePhotoRequest] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[RemoveMyProfilePhotoRequest] = ConfiguredEncoder.derived
   given method: BotMethod[RemoveMyProfilePhotoRequest, RemoveMyProfilePhotoResponse] =
     BotMethod(nt.BotMethodName("removeMyProfilePhoto"))

@@ -13,5 +13,4 @@ object ByMeHolder:
   extension (v: ByMe)
     def value: Boolean = v
 
-type ByMe = ByMeHolder.ByMe
-val ByMe: ByMeHolder.ByMe.type = ByMeHolder.ByMe
+export ByMeHolder.ByMe

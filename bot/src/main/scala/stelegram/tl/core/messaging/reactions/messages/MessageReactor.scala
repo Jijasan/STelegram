@@ -10,12 +10,13 @@ import stelegram.types as nt
 sealed trait MessageReactor extends stelegram.tl.core.platform.common.TlObject
 
 object MessageReactor:
+
   /** [Telegram TL constructor · messageReactor](https://core.telegram.org/constructor/messageReactor) */
   final case class MessageReactor(
     top: nt.Top = nt.Top(false),
     my: nt.My = nt.My(false),
     anonymous: nt.Anonymous = nt.Anonymous(false),
-    peer_id: Option[tl.Peer] = None,
+    peerId: Option[tl.Peer] = None,
     count: nt.Count
   ) extends stelegram.tl.core.messaging.reactions.messages.MessageReactor:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1269016922)

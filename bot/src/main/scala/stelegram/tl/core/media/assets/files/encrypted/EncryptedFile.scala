@@ -10,15 +10,17 @@ import stelegram.types as nt
 sealed trait EncryptedFile extends stelegram.tl.core.platform.common.TlObject
 
 object EncryptedFile:
+
   /** [Telegram TL constructor · encryptedFileEmpty](https://core.telegram.org/constructor/encryptedFileEmpty) */
   case object EncryptedFileEmpty extends stelegram.tl.core.media.assets.files.encrypted.EncryptedFile:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1038136962)
+
   /** [Telegram TL constructor · encryptedFile](https://core.telegram.org/constructor/encryptedFile) */
   final case class EncryptedFile(
     id: nt.EncryptedFileId,
-    access_hash: nt.AccessHash,
+    accessHash: nt.AccessHash,
     size: nt.Size,
-    dc_id: nt.DcId,
-    key_fingerprint: nt.KeyFingerprintInt
+    dcId: nt.DcId,
+    keyFingerprint: nt.KeyFingerprintInt
   ) extends stelegram.tl.core.media.assets.files.encrypted.EncryptedFile:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1476358952)

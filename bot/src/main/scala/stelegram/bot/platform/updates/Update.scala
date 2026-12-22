@@ -10,7 +10,7 @@ import stelegram.types as nt
 
 /** A [Telegram update](https://core.telegram.org/bots/api#update) with at most one known event. */
 final case class Update(
-  update_id: nt.UpdateId,
+  updateId: nt.UpdateId,
   event: Option[UpdateEvent] = None
 )
 

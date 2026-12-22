@@ -9,9 +9,11 @@ import stelegram.types as nt
 sealed trait Tones extends stelegram.tl.core.platform.common.TlObject
 
 object Tones:
+
   /** [Telegram TL constructor · aicompose.tonesNotModified](https://core.telegram.org/constructor/aicompose.tonesNotModified) */
   case object TonesNotModified extends stelegram.tl.namespaces.system.aicompose.Tones:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1040948989)
+
   /** [Telegram TL constructor · aicompose.tones](https://core.telegram.org/constructor/aicompose.tones) */
   final case class Tones(
     hash: nt.HashLong,

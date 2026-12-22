@@ -17,5 +17,4 @@ object FileDateHolder:
   extension (v: FileDate)
     def value: Long = v
 
-type FileDate = FileDateHolder.FileDate
-val FileDate: FileDateHolder.FileDate.type = FileDateHolder.FileDate
+export FileDateHolder.FileDate

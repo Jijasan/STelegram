@@ -10,6 +10,7 @@ import stelegram.types as nt
 sealed trait ChatOnlines extends stelegram.tl.core.platform.common.TlObject
 
 object ChatOnlines:
+
   /** [Telegram TL constructor · chatOnlines](https://core.telegram.org/constructor/chatOnlines) */
   final case class ChatOnlines(
     onlines: nt.Onlines

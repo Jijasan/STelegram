@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package platform.identity.security.privacy
+package platform.identity.security.privacy.fields.flags
 
 object HideReadMarksHolder:
   opaque type HideReadMarks = Boolean
@@ -13,5 +13,4 @@ object HideReadMarksHolder:
   extension (v: HideReadMarks)
     def value: Boolean = v
 
-type HideReadMarks = HideReadMarksHolder.HideReadMarks
-val HideReadMarks: HideReadMarksHolder.HideReadMarks.type = HideReadMarksHolder.HideReadMarks
+export HideReadMarksHolder.HideReadMarks

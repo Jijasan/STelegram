@@ -18,5 +18,4 @@ object CashtagHolder:
   extension (v: Cashtag)
     def value: String = v
 
-type Cashtag = CashtagHolder.Cashtag
-val Cashtag: CashtagHolder.Cashtag.type = CashtagHolder.Cashtag
+export CashtagHolder.Cashtag

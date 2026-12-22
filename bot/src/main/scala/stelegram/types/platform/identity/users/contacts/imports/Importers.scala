@@ -13,5 +13,4 @@ object ImportersHolder:
   extension (v: Importers)
     def value: Int = v
 
-type Importers = ImportersHolder.Importers
-val Importers: ImportersHolder.Importers.type = ImportersHolder.Importers
+export ImportersHolder.Importers

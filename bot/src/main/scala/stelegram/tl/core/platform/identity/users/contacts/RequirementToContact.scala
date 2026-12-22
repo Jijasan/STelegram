@@ -10,14 +10,17 @@ import stelegram.types as nt
 sealed trait RequirementToContact extends stelegram.tl.core.platform.common.TlObject
 
 object RequirementToContact:
+
   /** [Telegram TL constructor · requirementToContactEmpty](https://core.telegram.org/constructor/requirementToContactEmpty) */
   case object RequirementToContactEmpty extends stelegram.tl.core.platform.identity.users.contacts.RequirementToContact:
     val constructorId: nt.ConstructorId = nt.ConstructorId(84580409)
+
   /** [Telegram TL constructor · requirementToContactPremium](https://core.telegram.org/constructor/requirementToContactPremium) */
   case object RequirementToContactPremium extends stelegram.tl.core.platform.identity.users.contacts.RequirementToContact:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-444472087)
+
   /** [Telegram TL constructor · requirementToContactPaidMessages](https://core.telegram.org/constructor/requirementToContactPaidMessages) */
   final case class RequirementToContactPaidMessages(
-    stars_amount: nt.StarsAmount
+    starsAmount: nt.StarsAmount
   ) extends stelegram.tl.core.platform.identity.users.contacts.RequirementToContact:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1258914157)

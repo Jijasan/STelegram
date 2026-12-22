@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package platform.apps
+package platform.apps.fields.flags
 
 object FullscreenHolder:
   opaque type Fullscreen = Boolean
@@ -13,5 +13,4 @@ object FullscreenHolder:
   extension (v: Fullscreen)
     def value: Boolean = v
 
-type Fullscreen = FullscreenHolder.Fullscreen
-val Fullscreen: FullscreenHolder.Fullscreen.type = FullscreenHolder.Fullscreen
+export FullscreenHolder.Fullscreen

@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.inputs.visual
+package media.inputs.visual.fields.flags
 
 import io.circe.Encoder
 
@@ -17,5 +17,4 @@ object HasSpoilerHolder:
   extension (v: HasSpoiler)
     def value: Boolean = v
 
-type HasSpoiler = HasSpoilerHolder.HasSpoiler
-val HasSpoiler: HasSpoilerHolder.HasSpoiler.type = HasSpoilerHolder.HasSpoiler
+export HasSpoilerHolder.HasSpoiler

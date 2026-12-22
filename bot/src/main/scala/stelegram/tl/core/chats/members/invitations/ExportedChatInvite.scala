@@ -10,24 +10,26 @@ import stelegram.types as nt
 sealed trait ExportedChatInvite extends stelegram.tl.core.platform.common.TlObject
 
 object ExportedChatInvite:
+
   /** [Telegram TL constructor · chatInviteExported](https://core.telegram.org/constructor/chatInviteExported) */
   final case class ChatInviteExported(
     revoked: nt.Revoked = nt.Revoked(false),
     permanent: nt.Permanent = nt.Permanent(false),
-    request_needed: nt.RequestNeeded = nt.RequestNeeded(false),
+    requestNeeded: nt.RequestNeeded = nt.RequestNeeded(false),
     link: nt.Link,
-    admin_id: nt.AdminId,
+    adminId: nt.AdminId,
     date: nt.DateInt,
-    start_date: Option[nt.StartDateInt] = None,
-    expire_date: Option[nt.ExpireDateInt] = None,
-    usage_limit: Option[nt.UsageLimit] = None,
+    startDate: Option[nt.StartDateInt] = None,
+    expireDate: Option[nt.ExpireDateInt] = None,
+    usageLimit: Option[nt.UsageLimit] = None,
     usage: Option[nt.Usage] = None,
     requested: Option[nt.Requested] = None,
-    subscription_expired: Option[nt.SubscriptionExpired] = None,
+    subscriptionExpired: Option[nt.SubscriptionExpired] = None,
     title: Option[nt.Title] = None,
-    subscription_pricing: Option[tl.StarsSubscriptionPricing] = None
+    subscriptionPricing: Option[tl.StarsSubscriptionPricing] = None
   ) extends stelegram.tl.core.chats.members.invitations.ExportedChatInvite:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1574126186)
+
   /** [Telegram TL constructor · chatInvitePublicJoinRequests](https://core.telegram.org/constructor/chatInvitePublicJoinRequests) */
   case object ChatInvitePublicJoinRequests extends stelegram.tl.core.chats.members.invitations.ExportedChatInvite:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-317687113)

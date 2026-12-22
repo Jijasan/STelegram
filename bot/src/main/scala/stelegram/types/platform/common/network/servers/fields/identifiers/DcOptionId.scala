@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package platform.common.network.servers
+package platform.common.network.servers.fields.identifiers
 
 object DcOptionIdHolder:
   opaque type DcOptionId = Int
@@ -13,5 +13,4 @@ object DcOptionIdHolder:
   extension (v: DcOptionId)
     def value: Int = v
 
-type DcOptionId = DcOptionIdHolder.DcOptionId
-val DcOptionId: DcOptionIdHolder.DcOptionId.type = DcOptionIdHolder.DcOptionId
+export DcOptionIdHolder.DcOptionId

@@ -10,6 +10,7 @@ import stelegram.types as nt
 sealed trait GroupCallParticipantVideoSourceGroup extends stelegram.tl.core.platform.common.TlObject
 
 object GroupCallParticipantVideoSourceGroup:
+
   /** [Telegram TL constructor · groupCallParticipantVideoSourceGroup](https://core.telegram.org/constructor/groupCallParticipantVideoSourceGroup) */
   final case class GroupCallParticipantVideoSourceGroup(
     semantics: nt.Semantics,

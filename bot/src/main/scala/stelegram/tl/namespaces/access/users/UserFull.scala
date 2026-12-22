@@ -9,9 +9,10 @@ import stelegram.types as nt
 sealed trait UserFull extends stelegram.tl.core.platform.common.TlObject
 
 object UserFull:
+
   /** [Telegram TL constructor · users.userFull](https://core.telegram.org/constructor/users.userFull) */
   final case class UserFull(
-    full_user: tl.UserFull,
+    fullUser: tl.UserFull,
     chats: Vector[tl.Chat],
     users: Vector[tl.User]
   ) extends stelegram.tl.namespaces.access.users.UserFull:

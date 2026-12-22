@@ -7,12 +7,16 @@ import stelegram.api.community.access.verification.domain.requests.*
 import stelegram.api.community.access.verification.domain.responses.*
 
 trait VerificationService[F[_]]:
+
   /** [Telegram Bot API · verifyUser](https://core.telegram.org/bots/api#verifyuser) */
   def verifyUser(request: VerifyUserRequest): F[VerifyUserResponse]
+
   /** [Telegram Bot API · verifyChat](https://core.telegram.org/bots/api#verifychat) */
   def verifyChat(request: VerifyChatRequest): F[VerifyChatResponse]
+
   /** [Telegram Bot API · removeUserVerification](https://core.telegram.org/bots/api#removeuserverification) */
   def removeUserVerification(request: RemoveUserVerificationRequest): F[RemoveUserVerificationResponse]
+
   /** [Telegram Bot API · removeChatVerification](https://core.telegram.org/bots/api#removechatverification) */
   def removeChatVerification(request: RemoveChatVerificationRequest): F[RemoveChatVerificationResponse]
 

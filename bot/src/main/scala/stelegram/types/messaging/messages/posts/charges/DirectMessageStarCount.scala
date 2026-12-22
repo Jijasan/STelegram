@@ -17,5 +17,4 @@ object DirectMessageStarCountHolder:
   extension (v: DirectMessageStarCount)
     def value: Long = v
 
-type DirectMessageStarCount = DirectMessageStarCountHolder.DirectMessageStarCount
-val DirectMessageStarCount: DirectMessageStarCountHolder.DirectMessageStarCount.type = DirectMessageStarCountHolder.DirectMessageStarCount
+export DirectMessageStarCountHolder.DirectMessageStarCount

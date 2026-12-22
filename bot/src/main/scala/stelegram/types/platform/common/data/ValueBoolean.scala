@@ -13,5 +13,4 @@ object ValueBooleanHolder:
   extension (v: ValueBoolean)
     def value: Boolean = v
 
-type ValueBoolean = ValueBooleanHolder.ValueBoolean
-val ValueBoolean: ValueBooleanHolder.ValueBoolean.type = ValueBooleanHolder.ValueBoolean
+export ValueBooleanHolder.ValueBoolean

@@ -10,11 +10,13 @@ import stelegram.types as nt
 sealed trait PublicForward extends stelegram.tl.core.platform.common.TlObject
 
 object PublicForward:
+
   /** [Telegram TL constructor · publicForwardMessage](https://core.telegram.org/constructor/publicForwardMessage) */
   final case class PublicForwardMessage(
     message: tl.Message
   ) extends stelegram.tl.core.messaging.routing.origins.PublicForward:
     val constructorId: nt.ConstructorId = nt.ConstructorId(32685898)
+
   /** [Telegram TL constructor · publicForwardStory](https://core.telegram.org/constructor/publicForwardStory) */
   final case class PublicForwardStory(
     peer: tl.Peer,

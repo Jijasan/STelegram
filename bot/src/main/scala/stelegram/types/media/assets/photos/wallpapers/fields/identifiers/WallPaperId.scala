@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.assets.photos.wallpapers
+package media.assets.photos.wallpapers.fields.identifiers
 
 object WallPaperIdHolder:
   opaque type WallPaperId = Long
@@ -13,5 +13,4 @@ object WallPaperIdHolder:
   extension (v: WallPaperId)
     def value: Long = v
 
-type WallPaperId = WallPaperIdHolder.WallPaperId
-val WallPaperId: WallPaperIdHolder.WallPaperId.type = WallPaperIdHolder.WallPaperId
+export WallPaperIdHolder.WallPaperId

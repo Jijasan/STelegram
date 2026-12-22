@@ -10,6 +10,7 @@ import stelegram.types as nt
 sealed trait InlineBotWebView extends stelegram.tl.core.platform.common.TlObject
 
 object InlineBotWebView:
+
   /** [Telegram TL constructor · inlineBotWebView](https://core.telegram.org/constructor/inlineBotWebView) */
   final case class InlineBotWebView(
     text: nt.Text,

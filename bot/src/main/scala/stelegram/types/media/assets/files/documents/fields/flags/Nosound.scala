@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.assets.files.documents
+package media.assets.files.documents.fields.flags
 
 object NosoundHolder:
   opaque type Nosound = Boolean
@@ -13,5 +13,4 @@ object NosoundHolder:
   extension (v: Nosound)
     def value: Boolean = v
 
-type Nosound = NosoundHolder.Nosound
-val Nosound: NosoundHolder.Nosound.type = NosoundHolder.Nosound
+export NosoundHolder.Nosound

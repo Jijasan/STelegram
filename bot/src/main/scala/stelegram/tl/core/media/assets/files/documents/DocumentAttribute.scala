@@ -10,36 +10,41 @@ import stelegram.types as nt
 sealed trait DocumentAttribute extends stelegram.tl.core.platform.common.TlObject
 
 object DocumentAttribute:
+
   /** [Telegram TL constructor · documentAttributeImageSize](https://core.telegram.org/constructor/documentAttributeImageSize) */
   final case class DocumentAttributeImageSize(
     w: nt.W,
     h: nt.H
   ) extends stelegram.tl.core.media.assets.files.documents.DocumentAttribute:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1815593308)
+
   /** [Telegram TL constructor · documentAttributeAnimated](https://core.telegram.org/constructor/documentAttributeAnimated) */
   case object DocumentAttributeAnimated extends stelegram.tl.core.media.assets.files.documents.DocumentAttribute:
     val constructorId: nt.ConstructorId = nt.ConstructorId(297109817)
+
   /** [Telegram TL constructor · documentAttributeSticker](https://core.telegram.org/constructor/documentAttributeSticker) */
   final case class DocumentAttributeSticker(
     mask: nt.Mask = nt.Mask(false),
     alt: nt.Alt,
     stickerset: tl.InputStickerSet,
-    mask_coords: Option[tl.MaskCoords] = None
+    maskCoords: Option[tl.MaskCoords] = None
   ) extends stelegram.tl.core.media.assets.files.documents.DocumentAttribute:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1662637586)
+
   /** [Telegram TL constructor · documentAttributeVideo](https://core.telegram.org/constructor/documentAttributeVideo) */
   final case class DocumentAttributeVideo(
-    round_message: nt.RoundMessage = nt.RoundMessage(false),
-    supports_streaming: nt.SupportsStreaming = nt.SupportsStreaming(false),
+    roundMessage: nt.RoundMessage = nt.RoundMessage(false),
+    supportsStreaming: nt.SupportsStreaming = nt.SupportsStreaming(false),
     nosound: nt.Nosound = nt.Nosound(false),
     duration: nt.DurationDouble,
     w: nt.W,
     h: nt.H,
-    preload_prefix_size: Option[nt.PreloadPrefixSize] = None,
-    video_start_ts: Option[nt.VideoStartTs] = None,
-    video_codec: Option[nt.VideoCodec] = None
+    preloadPrefixSize: Option[nt.PreloadPrefixSize] = None,
+    videoStartTs: Option[nt.VideoStartTs] = None,
+    videoCodec: Option[nt.VideoCodec] = None
   ) extends stelegram.tl.core.media.assets.files.documents.DocumentAttribute:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1137015880)
+
   /** [Telegram TL constructor · documentAttributeAudio](https://core.telegram.org/constructor/documentAttributeAudio) */
   final case class DocumentAttributeAudio(
     voice: nt.Voice = nt.Voice(false),
@@ -49,18 +54,21 @@ object DocumentAttribute:
     waveform: Option[nt.Waveform] = None
   ) extends stelegram.tl.core.media.assets.files.documents.DocumentAttribute:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1739392570)
+
   /** [Telegram TL constructor · documentAttributeFilename](https://core.telegram.org/constructor/documentAttributeFilename) */
   final case class DocumentAttributeFilename(
-    file_name: nt.FileName
+    fileName: nt.FileName
   ) extends stelegram.tl.core.media.assets.files.documents.DocumentAttribute:
     val constructorId: nt.ConstructorId = nt.ConstructorId(358154344)
+
   /** [Telegram TL constructor · documentAttributeHasStickers](https://core.telegram.org/constructor/documentAttributeHasStickers) */
   case object DocumentAttributeHasStickers extends stelegram.tl.core.media.assets.files.documents.DocumentAttribute:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1744710921)
+
   /** [Telegram TL constructor · documentAttributeCustomEmoji](https://core.telegram.org/constructor/documentAttributeCustomEmoji) */
   final case class DocumentAttributeCustomEmoji(
     free: nt.Free = nt.Free(false),
-    text_color: nt.TextColorBoolean = nt.TextColorBoolean(false),
+    textColor: nt.TextColorBoolean = nt.TextColorBoolean(false),
     alt: nt.Alt,
     stickerset: tl.InputStickerSet
   ) extends stelegram.tl.core.media.assets.files.documents.DocumentAttribute:

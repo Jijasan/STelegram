@@ -10,18 +10,19 @@ import stelegram.types as nt
 sealed trait AvailableReaction extends stelegram.tl.core.platform.common.TlObject
 
 object AvailableReaction:
+
   /** [Telegram TL constructor · availableReaction](https://core.telegram.org/constructor/availableReaction) */
   final case class AvailableReaction(
     inactive: nt.Inactive = nt.Inactive(false),
     premium: nt.Premium = nt.Premium(false),
     reaction: nt.Reaction,
     title: nt.Title,
-    static_icon: tl.Document,
-    appear_animation: tl.Document,
-    select_animation: tl.Document,
-    activate_animation: tl.Document,
-    effect_animation: tl.Document,
-    around_animation: Option[tl.Document] = None,
-    center_icon: Option[tl.Document] = None
+    staticIcon: tl.Document,
+    appearAnimation: tl.Document,
+    selectAnimation: tl.Document,
+    activateAnimation: tl.Document,
+    effectAnimation: tl.Document,
+    aroundAnimation: Option[tl.Document] = None,
+    centerIcon: Option[tl.Document] = None
   ) extends stelegram.tl.core.messaging.reactions.AvailableReaction:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1065882623)

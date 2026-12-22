@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package chats.members.permissions.log
+package chats.members.permissions.log.fields.numbers
 
 object NewValueIntHolder:
   opaque type NewValueInt = Int
@@ -13,5 +13,4 @@ object NewValueIntHolder:
   extension (v: NewValueInt)
     def value: Int = v
 
-type NewValueInt = NewValueIntHolder.NewValueInt
-val NewValueInt: NewValueIntHolder.NewValueInt.type = NewValueIntHolder.NewValueInt
+export NewValueIntHolder.NewValueInt

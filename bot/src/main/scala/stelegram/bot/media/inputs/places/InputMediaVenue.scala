@@ -5,6 +5,8 @@ package bot
 package media.inputs.places
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · InputMediaVenue](https://core.telegram.org/bots/api#inputmediavenue) */
@@ -14,11 +16,11 @@ final case class InputMediaVenue(
   longitude: nt.Longitude,
   title: nt.Title,
   address: nt.Address,
-  foursquare_id: Option[nt.FoursquareId] = None,
-  foursquare_type: Option[nt.FoursquareType] = None,
-  google_place_id: Option[nt.GooglePlaceId] = None,
-  google_place_type: Option[nt.GooglePlaceType] = None
+  foursquareId: Option[nt.FoursquareId] = None,
+  foursquareType: Option[nt.FoursquareType] = None,
+  googlePlaceId: Option[nt.GooglePlaceId] = None,
+  googlePlaceType: Option[nt.GooglePlaceType] = None
 )
 
 object InputMediaVenue:
-  given encoder: Encoder.AsObject[InputMediaVenue] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[InputMediaVenue] = ConfiguredEncoder.derived

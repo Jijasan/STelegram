@@ -8,5 +8,5 @@ import stelegram.types as nt
 
 /** [Telegram Mini Apps · GyroscopeStartParams](https://core.telegram.org/bots/webapps#gyroscopestartparams) */
 final case class GyroscopeStartParams(
-  refresh_rate: Option[nt.RefreshRate] = None
+  refreshRate: Option[nt.RefreshRate] = None
 )

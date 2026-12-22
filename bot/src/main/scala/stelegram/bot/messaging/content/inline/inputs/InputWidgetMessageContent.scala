@@ -5,6 +5,8 @@ package bot
 package messaging.content.inline.inputs
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · InputWidgetMessageContent](https://core.telegram.org/bots/api#inputwidgetmessagecontent) */
@@ -12,16 +14,16 @@ final case class InputWidgetMessageContent(
   html: nt.Html,
   width: Option[nt.Width] = None,
   height: Option[nt.Height] = None,
-  public_data: Option[nt.PublicData] = None,
-  chat_data: Option[nt.ChatData] = None,
+  publicData: Option[nt.PublicData] = None,
+  chatData: Option[nt.ChatData] = None,
   caption: Option[nt.Caption] = None,
-  parse_mode: Option[nt.ParseMode] = None,
-  caption_entities: Vector[MessageEntity] = Vector.empty,
-  show_caption_above_media: Option[nt.ShowCaptionAboveMedia] = None,
-  allow_queries: Option[nt.AllowQueries] = None,
-  is_shared: Option[nt.IsShared] = None
+  parseMode: Option[nt.ParseMode] = None,
+  captionEntities: Vector[MessageEntity] = Vector.empty,
+  showCaptionAboveMedia: Option[nt.ShowCaptionAboveMedia] = None,
+  allowQueries: Option[nt.AllowQueries] = None,
+  isShared: Option[nt.IsShared] = None
 )
 
 object InputWidgetMessageContent:
-  private given caption_entitiesEncoder: Encoder[Vector[MessageEntity]] = stelegram.OptionalVector.encoder
-  given encoder: Encoder.AsObject[InputWidgetMessageContent] = Encoder.AsObject.derived
+  private given captionEntitiesEncoder: Encoder[Vector[MessageEntity]] = stelegram.OptionalVector.encoder
+  given encoder: Encoder.AsObject[InputWidgetMessageContent] = ConfiguredEncoder.derived

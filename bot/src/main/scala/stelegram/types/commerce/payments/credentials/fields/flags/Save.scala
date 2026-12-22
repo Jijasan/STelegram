@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package commerce.payments.credentials
+package commerce.payments.credentials.fields.flags
 
 object SaveHolder:
   opaque type Save = Boolean
@@ -13,5 +13,4 @@ object SaveHolder:
   extension (v: Save)
     def value: Boolean = v
 
-type Save = SaveHolder.Save
-val Save: SaveHolder.Save.type = SaveHolder.Save
+export SaveHolder.Save

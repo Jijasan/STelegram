@@ -11,7 +11,7 @@ Scala exports keep short imports such as `stelegram.bot.MessageContent`,
 `stelegram.tl.messages.*` and `stelegram.api.text.TextService` available.
 Scaladoc lists the defining packages.
 
-- `stelegram.bot` models [Bot API 10.5](https://core.telegram.org/bots/api). Field names follow Telegram. Integers use `Long`, arrays use `Vector`, optional scalars use `Option`, and fixed tags use singleton types.
+- `stelegram.bot` models [Bot API 10.5](https://core.telegram.org/bots/api). Scala fields use lowerCamelCase. Circe reads and writes Telegram’s snake_case keys. Integers use `Long`, arrays use `Vector`, optional scalars use `Option`, and fixed tags use singleton types.
 - `stelegram.tl` models [client API layer 225](https://core.telegram.org/schema?layer=225). Each result type groups constructors in its companion. Namespaces such as `stelegram.tl.messages` follow TL. Constructor IDs use signed 32-bit integers. Flag-only fields use booleans, conditional values use `Option`, and generic vectors use Scala `Vector`.
 
 - `stelegram.miniapp` models [Telegram Mini Apps](https://core.telegram.org/bots/webapps).
@@ -29,6 +29,26 @@ Use `message.content` for data transformations and keep `message` for
 operations such as `reply` or `pin`. The second argument of a command handler
 is the trimmed `MessageContent.Data`. It has no message ID or operations.
 
+### Message context
+
+Use the [context enums](../bot/src/main/scala/stelegram/bot/messaging/messages/context/MessageContext.scala)
+through `MessageContent`. Circe checks the flat [Message fields](https://core.telegram.org/bots/api#message)
+when decoding a message, including nested replies.
+
+| Field | Allowed values |
+| --- | --- |
+| `identity` | `Regular(id)` or `Ephemeral(id, receiver)`. Ephemeral messages always expose `messageId` zero. A scheduled message may also have ID zero. |
+| `guestCaller` | Absent, one user or one chat. Telegram can independently supply both `from` and `senderChat` for compatibility. |
+| `business` | Personal or connected with a connection ID and optional sending bot. |
+| `forward` | Original, manually forwarded or automatically forwarded. Both forward cases carry the origin. |
+| `topic` | General, thread, forum or direct. Reply syntax passes a thread ID for forum topics and a topic ID for direct messages. |
+| `replyTarget` | No reply, a story, a local or external message, or details of an unavailable message. A message reply may refer to a checklist task or a poll option. |
+| `flags` | A set of independent `ProtectedContent`, `PaidPost` and `FromOffline` flags. |
+
+`Conversation.WithRoot` preserves an [implicit thread root](https://github.com/tdlib/telegram-bot-api/blob/d94d4fb96a00377d068ba2e306e0ce782250d0f5/telegram-bot-api/Client.cpp#L20817-L20846)
+alongside an external or story reply. Use `message.replyToMessage` for the
+local message Telegram included and `message.replyTarget` for the explicit target.
+
 ### Content combinations
 
 Use `message.content` to match one of the 81 known [MessageContent cases](../bot/src/main/scala/stelegram/bot/messaging/messages/MessageContent.scala).
@@ -40,7 +60,7 @@ as `PinnedMessage` and `NewChatMembers` are content cases too.
 The [Bot API server](https://github.com/tdlib/telegram-bot-api/blob/master/telegram-bot-api/Client.cpp#L5162-L5275)
 selects one primary content kind for each message. For example, a sticker
 has neither top-level text nor a caption. A custom emoji in text appears
-in `entities`. A media caption uses `caption` and `caption_entities`.
+in `entities`. A media caption uses `caption` and `captionEntities`.
 
 The [Message reference](https://core.telegram.org/bots/api#message) documents
 three compatibility pairs. The server also supplies `document` for an
@@ -63,7 +83,7 @@ the caption disappears. Create standalone text with `MessageContent.Text(text)`.
 ## Update decoding
 
 Telegram permits at most one optional field per [Update](https://core.telegram.org/bots/api#update).
-`Update(update_id, event)` represents the payload as an `Option[UpdateEvent]`.
+`Update(updateId, event)` represents the payload as an `Option[UpdateEvent]`.
 Replace `Update(id, message = Some(msg))` with
 `Update(id, Some(UpdateEvent.MessageReceived(msg)))`. The corresponding edit
 is `UpdateEvent.MessageEdited(msg)`. Other cases use the Telegram field name
@@ -87,10 +107,10 @@ Some collections retain `Option` because absence conveys information.
 
 | Field | Meaning of absence |
 | --- | --- |
-| [getUpdates.allowed_updates](https://core.telegram.org/bots/api#getupdates) | Keep the current subscription. `Some(Vector.empty)` resets it to Telegram's default. |
-| [WebhookInfo.allowed_updates](https://core.telegram.org/bots/api#webhookinfo) | Telegram's default subscription applies. |
-| [ChatFullInfo.available_reactions](https://core.telegram.org/bots/api#chatfullinfo) | All emoji reactions are allowed. An empty list permits none. |
-| [Poll.correct_option_ids](https://core.telegram.org/bots/api#poll) and [sendPoll](https://core.telegram.org/bots/api#sendpoll) | Quiz answers may be unavailable on input and are required when creating a quiz. |
+| [getUpdates.allowedUpdates](https://core.telegram.org/bots/api#getupdates) | Keep the current subscription. `Some(Vector.empty)` resets it to Telegram's default. |
+| [WebhookInfo.allowedUpdates](https://core.telegram.org/bots/api#webhookinfo) | Telegram's default subscription applies. |
+| [ChatFullInfo.availableReactions](https://core.telegram.org/bots/api#chatfullinfo) | All emoji reactions are allowed. An empty list permits none. |
+| [Poll.correctOptionIds](https://core.telegram.org/bots/api#poll) and [sendPoll](https://core.telegram.org/bots/api#sendpoll) | Quiz answers may be unavailable on input and are required when creating a quiz. |
 | [InputRichMessage.blocks](https://core.telegram.org/bots/api#inputrichmessage) | Another source such as HTML or Markdown can supply the content. |
 | [PopupParams.buttons](https://core.telegram.org/bots/webapps#popupparams) | The Mini App supplies a close button. A supplied list must contain one to three buttons. |
 
@@ -103,7 +123,7 @@ retain `Option` so the flag can distinguish an absent vector from a present empt
 import stelegram.miniapp.*
 import stelegram.types
 
-val viewer = WebAppUser(types.UserId(5000000000L), first_name = types.FirstName("Ada"))
+val viewer = WebAppUser(types.UserId(5000000000L), firstName = types.FirstName("Ada"))
 val event: MiniAppEvent = MiniAppEvent.InvoiceClosed(types.Url("https://example.org"), "paid")
 ```
 
@@ -113,7 +133,7 @@ Validate the raw `initData` on your server before trusting these fields.
 ## Scalar types
 
 Each newtype has its own Scala file. For example, `UserId.scala` defines
-`types.UserId` through `types.platform.identity.users.UserIdHolder.UserId`.
+`types.UserId` through `types.platform.identity.users.fields.identifiers.UserIdHolder.UserId`.
 Large domains group files by representation and then alphabetically. These
 directories leave Scala imports unchanged.
 
@@ -126,14 +146,14 @@ their singleton types.
 import stelegram.{bot, tl, types}
 
 val user = bot.User(types.UserId(5000000000L), types.IsBot(false), types.FirstName("Ada"))
-val origin: bot.MessageOrigin = bot.MessageOriginUser(date = types.Date(42), sender_user = user)
+val origin: bot.MessageOrigin = bot.MessageOriginUser(date = types.Date(42), senderUser = user)
 val peer: tl.Peer = tl.Peer.PeerUser(user.id)
 val rawId: Long = user.id.value
 ```
 
 The generator shares types for matching field names and representations across
 the APIs. Bare `id` fields take their enclosing type's name. For example,
-`User.id` and `PeerUser.user_id` share `UserId`. Fields with the same name but
+`User.id` and `PeerUser.userId` share `UserId`. Fields with the same name but
 different representations use a suffix to distinguish additional representations.
 
 The `bot` module provides Circe codecs for types used by the Bot API methods.
@@ -177,7 +197,6 @@ Each request and response has its own file. For example, the
 
 ```text
 text/
-  Exports.scala
   TextService.scala
   domain/
     requests/SendMessageRequest.scala
@@ -185,7 +204,7 @@ text/
 ```
 
 Method parameters and results reuse the same opaque types as the Bot API
-models. For example, `disable_notification` takes `Option[types.DisableNotification]`.
+models. For example, `disableNotification` takes `Option[types.DisableNotification]`.
 Methods that always return `True` on success use the singleton type `true`.
 
 ## Wire codecs

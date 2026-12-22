@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.routing.origins
+package messaging.routing.origins.fields.flags
 
 object ModifiedHolder:
   opaque type Modified = Boolean
@@ -13,5 +13,4 @@ object ModifiedHolder:
   extension (v: Modified)
     def value: Boolean = v
 
-type Modified = ModifiedHolder.Modified
-val Modified: ModifiedHolder.Modified.type = ModifiedHolder.Modified
+export ModifiedHolder.Modified

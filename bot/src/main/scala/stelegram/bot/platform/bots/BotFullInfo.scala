@@ -5,30 +5,32 @@ package bot
 package platform.bots
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · BotFullInfo](https://core.telegram.org/bots/api#botfullinfo) */
 final case class BotFullInfo(
   id: nt.BotFullInfoId,
-  is_bot: true = true,
-  first_name: nt.FirstName,
+  isBot: true = true,
+  firstName: nt.FirstName,
   username: Option[nt.Username] = None,
-  active_usernames: Vector[nt.ActiveUsernames] = Vector.empty,
-  can_join_groups: nt.CanJoinGroups,
-  can_read_all_group_messages: nt.CanReadAllGroupMessages,
-  supports_guest_queries: nt.SupportsGuestQueries,
-  supports_inline_queries: nt.SupportsInlineQueries,
-  inline_query_placeholder: Option[nt.InlineQueryPlaceholder] = None,
-  needs_inline_query_location: nt.NeedsInlineQueryLocation,
-  can_connect_to_business: nt.CanConnectToBusiness,
-  has_main_web_app: nt.HasMainWebApp,
-  has_topics_enabled: nt.HasTopicsEnabled,
-  allows_users_to_create_topics: nt.AllowsUsersToCreateTopics,
-  has_topic_sidebar: nt.HasTopicSidebar,
-  can_manage_bots: nt.CanManageBots,
-  supports_join_request_queries: nt.SupportsJoinRequestQueries
+  activeUsernames: Vector[nt.ActiveUsernames] = Vector.empty,
+  canJoinGroups: nt.CanJoinGroups,
+  canReadAllGroupMessages: nt.CanReadAllGroupMessages,
+  supportsGuestQueries: nt.SupportsGuestQueries,
+  supportsInlineQueries: nt.SupportsInlineQueries,
+  inlineQueryPlaceholder: Option[nt.InlineQueryPlaceholder] = None,
+  needsInlineQueryLocation: nt.NeedsInlineQueryLocation,
+  canConnectToBusiness: nt.CanConnectToBusiness,
+  hasMainWebApp: nt.HasMainWebApp,
+  hasTopicsEnabled: nt.HasTopicsEnabled,
+  allowsUsersToCreateTopics: nt.AllowsUsersToCreateTopics,
+  hasTopicSidebar: nt.HasTopicSidebar,
+  canManageBots: nt.CanManageBots,
+  supportsJoinRequestQueries: nt.SupportsJoinRequestQueries
 )
 
 object BotFullInfo:
-  private given active_usernamesDecoder: Decoder[Vector[nt.ActiveUsernames]] = stelegram.OptionalVector.decoder
-  given decoder: Decoder[BotFullInfo] = Decoder.derived
+  private given activeUsernamesDecoder: Decoder[Vector[nt.ActiveUsernames]] = stelegram.OptionalVector.decoder
+  given decoder: Decoder[BotFullInfo] = ConfiguredDecoder.derived

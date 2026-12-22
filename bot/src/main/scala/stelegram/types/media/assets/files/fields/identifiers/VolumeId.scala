@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.assets.files
+package media.assets.files.fields.identifiers
 
 object VolumeIdHolder:
   opaque type VolumeId = Long
@@ -13,5 +13,4 @@ object VolumeIdHolder:
   extension (v: VolumeId)
     def value: Long = v
 
-type VolumeId = VolumeIdHolder.VolumeId
-val VolumeId: VolumeIdHolder.VolumeId.type = VolumeIdHolder.VolumeId
+export VolumeIdHolder.VolumeId

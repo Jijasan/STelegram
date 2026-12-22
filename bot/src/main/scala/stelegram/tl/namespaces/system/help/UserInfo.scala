@@ -9,9 +9,11 @@ import stelegram.types as nt
 sealed trait UserInfo extends stelegram.tl.core.platform.common.TlObject
 
 object UserInfo:
+
   /** [Telegram TL constructor · help.userInfoEmpty](https://core.telegram.org/constructor/help.userInfoEmpty) */
   case object UserInfoEmpty extends stelegram.tl.namespaces.system.help.UserInfo:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-206688531)
+
   /** [Telegram TL constructor · help.userInfo](https://core.telegram.org/constructor/help.userInfo) */
   final case class UserInfo(
     message: nt.Message,

@@ -10,10 +10,11 @@ import stelegram.types as nt
 sealed trait InputPasskeyCredential extends stelegram.tl.core.platform.common.TlObject
 
 object InputPasskeyCredential:
+
   /** [Telegram TL constructor · inputPasskeyCredentialPublicKey](https://core.telegram.org/constructor/inputPasskeyCredentialPublicKey) */
   final case class InputPasskeyCredentialPublicKey(
     id: nt.InputPasskeyCredentialId,
-    raw_id: nt.RawId,
+    rawId: nt.RawId,
     response: tl.InputPasskeyResponse
   ) extends stelegram.tl.core.platform.identity.security.passkeys.InputPasskeyCredential:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1009235855)

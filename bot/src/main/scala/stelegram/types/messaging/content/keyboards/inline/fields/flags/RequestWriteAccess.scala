@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.content.keyboards.inline
+package messaging.content.keyboards.inline.fields.flags
 
 import io.circe.{Decoder, Encoder}
 
@@ -18,5 +18,4 @@ object RequestWriteAccessHolder:
   extension (v: RequestWriteAccess)
     def value: Boolean = v
 
-type RequestWriteAccess = RequestWriteAccessHolder.RequestWriteAccess
-val RequestWriteAccess: RequestWriteAccessHolder.RequestWriteAccess.type = RequestWriteAccessHolder.RequestWriteAccess
+export RequestWriteAccessHolder.RequestWriteAccess

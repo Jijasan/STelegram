@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package commerce.gifts.unique
+package commerce.gifts.unique.fields.numbers
 
 object PermilleHolder:
   opaque type Permille = Int
@@ -13,5 +13,4 @@ object PermilleHolder:
   extension (v: Permille)
     def value: Int = v
 
-type Permille = PermilleHolder.Permille
-val Permille: PermilleHolder.Permille.type = PermilleHolder.Permille
+export PermilleHolder.Permille

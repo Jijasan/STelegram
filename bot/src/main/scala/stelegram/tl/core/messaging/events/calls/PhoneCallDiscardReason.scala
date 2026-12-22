@@ -10,18 +10,23 @@ import stelegram.types as nt
 sealed trait PhoneCallDiscardReason extends stelegram.tl.core.platform.common.TlObject
 
 object PhoneCallDiscardReason:
+
   /** [Telegram TL constructor · phoneCallDiscardReasonMissed](https://core.telegram.org/constructor/phoneCallDiscardReasonMissed) */
   case object PhoneCallDiscardReasonMissed extends stelegram.tl.core.messaging.events.calls.PhoneCallDiscardReason:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-2048646399)
+
   /** [Telegram TL constructor · phoneCallDiscardReasonDisconnect](https://core.telegram.org/constructor/phoneCallDiscardReasonDisconnect) */
   case object PhoneCallDiscardReasonDisconnect extends stelegram.tl.core.messaging.events.calls.PhoneCallDiscardReason:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-527056480)
+
   /** [Telegram TL constructor · phoneCallDiscardReasonHangup](https://core.telegram.org/constructor/phoneCallDiscardReasonHangup) */
   case object PhoneCallDiscardReasonHangup extends stelegram.tl.core.messaging.events.calls.PhoneCallDiscardReason:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1471006352)
+
   /** [Telegram TL constructor · phoneCallDiscardReasonBusy](https://core.telegram.org/constructor/phoneCallDiscardReasonBusy) */
   case object PhoneCallDiscardReasonBusy extends stelegram.tl.core.messaging.events.calls.PhoneCallDiscardReason:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-84416311)
+
   /** [Telegram TL constructor · phoneCallDiscardReasonMigrateConferenceCall](https://core.telegram.org/constructor/phoneCallDiscardReasonMigrateConferenceCall) */
   final case class PhoneCallDiscardReasonMigrateConferenceCall(
     slug: nt.Slug

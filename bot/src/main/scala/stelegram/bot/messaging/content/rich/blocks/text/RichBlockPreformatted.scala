@@ -5,6 +5,8 @@ package bot
 package messaging.content.rich.blocks.text
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · RichBlockPreformatted](https://core.telegram.org/bots/api#richblockpreformatted) */
@@ -15,4 +17,4 @@ final case class RichBlockPreformatted(
 )
 
 object RichBlockPreformatted:
-  given decoder: Decoder[RichBlockPreformatted] = Decoder.derived
+  given decoder: Decoder[RichBlockPreformatted] = ConfiguredDecoder.derived

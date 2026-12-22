@@ -10,13 +10,14 @@ import stelegram.types as nt
 sealed trait PostAddress extends stelegram.tl.core.platform.common.TlObject
 
 object PostAddress:
+
   /** [Telegram TL constructor · postAddress](https://core.telegram.org/constructor/postAddress) */
   final case class PostAddress(
-    street_line1: nt.StreetLine1,
-    street_line2: nt.StreetLine2,
+    streetLine1: nt.StreetLine1,
+    streetLine2: nt.StreetLine2,
     city: nt.City,
     state: nt.State,
-    country_iso2: nt.CountryIso2,
-    post_code: nt.PostCode
+    countryIso2: nt.CountryIso2,
+    postCode: nt.PostCode
   ) extends stelegram.tl.core.commerce.payments.shipping.PostAddress:
     val constructorId: nt.ConstructorId = nt.ConstructorId(512535275)

@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package commerce.payments.credentials
+package commerce.payments.credentials.fields.binary
 
 object TmpPasswordHolder:
   opaque type TmpPassword = Vector[Byte]
@@ -13,5 +13,4 @@ object TmpPasswordHolder:
   extension (v: TmpPassword)
     def value: Vector[Byte] = v
 
-type TmpPassword = TmpPasswordHolder.TmpPassword
-val TmpPassword: TmpPasswordHolder.TmpPassword.type = TmpPasswordHolder.TmpPassword
+export TmpPasswordHolder.TmpPassword

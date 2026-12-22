@@ -10,9 +10,10 @@ import stelegram.types as nt
 sealed trait StatsGroupTopAdmin extends stelegram.tl.core.platform.common.TlObject
 
 object StatsGroupTopAdmin:
+
   /** [Telegram TL constructor · statsGroupTopAdmin](https://core.telegram.org/constructor/statsGroupTopAdmin) */
   final case class StatsGroupTopAdmin(
-    user_id: nt.UserId,
+    userId: nt.UserId,
     deleted: nt.DeletedInt,
     kicked: nt.Kicked,
     banned: nt.Banned

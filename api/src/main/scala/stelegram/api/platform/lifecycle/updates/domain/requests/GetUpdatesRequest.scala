@@ -3,6 +3,8 @@
 package stelegram.api.platform.lifecycle.updates.domain.requests
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.api.BotMethod
 import stelegram.api.platform.lifecycle.updates.domain.responses.GetUpdatesResponse
 import stelegram.types as nt
@@ -12,10 +14,10 @@ final case class GetUpdatesRequest(
   offset: Option[nt.Offset] = None,
   limit: Option[nt.Limit] = None,
   timeout: Option[nt.Timeout] = None,
-  allowed_updates: Option[Vector[nt.AllowedUpdates]] = None
+  allowedUpdates: Option[Vector[nt.AllowedUpdates]] = None
 )
 
 object GetUpdatesRequest:
-  given encoder: Encoder.AsObject[GetUpdatesRequest] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[GetUpdatesRequest] = ConfiguredEncoder.derived
   given method: BotMethod[GetUpdatesRequest, GetUpdatesResponse] =
     BotMethod(nt.BotMethodName("getUpdates"))

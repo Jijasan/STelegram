@@ -10,15 +10,17 @@ import stelegram.types as nt
 sealed trait PollAnswer extends stelegram.tl.core.platform.common.TlObject
 
 object PollAnswer:
+
   /** [Telegram TL constructor · pollAnswer](https://core.telegram.org/constructor/pollAnswer) */
   final case class PollAnswer(
     text: tl.TextWithEntities,
     option: nt.Option,
     media: Option[tl.MessageMedia] = None,
-    added_by: Option[tl.Peer] = None,
+    addedBy: Option[tl.Peer] = None,
     date: Option[nt.DateInt] = None
   ) extends stelegram.tl.core.messaging.content.polls.answers.PollAnswer:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1266514026)
+
   /** [Telegram TL constructor · inputPollAnswer](https://core.telegram.org/constructor/inputPollAnswer) */
   final case class InputPollAnswer(
     text: tl.TextWithEntities,

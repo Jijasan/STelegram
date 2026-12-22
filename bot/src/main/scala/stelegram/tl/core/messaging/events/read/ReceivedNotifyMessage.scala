@@ -10,6 +10,7 @@ import stelegram.types as nt
 sealed trait ReceivedNotifyMessage extends stelegram.tl.core.platform.common.TlObject
 
 object ReceivedNotifyMessage:
+
   /** [Telegram TL constructor · receivedNotifyMessage](https://core.telegram.org/constructor/receivedNotifyMessage) */
   final case class ReceivedNotifyMessage(
     id: nt.ReceivedNotifyMessageId,

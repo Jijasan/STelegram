@@ -17,5 +17,4 @@ object SecretHolder:
   extension (v: Secret)
     def value: String = v
 
-type Secret = SecretHolder.Secret
-val Secret: SecretHolder.Secret.type = SecretHolder.Secret
+export SecretHolder.Secret

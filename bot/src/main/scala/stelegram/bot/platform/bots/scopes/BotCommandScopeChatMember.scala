@@ -5,14 +5,16 @@ package bot
 package platform.bots.scopes
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · BotCommandScopeChatMember](https://core.telegram.org/bots/api#botcommandscopechatmember) */
 final case class BotCommandScopeChatMember(
   `type`: "chat_member" = "chat_member",
-  chat_id: nt.ChatId | nt.ChatIdString,
-  user_id: nt.UserId
+  chatId: nt.ChatId | nt.ChatIdString,
+  userId: nt.UserId
 )
 
 object BotCommandScopeChatMember:
-  given encoder: Encoder.AsObject[BotCommandScopeChatMember] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[BotCommandScopeChatMember] = ConfiguredEncoder.derived

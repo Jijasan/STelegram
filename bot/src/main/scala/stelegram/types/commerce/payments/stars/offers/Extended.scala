@@ -13,5 +13,4 @@ object ExtendedHolder:
   extension (v: Extended)
     def value: Boolean = v
 
-type Extended = ExtendedHolder.Extended
-val Extended: ExtendedHolder.Extended.type = ExtendedHolder.Extended
+export ExtendedHolder.Extended

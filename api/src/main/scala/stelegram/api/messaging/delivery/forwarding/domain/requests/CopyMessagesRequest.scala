@@ -3,23 +3,25 @@
 package stelegram.api.messaging.delivery.forwarding.domain.requests
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.api.BotMethod
 import stelegram.api.messaging.delivery.forwarding.domain.responses.CopyMessagesResponse
 import stelegram.types as nt
 
 /** Parameters for [copyMessages](https://core.telegram.org/bots/api#copymessages). */
 final case class CopyMessagesRequest(
-  chat_id: nt.ChatId | nt.ChatIdString,
-  from_chat_id: nt.ChatId | nt.ChatIdString,
-  message_ids: Vector[nt.MessageId],
-  message_thread_id: Option[nt.MessageThreadId] = None,
-  direct_messages_topic_id: Option[nt.TopicId] = None,
-  disable_notification: Option[nt.DisableNotification] = None,
-  protect_content: Option[nt.ProtectContent] = None,
-  remove_caption: Option[nt.RemoveCaption] = None
+  chatId: nt.ChatId | nt.ChatIdString,
+  fromChatId: nt.ChatId | nt.ChatIdString,
+  messageIds: Vector[nt.MessageId],
+  messageThreadId: Option[nt.MessageThreadId] = None,
+  directMessagesTopicId: Option[nt.TopicId] = None,
+  disableNotification: Option[nt.DisableNotification] = None,
+  protectContent: Option[nt.ProtectContent] = None,
+  removeCaption: Option[nt.RemoveCaption] = None
 )
 
 object CopyMessagesRequest:
-  given encoder: Encoder.AsObject[CopyMessagesRequest] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[CopyMessagesRequest] = ConfiguredEncoder.derived
   given method: BotMethod[CopyMessagesRequest, CopyMessagesResponse] =
     BotMethod(nt.BotMethodName("copyMessages"))

@@ -5,16 +5,18 @@ package bot
 package chats.appearance.themes
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · ChatShareThemeEmoji](https://core.telegram.org/bots/api#chatsharethemeemoji) */
 final case class ChatShareThemeEmoji(
   `type`: "emoji" = "emoji",
   emojis: Vector[EmojiType],
-  background_backdrop_id: Option[nt.BackgroundBackdropId] = None
+  backgroundBackdropId: Option[nt.BackgroundBackdropId] = None
 )
 
 object ChatShareThemeEmoji:
   export ChatShareTheme.{decoder as chatShareThemeDecoder}
 
-  given decoder: Decoder[ChatShareThemeEmoji] = Decoder.derived
+  given decoder: Decoder[ChatShareThemeEmoji] = ConfiguredDecoder.derived

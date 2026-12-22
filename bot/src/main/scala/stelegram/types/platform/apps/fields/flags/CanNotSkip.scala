@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package platform.apps
+package platform.apps.fields.flags
 
 object CanNotSkipHolder:
   opaque type CanNotSkip = Boolean
@@ -13,5 +13,4 @@ object CanNotSkipHolder:
   extension (v: CanNotSkip)
     def value: Boolean = v
 
-type CanNotSkip = CanNotSkipHolder.CanNotSkip
-val CanNotSkip: CanNotSkipHolder.CanNotSkip.type = CanNotSkipHolder.CanNotSkip
+export CanNotSkipHolder.CanNotSkip

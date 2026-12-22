@@ -7,10 +7,13 @@ import stelegram.api.platform.integrations.webapps.domain.requests.*
 import stelegram.api.platform.integrations.webapps.domain.responses.*
 
 trait WebAppsService[F[_]]:
+
   /** [Telegram Bot API · answerWebAppQuery](https://core.telegram.org/bots/api#answerwebappquery) */
   def answerWebAppQuery(request: AnswerWebAppQueryRequest): F[AnswerWebAppQueryResponse]
+
   /** [Telegram Bot API · savePreparedInlineMessage](https://core.telegram.org/bots/api#savepreparedinlinemessage) */
   def savePreparedInlineMessage(request: SavePreparedInlineMessageRequest): F[SavePreparedInlineMessageResponse]
+
   /** [Telegram Bot API · savePreparedKeyboardButton](https://core.telegram.org/bots/api#savepreparedkeyboardbutton) */
   def savePreparedKeyboardButton(request: SavePreparedKeyboardButtonRequest): F[SavePreparedKeyboardButtonResponse]
 

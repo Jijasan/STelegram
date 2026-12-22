@@ -10,11 +10,12 @@ import stelegram.types as nt
 sealed trait PaymentRequestedInfo extends stelegram.tl.core.platform.common.TlObject
 
 object PaymentRequestedInfo:
+
   /** [Telegram TL constructor · paymentRequestedInfo](https://core.telegram.org/constructor/paymentRequestedInfo) */
   final case class PaymentRequestedInfo(
     name: Option[nt.Name] = None,
     phone: Option[nt.Phone] = None,
     email: Option[nt.Email] = None,
-    shipping_address: Option[tl.PostAddress] = None
+    shippingAddress: Option[tl.PostAddress] = None
   ) extends stelegram.tl.core.commerce.payments.credentials.PaymentRequestedInfo:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1868808300)

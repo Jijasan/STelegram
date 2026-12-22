@@ -6,47 +6,48 @@ package messaging.messages
 
 import cats.syntax.all.*
 import io.circe.{Decoder, DecodingFailure, HCursor}
-import io.scalaland.chimney.dsl.*
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** Wire fields decoded alongside the single content branch of the same JSON object. */
 private[messages] final case class TelegramMessage(
-  message_id: nt.MessageId,
-  message_thread_id: Option[nt.MessageThreadId],
-  direct_messages_topic: Option[DirectMessagesTopic],
-  from: Option[User],
-  sender_chat: Option[Chat],
-  sender_boost_count: Option[nt.SenderBoostCount],
-  sender_business_bot: Option[User],
-  sender_tag: Option[nt.SenderTag],
-  receiver_user: Option[User],
-  ephemeral_message_id: Option[nt.EphemeralMessageId],
+  messageId: nt.MessageId,
+  messageThreadId: Option[nt.MessageThreadId],
+  directMessagesTopic: Option[bot.DirectMessagesTopic],
+  from: Option[bot.User],
+  senderChat: Option[bot.Chat],
+  senderBoostCount: Option[nt.SenderBoostCount],
+  senderBusinessBot: Option[bot.User],
+  senderTag: Option[nt.SenderTag],
+  receiverUser: Option[bot.User],
+  ephemeralMessageId: Option[nt.EphemeralMessageId],
   date: nt.Date,
-  guest_query_id: Option[nt.GuestQueryId],
-  business_connection_id: Option[nt.BusinessConnectionId],
-  chat: Chat,
-  forward_origin: Option[MessageOrigin],
-  is_topic_message: Option[true],
-  is_automatic_forward: Option[true],
-  reply_to_message: Option[MessageContent],
-  external_reply: Option[ExternalReplyInfo],
-  quote: Option[TextQuote],
-  reply_to_story: Option[Story],
-  reply_to_checklist_task_id: Option[nt.ReplyToChecklistTaskId],
-  reply_to_poll_option_id: Option[nt.ReplyToPollOptionId],
-  via_bot: Option[User],
-  guest_bot_caller_user: Option[User],
-  guest_bot_caller_chat: Option[Chat],
-  edit_date: Option[nt.EditDate],
-  has_protected_content: Option[true],
-  is_from_offline: Option[true],
-  is_paid_post: Option[true],
-  media_group_id: Option[nt.MediaGroupId],
-  author_signature: Option[nt.AuthorSignature],
-  paid_star_count: Option[nt.PaidStarCount],
-  suggested_post_info: Option[SuggestedPostInfo],
-  effect_id: Option[nt.EffectId],
-  reply_markup: Option[InlineKeyboardMarkup]
+  guestQueryId: Option[nt.GuestQueryId],
+  businessConnectionId: Option[nt.BusinessConnectionId],
+  chat: bot.Chat,
+  forwardOrigin: Option[bot.MessageOrigin],
+  isTopicMessage: Option[true],
+  isAutomaticForward: Option[true],
+  replyToMessage: Option[bot.MessageContent],
+  externalReply: Option[bot.ExternalReplyInfo],
+  quote: Option[bot.TextQuote],
+  replyToStory: Option[bot.Story],
+  replyToChecklistTaskId: Option[nt.ReplyToChecklistTaskId],
+  replyToPollOptionId: Option[nt.ReplyToPollOptionId],
+  viaBot: Option[bot.User],
+  guestBotCallerUser: Option[bot.User],
+  guestBotCallerChat: Option[bot.Chat],
+  editDate: Option[nt.EditDate],
+  hasProtectedContent: Option[true],
+  isFromOffline: Option[true],
+  isPaidPost: Option[true],
+  mediaGroupId: Option[nt.MediaGroupId],
+  authorSignature: Option[nt.AuthorSignature],
+  paidStarCount: Option[nt.PaidStarCount],
+  suggestedPostInfo: Option[bot.SuggestedPostInfo],
+  effectId: Option[nt.EffectId],
+  replyMarkup: Option[bot.InlineKeyboardMarkup]
 )
 
 private[messages] object TelegramMessage:
@@ -76,7 +77,7 @@ private[messages] object TelegramMessage:
       c.get[bot.Animation]("animation"),
       c.get[bot.Document]("document"),
       mediaCaption(c),
-      c.get[Option[true]]("has_media_spoiler")
+      c.get[Option[true]]("has_media_spoiler").map(_.fold(Spoiler.Visible)(_ => Spoiler.Hidden))
     ).mapN(Animation.apply)),
     "audio" -> (c => (
       c.get[bot.Audio]("audio"),
@@ -90,7 +91,7 @@ private[messages] object TelegramMessage:
       c.get[bot.LivePhoto]("live_photo"),
       c.get[Vector[bot.PhotoSize]]("photo"),
       mediaCaption(c),
-      c.get[Option[true]]("has_media_spoiler")
+      c.get[Option[true]]("has_media_spoiler").map(_.fold(Spoiler.Visible)(_ => Spoiler.Hidden))
     ).mapN(LivePhoto.apply)),
     "paid_media" -> (c => (
       c.get[bot.PaidMediaInfo]("paid_media"),
@@ -99,14 +100,14 @@ private[messages] object TelegramMessage:
     "photo" -> (c => (
       c.get[Vector[bot.PhotoSize]]("photo"),
       mediaCaption(c),
-      c.get[Option[true]]("has_media_spoiler")
+      c.get[Option[true]]("has_media_spoiler").map(_.fold(Spoiler.Visible)(_ => Spoiler.Hidden))
     ).mapN(Photo.apply)),
     "sticker" -> (c => c.get[bot.Sticker]("sticker").map(Sticker.apply)),
     "story" -> (c => c.get[bot.Story]("story").map(Story.apply)),
     "video" -> (c => (
       c.get[bot.Video]("video"),
       mediaCaption(c),
-      c.get[Option[true]]("has_media_spoiler")
+      c.get[Option[true]]("has_media_spoiler").map(_.fold(Spoiler.Visible)(_ => Spoiler.Hidden))
     ).mapN(Video.apply)),
     "video_note" -> (c => c.get[bot.VideoNote]("video_note").map(VideoNote.apply)),
     "voice" -> (c => (
@@ -215,6 +216,4 @@ private[messages] object TelegramMessage:
   }
 
   val decoder: Decoder[MessageContent] =
-    (Decoder.derived[TelegramMessage], dataDecoder).mapN { (header, content) =>
-      header.into[MessageContent].withFieldConst(_.content, content).transform
-    }
+    (ConfiguredDecoder.derived[TelegramMessage], dataDecoder).tupled.emap(context.MessageDecoder.decode)

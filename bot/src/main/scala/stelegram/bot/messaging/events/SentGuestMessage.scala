@@ -5,12 +5,14 @@ package bot
 package messaging.events
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · SentGuestMessage](https://core.telegram.org/bots/api#sentguestmessage) */
 final case class SentGuestMessage(
-  inline_message_id: nt.InlineMessageId
+  inlineMessageId: nt.InlineMessageId
 )
 
 object SentGuestMessage:
-  given decoder: Decoder[SentGuestMessage] = Decoder.derived
+  given decoder: Decoder[SentGuestMessage] = ConfiguredDecoder.derived

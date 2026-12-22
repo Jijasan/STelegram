@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package chats.groups.peers.inputs
+package chats.groups.peers.inputs.fields.identifiers
 
 object MsgIdHolder:
   opaque type MsgId = Int
@@ -13,5 +13,4 @@ object MsgIdHolder:
   extension (v: MsgId)
     def value: Int = v
 
-type MsgId = MsgIdHolder.MsgId
-val MsgId: MsgIdHolder.MsgId.type = MsgIdHolder.MsgId
+export MsgIdHolder.MsgId

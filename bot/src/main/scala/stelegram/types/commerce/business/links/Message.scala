@@ -17,5 +17,4 @@ object MessageHolder:
   extension (v: Message)
     def value: String = v
 
-type Message = MessageHolder.Message
-val Message: MessageHolder.Message.type = MessageHolder.Message
+export MessageHolder.Message

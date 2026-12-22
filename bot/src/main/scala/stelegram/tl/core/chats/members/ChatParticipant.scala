@@ -10,24 +10,27 @@ import stelegram.types as nt
 sealed trait ChatParticipant extends stelegram.tl.core.platform.common.TlObject
 
 object ChatParticipant:
+
   /** [Telegram TL constructor · chatParticipant](https://core.telegram.org/constructor/chatParticipant) */
   final case class ChatParticipant(
-    user_id: nt.UserId,
-    inviter_id: nt.InviterId,
+    userId: nt.UserId,
+    inviterId: nt.InviterId,
     date: nt.DateInt,
     rank: Option[nt.Rank] = None
   ) extends stelegram.tl.core.chats.members.ChatParticipant:
     val constructorId: nt.ConstructorId = nt.ConstructorId(954703838)
+
   /** [Telegram TL constructor · chatParticipantCreator](https://core.telegram.org/constructor/chatParticipantCreator) */
   final case class ChatParticipantCreator(
-    user_id: nt.UserId,
+    userId: nt.UserId,
     rank: Option[nt.Rank] = None
   ) extends stelegram.tl.core.chats.members.ChatParticipant:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-503814216)
+
   /** [Telegram TL constructor · chatParticipantAdmin](https://core.telegram.org/constructor/chatParticipantAdmin) */
   final case class ChatParticipantAdmin(
-    user_id: nt.UserId,
-    inviter_id: nt.InviterId,
+    userId: nt.UserId,
+    inviterId: nt.InviterId,
     date: nt.DateInt,
     rank: Option[nt.Rank] = None
   ) extends stelegram.tl.core.chats.members.ChatParticipant:

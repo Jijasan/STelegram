@@ -5,6 +5,8 @@ package bot
 package messaging.content.rich.blocks.layouts
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · RichBlockButtons](https://core.telegram.org/bots/api#richblockbuttons) */
@@ -15,4 +17,4 @@ final case class RichBlockButtons(
 )
 
 object RichBlockButtons:
-  given decoder: Decoder[RichBlockButtons] = Decoder.derived
+  given decoder: Decoder[RichBlockButtons] = ConfiguredDecoder.derived

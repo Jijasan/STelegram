@@ -5,14 +5,16 @@ package bot
 package platform.bots.managed
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · BotAccessSettings](https://core.telegram.org/bots/api#botaccesssettings) */
 final case class BotAccessSettings(
-  is_access_restricted: nt.IsAccessRestricted,
-  added_users: Vector[User] = Vector.empty
+  isAccessRestricted: nt.IsAccessRestricted,
+  addedUsers: Vector[User] = Vector.empty
 )
 
 object BotAccessSettings:
-  private given added_usersDecoder: Decoder[Vector[User]] = stelegram.OptionalVector.decoder
-  given decoder: Decoder[BotAccessSettings] = Decoder.derived
+  private given addedUsersDecoder: Decoder[Vector[User]] = stelegram.OptionalVector.decoder
+  given decoder: Decoder[BotAccessSettings] = ConfiguredDecoder.derived

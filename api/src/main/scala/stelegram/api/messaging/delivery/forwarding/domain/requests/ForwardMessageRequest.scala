@@ -3,6 +3,8 @@
 package stelegram.api.messaging.delivery.forwarding.domain.requests
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.api.BotMethod
 import stelegram.api.messaging.delivery.forwarding.domain.responses.ForwardMessageResponse
 import stelegram.bot
@@ -10,19 +12,19 @@ import stelegram.types as nt
 
 /** Parameters for [forwardMessage](https://core.telegram.org/bots/api#forwardmessage). */
 final case class ForwardMessageRequest(
-  chat_id: nt.ChatId | nt.ChatIdString,
-  from_chat_id: nt.ChatId | nt.ChatIdString,
-  message_id: nt.MessageId,
-  message_thread_id: Option[nt.MessageThreadId] = None,
-  direct_messages_topic_id: Option[nt.TopicId] = None,
-  video_start_timestamp: Option[nt.StartTimestamp] = None,
-  disable_notification: Option[nt.DisableNotification] = None,
-  protect_content: Option[nt.ProtectContent] = None,
-  message_effect_id: Option[nt.EffectId] = None,
-  suggested_post_parameters: Option[bot.SuggestedPostParameters] = None
+  chatId: nt.ChatId | nt.ChatIdString,
+  fromChatId: nt.ChatId | nt.ChatIdString,
+  messageId: nt.MessageId,
+  messageThreadId: Option[nt.MessageThreadId] = None,
+  directMessagesTopicId: Option[nt.TopicId] = None,
+  videoStartTimestamp: Option[nt.StartTimestamp] = None,
+  disableNotification: Option[nt.DisableNotification] = None,
+  protectContent: Option[nt.ProtectContent] = None,
+  messageEffectId: Option[nt.EffectId] = None,
+  suggestedPostParameters: Option[bot.SuggestedPostParameters] = None
 )
 
 object ForwardMessageRequest:
-  given encoder: Encoder.AsObject[ForwardMessageRequest] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[ForwardMessageRequest] = ConfiguredEncoder.derived
   given method: BotMethod[ForwardMessageRequest, ForwardMessageResponse] =
     BotMethod(nt.BotMethodName("forwardMessage"))

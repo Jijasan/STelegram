@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.content.polls.answers
+package messaging.content.polls.answers.fields.flags
 
 object ChosenHolder:
   opaque type Chosen = Boolean
@@ -13,5 +13,4 @@ object ChosenHolder:
   extension (v: Chosen)
     def value: Boolean = v
 
-type Chosen = ChosenHolder.Chosen
-val Chosen: ChosenHolder.Chosen.type = ChosenHolder.Chosen
+export ChosenHolder.Chosen

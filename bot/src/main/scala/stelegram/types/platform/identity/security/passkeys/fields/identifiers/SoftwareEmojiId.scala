@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package platform.identity.security.passkeys
+package platform.identity.security.passkeys.fields.identifiers
 
 object SoftwareEmojiIdHolder:
   opaque type SoftwareEmojiId = Long
@@ -13,5 +13,4 @@ object SoftwareEmojiIdHolder:
   extension (v: SoftwareEmojiId)
     def value: Long = v
 
-type SoftwareEmojiId = SoftwareEmojiIdHolder.SoftwareEmojiId
-val SoftwareEmojiId: SoftwareEmojiIdHolder.SoftwareEmojiId.type = SoftwareEmojiIdHolder.SoftwareEmojiId
+export SoftwareEmojiIdHolder.SoftwareEmojiId

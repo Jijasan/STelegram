@@ -9,9 +9,10 @@ import stelegram.types as nt
 sealed trait PhoneCall extends stelegram.tl.core.platform.common.TlObject
 
 object PhoneCall:
+
   /** [Telegram TL constructor · phone.phoneCall](https://core.telegram.org/constructor/phone.phoneCall) */
   final case class PhoneCall(
-    phone_call: tl.PhoneCall,
+    phoneCall: tl.PhoneCall,
     users: Vector[tl.User]
   ) extends stelegram.tl.namespaces.conversations.phone.PhoneCall:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-326966976)

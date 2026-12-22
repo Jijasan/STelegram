@@ -10,6 +10,7 @@ import stelegram.types as nt
 sealed trait StarGiftAttributeCounter extends stelegram.tl.core.platform.common.TlObject
 
 object StarGiftAttributeCounter:
+
   /** [Telegram TL constructor · starGiftAttributeCounter](https://core.telegram.org/constructor/starGiftAttributeCounter) */
   final case class StarGiftAttributeCounter(
     attribute: tl.StarGiftAttributeId,

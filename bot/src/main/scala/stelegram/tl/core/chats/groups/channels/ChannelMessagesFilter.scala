@@ -10,12 +10,14 @@ import stelegram.types as nt
 sealed trait ChannelMessagesFilter extends stelegram.tl.core.platform.common.TlObject
 
 object ChannelMessagesFilter:
+
   /** [Telegram TL constructor · channelMessagesFilterEmpty](https://core.telegram.org/constructor/channelMessagesFilterEmpty) */
   case object ChannelMessagesFilterEmpty extends stelegram.tl.core.chats.groups.channels.ChannelMessagesFilter:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1798033689)
+
   /** [Telegram TL constructor · channelMessagesFilter](https://core.telegram.org/constructor/channelMessagesFilter) */
   final case class ChannelMessagesFilter(
-    exclude_new_messages: nt.ExcludeNewMessages = nt.ExcludeNewMessages(false),
+    excludeNewMessages: nt.ExcludeNewMessages = nt.ExcludeNewMessages(false),
     ranges: Vector[tl.MessageRange]
   ) extends stelegram.tl.core.chats.groups.channels.ChannelMessagesFilter:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-847783593)

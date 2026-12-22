@@ -10,12 +10,14 @@ import stelegram.types as nt
 sealed trait ChannelLocation extends stelegram.tl.core.platform.common.TlObject
 
 object ChannelLocation:
+
   /** [Telegram TL constructor · channelLocationEmpty](https://core.telegram.org/constructor/channelLocationEmpty) */
   case object ChannelLocationEmpty extends stelegram.tl.core.media.places.ChannelLocation:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1078612597)
+
   /** [Telegram TL constructor · channelLocation](https://core.telegram.org/constructor/channelLocation) */
   final case class ChannelLocation(
-    geo_point: tl.GeoPoint,
+    geoPoint: tl.GeoPoint,
     address: nt.Address
   ) extends stelegram.tl.core.media.places.ChannelLocation:
     val constructorId: nt.ConstructorId = nt.ConstructorId(547062491)

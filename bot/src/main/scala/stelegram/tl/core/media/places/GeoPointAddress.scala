@@ -10,9 +10,10 @@ import stelegram.types as nt
 sealed trait GeoPointAddress extends stelegram.tl.core.platform.common.TlObject
 
 object GeoPointAddress:
+
   /** [Telegram TL constructor · geoPointAddress](https://core.telegram.org/constructor/geoPointAddress) */
   final case class GeoPointAddress(
-    country_iso2: nt.CountryIso2,
+    countryIso2: nt.CountryIso2,
     state: Option[nt.State] = None,
     city: Option[nt.City] = None,
     street: Option[nt.Street] = None

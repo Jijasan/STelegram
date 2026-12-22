@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.entertainment.games
+package media.entertainment.games.fields.identifiers
 
 import io.circe.Encoder
 
@@ -17,5 +17,4 @@ object InlineQueryResultGameIdHolder:
   extension (v: InlineQueryResultGameId)
     def value: String = v
 
-type InlineQueryResultGameId = InlineQueryResultGameIdHolder.InlineQueryResultGameId
-val InlineQueryResultGameId: InlineQueryResultGameIdHolder.InlineQueryResultGameId.type = InlineQueryResultGameIdHolder.InlineQueryResultGameId
+export InlineQueryResultGameIdHolder.InlineQueryResultGameId

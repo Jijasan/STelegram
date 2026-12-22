@@ -10,34 +10,38 @@ import stelegram.types as nt
 sealed trait RequestPeerType extends stelegram.tl.core.platform.common.TlObject
 
 object RequestPeerType:
+
   /** [Telegram TL constructor · requestPeerTypeUser](https://core.telegram.org/constructor/requestPeerTypeUser) */
   final case class RequestPeerTypeUser(
     bot: Option[nt.Bot] = None,
     premium: Option[nt.Premium] = None
   ) extends stelegram.tl.core.chats.groups.peers.inputs.RequestPeerType:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1597737472)
+
   /** [Telegram TL constructor · requestPeerTypeChat](https://core.telegram.org/constructor/requestPeerTypeChat) */
   final case class RequestPeerTypeChat(
     creator: nt.Creator = nt.Creator(false),
-    bot_participant: nt.BotParticipant = nt.BotParticipant(false),
-    has_username: Option[nt.HasUsername] = None,
+    botParticipant: nt.BotParticipant = nt.BotParticipant(false),
+    hasUsername: Option[nt.HasUsername] = None,
     forum: Option[nt.Forum] = None,
-    user_admin_rights: Option[tl.ChatAdminRights] = None,
-    bot_admin_rights: Option[tl.ChatAdminRights] = None
+    userAdminRights: Option[tl.ChatAdminRights] = None,
+    botAdminRights: Option[tl.ChatAdminRights] = None
   ) extends stelegram.tl.core.chats.groups.peers.inputs.RequestPeerType:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-906990053)
+
   /** [Telegram TL constructor · requestPeerTypeBroadcast](https://core.telegram.org/constructor/requestPeerTypeBroadcast) */
   final case class RequestPeerTypeBroadcast(
     creator: nt.Creator = nt.Creator(false),
-    has_username: Option[nt.HasUsername] = None,
-    user_admin_rights: Option[tl.ChatAdminRights] = None,
-    bot_admin_rights: Option[tl.ChatAdminRights] = None
+    hasUsername: Option[nt.HasUsername] = None,
+    userAdminRights: Option[tl.ChatAdminRights] = None,
+    botAdminRights: Option[tl.ChatAdminRights] = None
   ) extends stelegram.tl.core.chats.groups.peers.inputs.RequestPeerType:
     val constructorId: nt.ConstructorId = nt.ConstructorId(865857388)
+
   /** [Telegram TL constructor · requestPeerTypeCreateBot](https://core.telegram.org/constructor/requestPeerTypeCreateBot) */
   final case class RequestPeerTypeCreateBot(
-    bot_managed: nt.BotManaged = nt.BotManaged(false),
-    suggested_name: Option[nt.SuggestedName] = None,
-    suggested_username: Option[nt.SuggestedUsername] = None
+    botManaged: nt.BotManaged = nt.BotManaged(false),
+    suggestedName: Option[nt.SuggestedName] = None,
+    suggestedUsername: Option[nt.SuggestedUsername] = None
   ) extends stelegram.tl.core.chats.groups.peers.inputs.RequestPeerType:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1048699000)

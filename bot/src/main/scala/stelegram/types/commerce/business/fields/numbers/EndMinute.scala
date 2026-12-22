@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package commerce.business
+package commerce.business.fields.numbers
 
 object EndMinuteHolder:
   opaque type EndMinute = Int
@@ -13,5 +13,4 @@ object EndMinuteHolder:
   extension (v: EndMinute)
     def value: Int = v
 
-type EndMinute = EndMinuteHolder.EndMinute
-val EndMinute: EndMinuteHolder.EndMinute.type = EndMinuteHolder.EndMinute
+export EndMinuteHolder.EndMinute

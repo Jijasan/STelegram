@@ -9,8 +9,9 @@ import stelegram.types as nt
 sealed trait LoggedOut extends stelegram.tl.core.platform.common.TlObject
 
 object LoggedOut:
+
   /** [Telegram TL constructor · auth.loggedOut](https://core.telegram.org/constructor/auth.loggedOut) */
   final case class LoggedOut(
-    future_auth_token: Option[nt.FutureAuthToken] = None
+    futureAuthToken: Option[nt.FutureAuthToken] = None
   ) extends stelegram.tl.namespaces.access.auth.LoggedOut:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1012759713)

@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package commerce.payments.withdrawals
+package commerce.payments.settlement.withdrawals
 
 object WithdrawalEnabledHolder:
   opaque type WithdrawalEnabled = Boolean
@@ -13,5 +13,4 @@ object WithdrawalEnabledHolder:
   extension (v: WithdrawalEnabled)
     def value: Boolean = v
 
-type WithdrawalEnabled = WithdrawalEnabledHolder.WithdrawalEnabled
-val WithdrawalEnabled: WithdrawalEnabledHolder.WithdrawalEnabled.type = WithdrawalEnabledHolder.WithdrawalEnabled
+export WithdrawalEnabledHolder.WithdrawalEnabled

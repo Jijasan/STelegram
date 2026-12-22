@@ -13,5 +13,4 @@ object TopHolder:
   extension (v: Top)
     def value: Boolean = v
 
-type Top = TopHolder.Top
-val Top: TopHolder.Top.type = TopHolder.Top
+export TopHolder.Top

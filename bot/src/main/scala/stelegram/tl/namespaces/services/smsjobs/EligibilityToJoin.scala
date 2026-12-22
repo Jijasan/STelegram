@@ -9,9 +9,10 @@ import stelegram.types as nt
 sealed trait EligibilityToJoin extends stelegram.tl.core.platform.common.TlObject
 
 object EligibilityToJoin:
+
   /** [Telegram TL constructor · smsjobs.eligibleToJoin](https://core.telegram.org/constructor/smsjobs.eligibleToJoin) */
   final case class EligibleToJoin(
-    terms_url: nt.TermsUrl,
-    monthly_sent_sms: nt.MonthlySentSms
+    termsUrl: nt.TermsUrl,
+    monthlySentSms: nt.MonthlySentSms
   ) extends stelegram.tl.namespaces.services.smsjobs.EligibilityToJoin:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-594852657)

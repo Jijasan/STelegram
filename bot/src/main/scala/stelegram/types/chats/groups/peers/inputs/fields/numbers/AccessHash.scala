@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package chats.groups.peers.inputs
+package chats.groups.peers.inputs.fields.numbers
 
 object AccessHashHolder:
   opaque type AccessHash = Long
@@ -13,5 +13,4 @@ object AccessHashHolder:
   extension (v: AccessHash)
     def value: Long = v
 
-type AccessHash = AccessHashHolder.AccessHash
-val AccessHash: AccessHashHolder.AccessHash.type = AccessHashHolder.AccessHash
+export AccessHashHolder.AccessHash

@@ -10,11 +10,13 @@ import stelegram.types as nt
 sealed trait PhotoSize extends stelegram.tl.core.platform.common.TlObject
 
 object PhotoSize:
+
   /** [Telegram TL constructor · photoSizeEmpty](https://core.telegram.org/constructor/photoSizeEmpty) */
   final case class PhotoSizeEmpty(
     `type`: nt.Type
   ) extends stelegram.tl.core.media.assets.photos.PhotoSize:
     val constructorId: nt.ConstructorId = nt.ConstructorId(236446268)
+
   /** [Telegram TL constructor · photoSize](https://core.telegram.org/constructor/photoSize) */
   final case class PhotoSize(
     `type`: nt.Type,
@@ -23,6 +25,7 @@ object PhotoSize:
     size: nt.SizeInt
   ) extends stelegram.tl.core.media.assets.photos.PhotoSize:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1976012384)
+
   /** [Telegram TL constructor · photoCachedSize](https://core.telegram.org/constructor/photoCachedSize) */
   final case class PhotoCachedSize(
     `type`: nt.Type,
@@ -31,12 +34,14 @@ object PhotoSize:
     bytes: nt.Bytes
   ) extends stelegram.tl.core.media.assets.photos.PhotoSize:
     val constructorId: nt.ConstructorId = nt.ConstructorId(35527382)
+
   /** [Telegram TL constructor · photoStrippedSize](https://core.telegram.org/constructor/photoStrippedSize) */
   final case class PhotoStrippedSize(
     `type`: nt.Type,
     bytes: nt.Bytes
   ) extends stelegram.tl.core.media.assets.photos.PhotoSize:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-525288402)
+
   /** [Telegram TL constructor · photoSizeProgressive](https://core.telegram.org/constructor/photoSizeProgressive) */
   final case class PhotoSizeProgressive(
     `type`: nt.Type,
@@ -45,6 +50,7 @@ object PhotoSize:
     sizes: Vector[nt.Sizes]
   ) extends stelegram.tl.core.media.assets.photos.PhotoSize:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-96535659)
+
   /** [Telegram TL constructor · photoPathSize](https://core.telegram.org/constructor/photoPathSize) */
   final case class PhotoPathSize(
     `type`: nt.Type,

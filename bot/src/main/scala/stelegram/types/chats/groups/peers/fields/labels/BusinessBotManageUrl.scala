@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package chats.groups.peers
+package chats.groups.peers.fields.labels
 
 object BusinessBotManageUrlHolder:
   opaque type BusinessBotManageUrl = String
@@ -13,5 +13,4 @@ object BusinessBotManageUrlHolder:
   extension (v: BusinessBotManageUrl)
     def value: String = v
 
-type BusinessBotManageUrl = BusinessBotManageUrlHolder.BusinessBotManageUrl
-val BusinessBotManageUrl: BusinessBotManageUrlHolder.BusinessBotManageUrl.type = BusinessBotManageUrlHolder.BusinessBotManageUrl
+export BusinessBotManageUrlHolder.BusinessBotManageUrl

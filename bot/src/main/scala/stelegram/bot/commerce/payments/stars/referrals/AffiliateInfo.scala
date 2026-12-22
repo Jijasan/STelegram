@@ -8,9 +8,9 @@ import stelegram.types as nt
 
 /** [Telegram Bot API · AffiliateInfo](https://core.telegram.org/bots/api#affiliateinfo) */
 final case class AffiliateInfo(
-  affiliate_user: Option[User] = None,
-  affiliate_chat: Option[Chat] = None,
-  commission_per_mille: nt.CommissionPerMille,
+  affiliateUser: Option[User] = None,
+  affiliateChat: Option[Chat] = None,
+  commissionPerMille: nt.CommissionPerMille,
   amount: nt.Amount,
-  nanostar_amount: Option[nt.NanostarAmount] = None
+  nanostarAmount: Option[nt.NanostarAmount] = None
 )

@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.content.tasks
+package messaging.content.tasks.fields.identifiers
 
 object TodoCompletionIdHolder:
   opaque type TodoCompletionId = Int
@@ -13,5 +13,4 @@ object TodoCompletionIdHolder:
   extension (v: TodoCompletionId)
     def value: Int = v
 
-type TodoCompletionId = TodoCompletionIdHolder.TodoCompletionId
-val TodoCompletionId: TodoCompletionIdHolder.TodoCompletionId.type = TodoCompletionIdHolder.TodoCompletionId
+export TodoCompletionIdHolder.TodoCompletionId

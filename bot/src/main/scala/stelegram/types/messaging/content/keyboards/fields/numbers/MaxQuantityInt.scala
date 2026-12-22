@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.content.keyboards
+package messaging.content.keyboards.fields.numbers
 
 object MaxQuantityIntHolder:
   opaque type MaxQuantityInt = Int
@@ -13,5 +13,4 @@ object MaxQuantityIntHolder:
   extension (v: MaxQuantityInt)
     def value: Int = v
 
-type MaxQuantityInt = MaxQuantityIntHolder.MaxQuantityInt
-val MaxQuantityInt: MaxQuantityIntHolder.MaxQuantityInt.type = MaxQuantityIntHolder.MaxQuantityInt
+export MaxQuantityIntHolder.MaxQuantityInt

@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.messages.entities
+package messaging.messages.entities.fields.numbers
 
 import io.circe.{Decoder, Encoder}
 
@@ -18,5 +18,4 @@ object OffsetHolder:
   extension (v: Offset)
     def value: Long = v
 
-type Offset = OffsetHolder.Offset
-val Offset: OffsetHolder.Offset.type = OffsetHolder.Offset
+export OffsetHolder.Offset

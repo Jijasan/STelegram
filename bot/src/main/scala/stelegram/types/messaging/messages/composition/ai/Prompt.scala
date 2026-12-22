@@ -13,5 +13,4 @@ object PromptHolder:
   extension (v: Prompt)
     def value: String = v
 
-type Prompt = PromptHolder.Prompt
-val Prompt: PromptHolder.Prompt.type = PromptHolder.Prompt
+export PromptHolder.Prompt

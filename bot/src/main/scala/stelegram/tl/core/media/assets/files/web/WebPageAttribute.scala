@@ -10,12 +10,14 @@ import stelegram.types as nt
 sealed trait WebPageAttribute extends stelegram.tl.core.platform.common.TlObject
 
 object WebPageAttribute:
+
   /** [Telegram TL constructor · webPageAttributeTheme](https://core.telegram.org/constructor/webPageAttributeTheme) */
   final case class WebPageAttributeTheme(
     documents: Option[Vector[tl.Document]] = None,
     settings: Option[tl.ThemeSettings] = None
   ) extends stelegram.tl.core.media.assets.files.web.WebPageAttribute:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1421174295)
+
   /** [Telegram TL constructor · webPageAttributeStory](https://core.telegram.org/constructor/webPageAttributeStory) */
   final case class WebPageAttributeStory(
     peer: tl.Peer,
@@ -23,31 +25,36 @@ object WebPageAttribute:
     story: Option[tl.StoryItem] = None
   ) extends stelegram.tl.core.media.assets.files.web.WebPageAttribute:
     val constructorId: nt.ConstructorId = nt.ConstructorId(781501415)
+
   /** [Telegram TL constructor · webPageAttributeStickerSet](https://core.telegram.org/constructor/webPageAttributeStickerSet) */
   final case class WebPageAttributeStickerSet(
     emojis: nt.Emojis = nt.Emojis(false),
-    text_color: nt.TextColorBoolean = nt.TextColorBoolean(false),
+    textColor: nt.TextColorBoolean = nt.TextColorBoolean(false),
     stickers: Vector[tl.Document]
   ) extends stelegram.tl.core.media.assets.files.web.WebPageAttribute:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1355547603)
+
   /** [Telegram TL constructor · webPageAttributeUniqueStarGift](https://core.telegram.org/constructor/webPageAttributeUniqueStarGift) */
   final case class WebPageAttributeUniqueStarGift(
     gift: tl.StarGift
   ) extends stelegram.tl.core.media.assets.files.web.WebPageAttribute:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-814781000)
+
   /** [Telegram TL constructor · webPageAttributeStarGiftCollection](https://core.telegram.org/constructor/webPageAttributeStarGiftCollection) */
   final case class WebPageAttributeStarGiftCollection(
     icons: Vector[tl.Document]
   ) extends stelegram.tl.core.media.assets.files.web.WebPageAttribute:
     val constructorId: nt.ConstructorId = nt.ConstructorId(835375875)
+
   /** [Telegram TL constructor · webPageAttributeStarGiftAuction](https://core.telegram.org/constructor/webPageAttributeStarGiftAuction) */
   final case class WebPageAttributeStarGiftAuction(
     gift: tl.StarGift,
-    end_date: nt.EndDate
+    endDate: nt.EndDate
   ) extends stelegram.tl.core.media.assets.files.web.WebPageAttribute:
     val constructorId: nt.ConstructorId = nt.ConstructorId(29770178)
+
   /** [Telegram TL constructor · webPageAttributeAiComposeTone](https://core.telegram.org/constructor/webPageAttributeAiComposeTone) */
   final case class WebPageAttributeAiComposeTone(
-    emoji_id: nt.EmojiId
+    emojiId: nt.EmojiId
   ) extends stelegram.tl.core.media.assets.files.web.WebPageAttribute:
     val constructorId: nt.ConstructorId = nt.ConstructorId(2005007896)

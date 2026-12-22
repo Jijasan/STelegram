@@ -10,28 +10,29 @@ import stelegram.types as nt
 sealed trait PeerSettings extends stelegram.tl.core.platform.common.TlObject
 
 object PeerSettings:
+
   /** [Telegram TL constructor · peerSettings](https://core.telegram.org/constructor/peerSettings) */
   final case class PeerSettings(
-    report_spam: nt.ReportSpam = nt.ReportSpam(false),
-    add_contact: nt.AddContact = nt.AddContact(false),
-    block_contact: nt.BlockContact = nt.BlockContact(false),
-    share_contact: nt.ShareContact = nt.ShareContact(false),
-    need_contacts_exception: nt.NeedContactsException = nt.NeedContactsException(false),
-    report_geo: nt.ReportGeo = nt.ReportGeo(false),
+    reportSpam: nt.ReportSpam = nt.ReportSpam(false),
+    addContact: nt.AddContact = nt.AddContact(false),
+    blockContact: nt.BlockContact = nt.BlockContact(false),
+    shareContact: nt.ShareContact = nt.ShareContact(false),
+    needContactsException: nt.NeedContactsException = nt.NeedContactsException(false),
+    reportGeo: nt.ReportGeo = nt.ReportGeo(false),
     autoarchived: nt.Autoarchived = nt.Autoarchived(false),
-    invite_members: nt.InviteMembers = nt.InviteMembers(false),
-    request_chat_broadcast: nt.RequestChatBroadcast = nt.RequestChatBroadcast(false),
-    business_bot_paused: nt.BusinessBotPaused = nt.BusinessBotPaused(false),
-    business_bot_can_reply: nt.BusinessBotCanReply = nt.BusinessBotCanReply(false),
-    geo_distance: Option[nt.GeoDistance] = None,
-    request_chat_title: Option[nt.RequestChatTitle] = None,
-    request_chat_date: Option[nt.RequestChatDate] = None,
-    business_bot_id: Option[nt.BusinessBotId] = None,
-    business_bot_manage_url: Option[nt.BusinessBotManageUrl] = None,
-    charge_paid_message_stars: Option[nt.ChargePaidMessageStars] = None,
-    registration_month: Option[nt.RegistrationMonth] = None,
-    phone_country: Option[nt.PhoneCountry] = None,
-    name_change_date: Option[nt.NameChangeDate] = None,
-    photo_change_date: Option[nt.PhotoChangeDate] = None
+    inviteMembers: nt.InviteMembers = nt.InviteMembers(false),
+    requestChatBroadcast: nt.RequestChatBroadcast = nt.RequestChatBroadcast(false),
+    businessBotPaused: nt.BusinessBotPaused = nt.BusinessBotPaused(false),
+    businessBotCanReply: nt.BusinessBotCanReply = nt.BusinessBotCanReply(false),
+    geoDistance: Option[nt.GeoDistance] = None,
+    requestChatTitle: Option[nt.RequestChatTitle] = None,
+    requestChatDate: Option[nt.RequestChatDate] = None,
+    businessBotId: Option[nt.BusinessBotId] = None,
+    businessBotManageUrl: Option[nt.BusinessBotManageUrl] = None,
+    chargePaidMessageStars: Option[nt.ChargePaidMessageStars] = None,
+    registrationMonth: Option[nt.RegistrationMonth] = None,
+    phoneCountry: Option[nt.PhoneCountry] = None,
+    nameChangeDate: Option[nt.NameChangeDate] = None,
+    photoChangeDate: Option[nt.PhotoChangeDate] = None
   ) extends stelegram.tl.core.chats.groups.peers.PeerSettings:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-193510921)

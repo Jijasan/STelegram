@@ -18,5 +18,4 @@ object StarCountHolder:
   extension (v: StarCount)
     def value: Long = v
 
-type StarCount = StarCountHolder.StarCount
-val StarCount: StarCountHolder.StarCount.type = StarCountHolder.StarCount
+export StarCountHolder.StarCount

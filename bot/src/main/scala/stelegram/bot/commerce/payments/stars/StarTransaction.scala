@@ -10,7 +10,7 @@ import stelegram.types as nt
 final case class StarTransaction(
   id: nt.StarTransactionId,
   amount: nt.Amount,
-  nanostar_amount: Option[nt.NanostarAmount] = None,
+  nanostarAmount: Option[nt.NanostarAmount] = None,
   date: nt.Date,
   source: Option[TransactionPartner] = None,
   receiver: Option[TransactionPartner] = None

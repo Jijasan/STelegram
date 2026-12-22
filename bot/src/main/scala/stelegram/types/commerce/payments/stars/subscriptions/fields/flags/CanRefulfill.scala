@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package commerce.payments.stars.subscriptions
+package commerce.payments.stars.subscriptions.fields.flags
 
 object CanRefulfillHolder:
   opaque type CanRefulfill = Boolean
@@ -13,5 +13,4 @@ object CanRefulfillHolder:
   extension (v: CanRefulfill)
     def value: Boolean = v
 
-type CanRefulfill = CanRefulfillHolder.CanRefulfill
-val CanRefulfill: CanRefulfillHolder.CanRefulfill.type = CanRefulfillHolder.CanRefulfill
+export CanRefulfillHolder.CanRefulfill

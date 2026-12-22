@@ -5,6 +5,8 @@ package bot
 package commerce.business
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · BusinessLocation](https://core.telegram.org/bots/api#businesslocation) */
@@ -14,4 +16,4 @@ final case class BusinessLocation(
 )
 
 object BusinessLocation:
-  given decoder: Decoder[BusinessLocation] = Decoder.derived
+  given decoder: Decoder[BusinessLocation] = ConfiguredDecoder.derived

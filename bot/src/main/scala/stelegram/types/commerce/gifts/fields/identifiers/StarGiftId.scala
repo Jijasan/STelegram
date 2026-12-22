@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package commerce.gifts
+package commerce.gifts.fields.identifiers
 
 object StarGiftIdHolder:
   opaque type StarGiftId = Long
@@ -13,5 +13,4 @@ object StarGiftIdHolder:
   extension (v: StarGiftId)
     def value: Long = v
 
-type StarGiftId = StarGiftIdHolder.StarGiftId
-val StarGiftId: StarGiftIdHolder.StarGiftId.type = StarGiftIdHolder.StarGiftId
+export StarGiftIdHolder.StarGiftId

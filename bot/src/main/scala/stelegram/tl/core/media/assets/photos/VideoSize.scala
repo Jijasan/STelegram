@@ -10,25 +10,28 @@ import stelegram.types as nt
 sealed trait VideoSize extends stelegram.tl.core.platform.common.TlObject
 
 object VideoSize:
+
   /** [Telegram TL constructor · videoSize](https://core.telegram.org/constructor/videoSize) */
   final case class VideoSize(
     `type`: nt.Type,
     w: nt.W,
     h: nt.H,
     size: nt.SizeInt,
-    video_start_ts: Option[nt.VideoStartTs] = None
+    videoStartTs: Option[nt.VideoStartTs] = None
   ) extends stelegram.tl.core.media.assets.photos.VideoSize:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-567037804)
+
   /** [Telegram TL constructor · videoSizeEmojiMarkup](https://core.telegram.org/constructor/videoSizeEmojiMarkup) */
   final case class VideoSizeEmojiMarkup(
-    emoji_id: nt.EmojiId,
-    background_colors: Vector[nt.BackgroundColors]
+    emojiId: nt.EmojiId,
+    backgroundColors: Vector[nt.BackgroundColors]
   ) extends stelegram.tl.core.media.assets.photos.VideoSize:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-128171716)
+
   /** [Telegram TL constructor · videoSizeStickerMarkup](https://core.telegram.org/constructor/videoSizeStickerMarkup) */
   final case class VideoSizeStickerMarkup(
     stickerset: tl.InputStickerSet,
-    sticker_id: nt.StickerId,
-    background_colors: Vector[nt.BackgroundColors]
+    stickerId: nt.StickerId,
+    backgroundColors: Vector[nt.BackgroundColors]
   ) extends stelegram.tl.core.media.assets.photos.VideoSize:
     val constructorId: nt.ConstructorId = nt.ConstructorId(228623102)

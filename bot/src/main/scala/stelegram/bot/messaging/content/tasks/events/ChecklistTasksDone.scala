@@ -5,16 +5,18 @@ package bot
 package messaging.content.tasks.events
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · ChecklistTasksDone](https://core.telegram.org/bots/api#checklisttasksdone) */
 final case class ChecklistTasksDone(
-  checklist_message: Option[MessageContent] = None,
-  marked_as_done_task_ids: Vector[nt.MarkedAsDoneTaskIds] = Vector.empty,
-  marked_as_not_done_task_ids: Vector[nt.MarkedAsNotDoneTaskIds] = Vector.empty
+  checklistMessage: Option[MessageContent] = None,
+  markedAsDoneTaskIds: Vector[nt.MarkedAsDoneTaskIds] = Vector.empty,
+  markedAsNotDoneTaskIds: Vector[nt.MarkedAsNotDoneTaskIds] = Vector.empty
 )
 
 object ChecklistTasksDone:
-  private given marked_as_done_task_idsDecoder: Decoder[Vector[nt.MarkedAsDoneTaskIds]] = stelegram.OptionalVector.decoder
-  private given marked_as_not_done_task_idsDecoder: Decoder[Vector[nt.MarkedAsNotDoneTaskIds]] = stelegram.OptionalVector.decoder
-  given decoder: Decoder[ChecklistTasksDone] = Decoder.derived
+  private given markedAsDoneTaskIdsDecoder: Decoder[Vector[nt.MarkedAsDoneTaskIds]] = stelegram.OptionalVector.decoder
+  private given markedAsNotDoneTaskIdsDecoder: Decoder[Vector[nt.MarkedAsNotDoneTaskIds]] = stelegram.OptionalVector.decoder
+  given decoder: Decoder[ChecklistTasksDone] = ConfiguredDecoder.derived

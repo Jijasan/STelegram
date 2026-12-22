@@ -5,6 +5,8 @@ package bot
 package platform.identity.users
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · Birthdate](https://core.telegram.org/bots/api#birthdate) */
@@ -15,4 +17,4 @@ final case class Birthdate(
 )
 
 object Birthdate:
-  given decoder: Decoder[Birthdate] = Decoder.derived
+  given decoder: Decoder[Birthdate] = ConfiguredDecoder.derived

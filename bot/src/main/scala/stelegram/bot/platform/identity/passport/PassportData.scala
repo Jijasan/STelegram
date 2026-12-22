@@ -5,6 +5,8 @@ package bot
 package platform.identity.passport
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 
 /** [Telegram Bot API · PassportData](https://core.telegram.org/bots/api#passportdata) */
 final case class PassportData(
@@ -13,4 +15,4 @@ final case class PassportData(
 )
 
 object PassportData:
-  given decoder: Decoder[PassportData] = Decoder.derived
+  given decoder: Decoder[PassportData] = ConfiguredDecoder.derived

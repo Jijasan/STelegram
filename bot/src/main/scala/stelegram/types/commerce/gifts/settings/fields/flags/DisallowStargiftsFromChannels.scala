@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package commerce.gifts.settings
+package commerce.gifts.settings.fields.flags
 
 object DisallowStargiftsFromChannelsHolder:
   opaque type DisallowStargiftsFromChannels = Boolean
@@ -13,5 +13,4 @@ object DisallowStargiftsFromChannelsHolder:
   extension (v: DisallowStargiftsFromChannels)
     def value: Boolean = v
 
-type DisallowStargiftsFromChannels = DisallowStargiftsFromChannelsHolder.DisallowStargiftsFromChannels
-val DisallowStargiftsFromChannels: DisallowStargiftsFromChannelsHolder.DisallowStargiftsFromChannels.type = DisallowStargiftsFromChannelsHolder.DisallowStargiftsFromChannels
+export DisallowStargiftsFromChannelsHolder.DisallowStargiftsFromChannels

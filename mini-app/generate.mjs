@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 
-export function miniApps(html, { emit, scalar, ident, params, strip, pascal }) {
+export function miniApps(html, { emit, scalar, ident, camel, params, strip, pascal }) {
   const reference = 'https://core.telegram.org/bots/webapps'
   const anchors = {
     WebApp: 'initializing-mini-apps', OpenLinkOptions: 'initializing-mini-apps',
@@ -100,21 +100,22 @@ export function miniApps(html, { emit, scalar, ident, params, strip, pascal }) {
       const key = rawKey.replace(/ NEW$/, '')
       const optional = /^Optional\./.test(desc) || /null if|Not defined for/.test(desc)
       const t = fieldType(name, key, type)
-      if (optional && t.startsWith('Map[')) return ident(key) + ': ' + t + ' = Map.empty'
-      return ident(key) + ': ' + (optional ? 'Option[' + t + '] = None' : t)
+      const field = ident(camel(key)) + ': '
+      if (optional && t.startsWith('Map[')) return field + t + ' = Map.empty'
+      return field + (optional ? 'Option[' + t + '] = None' : t)
     })
     write(name, 'final case class ' + name + params(fields))
   }
-  write('OpenLinkOptions', 'final case class OpenLinkOptions(try_instant_view: Option[' +
+  write('OpenLinkOptions', 'final case class OpenLinkOptions(tryInstantView: Option[' +
     nt('try_instant_view', 'Boolean') + '] = None)')
   const buttonFields = models.get('BottomButton').filter(([key]) => !['type', 'isProgressVisible'].includes(key))
   write('BottomButtonParams', 'final case class BottomButtonParams' + params(buttonFields.map(([key, type]) =>
-    key.replace(/[A-Z]/g, c => '_' + c.toLowerCase()) + ': Option[' + fieldType('BottomButton', key, type) + '] = None')))
+    ident(camel(key)) + ': Option[' + fieldType('BottomButton', key, type) + '] = None')))
 
   const payloads = {
     viewportChanged: 'isStateStable: ' + nt('isStateStable', 'Boolean'),
     invoiceClosed: 'url: ' + nt('url') + ', status: InvoiceStatus',
-    popupClosed: 'button_id: Option[' + scalar('PopupButton', 'id', 'String') + '] = None',
+    popupClosed: 'buttonId: Option[' + scalar('PopupButton', 'id', 'String') + '] = None',
     qrTextReceived: 'data: ' + nt('qr_text'),
     clipboardTextReceived: 'data: Option[' + nt('clipboard_text') + '] = None',
     writeAccessRequested: 'status: AccessStatus',

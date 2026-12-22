@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync, readdirSync, mkdirSync, writeFileSync } from 'node:fs'
-import { dirname } from 'node:path'
+import { posix } from 'node:path'
 import { miniApps } from '../mini-app/generate.mjs'
-import { botType, emptyVector, readMethods } from './method-schema.mjs'
+import { botType, camel, emptyVector, member, readMethods } from './method-schema.mjs'
 import { botCodecs, codecImports } from './bot-codecs.mjs'
 import { updates } from './updates/generate.mjs'
 import { messages } from './updates/message.mjs'
@@ -29,9 +29,9 @@ function emit(pkg, name, reference, ...lines) {
     : pkg === 'tl' ? 'core.' + family(name)
     : pkg === 'types' ? scalarOwners.get(name)
     : pkg === 'miniapp' ? miniFamily(name) : family(name)
-  const full = base + '.' + scope
-  const directory = pkg === 'types' ? scalarDirectory(full) : full
-  const dir = module + '/' + sourcePath + '/' + directory.replaceAll('.', '/')
+  const full = module === 'mini-app' && pkg === 'types'
+    ? 'types.miniapp.' + scope : scalarDirectory(base + '.' + scope)
+  const dir = module + '/' + sourcePath + '/' + full.replaceAll('.', '/')
   if (!groups.has(dir)) groups.set(dir, { pkg, module, full, reference, files: new Map() })
   const { files } = groups.get(dir)
   assert(!files.has(name), name)
@@ -42,19 +42,23 @@ function emit(pkg, name, reference, ...lines) {
 function renderGroups() {
   const exports = new Map()
   for (const [dir, { pkg, module, full, reference, files }] of groups) {
-    const root = module + '/' + sourcePath + '/' + pkg.split('.')[0]
-    const file = pkg.includes('.') ? dirname(dir) + '/' + pkg.split('.')[1] + 'Exports.scala'
-      : root + (module === 'mini-app' ? '/MiniAppExports.scala' : '/Exports.scala')
+    const root = module + '/' + sourcePath + '/' + pkg.replaceAll('.', '/')
+    const file = root + (module === 'mini-app' ? '/MiniAppExports.scala' : '/Exports.scala')
     if (!exports.has(file)) exports.set(file, [header, 'package stelegram.' + pkg, ''])
     const names = [...files.keys()].filter(name => !(pkg === 'bot' && name === 'TelegramMessage')).sort()
-    exports.get(file).push('export stelegram.' + full + '.{' + names.join(', ') + '}')
     const folders = pkg === 'types' ? scalarFolders(names, newtypes) : null
+    const folder = name => folders?.get(name) ?? folderFor(pkg, name)
+    for (const [path, members] of Object.entries(Object.groupBy(names, folder))) {
+      exports.get(file).push('export stelegram.' + full + path.replaceAll('/', '.') + '.{' + members.join(', ') + '}')
+    }
     for (const [name, lines] of files) {
-      const file = dir + (folders?.get(name) ?? folderFor(pkg, name)) + '/' + name + '.scala'
+      const file = dir + folder(name) + '/' + name + '.scala'
       const imports = pkg === 'bot' || pkg === 'types' ? codecImports(lines) : []
+      if (pkg === 'bot' && name === 'MessageContent') imports.push('import stelegram.bot.messaging.messages.context.MessageContext')
       if (lines.some(line => /\bnt\./.test(line))) imports.push('import stelegram.types as nt')
-      const packages = full.startsWith('tl.namespaces.') ? ['package ' + full]
-        : ['package ' + pkg, 'package ' + full.slice(pkg.length + 1)]
+      const location = full + folder(name).replaceAll('/', '.')
+      const packages = full.startsWith('tl.namespaces.') ? ['package ' + location]
+        : ['package ' + pkg, 'package ' + location.slice(pkg.length + 1)]
       sources.set(file, [header, '// ' + reference, 'package stelegram', ...packages, '',
         ...imports, ...(imports.length ? [''] : []), ...lines, ''].join('\n'))
     }
@@ -69,6 +73,7 @@ function pascal(key) {
   return key.split(/[_.]/).filter(Boolean).map(s => s[0].toUpperCase() + s.slice(1)).join('')
 }
 function scalar(owner, key, base) {
+
   // Bare "id" belongs to its entity. Explicit user_id, chat_id, etc. reuse it.
   const field = key === 'id' ? owner + '_id' : key
   const candidate = pascal(field === 'long' ? 'longitude' : field)
@@ -94,8 +99,7 @@ function emitNewtypes(codecs) {
       ...instances, ...(instances.length ? [''] : []),
       '  extension (v: ' + name + ')',
       '    def value: ' + base + ' = v', '',
-      'type ' + name + ' = ' + holder + '.' + name,
-      'val ' + name + ': ' + holder + '.' + name + '.type = ' + holder + '.' + name)
+      'export ' + holder + '.' + name)
   }
   console.log(newtypes.size, 'opaque types')
 }
@@ -144,6 +148,7 @@ function botApi() {
   for (const [name, model] of models) {
     const { variants, rows, lines } = model
     if (variants) {
+
       // Closed unions allow each variant to live in its own source file.
       if (name === 'RichText') variants.unshift('RichText.Plain', 'RichText.Sequence')
       const refs = variants.map(v => v.includes('.') || family(v) === family(name) ? botType(v)
@@ -167,7 +172,7 @@ function botApi() {
         const empty = emptyVector(name, strip(key), t, optional)
         const type = optional && !empty ? 'Option[' + t + ']' : t
         const value = botType(type) + (empty ? ' = Vector.empty' : optional ? ' = None' : constant ? ' = ' + t : '')
-        const id = ident(strip(key))
+        const id = ident(member(strip(key)))
         model.fields.push({ key: strip(key), id, type, emptyVector: empty })
         return id + ': ' + value
       })
@@ -196,8 +201,7 @@ function emitBotModels(models, version, codecs) {
       emit('bot', 'TelegramMessage', reference, ...message.telegram)
       emit('bot', 'Message', reference,
         '/** Compatibility alias for [[MessageContent]]. */',
-        'type Message = MessageContent',
-        'val Message: MessageContent.type = MessageContent')
+        'export stelegram.bot.' + family('MessageContent') + '.{MessageContent as Message}')
     }
     const instances = codecs.model(name)
     emit('bot', botType(name), reference,
@@ -211,6 +215,7 @@ function clientApi() {
   const { constructors } = JSON.parse(read('tl.json'))
   const html = read('schema.html')
   const layer = html.match(/Layer \d+/)[0]
+
   // Telegram serves the layer number separately. Reject mismatched downloads.
   const ids = new Map([...html.matchAll(/href="\/constructor\/([^"]+)"\s*>[^<]+<\/a>#([a-f0-9]+)/g)]
     .map(m => [m[1], parseInt(m[2], 16) | 0]))
@@ -256,12 +261,13 @@ function clientApi() {
         const flag = p.type.match(/^\w+\.\d+\?(.+)$/)
         const t = fieldType(flag?.[1] === 'true' ? 'Bool' : flag?.[1] ?? p.type, type, p.name)
         const value = !flag ? t : flag[1] === 'true' ? t + ' = ' + t + '(false)' : 'Option[' + t + '] = None'
-        return ident(p.name) + ': ' + value
+        return ident(camel(p.name)) + ': ' + value
       })
       const decl = fields.length ? 'final case class ' + variant + params(fields, '  ') : 'case object ' + variant
-      lines.push('  /** [Telegram TL constructor · ' + c.predicate + '](https://core.telegram.org/constructor/' + c.predicate + ') */',
+      lines.push('', '  /** [Telegram TL constructor · ' + c.predicate + '](https://core.telegram.org/constructor/' + c.predicate + ') */',
         '  ' + decl + ' extends stelegram.tl.' +
-          (parts.length ? 'namespaces.' + tlFamily(parts[0]) : 'core.' + family(name)) + '.' + name + ':',
+          (parts.length ? 'namespaces.' + tlFamily(parts[0]) : 'core.' + family(name)) +
+          folderFor(pkg, name).replaceAll('/', '.') + '.' + name + ':',
         '    ' + idValue(c.id))
     }
     emit(pkg, name, reference, ...lines)
@@ -275,7 +281,7 @@ const methods = readMethods(html, models, newtypes, (name, base) => scalar('', n
 const codecs = botCodecs(models, methods)
 emitBotModels(models, version, codecs)
 const coreTypes = new Set(newtypes.keys())
-miniApps(read('webapps.html'), { emit, scalar, ident, params, strip, pascal })
+miniApps(read('webapps.html'), { emit, scalar, ident, camel, params, strip, pascal })
 emitNewtypes(codecs)
 renderGroups()
 if (check) {
@@ -291,6 +297,6 @@ if (check) {
 for (const [file, source] of sources) {
   if (existsSync(file) && readFileSync(file, 'utf8').replaceAll('\r\n', '\n') === source) continue
   assert(!check, file + ' is stale')
-  mkdirSync(dirname(file), { recursive: true })
+  mkdirSync(posix.dirname(file), { recursive: true })
   writeFileSync(file, source)
 }

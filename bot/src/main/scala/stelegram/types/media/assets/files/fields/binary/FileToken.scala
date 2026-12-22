@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.assets.files
+package media.assets.files.fields.binary
 
 object FileTokenHolder:
   opaque type FileToken = Vector[Byte]
@@ -13,5 +13,4 @@ object FileTokenHolder:
   extension (v: FileToken)
     def value: Vector[Byte] = v
 
-type FileToken = FileTokenHolder.FileToken
-val FileToken: FileTokenHolder.FileToken.type = FileTokenHolder.FileToken
+export FileTokenHolder.FileToken

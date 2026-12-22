@@ -5,15 +5,17 @@ package bot
 package media.assets.stickers
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · MaskPosition](https://core.telegram.org/bots/api#maskposition) */
 final case class MaskPosition(
   point: nt.Point,
-  x_shift: nt.XShift,
-  y_shift: nt.YShift,
+  xShift: nt.XShift,
+  yShift: nt.YShift,
   scale: nt.Scale
 )
 
 object MaskPosition:
-  given decoder: Decoder[MaskPosition] = Decoder.derived
+  given decoder: Decoder[MaskPosition] = ConfiguredDecoder.derived

@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.content.tasks
+package messaging.content.tasks.fields.identifiers
 
 import io.circe.Encoder
 
@@ -17,5 +17,4 @@ object InputChecklistTaskIdHolder:
   extension (v: InputChecklistTaskId)
     def value: Long = v
 
-type InputChecklistTaskId = InputChecklistTaskIdHolder.InputChecklistTaskId
-val InputChecklistTaskId: InputChecklistTaskIdHolder.InputChecklistTaskId.type = InputChecklistTaskIdHolder.InputChecklistTaskId
+export InputChecklistTaskIdHolder.InputChecklistTaskId

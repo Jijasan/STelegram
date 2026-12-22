@@ -10,6 +10,7 @@ import stelegram.types as nt
 sealed trait TextWithEntities extends stelegram.tl.core.platform.common.TlObject
 
 object TextWithEntities:
+
   /** [Telegram TL constructor · textWithEntities](https://core.telegram.org/constructor/textWithEntities) */
   final case class TextWithEntities(
     text: nt.Text,

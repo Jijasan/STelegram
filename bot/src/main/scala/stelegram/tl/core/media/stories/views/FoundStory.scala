@@ -10,6 +10,7 @@ import stelegram.types as nt
 sealed trait FoundStory extends stelegram.tl.core.platform.common.TlObject
 
 object FoundStory:
+
   /** [Telegram TL constructor · foundStory](https://core.telegram.org/constructor/foundStory) */
   final case class FoundStory(
     peer: tl.Peer,

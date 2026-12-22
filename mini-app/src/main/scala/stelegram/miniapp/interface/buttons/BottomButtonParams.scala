@@ -8,12 +8,12 @@ import stelegram.types as nt
 
 /** [Telegram Mini Apps · BottomButtonParams](https://core.telegram.org/bots/webapps#bottombutton) */
 final case class BottomButtonParams(
-  icon_custom_emoji_id: Option[nt.IconCustomEmojiId] = None,
+  iconCustomEmojiId: Option[nt.IconCustomEmojiId] = None,
   text: Option[nt.Text] = None,
   color: Option[nt.ColorString] = None,
-  text_color: Option[nt.TextColorString] = None,
-  is_visible: Option[nt.IsVisible] = None,
-  is_active: Option[nt.IsActive] = None,
-  has_shine_effect: Option[nt.HasShineEffect] = None,
+  textColor: Option[nt.TextColorString] = None,
+  isVisible: Option[nt.IsVisible] = None,
+  isActive: Option[nt.IsActive] = None,
+  hasShineEffect: Option[nt.HasShineEffect] = None,
   position: Option[ButtonPosition] = None
 )

@@ -5,15 +5,17 @@ package bot
 package commerce.payments.shipping
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · ShippingQuery](https://core.telegram.org/bots/api#shippingquery) */
 final case class ShippingQuery(
   id: nt.ShippingQueryId,
   from: User,
-  invoice_payload: nt.InvoicePayload,
-  shipping_address: ShippingAddress
+  invoicePayload: nt.InvoicePayload,
+  shippingAddress: ShippingAddress
 )
 
 object ShippingQuery:
-  given decoder: Decoder[ShippingQuery] = Decoder.derived
+  given decoder: Decoder[ShippingQuery] = ConfiguredDecoder.derived

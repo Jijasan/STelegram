@@ -5,22 +5,24 @@ package bot
 package messaging.content.inline.cached.visual
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · InlineQueryResultCachedGif](https://core.telegram.org/bots/api#inlinequeryresultcachedgif) */
 final case class InlineQueryResultCachedGif(
   `type`: "gif" = "gif",
   id: nt.InlineQueryResultCachedGifId,
-  gif_file_id: nt.GifFileId,
+  gifFileId: nt.GifFileId,
   title: Option[nt.Title] = None,
   caption: Option[nt.Caption] = None,
-  parse_mode: Option[nt.ParseMode] = None,
-  caption_entities: Vector[MessageEntity] = Vector.empty,
-  show_caption_above_media: Option[nt.ShowCaptionAboveMedia] = None,
-  reply_markup: Option[InlineKeyboardMarkup] = None,
-  input_message_content: Option[InputMessageContent] = None
+  parseMode: Option[nt.ParseMode] = None,
+  captionEntities: Vector[MessageEntity] = Vector.empty,
+  showCaptionAboveMedia: Option[nt.ShowCaptionAboveMedia] = None,
+  replyMarkup: Option[InlineKeyboardMarkup] = None,
+  inputMessageContent: Option[InputMessageContent] = None
 )
 
 object InlineQueryResultCachedGif:
-  private given caption_entitiesEncoder: Encoder[Vector[MessageEntity]] = stelegram.OptionalVector.encoder
-  given encoder: Encoder.AsObject[InlineQueryResultCachedGif] = Encoder.AsObject.derived
+  private given captionEntitiesEncoder: Encoder[Vector[MessageEntity]] = stelegram.OptionalVector.encoder
+  given encoder: Encoder.AsObject[InlineQueryResultCachedGif] = ConfiguredEncoder.derived

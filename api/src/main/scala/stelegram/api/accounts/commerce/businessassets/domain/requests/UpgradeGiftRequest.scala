@@ -3,19 +3,21 @@
 package stelegram.api.accounts.commerce.businessassets.domain.requests
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.api.BotMethod
 import stelegram.api.accounts.commerce.businessassets.domain.responses.UpgradeGiftResponse
 import stelegram.types as nt
 
 /** Parameters for [upgradeGift](https://core.telegram.org/bots/api#upgradegift). */
 final case class UpgradeGiftRequest(
-  business_connection_id: nt.BusinessConnectionId,
-  owned_gift_id: nt.OwnedGiftId,
-  keep_original_details: Option[nt.KeepOriginalDetails] = None,
-  star_count: Option[nt.StarCount] = None
+  businessConnectionId: nt.BusinessConnectionId,
+  ownedGiftId: nt.OwnedGiftId,
+  keepOriginalDetails: Option[nt.KeepOriginalDetails] = None,
+  starCount: Option[nt.StarCount] = None
 )
 
 object UpgradeGiftRequest:
-  given encoder: Encoder.AsObject[UpgradeGiftRequest] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[UpgradeGiftRequest] = ConfiguredEncoder.derived
   given method: BotMethod[UpgradeGiftRequest, UpgradeGiftResponse] =
     BotMethod(nt.BotMethodName("upgradeGift"))

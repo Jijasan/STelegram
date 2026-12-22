@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.messages.search
+package messaging.messages.search.fields.identifiers
 
 object MessagesHistoryImportIdHolder:
   opaque type MessagesHistoryImportId = Long
@@ -13,5 +13,4 @@ object MessagesHistoryImportIdHolder:
   extension (v: MessagesHistoryImportId)
     def value: Long = v
 
-type MessagesHistoryImportId = MessagesHistoryImportIdHolder.MessagesHistoryImportId
-val MessagesHistoryImportId: MessagesHistoryImportIdHolder.MessagesHistoryImportId.type = MessagesHistoryImportIdHolder.MessagesHistoryImportId
+export MessagesHistoryImportIdHolder.MessagesHistoryImportId

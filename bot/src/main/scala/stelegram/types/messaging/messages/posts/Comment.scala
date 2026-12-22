@@ -17,5 +17,4 @@ object CommentHolder:
   extension (v: Comment)
     def value: String = v
 
-type Comment = CommentHolder.Comment
-val Comment: CommentHolder.Comment.type = CommentHolder.Comment
+export CommentHolder.Comment

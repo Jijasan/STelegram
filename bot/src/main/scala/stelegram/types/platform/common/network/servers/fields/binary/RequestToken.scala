@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package platform.common.network.servers
+package platform.common.network.servers.fields.binary
 
 object RequestTokenHolder:
   opaque type RequestToken = Vector[Byte]
@@ -13,5 +13,4 @@ object RequestTokenHolder:
   extension (v: RequestToken)
     def value: Vector[Byte] = v
 
-type RequestToken = RequestTokenHolder.RequestToken
-val RequestToken: RequestTokenHolder.RequestToken.type = RequestTokenHolder.RequestToken
+export RequestTokenHolder.RequestToken

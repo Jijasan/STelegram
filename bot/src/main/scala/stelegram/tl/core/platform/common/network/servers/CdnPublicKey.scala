@@ -10,9 +10,10 @@ import stelegram.types as nt
 sealed trait CdnPublicKey extends stelegram.tl.core.platform.common.TlObject
 
 object CdnPublicKey:
+
   /** [Telegram TL constructor · cdnPublicKey](https://core.telegram.org/constructor/cdnPublicKey) */
   final case class CdnPublicKey(
-    dc_id: nt.DcId,
-    public_key: nt.PublicKey
+    dcId: nt.DcId,
+    publicKey: nt.PublicKey
   ) extends stelegram.tl.core.platform.common.network.servers.CdnPublicKey:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-914167110)

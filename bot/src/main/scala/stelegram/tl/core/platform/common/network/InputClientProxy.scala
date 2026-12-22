@@ -10,6 +10,7 @@ import stelegram.types as nt
 sealed trait InputClientProxy extends stelegram.tl.core.platform.common.TlObject
 
 object InputClientProxy:
+
   /** [Telegram TL constructor · inputClientProxy](https://core.telegram.org/constructor/inputClientProxy) */
   final case class InputClientProxy(
     address: nt.Address,

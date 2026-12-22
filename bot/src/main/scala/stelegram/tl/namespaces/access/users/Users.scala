@@ -9,11 +9,13 @@ import stelegram.types as nt
 sealed trait Users extends stelegram.tl.core.platform.common.TlObject
 
 object Users:
+
   /** [Telegram TL constructor · users.users](https://core.telegram.org/constructor/users.users) */
   final case class Users(
     users: Vector[tl.User]
   ) extends stelegram.tl.namespaces.access.users.Users:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1658259128)
+
   /** [Telegram TL constructor · users.usersSlice](https://core.telegram.org/constructor/users.usersSlice) */
   final case class UsersSlice(
     count: nt.Count,

@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.content.keyboards
+package messaging.content.keyboards.fields.labels
 
 object CopyTextHolder:
   opaque type CopyText = String
@@ -13,5 +13,4 @@ object CopyTextHolder:
   extension (v: CopyText)
     def value: String = v
 
-type CopyText = CopyTextHolder.CopyText
-val CopyText: CopyTextHolder.CopyText.type = CopyTextHolder.CopyText
+export CopyTextHolder.CopyText

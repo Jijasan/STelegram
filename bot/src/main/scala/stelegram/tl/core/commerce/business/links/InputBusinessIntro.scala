@@ -10,6 +10,7 @@ import stelegram.types as nt
 sealed trait InputBusinessIntro extends stelegram.tl.core.platform.common.TlObject
 
 object InputBusinessIntro:
+
   /** [Telegram TL constructor · inputBusinessIntro](https://core.telegram.org/constructor/inputBusinessIntro) */
   final case class InputBusinessIntro(
     title: nt.Title,

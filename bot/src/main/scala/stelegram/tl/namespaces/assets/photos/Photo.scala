@@ -9,6 +9,7 @@ import stelegram.types as nt
 sealed trait Photo extends stelegram.tl.core.platform.common.TlObject
 
 object Photo:
+
   /** [Telegram TL constructor · photos.photo](https://core.telegram.org/constructor/photos.photo) */
   final case class Photo(
     photo: tl.Photo,

@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.events.calls
+package messaging.events.calls.fields.labels
 
 object PasswordHolder:
   opaque type Password = String
@@ -13,5 +13,4 @@ object PasswordHolder:
   extension (v: Password)
     def value: String = v
 
-type Password = PasswordHolder.Password
-val Password: PasswordHolder.Password.type = PasswordHolder.Password
+export PasswordHolder.Password

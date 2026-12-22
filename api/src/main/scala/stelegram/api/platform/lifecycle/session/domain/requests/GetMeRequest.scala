@@ -3,6 +3,8 @@
 package stelegram.api.platform.lifecycle.session.domain.requests
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.api.BotMethod
 import stelegram.api.platform.lifecycle.session.domain.responses.GetMeResponse
 import stelegram.types as nt
@@ -11,6 +13,6 @@ import stelegram.types as nt
 final case class GetMeRequest()
 
 object GetMeRequest:
-  given encoder: Encoder.AsObject[GetMeRequest] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[GetMeRequest] = ConfiguredEncoder.derived
   given method: BotMethod[GetMeRequest, GetMeResponse] =
     BotMethod(nt.BotMethodName("getMe"))

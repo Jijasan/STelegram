@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package chats.members
+package chats.members.fields.flags
 
 object CanEditHolder:
   opaque type CanEdit = Boolean
@@ -13,5 +13,4 @@ object CanEditHolder:
   extension (v: CanEdit)
     def value: Boolean = v
 
-type CanEdit = CanEditHolder.CanEdit
-val CanEdit: CanEditHolder.CanEdit.type = CanEditHolder.CanEdit
+export CanEditHolder.CanEdit

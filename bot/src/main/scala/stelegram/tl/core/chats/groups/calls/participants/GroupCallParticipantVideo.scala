@@ -10,11 +10,12 @@ import stelegram.types as nt
 sealed trait GroupCallParticipantVideo extends stelegram.tl.core.platform.common.TlObject
 
 object GroupCallParticipantVideo:
+
   /** [Telegram TL constructor · groupCallParticipantVideo](https://core.telegram.org/constructor/groupCallParticipantVideo) */
   final case class GroupCallParticipantVideo(
     paused: nt.Paused = nt.Paused(false),
     endpoint: nt.Endpoint,
-    source_groups: Vector[tl.GroupCallParticipantVideoSourceGroup],
-    audio_source: Option[nt.AudioSource] = None
+    sourceGroups: Vector[tl.GroupCallParticipantVideoSourceGroup],
+    audioSource: Option[nt.AudioSource] = None
   ) extends stelegram.tl.core.chats.groups.calls.participants.GroupCallParticipantVideo:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1735736008)

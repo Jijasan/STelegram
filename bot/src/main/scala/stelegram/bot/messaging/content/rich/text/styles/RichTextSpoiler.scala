@@ -5,6 +5,9 @@ package bot
 package messaging.content.rich.text.styles
 
 import io.circe.{Decoder, Encoder}
+import io.circe.derivation.ConfiguredDecoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 
 /** [Telegram Bot API · RichTextSpoiler](https://core.telegram.org/bots/api#richtextspoiler) */
 final case class RichTextSpoiler(
@@ -13,5 +16,5 @@ final case class RichTextSpoiler(
 )
 
 object RichTextSpoiler:
-  given encoder: Encoder.AsObject[RichTextSpoiler] = Encoder.AsObject.derived
-  given decoder: Decoder[RichTextSpoiler] = Decoder.derived
+  given encoder: Encoder.AsObject[RichTextSpoiler] = ConfiguredEncoder.derived
+  given decoder: Decoder[RichTextSpoiler] = ConfiguredDecoder.derived

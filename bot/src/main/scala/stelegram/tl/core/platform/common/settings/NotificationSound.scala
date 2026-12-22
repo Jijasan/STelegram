@@ -10,18 +10,22 @@ import stelegram.types as nt
 sealed trait NotificationSound extends stelegram.tl.core.platform.common.TlObject
 
 object NotificationSound:
+
   /** [Telegram TL constructor · notificationSoundDefault](https://core.telegram.org/constructor/notificationSoundDefault) */
   case object NotificationSoundDefault extends stelegram.tl.core.platform.common.settings.NotificationSound:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1746354498)
+
   /** [Telegram TL constructor · notificationSoundNone](https://core.telegram.org/constructor/notificationSoundNone) */
   case object NotificationSoundNone extends stelegram.tl.core.platform.common.settings.NotificationSound:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1863070943)
+
   /** [Telegram TL constructor · notificationSoundLocal](https://core.telegram.org/constructor/notificationSoundLocal) */
   final case class NotificationSoundLocal(
     title: nt.Title,
     data: nt.Data
   ) extends stelegram.tl.core.platform.common.settings.NotificationSound:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-2096391452)
+
   /** [Telegram TL constructor · notificationSoundRingtone](https://core.telegram.org/constructor/notificationSoundRingtone) */
   final case class NotificationSoundRingtone(
     id: nt.NotificationSoundId

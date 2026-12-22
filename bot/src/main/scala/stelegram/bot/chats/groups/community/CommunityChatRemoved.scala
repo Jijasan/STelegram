@@ -5,9 +5,11 @@ package bot
 package chats.groups.community
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 
 /** [Telegram Bot API · CommunityChatRemoved](https://core.telegram.org/bots/api#communitychatremoved) */
 final case class CommunityChatRemoved()
 
 object CommunityChatRemoved:
-  given decoder: Decoder[CommunityChatRemoved] = Decoder.derived
+  given decoder: Decoder[CommunityChatRemoved] = ConfiguredDecoder.derived

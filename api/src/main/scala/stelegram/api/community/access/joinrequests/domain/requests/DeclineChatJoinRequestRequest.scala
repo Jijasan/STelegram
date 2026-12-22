@@ -3,17 +3,19 @@
 package stelegram.api.community.access.joinrequests.domain.requests
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.api.BotMethod
 import stelegram.api.community.access.joinrequests.domain.responses.DeclineChatJoinRequestResponse
 import stelegram.types as nt
 
 /** Parameters for [declineChatJoinRequest](https://core.telegram.org/bots/api#declinechatjoinrequest). */
 final case class DeclineChatJoinRequestRequest(
-  chat_id: nt.ChatId | nt.ChatIdString,
-  user_id: nt.UserId
+  chatId: nt.ChatId | nt.ChatIdString,
+  userId: nt.UserId
 )
 
 object DeclineChatJoinRequestRequest:
-  given encoder: Encoder.AsObject[DeclineChatJoinRequestRequest] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[DeclineChatJoinRequestRequest] = ConfiguredEncoder.derived
   given method: BotMethod[DeclineChatJoinRequestRequest, DeclineChatJoinRequestResponse] =
     BotMethod(nt.BotMethodName("declineChatJoinRequest"))

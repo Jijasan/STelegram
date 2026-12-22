@@ -10,6 +10,7 @@ import stelegram.types as nt
 sealed trait ChannelAdminLogEventsFilter extends stelegram.tl.core.platform.common.TlObject
 
 object ChannelAdminLogEventsFilter:
+
   /** [Telegram TL constructor · channelAdminLogEventsFilter](https://core.telegram.org/constructor/channelAdminLogEventsFilter) */
   final case class ChannelAdminLogEventsFilter(
     join: nt.Join = nt.Join(false),
@@ -26,11 +27,11 @@ object ChannelAdminLogEventsFilter:
     pinned: nt.Pinned = nt.Pinned(false),
     edit: nt.Edit = nt.Edit(false),
     delete: nt.Delete = nt.Delete(false),
-    group_call: nt.GroupCall = nt.GroupCall(false),
+    groupCall: nt.GroupCall = nt.GroupCall(false),
     invites: nt.Invites = nt.Invites(false),
     send: nt.Send = nt.Send(false),
     forums: nt.Forums = nt.Forums(false),
-    sub_extend: nt.SubExtend = nt.SubExtend(false),
-    edit_rank: nt.EditRank = nt.EditRank(false)
+    subExtend: nt.SubExtend = nt.SubExtend(false),
+    editRank: nt.EditRank = nt.EditRank(false)
   ) extends stelegram.tl.core.chats.members.permissions.log.ChannelAdminLogEventsFilter:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-368018716)

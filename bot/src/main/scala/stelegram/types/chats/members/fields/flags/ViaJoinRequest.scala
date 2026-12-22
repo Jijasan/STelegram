@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package chats.members
+package chats.members.fields.flags
 
 import io.circe.Decoder
 
@@ -17,5 +17,4 @@ object ViaJoinRequestHolder:
   extension (v: ViaJoinRequest)
     def value: Boolean = v
 
-type ViaJoinRequest = ViaJoinRequestHolder.ViaJoinRequest
-val ViaJoinRequest: ViaJoinRequestHolder.ViaJoinRequest.type = ViaJoinRequestHolder.ViaJoinRequest
+export ViaJoinRequestHolder.ViaJoinRequest

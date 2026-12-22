@@ -5,22 +5,24 @@ package bot
 package messaging.content.keyboards.requests
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · KeyboardButtonRequestChat](https://core.telegram.org/bots/api#keyboardbuttonrequestchat) */
 final case class KeyboardButtonRequestChat(
-  request_id: nt.RequestId,
-  chat_is_channel: nt.ChatIsChannel,
-  chat_is_forum: Option[nt.ChatIsForum] = None,
-  chat_has_username: Option[nt.ChatHasUsername] = None,
-  chat_is_created: Option[nt.ChatIsCreated] = None,
-  user_administrator_rights: Option[ChatAdministratorRights] = None,
-  bot_administrator_rights: Option[ChatAdministratorRights] = None,
-  bot_is_member: Option[nt.BotIsMember] = None,
-  request_title: Option[nt.RequestTitle] = None,
-  request_username: Option[nt.RequestUsername] = None,
-  request_photo: Option[nt.RequestPhoto] = None
+  requestId: nt.RequestId,
+  chatIsChannel: nt.ChatIsChannel,
+  chatIsForum: Option[nt.ChatIsForum] = None,
+  chatHasUsername: Option[nt.ChatHasUsername] = None,
+  chatIsCreated: Option[nt.ChatIsCreated] = None,
+  userAdministratorRights: Option[ChatAdministratorRights] = None,
+  botAdministratorRights: Option[ChatAdministratorRights] = None,
+  botIsMember: Option[nt.BotIsMember] = None,
+  requestTitle: Option[nt.RequestTitle] = None,
+  requestUsername: Option[nt.RequestUsername] = None,
+  requestPhoto: Option[nt.RequestPhoto] = None
 )
 
 object KeyboardButtonRequestChat:
-  given encoder: Encoder.AsObject[KeyboardButtonRequestChat] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[KeyboardButtonRequestChat] = ConfiguredEncoder.derived

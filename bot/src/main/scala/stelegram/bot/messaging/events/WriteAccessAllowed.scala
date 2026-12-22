@@ -5,15 +5,17 @@ package bot
 package messaging.events
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · WriteAccessAllowed](https://core.telegram.org/bots/api#writeaccessallowed) */
 final case class WriteAccessAllowed(
-  from_request: Option[nt.FromRequest] = None,
-  web_app_name: Option[nt.WebAppName] = None,
-  from_attachment_menu: Option[nt.FromAttachmentMenu] = None,
+  fromRequest: Option[nt.FromRequest] = None,
+  webAppName: Option[nt.WebAppName] = None,
+  fromAttachmentMenu: Option[nt.FromAttachmentMenu] = None,
   inviter: Option[User] = None
 )
 
 object WriteAccessAllowed:
-  given decoder: Decoder[WriteAccessAllowed] = Decoder.derived
+  given decoder: Decoder[WriteAccessAllowed] = ConfiguredDecoder.derived

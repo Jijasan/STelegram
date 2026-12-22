@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.content.rich.pages
+package messaging.content.rich.pages.fields.numbers
 
 object ZoomIntHolder:
   opaque type ZoomInt = Int
@@ -13,5 +13,4 @@ object ZoomIntHolder:
   extension (v: ZoomInt)
     def value: Int = v
 
-type ZoomInt = ZoomIntHolder.ZoomInt
-val ZoomInt: ZoomIntHolder.ZoomInt.type = ZoomIntHolder.ZoomInt
+export ZoomIntHolder.ZoomInt

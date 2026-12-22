@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package chats.appearance.themes
+package chats.appearance.themes.fields.identifiers
 
 object InputThemeIdHolder:
   opaque type InputThemeId = Long
@@ -13,5 +13,4 @@ object InputThemeIdHolder:
   extension (v: InputThemeId)
     def value: Long = v
 
-type InputThemeId = InputThemeIdHolder.InputThemeId
-val InputThemeId: InputThemeIdHolder.InputThemeId.type = InputThemeIdHolder.InputThemeId
+export InputThemeIdHolder.InputThemeId

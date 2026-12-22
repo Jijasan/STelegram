@@ -18,5 +18,4 @@ object RowspanHolder:
   extension (v: Rowspan)
     def value: Long = v
 
-type Rowspan = RowspanHolder.Rowspan
-val Rowspan: RowspanHolder.Rowspan.type = RowspanHolder.Rowspan
+export RowspanHolder.Rowspan

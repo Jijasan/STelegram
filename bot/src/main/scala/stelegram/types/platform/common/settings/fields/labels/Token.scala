@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package platform.common.settings
+package platform.common.settings.fields.labels
 
 import io.circe.Decoder
 
@@ -17,5 +17,4 @@ object TokenHolder:
   extension (v: Token)
     def value: String = v
 
-type Token = TokenHolder.Token
-val Token: TokenHolder.Token.type = TokenHolder.Token
+export TokenHolder.Token

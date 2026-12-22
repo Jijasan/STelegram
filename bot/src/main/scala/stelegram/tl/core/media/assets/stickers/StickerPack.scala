@@ -10,6 +10,7 @@ import stelegram.types as nt
 sealed trait StickerPack extends stelegram.tl.core.platform.common.TlObject
 
 object StickerPack:
+
   /** [Telegram TL constructor · stickerPack](https://core.telegram.org/constructor/stickerPack) */
   final case class StickerPack(
     emoticon: nt.Emoticon,

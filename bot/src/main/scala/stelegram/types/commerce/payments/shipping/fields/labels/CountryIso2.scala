@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package commerce.payments.shipping
+package commerce.payments.shipping.fields.labels
 
 object CountryIso2Holder:
   opaque type CountryIso2 = String
@@ -13,5 +13,4 @@ object CountryIso2Holder:
   extension (v: CountryIso2)
     def value: String = v
 
-type CountryIso2 = CountryIso2Holder.CountryIso2
-val CountryIso2: CountryIso2Holder.CountryIso2.type = CountryIso2Holder.CountryIso2
+export CountryIso2Holder.CountryIso2

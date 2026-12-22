@@ -10,18 +10,23 @@ import stelegram.types as nt
 sealed trait AttachMenuPeerType extends stelegram.tl.core.platform.common.TlObject
 
 object AttachMenuPeerType:
+
   /** [Telegram TL constructor · attachMenuPeerTypeSameBotPM](https://core.telegram.org/constructor/attachMenuPeerTypeSameBotPM) */
   case object AttachMenuPeerTypeSameBotPM extends stelegram.tl.core.platform.bots.attachments.AttachMenuPeerType:
     val constructorId: nt.ConstructorId = nt.ConstructorId(2104224014)
+
   /** [Telegram TL constructor · attachMenuPeerTypeBotPM](https://core.telegram.org/constructor/attachMenuPeerTypeBotPM) */
   case object AttachMenuPeerTypeBotPM extends stelegram.tl.core.platform.bots.attachments.AttachMenuPeerType:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1020528102)
+
   /** [Telegram TL constructor · attachMenuPeerTypePM](https://core.telegram.org/constructor/attachMenuPeerTypePM) */
   case object AttachMenuPeerTypePM extends stelegram.tl.core.platform.bots.attachments.AttachMenuPeerType:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-247016673)
+
   /** [Telegram TL constructor · attachMenuPeerTypeChat](https://core.telegram.org/constructor/attachMenuPeerTypeChat) */
   case object AttachMenuPeerTypeChat extends stelegram.tl.core.platform.bots.attachments.AttachMenuPeerType:
     val constructorId: nt.ConstructorId = nt.ConstructorId(84480319)
+
   /** [Telegram TL constructor · attachMenuPeerTypeBroadcast](https://core.telegram.org/constructor/attachMenuPeerTypeBroadcast) */
   case object AttachMenuPeerTypeBroadcast extends stelegram.tl.core.platform.bots.attachments.AttachMenuPeerType:
     val constructorId: nt.ConstructorId = nt.ConstructorId(2080104188)

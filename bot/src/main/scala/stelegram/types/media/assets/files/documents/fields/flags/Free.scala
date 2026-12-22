@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.assets.files.documents
+package media.assets.files.documents.fields.flags
 
 object FreeHolder:
   opaque type Free = Boolean
@@ -13,5 +13,4 @@ object FreeHolder:
   extension (v: Free)
     def value: Boolean = v
 
-type Free = FreeHolder.Free
-val Free: FreeHolder.Free.type = FreeHolder.Free
+export FreeHolder.Free

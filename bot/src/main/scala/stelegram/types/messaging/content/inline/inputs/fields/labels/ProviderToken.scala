@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.content.inline.inputs
+package messaging.content.inline.inputs.fields.labels
 
 import io.circe.Encoder
 
@@ -17,5 +17,4 @@ object ProviderTokenHolder:
   extension (v: ProviderToken)
     def value: String = v
 
-type ProviderToken = ProviderTokenHolder.ProviderToken
-val ProviderToken: ProviderTokenHolder.ProviderToken.type = ProviderTokenHolder.ProviderToken
+export ProviderTokenHolder.ProviderToken

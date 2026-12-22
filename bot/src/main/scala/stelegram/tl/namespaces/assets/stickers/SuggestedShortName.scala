@@ -9,8 +9,9 @@ import stelegram.types as nt
 sealed trait SuggestedShortName extends stelegram.tl.core.platform.common.TlObject
 
 object SuggestedShortName:
+
   /** [Telegram TL constructor · stickers.suggestedShortName](https://core.telegram.org/constructor/stickers.suggestedShortName) */
   final case class SuggestedShortName(
-    short_name: nt.ShortName
+    shortName: nt.ShortName
   ) extends stelegram.tl.namespaces.assets.stickers.SuggestedShortName:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-2046910401)

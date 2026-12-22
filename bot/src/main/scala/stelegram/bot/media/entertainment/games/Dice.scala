@@ -5,6 +5,8 @@ package bot
 package media.entertainment.games
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · Dice](https://core.telegram.org/bots/api#dice) */
@@ -14,4 +16,4 @@ final case class Dice(
 )
 
 object Dice:
-  given decoder: Decoder[Dice] = Decoder.derived
+  given decoder: Decoder[Dice] = ConfiguredDecoder.derived

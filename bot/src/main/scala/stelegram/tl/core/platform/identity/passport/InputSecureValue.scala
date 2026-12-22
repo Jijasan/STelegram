@@ -10,15 +10,16 @@ import stelegram.types as nt
 sealed trait InputSecureValue extends stelegram.tl.core.platform.common.TlObject
 
 object InputSecureValue:
+
   /** [Telegram TL constructor · inputSecureValue](https://core.telegram.org/constructor/inputSecureValue) */
   final case class InputSecureValue(
     `type`: tl.SecureValueType,
     data: Option[tl.SecureData] = None,
-    front_side: Option[tl.InputSecureFile] = None,
-    reverse_side: Option[tl.InputSecureFile] = None,
+    frontSide: Option[tl.InputSecureFile] = None,
+    reverseSide: Option[tl.InputSecureFile] = None,
     selfie: Option[tl.InputSecureFile] = None,
     translation: Option[Vector[tl.InputSecureFile]] = None,
     files: Option[Vector[tl.InputSecureFile]] = None,
-    plain_data: Option[tl.SecurePlainData] = None
+    plainData: Option[tl.SecurePlainData] = None
   ) extends stelegram.tl.core.platform.identity.passport.InputSecureValue:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-618540889)

@@ -10,19 +10,22 @@ import stelegram.types as nt
 sealed trait StatsGraph extends stelegram.tl.core.platform.common.TlObject
 
 object StatsGraph:
+
   /** [Telegram TL constructor · statsGraphAsync](https://core.telegram.org/constructor/statsGraphAsync) */
   final case class StatsGraphAsync(
     token: nt.Token
   ) extends stelegram.tl.core.messaging.events.stats.StatsGraph:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1244130093)
+
   /** [Telegram TL constructor · statsGraphError](https://core.telegram.org/constructor/statsGraphError) */
   final case class StatsGraphError(
     error: nt.Error
   ) extends stelegram.tl.core.messaging.events.stats.StatsGraph:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1092839390)
+
   /** [Telegram TL constructor · statsGraph](https://core.telegram.org/constructor/statsGraph) */
   final case class StatsGraph(
     json: tl.DataJSON,
-    zoom_token: Option[nt.ZoomToken] = None
+    zoomToken: Option[nt.ZoomToken] = None
   ) extends stelegram.tl.core.messaging.events.stats.StatsGraph:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1901828938)

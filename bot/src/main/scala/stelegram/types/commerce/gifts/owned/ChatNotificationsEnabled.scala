@@ -13,5 +13,4 @@ object ChatNotificationsEnabledHolder:
   extension (v: ChatNotificationsEnabled)
     def value: Boolean = v
 
-type ChatNotificationsEnabled = ChatNotificationsEnabledHolder.ChatNotificationsEnabled
-val ChatNotificationsEnabled: ChatNotificationsEnabledHolder.ChatNotificationsEnabled.type = ChatNotificationsEnabledHolder.ChatNotificationsEnabled
+export ChatNotificationsEnabledHolder.ChatNotificationsEnabled

@@ -1,7 +1,7 @@
 package stelegram.polling
 
 import cats.data.ReaderT
-import cats.effect.{Deferred, IO, Ref, Resource}
+import cats.effect.*
 import cats.effect.std.Env
 import cats.mtl.Ask
 import cats.syntax.all.*
@@ -20,10 +20,9 @@ import stelegram.api.text.domain.responses.SendMessageResponse
 import stelegram.{bot, types as nt}
 import stelegram.example.EchoHandler
 import stelegram.polling.syntax.*
-import stelegram.types.{AllowedUpdates, ChatId, Limit, Text, Timeout, Token, UpdateId}
 
 class PollingSuite extends CatsEffectSuite:
-  private val settings = BotSettings(Token("123:test"), Vector(AllowedUpdates("message")))
+  private val settings = BotSettings(nt.Token("123:test"), Vector(nt.AllowedUpdates("message")))
   private val chatId = -1001234567890L
   private val sender = Json.obj("id" -> 5000000000L.asJson, "is_bot" -> false.asJson, "first_name" -> "Ada".asJson)
   private val message = Json.obj(
@@ -106,20 +105,20 @@ class PollingSuite extends CatsEffectSuite:
 
   test("the echo handler needs only the text service") {
     val incoming = bot.MessageContent(
-      message_id = nt.MessageId(7), date = nt.Date(42),
-      chat = bot.Chat(ChatId(chatId), nt.Type("private")), content = bot.MessageContent.Text(Text("hello"))
+      bot.MessageContent.Identity.Regular(nt.MessageId(7)), date = nt.Date(42),
+      chat = bot.Chat(nt.ChatId(chatId), nt.Type("private")), content = bot.MessageContent.Text(nt.Text("hello"))
     )
     for
       captured <- Ref.of[IO, Vector[SendMessageRequest]](Vector.empty)
       texts = new TextService[IO]:
         def sendMessage(request: SendMessageRequest): IO[SendMessageResponse] =
           captured.update(_ :+ request).as(SendMessageResponse(incoming))
-      update = bot.Update(UpdateId(1), Some(bot.UpdateEvent.MessageReceived(incoming)))
+      update = bot.Update(nt.UpdateId(1), Some(bot.UpdateEvent.MessageReceived(incoming)))
       _ <- EchoHandler[IO](using summon, texts).handle(update)
       calls <- captured.get
     yield assertEquals(calls, Vector(SendMessageRequest(
-      Text("hello"), chat_id = Some(ChatId(chatId)),
-      reply_parameters = Some(bot.ReplyParameters(message_id = Some(incoming.message_id)))
+      nt.Text("hello"), chatId = Some(nt.ChatId(chatId)),
+      replyParameters = Some(bot.ReplyParameters(messageId = Some(incoming.messageId)))
     )))
   }
 
@@ -155,7 +154,7 @@ class PollingSuite extends CatsEffectSuite:
     val command = message.deepMerge(Json.obj("text" -> "/unknown".asJson, "entities" -> Json.arr(Json.obj(
       "type" -> "bot_command".asJson, "offset" -> 0.asJson, "length" -> 8.asJson
     ))))
-    val config = settings.copy(allowedUpdates = Vector(AllowedUpdates("message"), AllowedUpdates("business_message")))
+    val config = settings.copy(allowedUpdates = Vector(nt.AllowedUpdates("message"), nt.AllowedUpdates("business_message")))
     simulate(List(batch(update(1), business, update(3, command)), sent, sent), config).map { run =>
       assertEquals(run.calls, Vector(getMe, poll(None, config), send(), send(connection), poll(Some(4), config)))
     }
@@ -171,8 +170,8 @@ class PollingSuite extends CatsEffectSuite:
     for
       calls <- Ref.of[IO, Vector[String]](Vector.empty)
       handler = UpdateHandler.on[BotF[IO]] {
-        case bot.UpdateEvent.MessageReceived(m) => ReaderT.liftF(calls.update(_ :+ s"new ${m.message_id.value}"))
-        case bot.UpdateEvent.MessageEdited(m) => ReaderT.liftF(calls.update(_ :+ s"edit ${m.message_id.value}"))
+        case bot.UpdateEvent.MessageReceived(m) => ReaderT.liftF(calls.update(_ :+ s"new ${m.messageId.value}"))
+        case bot.UpdateEvent.MessageEdited(m) => ReaderT.liftF(calls.update(_ :+ s"edit ${m.messageId.value}"))
         case bot.UpdateEvent.CallbackQuery(q) => ReaderT.liftF(calls.update(_ :+ s"callback ${q.id.value}"))
       }
       run <- simulate(List(batch(update(1), edit, callback, unknown)), handler = handler)
@@ -195,21 +194,21 @@ class PollingSuite extends CatsEffectSuite:
         "type" -> "bot_command".asJson, "offset" -> 0.asJson, "length" -> text.length.asJson
       ))))
     for
-      seen <- Ref.of[IO, Vector[(BotInfo, Option[Text])]](Vector.empty)
-      declined <- Ref.of[IO, Vector[UpdateId]](Vector.empty)
+      seen <- Ref.of[IO, Vector[(BotInfo, Option[nt.Text])]](Vector.empty)
+      declined <- Ref.of[IO, Vector[nt.UpdateId]](Vector.empty)
       handler = UpdateHandler.botCommand[IO](nt.Command("start")) { (_, args) =>
         Ask.ask[BotF[IO], BotInfo].flatMap(info => ReaderT.liftF(seen.update(_ :+ (info, args.text))))
       }
-      fallback = UpdateHandler.default[BotF[IO]](u => ReaderT.liftF(declined.update(_ :+ u.update_id)))
+      fallback = UpdateHandler.default[BotF[IO]](u => ReaderT.liftF(declined.update(_ :+ u.updateId)))
       run <- simulate(List(batch(update(1, addressed("ECHO_bot")), update(2, addressed("other"))),
         batch(update(3, addressed("echo_alt")))), handler = handler.orElse(fallback))
       (infos, arguments) <- seen.get.map(_.unzip)
       unmatched <- declined.get
     yield
       assertEquals(run.calls, Vector(getMe, poll(), poll(Some(3)), poll(Some(4))))
-      assertEquals(infos.map(_.first_name.value), Vector("Echo", "Echo"))
-      assertEquals(arguments, Vector.fill(2)(Some(Text("hello"))))
-      assertEquals(unmatched, Vector(UpdateId(2)))
+      assertEquals(infos.map(_.firstName.value), Vector("Echo", "Echo"))
+      assertEquals(arguments, Vector.fill(2)(Some(nt.Text("hello"))))
+      assertEquals(unmatched, Vector(nt.UpdateId(2)))
       assert(infos.head eq infos.last)
   }
 
@@ -229,11 +228,11 @@ class PollingSuite extends CatsEffectSuite:
       for
         own <- update(1, self).as[bot.Update].liftTo[IO]
         other <- update(2).as[bot.Update].liftTo[IO]
-        seen <- Ref.of[IO, Vector[UpdateId]](Vector.empty)
-        record = UpdateHandler.default[IO](incoming => seen.update(_ :+ incoming.update_id))
+        seen <- Ref.of[IO, Vector[nt.UpdateId]](Vector.empty)
+        record = UpdateHandler.default[IO](incoming => seen.update(_ :+ incoming.updateId))
         _ <- List(own, other).traverse_(record.ignoreSelf.handle)
         ids <- seen.get
-      yield assertEquals(ids, Vector(UpdateId(2)))
+      yield assertEquals(ids, Vector(nt.UpdateId(2)))
     }
   }
 
@@ -245,16 +244,16 @@ class PollingSuite extends CatsEffectSuite:
   }
 
   test("custom handler gets ordered updates once and the configured subscription, timeout and limit are used") {
-    val config = settings.copy(allowedUpdates = Vector.empty, timeout = Timeout(15), limit = Limit(5))
+    val config = settings.copy(allowedUpdates = Vector.empty, timeout = nt.Timeout(15), limit = nt.Limit(5))
     val replies = List(batch(update(11), update(5), update(5)), batch(update(11), update(12)))
     for
-      seen <- Ref.of[IO, Vector[UpdateId]](Vector.empty)
-      record = UpdateHandler.default[BotF[IO]](update => ReaderT.liftF(seen.update(_ :+ update.update_id)))
+      seen <- Ref.of[IO, Vector[nt.UpdateId]](Vector.empty)
+      record = UpdateHandler.default[BotF[IO]](update => ReaderT.liftF(seen.update(_ :+ update.updateId)))
       run <- simulate(replies, config, record)
       ids <- seen.get
     yield
       assertEquals(run.calls, Vector(getMe, poll(None, config), poll(Some(12), config), poll(Some(13), config)))
-      assertEquals(ids, Vector(UpdateId(5), UpdateId(11), UpdateId(12)))
+      assertEquals(ids, Vector(nt.UpdateId(5), nt.UpdateId(11), nt.UpdateId(12)))
   }
 
   test("ignore bot, non-text and previously queued unrelated updates while advancing the offset") {
@@ -346,10 +345,10 @@ class PollingSuite extends CatsEffectSuite:
 
   test("invalid polling settings fail before opening the client") {
     List(
-      settings.copy(token = Token("")),
-      settings.copy(timeout = Timeout(0)),
-      settings.copy(limit = Limit(0)),
-      settings.copy(limit = Limit(101))
+      settings.copy(token = nt.Token("")),
+      settings.copy(timeout = nt.Timeout(0)),
+      settings.copy(limit = nt.Limit(0)),
+      settings.copy(limit = nt.Limit(101))
     ).traverse_ { invalid =>
       simulate(Nil, invalid).map { run =>
         assert(run.error.isDefined)
@@ -362,7 +361,7 @@ class PollingSuite extends CatsEffectSuite:
   test("transport errors and settings do not expose credentials or retry ambiguous sends") {
     val client = Client.fromHttpApp(HttpApp[IO](req => IO.raiseError(new RuntimeException(req.uri.renderString))))
     val messages = TextService(BotApi.http(client, settings.token))
-    messages.sendMessage(SendMessageRequest(Text("hello"), chat_id = Some(ChatId(5)))).attempt.map { result =>
+    messages.sendMessage(SendMessageRequest(nt.Text("hello"), chatId = Some(nt.ChatId(5)))).attempt.map { result =>
       assertEquals(result.left.map(_.getMessage), Left("Telegram sendMessage request failed"))
       assert(!settings.toString.contains(settings.token.value))
     }

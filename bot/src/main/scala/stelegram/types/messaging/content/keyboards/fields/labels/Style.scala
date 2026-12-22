@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.content.keyboards
+package messaging.content.keyboards.fields.labels
 
 import io.circe.{Decoder, Encoder}
 
@@ -18,5 +18,4 @@ object StyleHolder:
   extension (v: Style)
     def value: String = v
 
-type Style = StyleHolder.Style
-val Style: StyleHolder.Style.type = StyleHolder.Style
+export StyleHolder.Style

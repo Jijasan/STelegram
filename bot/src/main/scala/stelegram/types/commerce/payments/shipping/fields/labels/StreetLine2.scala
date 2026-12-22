@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package commerce.payments.shipping
+package commerce.payments.shipping.fields.labels
 
 import io.circe.Decoder
 
@@ -17,5 +17,4 @@ object StreetLine2Holder:
   extension (v: StreetLine2)
     def value: String = v
 
-type StreetLine2 = StreetLine2Holder.StreetLine2
-val StreetLine2: StreetLine2Holder.StreetLine2.type = StreetLine2Holder.StreetLine2
+export StreetLine2Holder.StreetLine2

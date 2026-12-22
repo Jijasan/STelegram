@@ -5,13 +5,15 @@ package bot
 package media.assets.paid.transactions
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · PaidMediaInfo](https://core.telegram.org/bots/api#paidmediainfo) */
 final case class PaidMediaInfo(
-  star_count: nt.StarCount,
-  paid_media: Vector[PaidMedia]
+  starCount: nt.StarCount,
+  paidMedia: Vector[PaidMedia]
 )
 
 object PaidMediaInfo:
-  given decoder: Decoder[PaidMediaInfo] = Decoder.derived
+  given decoder: Decoder[PaidMediaInfo] = ConfiguredDecoder.derived

@@ -18,5 +18,4 @@ object AmountHolder:
   extension (v: Amount)
     def value: Long = v
 
-type Amount = AmountHolder.Amount
-val Amount: AmountHolder.Amount.type = AmountHolder.Amount
+export AmountHolder.Amount

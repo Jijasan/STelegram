@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package platform.common.network
+package platform.common.network.fields.binary
 
 object PHolder:
   opaque type P = Vector[Byte]
@@ -13,5 +13,4 @@ object PHolder:
   extension (v: P)
     def value: Vector[Byte] = v
 
-type P = PHolder.P
-val P: PHolder.P.type = PHolder.P
+export PHolder.P

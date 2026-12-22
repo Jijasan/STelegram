@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.content.inline.results.files
+package messaging.content.inline.results.files.fields.labels
 
 import io.circe.Encoder
 
@@ -17,5 +17,4 @@ object DocumentUrlHolder:
   extension (v: DocumentUrl)
     def value: String = v
 
-type DocumentUrl = DocumentUrlHolder.DocumentUrl
-val DocumentUrl: DocumentUrlHolder.DocumentUrl.type = DocumentUrlHolder.DocumentUrl
+export DocumentUrlHolder.DocumentUrl

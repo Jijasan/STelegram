@@ -5,16 +5,18 @@ package bot
 package platform.identity.users.contacts
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · Contact](https://core.telegram.org/bots/api#contact) */
 final case class Contact(
-  phone_number: nt.PhoneNumber,
-  first_name: nt.FirstName,
-  last_name: Option[nt.LastName] = None,
-  user_id: Option[nt.UserId] = None,
+  phoneNumber: nt.PhoneNumber,
+  firstName: nt.FirstName,
+  lastName: Option[nt.LastName] = None,
+  userId: Option[nt.UserId] = None,
   vcard: Option[nt.Vcard] = None
 )
 
 object Contact:
-  given decoder: Decoder[Contact] = Decoder.derived
+  given decoder: Decoder[Contact] = ConfiguredDecoder.derived

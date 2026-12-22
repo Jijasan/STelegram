@@ -5,14 +5,16 @@ package bot
 package platform.apps.widgets.queries
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · WidgetQueryTypeSignData](https://core.telegram.org/bots/api#widgetquerytypesigndata) */
 final case class WidgetQueryTypeSignData(
   `type`: "sign_data" = "sign_data",
   wallet: WidgetQueryWallet,
-  sign_data: nt.SignData
+  signData: nt.SignData
 )
 
 object WidgetQueryTypeSignData:
-  given decoder: Decoder[WidgetQueryTypeSignData] = Decoder.derived
+  given decoder: Decoder[WidgetQueryTypeSignData] = ConfiguredDecoder.derived

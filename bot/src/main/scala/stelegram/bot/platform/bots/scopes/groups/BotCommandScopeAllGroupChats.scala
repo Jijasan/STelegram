@@ -5,6 +5,8 @@ package bot
 package platform.bots.scopes.groups
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 
 /** [Telegram Bot API · BotCommandScopeAllGroupChats](https://core.telegram.org/bots/api#botcommandscopeallgroupchats) */
 final case class BotCommandScopeAllGroupChats(
@@ -12,4 +14,4 @@ final case class BotCommandScopeAllGroupChats(
 )
 
 object BotCommandScopeAllGroupChats:
-  given encoder: Encoder.AsObject[BotCommandScopeAllGroupChats] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[BotCommandScopeAllGroupChats] = ConfiguredEncoder.derived

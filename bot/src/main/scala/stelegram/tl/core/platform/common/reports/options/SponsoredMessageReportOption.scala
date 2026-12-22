@@ -10,6 +10,7 @@ import stelegram.types as nt
 sealed trait SponsoredMessageReportOption extends stelegram.tl.core.platform.common.TlObject
 
 object SponsoredMessageReportOption:
+
   /** [Telegram TL constructor · sponsoredMessageReportOption](https://core.telegram.org/constructor/sponsoredMessageReportOption) */
   final case class SponsoredMessageReportOption(
     text: nt.Text,

@@ -10,14 +10,16 @@ import stelegram.types as nt
 sealed trait ChatTheme extends stelegram.tl.core.platform.common.TlObject
 
 object ChatTheme:
+
   /** [Telegram TL constructor · chatTheme](https://core.telegram.org/constructor/chatTheme) */
   final case class ChatTheme(
     emoticon: nt.Emoticon
   ) extends stelegram.tl.core.chats.appearance.ChatTheme:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1008731132)
+
   /** [Telegram TL constructor · chatThemeUniqueGift](https://core.telegram.org/constructor/chatThemeUniqueGift) */
   final case class ChatThemeUniqueGift(
     gift: tl.StarGift,
-    theme_settings: Vector[tl.ThemeSettings]
+    themeSettings: Vector[tl.ThemeSettings]
   ) extends stelegram.tl.core.chats.appearance.ChatTheme:
     val constructorId: nt.ConstructorId = nt.ConstructorId(878246344)

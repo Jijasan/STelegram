@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.assets.photos.profiles
+package media.assets.photos.profiles.fields.flags
 
 object HasVideoHolder:
   opaque type HasVideo = Boolean
@@ -13,5 +13,4 @@ object HasVideoHolder:
   extension (v: HasVideo)
     def value: Boolean = v
 
-type HasVideo = HasVideoHolder.HasVideo
-val HasVideo: HasVideoHolder.HasVideo.type = HasVideoHolder.HasVideo
+export HasVideoHolder.HasVideo

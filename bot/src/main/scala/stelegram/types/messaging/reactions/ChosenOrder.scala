@@ -13,5 +13,4 @@ object ChosenOrderHolder:
   extension (v: ChosenOrder)
     def value: Int = v
 
-type ChosenOrder = ChosenOrderHolder.ChosenOrder
-val ChosenOrder: ChosenOrderHolder.ChosenOrder.type = ChosenOrderHolder.ChosenOrder
+export ChosenOrderHolder.ChosenOrder

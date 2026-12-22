@@ -18,5 +18,4 @@ object IsAccessRestrictedHolder:
   extension (v: IsAccessRestricted)
     def value: Boolean = v
 
-type IsAccessRestricted = IsAccessRestrictedHolder.IsAccessRestricted
-val IsAccessRestricted: IsAccessRestrictedHolder.IsAccessRestricted.type = IsAccessRestrictedHolder.IsAccessRestricted
+export IsAccessRestrictedHolder.IsAccessRestricted

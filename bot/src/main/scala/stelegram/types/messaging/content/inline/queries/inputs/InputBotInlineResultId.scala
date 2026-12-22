@@ -13,5 +13,4 @@ object InputBotInlineResultIdHolder:
   extension (v: InputBotInlineResultId)
     def value: String = v
 
-type InputBotInlineResultId = InputBotInlineResultIdHolder.InputBotInlineResultId
-val InputBotInlineResultId: InputBotInlineResultIdHolder.InputBotInlineResultId.type = InputBotInlineResultIdHolder.InputBotInlineResultId
+export InputBotInlineResultIdHolder.InputBotInlineResultId

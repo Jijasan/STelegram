@@ -10,14 +10,16 @@ import stelegram.types as nt
 sealed trait BotApp extends stelegram.tl.core.platform.common.TlObject
 
 object BotApp:
+
   /** [Telegram TL constructor · botAppNotModified](https://core.telegram.org/constructor/botAppNotModified) */
   case object BotAppNotModified extends stelegram.tl.core.platform.bots.applications.BotApp:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1571189943)
+
   /** [Telegram TL constructor · botApp](https://core.telegram.org/constructor/botApp) */
   final case class BotApp(
     id: nt.BotAppId,
-    access_hash: nt.AccessHash,
-    short_name: nt.ShortName,
+    accessHash: nt.AccessHash,
+    shortName: nt.ShortName,
     title: nt.Title,
     description: nt.Description,
     photo: tl.Photo,

@@ -10,6 +10,7 @@ import stelegram.types as nt
 sealed trait AutoSaveException extends stelegram.tl.core.platform.common.TlObject
 
 object AutoSaveException:
+
   /** [Telegram TL constructor · autoSaveException](https://core.telegram.org/constructor/autoSaveException) */
   final case class AutoSaveException(
     peer: tl.Peer,

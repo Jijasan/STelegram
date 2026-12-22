@@ -5,6 +5,8 @@ package bot
 package media.places
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · ChatLocation](https://core.telegram.org/bots/api#chatlocation) */
@@ -14,4 +16,4 @@ final case class ChatLocation(
 )
 
 object ChatLocation:
-  given decoder: Decoder[ChatLocation] = Decoder.derived
+  given decoder: Decoder[ChatLocation] = ConfiguredDecoder.derived

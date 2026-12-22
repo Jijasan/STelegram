@@ -3,17 +3,19 @@
 package stelegram.api.community.management.forumtopics.domain.requests
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.api.BotMethod
 import stelegram.api.community.management.forumtopics.domain.responses.UnpinAllForumTopicMessagesResponse
 import stelegram.types as nt
 
 /** Parameters for [unpinAllForumTopicMessages](https://core.telegram.org/bots/api#unpinallforumtopicmessages). */
 final case class UnpinAllForumTopicMessagesRequest(
-  chat_id: nt.ChatId | nt.ChatIdString,
-  message_thread_id: nt.MessageThreadId
+  chatId: nt.ChatId | nt.ChatIdString,
+  messageThreadId: nt.MessageThreadId
 )
 
 object UnpinAllForumTopicMessagesRequest:
-  given encoder: Encoder.AsObject[UnpinAllForumTopicMessagesRequest] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[UnpinAllForumTopicMessagesRequest] = ConfiguredEncoder.derived
   given method: BotMethod[UnpinAllForumTopicMessagesRequest, UnpinAllForumTopicMessagesResponse] =
     BotMethod(nt.BotMethodName("unpinAllForumTopicMessages"))

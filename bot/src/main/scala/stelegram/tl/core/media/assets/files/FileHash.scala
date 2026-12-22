@@ -10,6 +10,7 @@ import stelegram.types as nt
 sealed trait FileHash extends stelegram.tl.core.platform.common.TlObject
 
 object FileHash:
+
   /** [Telegram TL constructor · fileHash](https://core.telegram.org/constructor/fileHash) */
   final case class FileHash(
     offset: nt.Offset,

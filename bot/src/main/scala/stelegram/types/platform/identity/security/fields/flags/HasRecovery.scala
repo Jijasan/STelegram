@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package platform.identity.security
+package platform.identity.security.fields.flags
 
 object HasRecoveryHolder:
   opaque type HasRecovery = Boolean
@@ -13,5 +13,4 @@ object HasRecoveryHolder:
   extension (v: HasRecovery)
     def value: Boolean = v
 
-type HasRecovery = HasRecoveryHolder.HasRecovery
-val HasRecovery: HasRecoveryHolder.HasRecovery.type = HasRecoveryHolder.HasRecovery
+export HasRecoveryHolder.HasRecovery

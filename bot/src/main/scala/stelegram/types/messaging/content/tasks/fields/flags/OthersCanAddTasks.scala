@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.content.tasks
+package messaging.content.tasks.fields.flags
 
 import io.circe.Encoder
 
@@ -17,5 +17,4 @@ object OthersCanAddTasksHolder:
   extension (v: OthersCanAddTasks)
     def value: Boolean = v
 
-type OthersCanAddTasks = OthersCanAddTasksHolder.OthersCanAddTasks
-val OthersCanAddTasks: OthersCanAddTasksHolder.OthersCanAddTasks.type = OthersCanAddTasksHolder.OthersCanAddTasks
+export OthersCanAddTasksHolder.OthersCanAddTasks

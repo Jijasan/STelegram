@@ -10,18 +10,19 @@ import stelegram.types as nt
 sealed trait LangPackLanguage extends stelegram.tl.core.platform.common.TlObject
 
 object LangPackLanguage:
+
   /** [Telegram TL constructor · langPackLanguage](https://core.telegram.org/constructor/langPackLanguage) */
   final case class LangPackLanguage(
     official: nt.Official = nt.Official(false),
     rtl: nt.Rtl = nt.Rtl(false),
     beta: nt.Beta = nt.Beta(false),
     name: nt.Name,
-    native_name: nt.NativeName,
-    lang_code: nt.LangCode,
-    base_lang_code: Option[nt.BaseLangCode] = None,
-    plural_code: nt.PluralCode,
-    strings_count: nt.StringsCount,
-    translated_count: nt.TranslatedCount,
-    translations_url: nt.TranslationsUrl
+    nativeName: nt.NativeName,
+    langCode: nt.LangCode,
+    baseLangCode: Option[nt.BaseLangCode] = None,
+    pluralCode: nt.PluralCode,
+    stringsCount: nt.StringsCount,
+    translatedCount: nt.TranslatedCount,
+    translationsUrl: nt.TranslationsUrl
   ) extends stelegram.tl.core.platform.common.network.language.LangPackLanguage:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-288727837)

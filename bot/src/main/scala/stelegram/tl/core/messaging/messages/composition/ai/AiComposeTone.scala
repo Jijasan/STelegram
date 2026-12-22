@@ -10,24 +10,26 @@ import stelegram.types as nt
 sealed trait AiComposeTone extends stelegram.tl.core.platform.common.TlObject
 
 object AiComposeTone:
+
   /** [Telegram TL constructor · aiComposeTone](https://core.telegram.org/constructor/aiComposeTone) */
   final case class AiComposeTone(
     creator: nt.Creator = nt.Creator(false),
     id: nt.AiComposeToneId,
-    access_hash: nt.AccessHash,
+    accessHash: nt.AccessHash,
     slug: nt.Slug,
     title: nt.Title,
-    emoji_id: Option[nt.EmojiId] = None,
+    emojiId: Option[nt.EmojiId] = None,
     prompt: Option[nt.Prompt] = None,
-    installs_count: Option[nt.InstallsCount] = None,
-    author_id: Option[nt.AuthorId] = None,
-    example_english: Option[tl.AiComposeToneExample] = None
+    installsCount: Option[nt.InstallsCount] = None,
+    authorId: Option[nt.AuthorId] = None,
+    exampleEnglish: Option[tl.AiComposeToneExample] = None
   ) extends stelegram.tl.core.messaging.messages.composition.ai.AiComposeTone:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-805945687)
+
   /** [Telegram TL constructor · aiComposeToneDefault](https://core.telegram.org/constructor/aiComposeToneDefault) */
   final case class AiComposeToneDefault(
     tone: nt.Tone,
-    emoji_id: nt.EmojiId,
+    emojiId: nt.EmojiId,
     title: nt.Title
   ) extends stelegram.tl.core.messaging.messages.composition.ai.AiComposeTone:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1683135468)

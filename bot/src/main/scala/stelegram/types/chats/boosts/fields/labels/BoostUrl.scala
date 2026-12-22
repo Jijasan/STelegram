@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package chats.boosts
+package chats.boosts.fields.labels
 
 object BoostUrlHolder:
   opaque type BoostUrl = String
@@ -13,5 +13,4 @@ object BoostUrlHolder:
   extension (v: BoostUrl)
     def value: String = v
 
-type BoostUrl = BoostUrlHolder.BoostUrl
-val BoostUrl: BoostUrlHolder.BoostUrl.type = BoostUrlHolder.BoostUrl
+export BoostUrlHolder.BoostUrl

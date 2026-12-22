@@ -3,30 +3,32 @@
 package stelegram.api.platform.lifecycle.botprofile.domain.requests
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.api.BotMethod
 import stelegram.api.platform.lifecycle.botprofile.domain.responses.SetMySettingsResponse
 import stelegram.types as nt
 
 /** Parameters for [setMySettings](https://core.telegram.org/bots/api#setmysettings). */
 final case class SetMySettingsRequest(
-  supports_inline_queries: Option[nt.SupportsInlineQueries] = None,
-  inline_query_placeholder: Option[nt.InlineQueryPlaceholder] = None,
-  needs_inline_query_location: Option[nt.NeedsInlineQueryLocation] = None,
-  inline_feedback_share_denominator: Option[nt.InlineFeedbackShareDenominator] = None,
-  can_join_groups: Option[nt.CanJoinGroups] = None,
-  can_read_all_group_messages: Option[nt.CanReadAllGroupMessages] = None,
-  can_connect_to_business: Option[nt.CanConnectToBusiness] = None,
-  can_manage_bots: Option[nt.CanManageBots] = None,
-  supports_guest_queries: Option[nt.SupportsGuestQueries] = None,
-  supports_join_request_queries: Option[nt.SupportsJoinRequestQueries] = None,
-  has_topics_enabled: Option[nt.HasTopicsEnabled] = None,
-  allows_users_to_create_topics: Option[nt.AllowsUsersToCreateTopics] = None,
-  has_topic_sidebar: Option[nt.HasTopicSidebar] = None,
-  can_communicate_with_bots: Option[nt.CanCommunicateWithBots] = None,
-  callback_query_mode: Option[nt.CallbackQueryMode] = None
+  supportsInlineQueries: Option[nt.SupportsInlineQueries] = None,
+  inlineQueryPlaceholder: Option[nt.InlineQueryPlaceholder] = None,
+  needsInlineQueryLocation: Option[nt.NeedsInlineQueryLocation] = None,
+  inlineFeedbackShareDenominator: Option[nt.InlineFeedbackShareDenominator] = None,
+  canJoinGroups: Option[nt.CanJoinGroups] = None,
+  canReadAllGroupMessages: Option[nt.CanReadAllGroupMessages] = None,
+  canConnectToBusiness: Option[nt.CanConnectToBusiness] = None,
+  canManageBots: Option[nt.CanManageBots] = None,
+  supportsGuestQueries: Option[nt.SupportsGuestQueries] = None,
+  supportsJoinRequestQueries: Option[nt.SupportsJoinRequestQueries] = None,
+  hasTopicsEnabled: Option[nt.HasTopicsEnabled] = None,
+  allowsUsersToCreateTopics: Option[nt.AllowsUsersToCreateTopics] = None,
+  hasTopicSidebar: Option[nt.HasTopicSidebar] = None,
+  canCommunicateWithBots: Option[nt.CanCommunicateWithBots] = None,
+  callbackQueryMode: Option[nt.CallbackQueryMode] = None
 )
 
 object SetMySettingsRequest:
-  given encoder: Encoder.AsObject[SetMySettingsRequest] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[SetMySettingsRequest] = ConfiguredEncoder.derived
   given method: BotMethod[SetMySettingsRequest, SetMySettingsResponse] =
     BotMethod(nt.BotMethodName("setMySettings"))

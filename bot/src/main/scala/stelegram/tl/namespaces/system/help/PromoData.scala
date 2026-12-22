@@ -9,21 +9,23 @@ import stelegram.types as nt
 sealed trait PromoData extends stelegram.tl.core.platform.common.TlObject
 
 object PromoData:
+
   /** [Telegram TL constructor · help.promoDataEmpty](https://core.telegram.org/constructor/help.promoDataEmpty) */
   final case class PromoDataEmpty(
     expires: nt.Expires
   ) extends stelegram.tl.namespaces.system.help.PromoData:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1728664459)
+
   /** [Telegram TL constructor · help.promoData](https://core.telegram.org/constructor/help.promoData) */
   final case class PromoData(
     proxy: nt.Proxy = nt.Proxy(false),
     expires: nt.Expires,
     peer: Option[tl.Peer] = None,
-    psa_type: Option[nt.PsaType] = None,
-    psa_message: Option[nt.PsaMessage] = None,
-    pending_suggestions: Vector[nt.PendingSuggestions],
-    dismissed_suggestions: Vector[nt.DismissedSuggestions],
-    custom_pending_suggestion: Option[tl.PendingSuggestion] = None,
+    psaType: Option[nt.PsaType] = None,
+    psaMessage: Option[nt.PsaMessage] = None,
+    pendingSuggestions: Vector[nt.PendingSuggestions],
+    dismissedSuggestions: Vector[nt.DismissedSuggestions],
+    customPendingSuggestion: Option[tl.PendingSuggestion] = None,
     chats: Vector[tl.Chat],
     users: Vector[tl.User]
   ) extends stelegram.tl.namespaces.system.help.PromoData:

@@ -10,6 +10,7 @@ import stelegram.types as nt
 sealed trait Birthday extends stelegram.tl.core.platform.common.TlObject
 
 object Birthday:
+
   /** [Telegram TL constructor · birthday](https://core.telegram.org/constructor/birthday) */
   final case class Birthday(
     day: nt.DayInt,

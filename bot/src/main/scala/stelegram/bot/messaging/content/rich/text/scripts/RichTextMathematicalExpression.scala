@@ -5,6 +5,9 @@ package bot
 package messaging.content.rich.text.scripts
 
 import io.circe.{Decoder, Encoder}
+import io.circe.derivation.ConfiguredDecoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · RichTextMathematicalExpression](https://core.telegram.org/bots/api#richtextmathematicalexpression) */
@@ -14,5 +17,5 @@ final case class RichTextMathematicalExpression(
 )
 
 object RichTextMathematicalExpression:
-  given encoder: Encoder.AsObject[RichTextMathematicalExpression] = Encoder.AsObject.derived
-  given decoder: Decoder[RichTextMathematicalExpression] = Decoder.derived
+  given encoder: Encoder.AsObject[RichTextMathematicalExpression] = ConfiguredEncoder.derived
+  given decoder: Decoder[RichTextMathematicalExpression] = ConfiguredDecoder.derived

@@ -3,16 +3,18 @@
 package stelegram.api.platform.lifecycle.commands.domain.requests
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.api.BotMethod
 import stelegram.api.platform.lifecycle.commands.domain.responses.GetChatMenuButtonResponse
 import stelegram.types as nt
 
 /** Parameters for [getChatMenuButton](https://core.telegram.org/bots/api#getchatmenubutton). */
 final case class GetChatMenuButtonRequest(
-  chat_id: Option[nt.ChatId] = None
+  chatId: Option[nt.ChatId] = None
 )
 
 object GetChatMenuButtonRequest:
-  given encoder: Encoder.AsObject[GetChatMenuButtonRequest] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[GetChatMenuButtonRequest] = ConfiguredEncoder.derived
   given method: BotMethod[GetChatMenuButtonRequest, GetChatMenuButtonResponse] =
     BotMethod(nt.BotMethodName("getChatMenuButton"))

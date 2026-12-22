@@ -10,10 +10,11 @@ import stelegram.types as nt
 sealed trait GroupCallStreamChannel extends stelegram.tl.core.platform.common.TlObject
 
 object GroupCallStreamChannel:
+
   /** [Telegram TL constructor · groupCallStreamChannel](https://core.telegram.org/constructor/groupCallStreamChannel) */
   final case class GroupCallStreamChannel(
     channel: nt.ChannelInt,
     scale: nt.ScaleInt,
-    last_timestamp_ms: nt.LastTimestampMs
+    lastTimestampMs: nt.LastTimestampMs
   ) extends stelegram.tl.core.chats.groups.calls.GroupCallStreamChannel:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-2132064081)

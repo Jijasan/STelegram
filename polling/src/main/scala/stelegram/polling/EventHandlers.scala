@@ -3,122 +3,122 @@
 package stelegram.polling
 
 import stelegram.bot
-import stelegram.bot.UpdateEvent
 import stelegram.polling.routing.EventSelector
 
 private[polling] trait EventHandlers:
+
   /** Select the message event. */
   val onMessage: EventSelector[bot.MessageContent] =
-    EventSelector { case UpdateEvent.MessageReceived(value) => value }
+    EventSelector { case bot.UpdateEvent.MessageReceived(value) => value }
 
   /** Select the edited_message event. */
   val onEditedMessage: EventSelector[bot.MessageContent] =
-    EventSelector { case UpdateEvent.MessageEdited(value) => value }
+    EventSelector { case bot.UpdateEvent.MessageEdited(value) => value }
 
   /** Select the channel_post event. */
   val onChannelPost: EventSelector[bot.MessageContent] =
-    EventSelector { case UpdateEvent.ChannelPost(value) => value }
+    EventSelector { case bot.UpdateEvent.ChannelPost(value) => value }
 
   /** Select the edited_channel_post event. */
   val onEditedChannelPost: EventSelector[bot.MessageContent] =
-    EventSelector { case UpdateEvent.EditedChannelPost(value) => value }
+    EventSelector { case bot.UpdateEvent.EditedChannelPost(value) => value }
 
   /** Select the business_connection event. */
   val onBusinessConnection: EventSelector[bot.BusinessConnection] =
-    EventSelector { case UpdateEvent.BusinessConnection(value) => value }
+    EventSelector { case bot.UpdateEvent.BusinessConnection(value) => value }
 
   /** Select the business_message event. */
   val onBusinessMessage: EventSelector[bot.MessageContent] =
-    EventSelector { case UpdateEvent.BusinessMessage(value) => value }
+    EventSelector { case bot.UpdateEvent.BusinessMessage(value) => value }
 
   /** Select the edited_business_message event. */
   val onEditedBusinessMessage: EventSelector[bot.MessageContent] =
-    EventSelector { case UpdateEvent.EditedBusinessMessage(value) => value }
+    EventSelector { case bot.UpdateEvent.EditedBusinessMessage(value) => value }
 
   /** Select the deleted_business_messages event. */
   val onDeletedBusinessMessages: EventSelector[bot.BusinessMessagesDeleted] =
-    EventSelector { case UpdateEvent.DeletedBusinessMessages(value) => value }
+    EventSelector { case bot.UpdateEvent.DeletedBusinessMessages(value) => value }
 
   /** Select the guest_message event. */
   val onGuestMessage: EventSelector[bot.MessageContent] =
-    EventSelector { case UpdateEvent.GuestMessage(value) => value }
+    EventSelector { case bot.UpdateEvent.GuestMessage(value) => value }
 
   /** Select the message_reaction event. */
   val onMessageReaction: EventSelector[bot.MessageReactionUpdated] =
-    EventSelector { case UpdateEvent.MessageReaction(value) => value }
+    EventSelector { case bot.UpdateEvent.MessageReaction(value) => value }
 
   /** Select the message_reaction_count event. */
   val onMessageReactionCount: EventSelector[bot.MessageReactionCountUpdated] =
-    EventSelector { case UpdateEvent.MessageReactionCount(value) => value }
+    EventSelector { case bot.UpdateEvent.MessageReactionCount(value) => value }
 
   /** Select the inline_query event. */
   val onInlineQuery: EventSelector[bot.InlineQuery] =
-    EventSelector { case UpdateEvent.InlineQuery(value) => value }
+    EventSelector { case bot.UpdateEvent.InlineQuery(value) => value }
 
   /** Select the chosen_inline_result event. */
   val onChosenInlineResult: EventSelector[bot.ChosenInlineResult] =
-    EventSelector { case UpdateEvent.ChosenInlineResult(value) => value }
+    EventSelector { case bot.UpdateEvent.ChosenInlineResult(value) => value }
 
   /** Select the callback_query event. */
   val onCallbackQuery: EventSelector[bot.CallbackQuery] =
-    EventSelector { case UpdateEvent.CallbackQuery(value) => value }
+    EventSelector { case bot.UpdateEvent.CallbackQuery(value) => value }
 
   /** Select the widget_query event. */
   val onWidgetQuery: EventSelector[bot.WidgetQuery] =
-    EventSelector { case UpdateEvent.WidgetQuery(value) => value }
+    EventSelector { case bot.UpdateEvent.WidgetQuery(value) => value }
 
   /** Select the shared_widget_query event. */
   val onSharedWidgetQuery: EventSelector[bot.SharedWidgetQuery] =
-    EventSelector { case UpdateEvent.SharedWidgetQuery(value) => value }
+    EventSelector { case bot.UpdateEvent.SharedWidgetQuery(value) => value }
 
   /** Select the shipping_query event. */
   val onShippingQuery: EventSelector[bot.ShippingQuery] =
-    EventSelector { case UpdateEvent.ShippingQuery(value) => value }
+    EventSelector { case bot.UpdateEvent.ShippingQuery(value) => value }
 
   /** Select the pre_checkout_query event. */
   val onPreCheckoutQuery: EventSelector[bot.PreCheckoutQuery] =
-    EventSelector { case UpdateEvent.PreCheckoutQuery(value) => value }
+    EventSelector { case bot.UpdateEvent.PreCheckoutQuery(value) => value }
 
   /** Select the purchased_paid_media event. */
   val onPurchasedPaidMedia: EventSelector[bot.PaidMediaPurchased] =
-    EventSelector { case UpdateEvent.PurchasedPaidMedia(value) => value }
+    EventSelector { case bot.UpdateEvent.PurchasedPaidMedia(value) => value }
 
   /** Select the poll event. */
   val onPoll: EventSelector[bot.Poll] =
-    EventSelector { case UpdateEvent.Poll(value) => value }
+    EventSelector { case bot.UpdateEvent.Poll(value) => value }
 
   /** Select the poll_answer event. */
   val onPollAnswer: EventSelector[bot.PollAnswer] =
-    EventSelector { case UpdateEvent.PollAnswer(value) => value }
+    EventSelector { case bot.UpdateEvent.PollAnswer(value) => value }
 
   /** Select the my_chat_member event. */
   val onMyChatMember: EventSelector[bot.ChatMemberUpdated] =
-    EventSelector { case UpdateEvent.MyChatMember(value) => value }
+    EventSelector { case bot.UpdateEvent.MyChatMember(value) => value }
 
   /** Select the chat_member event. */
   val onChatMember: EventSelector[bot.ChatMemberUpdated] =
-    EventSelector { case UpdateEvent.ChatMember(value) => value }
+    EventSelector { case bot.UpdateEvent.ChatMember(value) => value }
 
   /** Select the chat_join_request event. */
   val onChatJoinRequest: EventSelector[bot.ChatJoinRequest] =
-    EventSelector { case UpdateEvent.ChatJoinRequest(value) => value }
+    EventSelector { case bot.UpdateEvent.ChatJoinRequest(value) => value }
 
   /** Select the chat_boost event. */
   val onChatBoost: EventSelector[bot.ChatBoostUpdated] =
-    EventSelector { case UpdateEvent.ChatBoost(value) => value }
+    EventSelector { case bot.UpdateEvent.ChatBoost(value) => value }
 
   /** Select the removed_chat_boost event. */
   val onRemovedChatBoost: EventSelector[bot.ChatBoostRemoved] =
-    EventSelector { case UpdateEvent.RemovedChatBoost(value) => value }
+    EventSelector { case bot.UpdateEvent.RemovedChatBoost(value) => value }
 
   /** Select the managed_bot event. */
   val onManagedBot: EventSelector[bot.ManagedBotUpdated] =
-    EventSelector { case UpdateEvent.ManagedBot(value) => value }
+    EventSelector { case bot.UpdateEvent.ManagedBot(value) => value }
 
   /** Select the subscription event. */
   val onSubscription: EventSelector[bot.BotSubscriptionUpdated] =
-    EventSelector { case UpdateEvent.Subscription(value) => value }
+    EventSelector { case bot.UpdateEvent.Subscription(value) => value }
 
   /** Select the stopped_message_generation event. */
   val onStoppedMessageGeneration: EventSelector[bot.MessageGenerationStopped] =
-    EventSelector { case UpdateEvent.StoppedMessageGeneration(value) => value }
+    EventSelector { case bot.UpdateEvent.StoppedMessageGeneration(value) => value }

@@ -5,33 +5,35 @@ package bot
 package chats.members.roles
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · ChatMemberAdministrator](https://core.telegram.org/bots/api#chatmemberadministrator) */
 final case class ChatMemberAdministrator(
   status: "administrator" = "administrator",
   user: User,
-  can_be_edited: nt.CanBeEdited,
-  is_anonymous: nt.IsAnonymous,
-  can_manage_chat: nt.CanManageChat,
-  can_delete_messages: nt.CanDeleteMessages,
-  can_manage_video_chats: nt.CanManageVideoChats,
-  can_restrict_members: nt.CanRestrictMembers,
-  can_promote_members: nt.CanPromoteMembers,
-  can_change_info: nt.CanChangeInfo,
-  can_invite_users: nt.CanInviteUsers,
-  can_post_stories: nt.CanPostStories,
-  can_edit_stories: nt.CanEditStories,
-  can_delete_stories: nt.CanDeleteStories,
-  can_post_messages: Option[nt.CanPostMessages] = None,
-  can_edit_messages: Option[nt.CanEditMessages] = None,
-  can_pin_messages: Option[nt.CanPinMessages] = None,
-  can_manage_topics: Option[nt.CanManageTopics] = None,
-  can_manage_direct_messages: Option[nt.CanManageDirectMessages] = None,
-  can_manage_tags: Option[nt.CanManageTags] = None,
-  can_send_welcome_messages: nt.CanSendWelcomeMessages,
-  custom_title: Option[nt.CustomTitle] = None
+  canBeEdited: nt.CanBeEdited,
+  isAnonymous: nt.IsAnonymous,
+  canManageChat: nt.CanManageChat,
+  canDeleteMessages: nt.CanDeleteMessages,
+  canManageVideoChats: nt.CanManageVideoChats,
+  canRestrictMembers: nt.CanRestrictMembers,
+  canPromoteMembers: nt.CanPromoteMembers,
+  canChangeInfo: nt.CanChangeInfo,
+  canInviteUsers: nt.CanInviteUsers,
+  canPostStories: nt.CanPostStories,
+  canEditStories: nt.CanEditStories,
+  canDeleteStories: nt.CanDeleteStories,
+  canPostMessages: Option[nt.CanPostMessages] = None,
+  canEditMessages: Option[nt.CanEditMessages] = None,
+  canPinMessages: Option[nt.CanPinMessages] = None,
+  canManageTopics: Option[nt.CanManageTopics] = None,
+  canManageDirectMessages: Option[nt.CanManageDirectMessages] = None,
+  canManageTags: Option[nt.CanManageTags] = None,
+  canSendWelcomeMessages: nt.CanSendWelcomeMessages,
+  customTitle: Option[nt.CustomTitle] = None
 )
 
 object ChatMemberAdministrator:
-  given decoder: Decoder[ChatMemberAdministrator] = Decoder.derived
+  given decoder: Decoder[ChatMemberAdministrator] = ConfiguredDecoder.derived

@@ -7,12 +7,16 @@ import stelegram.api.messaging.delivery.forwarding.domain.requests.*
 import stelegram.api.messaging.delivery.forwarding.domain.responses.*
 
 trait ForwardingService[F[_]]:
+
   /** [Telegram Bot API · forwardMessage](https://core.telegram.org/bots/api#forwardmessage) */
   def forwardMessage(request: ForwardMessageRequest): F[ForwardMessageResponse]
+
   /** [Telegram Bot API · forwardMessages](https://core.telegram.org/bots/api#forwardmessages) */
   def forwardMessages(request: ForwardMessagesRequest): F[ForwardMessagesResponse]
+
   /** [Telegram Bot API · copyMessage](https://core.telegram.org/bots/api#copymessage) */
   def copyMessage(request: CopyMessageRequest): F[CopyMessageResponse]
+
   /** [Telegram Bot API · copyMessages](https://core.telegram.org/bots/api#copymessages) */
   def copyMessages(request: CopyMessagesRequest): F[CopyMessagesResponse]
 

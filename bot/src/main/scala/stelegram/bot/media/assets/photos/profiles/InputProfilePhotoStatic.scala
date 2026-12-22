@@ -5,6 +5,8 @@ package bot
 package media.assets.photos.profiles
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · InputProfilePhotoStatic](https://core.telegram.org/bots/api#inputprofilephotostatic) */
@@ -16,4 +18,4 @@ final case class InputProfilePhotoStatic(
 object InputProfilePhotoStatic:
   export InputProfilePhoto.{encoder as inputProfilePhotoEncoder}
 
-  given encoder: Encoder.AsObject[InputProfilePhotoStatic] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[InputProfilePhotoStatic] = ConfiguredEncoder.derived

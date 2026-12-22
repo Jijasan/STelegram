@@ -10,23 +10,28 @@ import stelegram.types as nt
 sealed trait NotifyPeer extends stelegram.tl.core.platform.common.TlObject
 
 object NotifyPeer:
+
   /** [Telegram TL constructor · notifyPeer](https://core.telegram.org/constructor/notifyPeer) */
   final case class NotifyPeer(
     peer: tl.Peer
   ) extends stelegram.tl.core.chats.groups.peers.notifications.NotifyPeer:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1613493288)
+
   /** [Telegram TL constructor · notifyUsers](https://core.telegram.org/constructor/notifyUsers) */
   case object NotifyUsers extends stelegram.tl.core.chats.groups.peers.notifications.NotifyPeer:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1261946036)
+
   /** [Telegram TL constructor · notifyChats](https://core.telegram.org/constructor/notifyChats) */
   case object NotifyChats extends stelegram.tl.core.chats.groups.peers.notifications.NotifyPeer:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1073230141)
+
   /** [Telegram TL constructor · notifyBroadcasts](https://core.telegram.org/constructor/notifyBroadcasts) */
   case object NotifyBroadcasts extends stelegram.tl.core.chats.groups.peers.notifications.NotifyPeer:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-703403793)
+
   /** [Telegram TL constructor · notifyForumTopic](https://core.telegram.org/constructor/notifyForumTopic) */
   final case class NotifyForumTopic(
     peer: tl.Peer,
-    top_msg_id: nt.TopMsgId
+    topMsgId: nt.TopMsgId
   ) extends stelegram.tl.core.chats.groups.peers.notifications.NotifyPeer:
     val constructorId: nt.ConstructorId = nt.ConstructorId(577659656)

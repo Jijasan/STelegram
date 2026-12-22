@@ -17,5 +17,4 @@ object TimeZoneNameHolder:
   extension (v: TimeZoneName)
     def value: String = v
 
-type TimeZoneName = TimeZoneNameHolder.TimeZoneName
-val TimeZoneName: TimeZoneNameHolder.TimeZoneName.type = TimeZoneNameHolder.TimeZoneName
+export TimeZoneNameHolder.TimeZoneName

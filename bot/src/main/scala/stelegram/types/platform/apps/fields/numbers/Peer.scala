@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package platform.apps
+package platform.apps.fields.numbers
 
 object PeerHolder:
   opaque type Peer = Long
@@ -13,5 +13,4 @@ object PeerHolder:
   extension (v: Peer)
     def value: Long = v
 
-type Peer = PeerHolder.Peer
-val Peer: PeerHolder.Peer.type = PeerHolder.Peer
+export PeerHolder.Peer

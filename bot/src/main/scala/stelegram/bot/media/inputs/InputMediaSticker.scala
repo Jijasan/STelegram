@@ -5,6 +5,8 @@ package bot
 package media.inputs
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · InputMediaSticker](https://core.telegram.org/bots/api#inputmediasticker) */
@@ -15,4 +17,4 @@ final case class InputMediaSticker(
 )
 
 object InputMediaSticker:
-  given encoder: Encoder.AsObject[InputMediaSticker] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[InputMediaSticker] = ConfiguredEncoder.derived

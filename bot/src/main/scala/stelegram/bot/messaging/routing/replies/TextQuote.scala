@@ -5,18 +5,20 @@ package bot
 package messaging.routing.replies
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · TextQuote](https://core.telegram.org/bots/api#textquote) */
 final case class TextQuote(
   text: nt.Text,
   entities: Vector[MessageEntity] = Vector.empty,
-  rich_texts: Vector[RichText] = Vector.empty,
+  richTexts: Vector[RichText] = Vector.empty,
   position: nt.Position,
-  is_manual: Option[true] = None
+  isManual: Option[true] = None
 )
 
 object TextQuote:
   private given entitiesDecoder: Decoder[Vector[MessageEntity]] = stelegram.OptionalVector.decoder
-  private given rich_textsDecoder: Decoder[Vector[RichText]] = stelegram.OptionalVector.decoder
-  given decoder: Decoder[TextQuote] = Decoder.derived
+  private given richTextsDecoder: Decoder[Vector[RichText]] = stelegram.OptionalVector.decoder
+  given decoder: Decoder[TextQuote] = ConfiguredDecoder.derived

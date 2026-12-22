@@ -7,22 +7,31 @@ import stelegram.api.community.management.chats.domain.requests.*
 import stelegram.api.community.management.chats.domain.responses.*
 
 trait ChatsService[F[_]]:
+
   /** [Telegram Bot API · setChatPhoto](https://core.telegram.org/bots/api#setchatphoto) */
   def setChatPhoto(request: SetChatPhotoRequest): F[SetChatPhotoResponse]
+
   /** [Telegram Bot API · deleteChatPhoto](https://core.telegram.org/bots/api#deletechatphoto) */
   def deleteChatPhoto(request: DeleteChatPhotoRequest): F[DeleteChatPhotoResponse]
+
   /** [Telegram Bot API · setChatTitle](https://core.telegram.org/bots/api#setchattitle) */
   def setChatTitle(request: SetChatTitleRequest): F[SetChatTitleResponse]
+
   /** [Telegram Bot API · setChatDescription](https://core.telegram.org/bots/api#setchatdescription) */
   def setChatDescription(request: SetChatDescriptionRequest): F[SetChatDescriptionResponse]
+
   /** [Telegram Bot API · leaveChat](https://core.telegram.org/bots/api#leavechat) */
   def leaveChat(request: LeaveChatRequest): F[LeaveChatResponse]
+
   /** [Telegram Bot API · getChat](https://core.telegram.org/bots/api#getchat) */
   def getChat(request: GetChatRequest): F[GetChatResponse]
+
   /** [Telegram Bot API · getChatShareThemeBackdrops](https://core.telegram.org/bots/api#getchatsharethemebackdrops) */
   def getChatShareThemeBackdrops(request: GetChatShareThemeBackdropsRequest): F[GetChatShareThemeBackdropsResponse]
+
   /** [Telegram Bot API · setChatStickerSet](https://core.telegram.org/bots/api#setchatstickerset) */
   def setChatStickerSet(request: SetChatStickerSetRequest): F[SetChatStickerSetResponse]
+
   /** [Telegram Bot API · deleteChatStickerSet](https://core.telegram.org/bots/api#deletechatstickerset) */
   def deleteChatStickerSet(request: DeleteChatStickerSetRequest): F[DeleteChatStickerSetResponse]
 

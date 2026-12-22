@@ -10,6 +10,7 @@ import stelegram.types as nt
 sealed trait InputAppEvent extends stelegram.tl.core.platform.common.TlObject
 
 object InputAppEvent:
+
   /** [Telegram TL constructor · inputAppEvent](https://core.telegram.org/constructor/inputAppEvent) */
   final case class InputAppEvent(
     time: nt.Time,

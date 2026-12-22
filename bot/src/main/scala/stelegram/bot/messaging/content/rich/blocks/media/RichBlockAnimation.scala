@@ -5,14 +5,16 @@ package bot
 package messaging.content.rich.blocks.media
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 
 /** [Telegram Bot API · RichBlockAnimation](https://core.telegram.org/bots/api#richblockanimation) */
 final case class RichBlockAnimation(
   `type`: "animation" = "animation",
   animation: Animation,
-  has_spoiler: Option[true] = None,
+  hasSpoiler: Option[true] = None,
   caption: Option[RichBlockCaption] = None
 )
 
 object RichBlockAnimation:
-  given decoder: Decoder[RichBlockAnimation] = Decoder.derived
+  given decoder: Decoder[RichBlockAnimation] = ConfiguredDecoder.derived

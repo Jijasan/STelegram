@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.messages.search
+package messaging.messages.search.fields.numbers
 
 object OffsetIntHolder:
   opaque type OffsetInt = Int
@@ -13,5 +13,4 @@ object OffsetIntHolder:
   extension (v: OffsetInt)
     def value: Int = v
 
-type OffsetInt = OffsetIntHolder.OffsetInt
-val OffsetInt: OffsetIntHolder.OffsetInt.type = OffsetIntHolder.OffsetInt
+export OffsetIntHolder.OffsetInt

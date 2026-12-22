@@ -5,6 +5,8 @@ package bot
 package messaging.content.rich.input.layouts
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · InputRichBlockButtons](https://core.telegram.org/bots/api#inputrichblockbuttons) */
@@ -15,4 +17,4 @@ final case class InputRichBlockButtons(
 )
 
 object InputRichBlockButtons:
-  given encoder: Encoder.AsObject[InputRichBlockButtons] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[InputRichBlockButtons] = ConfiguredEncoder.derived

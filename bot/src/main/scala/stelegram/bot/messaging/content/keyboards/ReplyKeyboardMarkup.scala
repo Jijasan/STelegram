@@ -5,18 +5,20 @@ package bot
 package messaging.content.keyboards
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · ReplyKeyboardMarkup](https://core.telegram.org/bots/api#replykeyboardmarkup) */
 final case class ReplyKeyboardMarkup(
   keyboard: Vector[Vector[KeyboardButton]],
-  is_persistent: Option[nt.IsPersistent] = None,
-  resize_keyboard: Option[nt.ResizeKeyboard] = None,
-  one_time_keyboard: Option[nt.OneTimeKeyboard] = None,
-  input_field_placeholder: Option[nt.InputFieldPlaceholder] = None,
+  isPersistent: Option[nt.IsPersistent] = None,
+  resizeKeyboard: Option[nt.ResizeKeyboard] = None,
+  oneTimeKeyboard: Option[nt.OneTimeKeyboard] = None,
+  inputFieldPlaceholder: Option[nt.InputFieldPlaceholder] = None,
   selective: Option[nt.Selective] = None,
-  force_reply: Option[nt.ForceReply] = None
+  forceReply: Option[nt.ForceReply] = None
 )
 
 object ReplyKeyboardMarkup:
-  given encoder: Encoder.AsObject[ReplyKeyboardMarkup] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[ReplyKeyboardMarkup] = ConfiguredEncoder.derived

@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package platform.apps
+package platform.apps.fields.identifiers
 
 import io.circe.Encoder
 
@@ -17,5 +17,4 @@ object WebAppQueryIdHolder:
   extension (v: WebAppQueryId)
     def value: String = v
 
-type WebAppQueryId = WebAppQueryIdHolder.WebAppQueryId
-val WebAppQueryId: WebAppQueryIdHolder.WebAppQueryId.type = WebAppQueryIdHolder.WebAppQueryId
+export WebAppQueryIdHolder.WebAppQueryId

@@ -10,6 +10,7 @@ import stelegram.types as nt
 sealed trait TopPeerCategoryPeers extends stelegram.tl.core.platform.common.TlObject
 
 object TopPeerCategoryPeers:
+
   /** [Telegram TL constructor · topPeerCategoryPeers](https://core.telegram.org/constructor/topPeerCategoryPeers) */
   final case class TopPeerCategoryPeers(
     category: tl.TopPeerCategory,

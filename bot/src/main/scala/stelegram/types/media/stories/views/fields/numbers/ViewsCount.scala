@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.stories.views
+package media.stories.views.fields.numbers
 
 object ViewsCountHolder:
   opaque type ViewsCount = Int
@@ -13,5 +13,4 @@ object ViewsCountHolder:
   extension (v: ViewsCount)
     def value: Int = v
 
-type ViewsCount = ViewsCountHolder.ViewsCount
-val ViewsCount: ViewsCountHolder.ViewsCount.type = ViewsCountHolder.ViewsCount
+export ViewsCountHolder.ViewsCount

@@ -10,25 +10,28 @@ import stelegram.types as nt
 sealed trait PeerColor extends stelegram.tl.core.platform.common.TlObject
 
 object PeerColor:
+
   /** [Telegram TL constructor · peerColor](https://core.telegram.org/constructor/peerColor) */
   final case class PeerColor(
     color: Option[nt.ColorInt] = None,
-    background_emoji_id: Option[nt.BackgroundEmojiId] = None
+    backgroundEmojiId: Option[nt.BackgroundEmojiId] = None
   ) extends stelegram.tl.core.chats.groups.peers.PeerColor:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1253352753)
+
   /** [Telegram TL constructor · peerColorCollectible](https://core.telegram.org/constructor/peerColorCollectible) */
   final case class PeerColorCollectible(
-    collectible_id: nt.CollectibleId,
-    gift_emoji_id: nt.GiftEmojiId,
-    background_emoji_id: nt.BackgroundEmojiId,
-    accent_color: nt.AccentColor,
+    collectibleId: nt.CollectibleId,
+    giftEmojiId: nt.GiftEmojiId,
+    backgroundEmojiId: nt.BackgroundEmojiId,
+    accentColor: nt.AccentColor,
     colors: Vector[nt.ColorsInt],
-    dark_accent_color: Option[nt.DarkAccentColor] = None,
-    dark_colors: Option[Vector[nt.DarkColors]] = None
+    darkAccentColor: Option[nt.DarkAccentColor] = None,
+    darkColors: Option[Vector[nt.DarkColors]] = None
   ) extends stelegram.tl.core.chats.groups.peers.PeerColor:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1178573926)
+
   /** [Telegram TL constructor · inputPeerColorCollectible](https://core.telegram.org/constructor/inputPeerColorCollectible) */
   final case class InputPeerColorCollectible(
-    collectible_id: nt.CollectibleId
+    collectibleId: nt.CollectibleId
   ) extends stelegram.tl.core.chats.groups.peers.PeerColor:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1192589655)

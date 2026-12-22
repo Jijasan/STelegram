@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.content.polls.answers
+package messaging.content.polls.answers.fields.flags
 
 object CorrectHolder:
   opaque type Correct = Boolean
@@ -13,5 +13,4 @@ object CorrectHolder:
   extension (v: Correct)
     def value: Boolean = v
 
-type Correct = CorrectHolder.Correct
-val Correct: CorrectHolder.Correct.type = CorrectHolder.Correct
+export CorrectHolder.Correct

@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package chats.appearance.themes
+package chats.appearance.themes.fields.numbers
 
 object MessageColorsHolder:
   opaque type MessageColors = Int
@@ -13,5 +13,4 @@ object MessageColorsHolder:
   extension (v: MessageColors)
     def value: Int = v
 
-type MessageColors = MessageColorsHolder.MessageColors
-val MessageColors: MessageColorsHolder.MessageColors.type = MessageColorsHolder.MessageColors
+export MessageColorsHolder.MessageColors

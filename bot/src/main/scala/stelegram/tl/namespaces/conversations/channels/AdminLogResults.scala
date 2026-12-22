@@ -9,6 +9,7 @@ import stelegram.types as nt
 sealed trait AdminLogResults extends stelegram.tl.core.platform.common.TlObject
 
 object AdminLogResults:
+
   /** [Telegram TL constructor · channels.adminLogResults](https://core.telegram.org/constructor/channels.adminLogResults) */
   final case class AdminLogResults(
     events: Vector[tl.ChannelAdminLogEvent],

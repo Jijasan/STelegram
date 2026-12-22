@@ -9,6 +9,7 @@ import stelegram.types as nt
 sealed trait PeerStories extends stelegram.tl.core.platform.common.TlObject
 
 object PeerStories:
+
   /** [Telegram TL constructor · stories.peerStories](https://core.telegram.org/constructor/stories.peerStories) */
   final case class PeerStories(
     stories: tl.PeerStories,

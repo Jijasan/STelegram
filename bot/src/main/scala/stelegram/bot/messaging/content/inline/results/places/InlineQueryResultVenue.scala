@@ -5,6 +5,8 @@ package bot
 package messaging.content.inline.results.places
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · InlineQueryResultVenue](https://core.telegram.org/bots/api#inlinequeryresultvenue) */
@@ -15,16 +17,16 @@ final case class InlineQueryResultVenue(
   longitude: nt.Longitude,
   title: nt.Title,
   address: nt.Address,
-  foursquare_id: Option[nt.FoursquareId] = None,
-  foursquare_type: Option[nt.FoursquareType] = None,
-  google_place_id: Option[nt.GooglePlaceId] = None,
-  google_place_type: Option[nt.GooglePlaceType] = None,
-  reply_markup: Option[InlineKeyboardMarkup] = None,
-  input_message_content: Option[InputMessageContent] = None,
-  thumbnail_url: Option[nt.ThumbnailUrl] = None,
-  thumbnail_width: Option[nt.ThumbnailWidth] = None,
-  thumbnail_height: Option[nt.ThumbnailHeight] = None
+  foursquareId: Option[nt.FoursquareId] = None,
+  foursquareType: Option[nt.FoursquareType] = None,
+  googlePlaceId: Option[nt.GooglePlaceId] = None,
+  googlePlaceType: Option[nt.GooglePlaceType] = None,
+  replyMarkup: Option[InlineKeyboardMarkup] = None,
+  inputMessageContent: Option[InputMessageContent] = None,
+  thumbnailUrl: Option[nt.ThumbnailUrl] = None,
+  thumbnailWidth: Option[nt.ThumbnailWidth] = None,
+  thumbnailHeight: Option[nt.ThumbnailHeight] = None
 )
 
 object InlineQueryResultVenue:
-  given encoder: Encoder.AsObject[InlineQueryResultVenue] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[InlineQueryResultVenue] = ConfiguredEncoder.derived

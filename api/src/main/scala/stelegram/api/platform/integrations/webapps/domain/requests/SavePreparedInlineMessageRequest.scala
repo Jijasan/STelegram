@@ -3,6 +3,8 @@
 package stelegram.api.platform.integrations.webapps.domain.requests
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.api.BotMethod
 import stelegram.api.platform.integrations.webapps.domain.responses.SavePreparedInlineMessageResponse
 import stelegram.bot
@@ -10,16 +12,16 @@ import stelegram.types as nt
 
 /** Parameters for [savePreparedInlineMessage](https://core.telegram.org/bots/api#savepreparedinlinemessage). */
 final case class SavePreparedInlineMessageRequest(
-  user_id: nt.UserId,
+  userId: nt.UserId,
   result: bot.InlineQueryResult,
-  allow_user_chats: Option[nt.AllowUserChats] = None,
-  allow_bot_chats: Option[nt.AllowBotChats] = None,
-  allow_group_chats: Option[nt.AllowGroupChats] = None,
-  allow_channel_chats: Option[nt.AllowChannelChats] = None,
+  allowUserChats: Option[nt.AllowUserChats] = None,
+  allowBotChats: Option[nt.AllowBotChats] = None,
+  allowGroupChats: Option[nt.AllowGroupChats] = None,
+  allowChannelChats: Option[nt.AllowChannelChats] = None,
   attachments: Map[nt.AttachmentName, bot.InputFile] = Map.empty
 )
 
 object SavePreparedInlineMessageRequest:
-  given encoder: Encoder.AsObject[SavePreparedInlineMessageRequest] = Encoder.AsObject.derived[SavePreparedInlineMessageRequest].mapJsonObject(_.remove("attachments"))
+  given encoder: Encoder.AsObject[SavePreparedInlineMessageRequest] = ConfiguredEncoder.derived[SavePreparedInlineMessageRequest].mapJsonObject(_.remove("attachments"))
   given method: BotMethod[SavePreparedInlineMessageRequest, SavePreparedInlineMessageResponse] =
     BotMethod(nt.BotMethodName("savePreparedInlineMessage"), r => r.attachments)

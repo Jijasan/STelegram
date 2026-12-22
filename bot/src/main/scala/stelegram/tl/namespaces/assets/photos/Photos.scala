@@ -9,12 +9,14 @@ import stelegram.types as nt
 sealed trait Photos extends stelegram.tl.core.platform.common.TlObject
 
 object Photos:
+
   /** [Telegram TL constructor · photos.photos](https://core.telegram.org/constructor/photos.photos) */
   final case class Photos(
     photos: Vector[tl.Photo],
     users: Vector[tl.User]
   ) extends stelegram.tl.namespaces.assets.photos.Photos:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1916114267)
+
   /** [Telegram TL constructor · photos.photosSlice](https://core.telegram.org/constructor/photos.photosSlice) */
   final case class PhotosSlice(
     count: nt.Count,

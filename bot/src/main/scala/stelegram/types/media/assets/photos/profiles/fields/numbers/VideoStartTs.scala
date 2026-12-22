@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.assets.photos.profiles
+package media.assets.photos.profiles.fields.numbers
 
 object VideoStartTsHolder:
   opaque type VideoStartTs = Double
@@ -13,5 +13,4 @@ object VideoStartTsHolder:
   extension (v: VideoStartTs)
     def value: Double = v
 
-type VideoStartTs = VideoStartTsHolder.VideoStartTs
-val VideoStartTs: VideoStartTsHolder.VideoStartTs.type = VideoStartTsHolder.VideoStartTs
+export VideoStartTsHolder.VideoStartTs

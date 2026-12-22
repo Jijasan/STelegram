@@ -10,9 +10,10 @@ import stelegram.types as nt
 sealed trait FactCheck extends stelegram.tl.core.platform.common.TlObject
 
 object FactCheck:
+
   /** [Telegram TL constructor · factCheck](https://core.telegram.org/constructor/factCheck) */
   final case class FactCheck(
-    need_check: nt.NeedCheck = nt.NeedCheck(false),
+    needCheck: nt.NeedCheck = nt.NeedCheck(false),
     country: Option[nt.Country] = None,
     text: Option[tl.TextWithEntities] = None,
     hash: nt.HashLong

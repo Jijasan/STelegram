@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.entertainment
+package media.entertainment.fields.identifiers
 
 object CollectibleIdHolder:
   opaque type CollectibleId = Long
@@ -13,5 +13,4 @@ object CollectibleIdHolder:
   extension (v: CollectibleId)
     def value: Long = v
 
-type CollectibleId = CollectibleIdHolder.CollectibleId
-val CollectibleId: CollectibleIdHolder.CollectibleId.type = CollectibleIdHolder.CollectibleId
+export CollectibleIdHolder.CollectibleId

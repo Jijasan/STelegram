@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package commerce.gifts
+package commerce.gifts.fields.identifiers
 
 import io.circe.{Decoder, Encoder}
 
@@ -18,5 +18,4 @@ object OwnedGiftIdHolder:
   extension (v: OwnedGiftId)
     def value: String = v
 
-type OwnedGiftId = OwnedGiftIdHolder.OwnedGiftId
-val OwnedGiftId: OwnedGiftIdHolder.OwnedGiftId.type = OwnedGiftIdHolder.OwnedGiftId
+export OwnedGiftIdHolder.OwnedGiftId

@@ -5,6 +5,8 @@ package bot
 package media.stories.areas.interactive
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · StoryAreaTypeUniqueGift](https://core.telegram.org/bots/api#storyareatypeuniquegift) */
@@ -14,4 +16,4 @@ final case class StoryAreaTypeUniqueGift(
 )
 
 object StoryAreaTypeUniqueGift:
-  given encoder: Encoder.AsObject[StoryAreaTypeUniqueGift] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[StoryAreaTypeUniqueGift] = ConfiguredEncoder.derived

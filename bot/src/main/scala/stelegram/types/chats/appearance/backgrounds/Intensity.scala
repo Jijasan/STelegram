@@ -17,5 +17,4 @@ object IntensityHolder:
   extension (v: Intensity)
     def value: Long = v
 
-type Intensity = IntensityHolder.Intensity
-val Intensity: IntensityHolder.Intensity.type = IntensityHolder.Intensity
+export IntensityHolder.Intensity

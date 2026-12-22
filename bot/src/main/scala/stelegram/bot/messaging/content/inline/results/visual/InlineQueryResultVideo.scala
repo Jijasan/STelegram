@@ -5,28 +5,30 @@ package bot
 package messaging.content.inline.results.visual
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · InlineQueryResultVideo](https://core.telegram.org/bots/api#inlinequeryresultvideo) */
 final case class InlineQueryResultVideo(
   `type`: "video" = "video",
   id: nt.InlineQueryResultVideoId,
-  video_url: nt.VideoUrl,
-  mime_type: nt.MimeType,
-  thumbnail_url: nt.ThumbnailUrl,
+  videoUrl: nt.VideoUrl,
+  mimeType: nt.MimeType,
+  thumbnailUrl: nt.ThumbnailUrl,
   title: nt.Title,
   caption: Option[nt.Caption] = None,
-  parse_mode: Option[nt.ParseMode] = None,
-  caption_entities: Vector[MessageEntity] = Vector.empty,
-  show_caption_above_media: Option[nt.ShowCaptionAboveMedia] = None,
-  video_width: Option[nt.VideoWidth] = None,
-  video_height: Option[nt.VideoHeight] = None,
-  video_duration: Option[nt.VideoDuration] = None,
+  parseMode: Option[nt.ParseMode] = None,
+  captionEntities: Vector[MessageEntity] = Vector.empty,
+  showCaptionAboveMedia: Option[nt.ShowCaptionAboveMedia] = None,
+  videoWidth: Option[nt.VideoWidth] = None,
+  videoHeight: Option[nt.VideoHeight] = None,
+  videoDuration: Option[nt.VideoDuration] = None,
   description: Option[nt.Description] = None,
-  reply_markup: Option[InlineKeyboardMarkup] = None,
-  input_message_content: Option[InputMessageContent] = None
+  replyMarkup: Option[InlineKeyboardMarkup] = None,
+  inputMessageContent: Option[InputMessageContent] = None
 )
 
 object InlineQueryResultVideo:
-  private given caption_entitiesEncoder: Encoder[Vector[MessageEntity]] = stelegram.OptionalVector.encoder
-  given encoder: Encoder.AsObject[InlineQueryResultVideo] = Encoder.AsObject.derived
+  private given captionEntitiesEncoder: Encoder[Vector[MessageEntity]] = stelegram.OptionalVector.encoder
+  given encoder: Encoder.AsObject[InlineQueryResultVideo] = ConfiguredEncoder.derived

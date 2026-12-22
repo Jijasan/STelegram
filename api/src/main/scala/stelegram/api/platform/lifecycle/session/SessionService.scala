@@ -7,10 +7,13 @@ import stelegram.api.platform.lifecycle.session.domain.requests.*
 import stelegram.api.platform.lifecycle.session.domain.responses.*
 
 trait SessionService[F[_]]:
+
   /** [Telegram Bot API · getMe](https://core.telegram.org/bots/api#getme) */
   def getMe(request: GetMeRequest): F[GetMeResponse]
+
   /** [Telegram Bot API · logOut](https://core.telegram.org/bots/api#logout) */
   def logOut(request: LogOutRequest): F[LogOutResponse]
+
   /** [Telegram Bot API · close](https://core.telegram.org/bots/api#close) */
   def close(request: CloseRequest): F[CloseResponse]
 

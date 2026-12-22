@@ -5,13 +5,15 @@ package bot
 package messaging.messages.posts
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · SuggestedPostParameters](https://core.telegram.org/bots/api#suggestedpostparameters) */
 final case class SuggestedPostParameters(
   price: Option[SuggestedPostPrice] = None,
-  send_date: Option[nt.SendDate] = None
+  sendDate: Option[nt.SendDate] = None
 )
 
 object SuggestedPostParameters:
-  given encoder: Encoder.AsObject[SuggestedPostParameters] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[SuggestedPostParameters] = ConfiguredEncoder.derived

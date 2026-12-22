@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.content.polls.answers
+package messaging.content.polls.answers.fields.flags
 
 object HasUnreadVotesHolder:
   opaque type HasUnreadVotes = Boolean
@@ -13,5 +13,4 @@ object HasUnreadVotesHolder:
   extension (v: HasUnreadVotes)
     def value: Boolean = v
 
-type HasUnreadVotes = HasUnreadVotesHolder.HasUnreadVotes
-val HasUnreadVotes: HasUnreadVotesHolder.HasUnreadVotes.type = HasUnreadVotesHolder.HasUnreadVotes
+export HasUnreadVotesHolder.HasUnreadVotes

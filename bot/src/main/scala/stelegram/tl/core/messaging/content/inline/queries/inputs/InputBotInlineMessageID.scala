@@ -10,18 +10,20 @@ import stelegram.types as nt
 sealed trait InputBotInlineMessageID extends stelegram.tl.core.platform.common.TlObject
 
 object InputBotInlineMessageID:
+
   /** [Telegram TL constructor · inputBotInlineMessageID](https://core.telegram.org/constructor/inputBotInlineMessageID) */
   final case class InputBotInlineMessageID(
-    dc_id: nt.DcId,
+    dcId: nt.DcId,
     id: nt.InputBotInlineMessageIDId,
-    access_hash: nt.AccessHash
+    accessHash: nt.AccessHash
   ) extends stelegram.tl.core.messaging.content.inline.queries.inputs.InputBotInlineMessageID:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1995686519)
+
   /** [Telegram TL constructor · inputBotInlineMessageID64](https://core.telegram.org/constructor/inputBotInlineMessageID64) */
   final case class InputBotInlineMessageID64(
-    dc_id: nt.DcId,
-    owner_id: nt.OwnerId,
+    dcId: nt.DcId,
+    ownerId: nt.OwnerId,
     id: nt.InputBotInlineMessageIDIdInt,
-    access_hash: nt.AccessHash
+    accessHash: nt.AccessHash
   ) extends stelegram.tl.core.messaging.content.inline.queries.inputs.InputBotInlineMessageID:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1227287081)

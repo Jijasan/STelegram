@@ -5,16 +5,18 @@ package bot
 package messaging.content.rich.blocks.structures
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 
 /** [Telegram Bot API · RichBlockTable](https://core.telegram.org/bots/api#richblocktable) */
 final case class RichBlockTable(
   `type`: "table" = "table",
   cells: Vector[Vector[RichBlockTableCell]],
-  is_bordered: Option[true] = None,
-  is_striped: Option[true] = None,
-  is_compact: Option[true] = None,
+  isBordered: Option[true] = None,
+  isStriped: Option[true] = None,
+  isCompact: Option[true] = None,
   caption: Option[RichText] = None
 )
 
 object RichBlockTable:
-  given decoder: Decoder[RichBlockTable] = Decoder.derived
+  given decoder: Decoder[RichBlockTable] = ConfiguredDecoder.derived

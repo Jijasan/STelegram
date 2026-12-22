@@ -5,13 +5,15 @@ package bot
 package messaging.messages.posts.payments
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · SuggestedPostRefunded](https://core.telegram.org/bots/api#suggestedpostrefunded) */
 final case class SuggestedPostRefunded(
-  suggested_post_message: Option[MessageContent] = None,
+  suggestedPostMessage: Option[MessageContent] = None,
   reason: nt.Reason
 )
 
 object SuggestedPostRefunded:
-  given decoder: Decoder[SuggestedPostRefunded] = Decoder.derived
+  given decoder: Decoder[SuggestedPostRefunded] = ConfiguredDecoder.derived

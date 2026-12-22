@@ -13,5 +13,4 @@ object OfflineOnlyHolder:
   extension (v: OfflineOnly)
     def value: Boolean = v
 
-type OfflineOnly = OfflineOnlyHolder.OfflineOnly
-val OfflineOnly: OfflineOnlyHolder.OfflineOnly.type = OfflineOnlyHolder.OfflineOnly
+export OfflineOnlyHolder.OfflineOnly

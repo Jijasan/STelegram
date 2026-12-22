@@ -17,5 +17,4 @@ object ThumbnailHeightHolder:
   extension (v: ThumbnailHeight)
     def value: Long = v
 
-type ThumbnailHeight = ThumbnailHeightHolder.ThumbnailHeight
-val ThumbnailHeight: ThumbnailHeightHolder.ThumbnailHeight.type = ThumbnailHeightHolder.ThumbnailHeight
+export ThumbnailHeightHolder.ThumbnailHeight

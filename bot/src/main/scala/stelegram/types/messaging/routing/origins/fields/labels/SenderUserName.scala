@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.routing.origins
+package messaging.routing.origins.fields.labels
 
 import io.circe.Decoder
 
@@ -17,5 +17,4 @@ object SenderUserNameHolder:
   extension (v: SenderUserName)
     def value: String = v
 
-type SenderUserName = SenderUserNameHolder.SenderUserName
-val SenderUserName: SenderUserNameHolder.SenderUserName.type = SenderUserNameHolder.SenderUserName
+export SenderUserNameHolder.SenderUserName

@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.assets.stickers
+package media.assets.stickers.fields.labels
 
 import io.circe.Decoder
 
@@ -17,5 +17,4 @@ object PointHolder:
   extension (v: Point)
     def value: String = v
 
-type Point = PointHolder.Point
-val Point: PointHolder.Point.type = PointHolder.Point
+export PointHolder.Point

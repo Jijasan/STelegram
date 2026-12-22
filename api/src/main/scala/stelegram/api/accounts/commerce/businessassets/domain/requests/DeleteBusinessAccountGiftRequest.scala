@@ -3,17 +3,19 @@
 package stelegram.api.accounts.commerce.businessassets.domain.requests
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.api.BotMethod
 import stelegram.api.accounts.commerce.businessassets.domain.responses.DeleteBusinessAccountGiftResponse
 import stelegram.types as nt
 
 /** Parameters for [deleteBusinessAccountGift](https://core.telegram.org/bots/api#deletebusinessaccountgift). */
 final case class DeleteBusinessAccountGiftRequest(
-  business_connection_id: nt.BusinessConnectionId,
-  owned_gift_id: nt.OwnedGiftId
+  businessConnectionId: nt.BusinessConnectionId,
+  ownedGiftId: nt.OwnedGiftId
 )
 
 object DeleteBusinessAccountGiftRequest:
-  given encoder: Encoder.AsObject[DeleteBusinessAccountGiftRequest] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[DeleteBusinessAccountGiftRequest] = ConfiguredEncoder.derived
   given method: BotMethod[DeleteBusinessAccountGiftRequest, DeleteBusinessAccountGiftResponse] =
     BotMethod(nt.BotMethodName("deleteBusinessAccountGift"))

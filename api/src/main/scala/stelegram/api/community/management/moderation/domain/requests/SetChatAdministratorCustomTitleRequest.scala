@@ -3,18 +3,20 @@
 package stelegram.api.community.management.moderation.domain.requests
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.api.BotMethod
 import stelegram.api.community.management.moderation.domain.responses.SetChatAdministratorCustomTitleResponse
 import stelegram.types as nt
 
 /** Parameters for [setChatAdministratorCustomTitle](https://core.telegram.org/bots/api#setchatadministratorcustomtitle). */
 final case class SetChatAdministratorCustomTitleRequest(
-  chat_id: nt.ChatId | nt.ChatIdString,
-  user_id: nt.UserId,
-  custom_title: nt.CustomTitle
+  chatId: nt.ChatId | nt.ChatIdString,
+  userId: nt.UserId,
+  customTitle: nt.CustomTitle
 )
 
 object SetChatAdministratorCustomTitleRequest:
-  given encoder: Encoder.AsObject[SetChatAdministratorCustomTitleRequest] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[SetChatAdministratorCustomTitleRequest] = ConfiguredEncoder.derived
   given method: BotMethod[SetChatAdministratorCustomTitleRequest, SetChatAdministratorCustomTitleResponse] =
     BotMethod(nt.BotMethodName("setChatAdministratorCustomTitle"))

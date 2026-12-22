@@ -13,5 +13,4 @@ object ToneHolder:
   extension (v: Tone)
     def value: String = v
 
-type Tone = ToneHolder.Tone
-val Tone: ToneHolder.Tone.type = ToneHolder.Tone
+export ToneHolder.Tone

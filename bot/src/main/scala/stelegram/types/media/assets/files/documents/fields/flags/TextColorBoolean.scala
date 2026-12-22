@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.assets.files.documents
+package media.assets.files.documents.fields.flags
 
 object TextColorBooleanHolder:
   opaque type TextColorBoolean = Boolean
@@ -13,5 +13,4 @@ object TextColorBooleanHolder:
   extension (v: TextColorBoolean)
     def value: Boolean = v
 
-type TextColorBoolean = TextColorBooleanHolder.TextColorBoolean
-val TextColorBoolean: TextColorBooleanHolder.TextColorBoolean.type = TextColorBooleanHolder.TextColorBoolean
+export TextColorBooleanHolder.TextColorBoolean

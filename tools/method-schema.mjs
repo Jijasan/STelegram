@@ -2,6 +2,14 @@ import assert from 'node:assert/strict'
 
 const strip = html => html.replace(/<[^>]+>/g, '').trim()
 export const pascal = name => name.split('_').map(s => s[0].toUpperCase() + s.slice(1)).join('')
+export const camel = name => name[0].toLowerCase() + name.slice(1).replace(/_([a-zA-Z0-9])/g, (_, c) => c.toUpperCase())
+
+// Reject new wire names that would need a custom Circe mapping.
+export function member(key) {
+  const name = camel(key)
+  assert.equal(name.replace(/[A-Z]/g, c => '_' + c.toLowerCase()), key)
+  return name
+}
 
 // Keep Telegram's schema names for reachability and translate only model references.
 export const botType = type => type.replace(/(?<![.\w])Message\b/g, 'MessageContent')
@@ -31,7 +39,7 @@ export function vectorCodecs(fields, codec, render = t => t) {
     assert(field.emptyVector || !vectors.has(render(field.type)), 'Ambiguous vector codec for ' + field.key)
   }
   return [...vectors].map(([type, key]) =>
-    '  private given ' + key + codec + ': ' + codec + '[' + type + '] = stelegram.OptionalVector.' + codec.toLowerCase())
+    '  private given ' + member(key) + codec + ': ' + codec + '[' + type + '] = stelegram.OptionalVector.' + codec.toLowerCase())
 }
 
 // Follow model references through containers, unions and recursive records.

@@ -10,23 +10,26 @@ import stelegram.types as nt
 sealed trait EmojiGroup extends stelegram.tl.core.platform.common.TlObject
 
 object EmojiGroup:
+
   /** [Telegram TL constructor · emojiGroup](https://core.telegram.org/constructor/emojiGroup) */
   final case class EmojiGroup(
     title: nt.Title,
-    icon_emoji_id: nt.IconEmojiId,
+    iconEmojiId: nt.IconEmojiId,
     emoticons: Vector[nt.Emoticons]
   ) extends stelegram.tl.core.media.entertainment.EmojiGroup:
     val constructorId: nt.ConstructorId = nt.ConstructorId(2056961449)
+
   /** [Telegram TL constructor · emojiGroupGreeting](https://core.telegram.org/constructor/emojiGroupGreeting) */
   final case class EmojiGroupGreeting(
     title: nt.Title,
-    icon_emoji_id: nt.IconEmojiId,
+    iconEmojiId: nt.IconEmojiId,
     emoticons: Vector[nt.Emoticons]
   ) extends stelegram.tl.core.media.entertainment.EmojiGroup:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-2133693241)
+
   /** [Telegram TL constructor · emojiGroupPremium](https://core.telegram.org/constructor/emojiGroupPremium) */
   final case class EmojiGroupPremium(
     title: nt.Title,
-    icon_emoji_id: nt.IconEmojiId
+    iconEmojiId: nt.IconEmojiId
   ) extends stelegram.tl.core.media.entertainment.EmojiGroup:
     val constructorId: nt.ConstructorId = nt.ConstructorId(154914612)

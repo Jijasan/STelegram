@@ -5,6 +5,9 @@ package bot
 package messaging.content.rich.text.scripts
 
 import io.circe.{Decoder, Encoder}
+import io.circe.derivation.ConfiguredDecoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 
 /** [Telegram Bot API · RichTextMarked](https://core.telegram.org/bots/api#richtextmarked) */
 final case class RichTextMarked(
@@ -13,5 +16,5 @@ final case class RichTextMarked(
 )
 
 object RichTextMarked:
-  given encoder: Encoder.AsObject[RichTextMarked] = Encoder.AsObject.derived
-  given decoder: Decoder[RichTextMarked] = Decoder.derived
+  given encoder: Encoder.AsObject[RichTextMarked] = ConfiguredEncoder.derived
+  given decoder: Decoder[RichTextMarked] = ConfiguredDecoder.derived

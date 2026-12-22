@@ -10,6 +10,7 @@ import stelegram.types as nt
 sealed trait MessagePeerVote extends stelegram.tl.core.platform.common.TlObject
 
 object MessagePeerVote:
+
   /** [Telegram TL constructor · messagePeerVote](https://core.telegram.org/constructor/messagePeerVote) */
   final case class MessagePeerVote(
     peer: tl.Peer,
@@ -17,12 +18,14 @@ object MessagePeerVote:
     date: nt.DateInt
   ) extends stelegram.tl.core.messaging.events.stats.messages.MessagePeerVote:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1228133028)
+
   /** [Telegram TL constructor · messagePeerVoteInputOption](https://core.telegram.org/constructor/messagePeerVoteInputOption) */
   final case class MessagePeerVoteInputOption(
     peer: tl.Peer,
     date: nt.DateInt
   ) extends stelegram.tl.core.messaging.events.stats.messages.MessagePeerVote:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1959634180)
+
   /** [Telegram TL constructor · messagePeerVoteMultiple](https://core.telegram.org/constructor/messagePeerVoteMultiple) */
   final case class MessagePeerVoteMultiple(
     peer: tl.Peer,

@@ -17,7 +17,7 @@ extension (chat: Chat)
     chat.sendMessage(text.toRequest)
 
   def sendMessage[F[_]: TextService](request: SendMessageRequest): F[SendMessageResponse] =
-    TextService[F].sendMessage(request.copy(chat_id = Some(chat.id)))
+    TextService[F].sendMessage(request.copy(chatId = Some(chat.id)))
 
   def typing[F[_]: ChatActionsService]: F[SendChatActionResponse] =
     ChatActionsService[F].sendChatAction(SendChatActionRequest(chat.id, ChatAction("typing")))

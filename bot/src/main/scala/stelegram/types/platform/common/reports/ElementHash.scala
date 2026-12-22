@@ -13,5 +13,4 @@ object ElementHashHolder:
   extension (v: ElementHash)
     def value: String = v
 
-type ElementHash = ElementHashHolder.ElementHash
-val ElementHash: ElementHashHolder.ElementHash.type = ElementHashHolder.ElementHash
+export ElementHashHolder.ElementHash

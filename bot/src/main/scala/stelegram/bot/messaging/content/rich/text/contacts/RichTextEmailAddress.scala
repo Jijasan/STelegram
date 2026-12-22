@@ -5,15 +5,18 @@ package bot
 package messaging.content.rich.text.contacts
 
 import io.circe.{Decoder, Encoder}
+import io.circe.derivation.ConfiguredDecoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · RichTextEmailAddress](https://core.telegram.org/bots/api#richtextemailaddress) */
 final case class RichTextEmailAddress(
   `type`: "email_address" = "email_address",
   text: RichText,
-  email_address: nt.EmailAddress
+  emailAddress: nt.EmailAddress
 )
 
 object RichTextEmailAddress:
-  given encoder: Encoder.AsObject[RichTextEmailAddress] = Encoder.AsObject.derived
-  given decoder: Decoder[RichTextEmailAddress] = Decoder.derived
+  given encoder: Encoder.AsObject[RichTextEmailAddress] = ConfiguredEncoder.derived
+  given decoder: Decoder[RichTextEmailAddress] = ConfiguredDecoder.derived

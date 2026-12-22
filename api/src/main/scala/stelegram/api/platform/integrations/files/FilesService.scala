@@ -7,6 +7,7 @@ import stelegram.api.platform.integrations.files.domain.requests.*
 import stelegram.api.platform.integrations.files.domain.responses.*
 
 trait FilesService[F[_]]:
+
   /** [Telegram Bot API · getFile](https://core.telegram.org/bots/api#getfile) */
   def getFile(request: GetFileRequest): F[GetFileResponse]
 

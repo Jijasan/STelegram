@@ -9,14 +9,15 @@ import stelegram.types as nt
 sealed trait StarsStatus extends stelegram.tl.core.platform.common.TlObject
 
 object StarsStatus:
+
   /** [Telegram TL constructor · payments.starsStatus](https://core.telegram.org/constructor/payments.starsStatus) */
   final case class StarsStatus(
     balance: tl.StarsAmount,
     subscriptions: Option[Vector[tl.StarsSubscription]] = None,
-    subscriptions_next_offset: Option[nt.SubscriptionsNextOffset] = None,
-    subscriptions_missing_balance: Option[nt.SubscriptionsMissingBalance] = None,
+    subscriptionsNextOffset: Option[nt.SubscriptionsNextOffset] = None,
+    subscriptionsMissingBalance: Option[nt.SubscriptionsMissingBalance] = None,
     history: Option[Vector[tl.StarsTransaction]] = None,
-    next_offset: Option[nt.NextOffset] = None,
+    nextOffset: Option[nt.NextOffset] = None,
     chats: Vector[tl.Chat],
     users: Vector[tl.User]
   ) extends stelegram.tl.namespaces.services.payments.StarsStatus:

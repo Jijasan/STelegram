@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package chats.groups.calls.participants
+package chats.groups.communication.calls.participants.fields.labels
 
 object EndpointHolder:
   opaque type Endpoint = String
@@ -13,5 +13,4 @@ object EndpointHolder:
   extension (v: Endpoint)
     def value: String = v
 
-type Endpoint = EndpointHolder.Endpoint
-val Endpoint: EndpointHolder.Endpoint.type = EndpointHolder.Endpoint
+export EndpointHolder.Endpoint

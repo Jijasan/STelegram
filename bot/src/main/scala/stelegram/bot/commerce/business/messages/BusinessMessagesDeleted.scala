@@ -5,14 +5,16 @@ package bot
 package commerce.business.messages
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · BusinessMessagesDeleted](https://core.telegram.org/bots/api#businessmessagesdeleted) */
 final case class BusinessMessagesDeleted(
-  business_connection_id: nt.BusinessConnectionId,
+  businessConnectionId: nt.BusinessConnectionId,
   chat: Chat,
-  message_ids: Vector[nt.MessageIds]
+  messageIds: Vector[nt.MessageIds]
 )
 
 object BusinessMessagesDeleted:
-  given decoder: Decoder[BusinessMessagesDeleted] = Decoder.derived
+  given decoder: Decoder[BusinessMessagesDeleted] = ConfiguredDecoder.derived

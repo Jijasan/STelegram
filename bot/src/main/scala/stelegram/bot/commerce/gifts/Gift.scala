@@ -5,24 +5,26 @@ package bot
 package commerce.gifts
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · Gift](https://core.telegram.org/bots/api#gift) */
 final case class Gift(
   id: nt.GiftId,
   sticker: Sticker,
-  star_count: nt.StarCount,
-  upgrade_star_count: Option[nt.UpgradeStarCount] = None,
-  is_premium: Option[true] = None,
-  has_colors: Option[true] = None,
-  total_count: Option[nt.TotalCount] = None,
-  remaining_count: Option[nt.RemainingCount] = None,
-  personal_total_count: Option[nt.PersonalTotalCount] = None,
-  personal_remaining_count: Option[nt.PersonalRemainingCount] = None,
+  starCount: nt.StarCount,
+  upgradeStarCount: Option[nt.UpgradeStarCount] = None,
+  isPremium: Option[true] = None,
+  hasColors: Option[true] = None,
+  totalCount: Option[nt.TotalCount] = None,
+  remainingCount: Option[nt.RemainingCount] = None,
+  personalTotalCount: Option[nt.PersonalTotalCount] = None,
+  personalRemainingCount: Option[nt.PersonalRemainingCount] = None,
   background: Option[GiftBackground] = None,
-  unique_gift_variant_count: Option[nt.UniqueGiftVariantCount] = None,
-  publisher_chat: Option[Chat] = None
+  uniqueGiftVariantCount: Option[nt.UniqueGiftVariantCount] = None,
+  publisherChat: Option[Chat] = None
 )
 
 object Gift:
-  given decoder: Decoder[Gift] = Decoder.derived
+  given decoder: Decoder[Gift] = ConfiguredDecoder.derived

@@ -5,6 +5,8 @@ package bot
 package media.inputs.visual
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import io.circe.syntax.*
 import stelegram.types as nt
 
@@ -14,21 +16,21 @@ final case class InputMediaAnimation(
   media: nt.Media,
   thumbnail: Option[nt.Thumbnail] = None,
   caption: Option[nt.Caption] = None,
-  parse_mode: Option[nt.ParseMode] = None,
-  caption_entities: Vector[MessageEntity] = Vector.empty,
-  show_caption_above_media: Option[nt.ShowCaptionAboveMedia] = None,
+  parseMode: Option[nt.ParseMode] = None,
+  captionEntities: Vector[MessageEntity] = Vector.empty,
+  showCaptionAboveMedia: Option[nt.ShowCaptionAboveMedia] = None,
   width: Option[nt.Width] = None,
   height: Option[nt.Height] = None,
   duration: Option[nt.Duration] = None,
-  has_spoiler: Option[nt.HasSpoiler] = None
+  hasSpoiler: Option[nt.HasSpoiler] = None
 )
 
 object InputMediaAnimation:
   export InputPollMedia.{encoder as inputPollMediaEncoder}
   export InputPollOptionMedia.{encoder as inputPollOptionMediaEncoder}
 
-  private given caption_entitiesEncoder: Encoder[Vector[MessageEntity]] = stelegram.OptionalVector.encoder
-  given encoder: Encoder.AsObject[InputMediaAnimation] = Encoder.AsObject.derived
+  private given captionEntitiesEncoder: Encoder[Vector[MessageEntity]] = stelegram.OptionalVector.encoder
+  given encoder: Encoder.AsObject[InputMediaAnimation] = ConfiguredEncoder.derived
 
   given mediaEncoder: Encoder[InputMediaAnimation | InputMediaAudio | InputMediaDocument | InputMediaPhoto | InputMediaVideo | InputMediaVoiceNote] = Encoder.instance {
     case item: InputMediaAnimation => item.asJson

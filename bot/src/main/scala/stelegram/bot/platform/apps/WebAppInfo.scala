@@ -5,6 +5,9 @@ package bot
 package platform.apps
 
 import io.circe.{Decoder, Encoder}
+import io.circe.derivation.ConfiguredDecoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · WebAppInfo](https://core.telegram.org/bots/api#webappinfo) */
@@ -13,5 +16,5 @@ final case class WebAppInfo(
 )
 
 object WebAppInfo:
-  given encoder: Encoder.AsObject[WebAppInfo] = Encoder.AsObject.derived
-  given decoder: Decoder[WebAppInfo] = Decoder.derived
+  given encoder: Encoder.AsObject[WebAppInfo] = ConfiguredEncoder.derived
+  given decoder: Decoder[WebAppInfo] = ConfiguredDecoder.derived

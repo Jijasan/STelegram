@@ -2,10 +2,10 @@ import assert from 'node:assert/strict'
 import { posix as path } from 'node:path'
 
 // Scaladoc gives an opaque type's holder and nested object their own pages,
-// but puts the public type and val on the package page with the same anchor.
+// and exposes the public name on the package page.
 export function newtypes(pages, aliases) {
   const sources = new Map()
-  const packages = new Set()
+  const packages = new Map()
   for (const [file, node] of pages) {
     if (!file.startsWith('stelegram/types/') || !file.endsWith('Holder$.html')) continue
     const [companion] = node.children
@@ -16,7 +16,9 @@ export function newtypes(pages, aliases) {
     const object = companion.location.join('/') + '.html'
     assert(!pages.has(target) && pages.has(object), target)
 
-    packages.add(dir + '.html')
+    const pkg = dir + '.html'
+    if (!packages.has(pkg)) packages.set(pkg, [])
+    packages.get(pkg).push({ name, href: path.basename(dir) + '/' + name + '.html' })
     aliases.set(dir + '.html#' + name + '-0', target)
     aliases.set('stelegram/types.html#' + name + '-0', target)
     aliases.set(file + '#' + name + '-0', target)
@@ -28,16 +30,18 @@ export function newtypes(pages, aliases) {
 
   function search(entry) {
     const [file, hash] = entry.l.split('#')
-    // Keep the public type exactly once, independent of the order of its aliases.
-    if (packages.has(file) && aliases.has(entry.l)) {
-      if (entry.k !== 'type') return false
-      entry.l = aliases.get(entry.l) + '#'
-      entry.t = 'opaque type ' + entry.n
-    }
+
+    // A package export may only produce a val. Index the holder as its public opaque type.
+    if (packages.has(file) && aliases.has(entry.l)) return false
     const source = sources.get(file)
     if (!source) return true
-    if (entry.k === 'type' || (!hash && source.section === 'companion')) return false
-    entry.l = source.target + '#' + (hash || source.section)
+    if (!hash && source.section === 'holder') {
+      Object.assign(entry, { l: source.target + '#', d: source.owner, k: 'type',
+        n: source.name, t: 'opaque type ' + source.name })
+      return true
+    }
+    if (!hash || entry.k === 'type') return false
+    entry.l = source.target + '#' + hash
     entry.d = source.owner + '.' + source.name
     return true
   }
@@ -52,15 +56,16 @@ export function newtypes(pages, aliases) {
   return { sources, packages, search, resolve }
 }
 
-// All entries in these generated packages are scalars. Keep the type cards
-// and child packages, dropping duplicate holder and forwarding val lists.
-export function scalarPackage(html) {
+// Show one opaque type per file alongside the existing child packages.
+export function scalarPackage(html, types) {
+  const links = types.map(({ name, href }) =>
+    '<div class="documentableElement" id="' + name + '-0"><div class="signature">' +
+    '<span t="k">opaque type </span><a class="documentableName" href="' + href + '">' + name + '</a></div></div>')
   return html
-    .replace(/^( *)<section id="(?:Classlikes|Value-members)">\n[\s\S]*?^\1<\/section>/gm, '')
+    .replace(/^( *)<section id="Classlikes">\n[\s\S]*?^\1<\/section>/m, () => links.join('\n'))
     .replace('<li><a href="#Classlikes">Classlikes</a></li>', '')
-    .replace(/<li><a href="#Value-members">.*?<\/ul><\/li>/, '')
-    .replace(/>type <\/span><\/span>(<a [^>]+class="documentableName ">[^<]+<\/a>) = <a [^>]+>[^<]+<\/a>/g,
-      '>opaque type </span></span>$1')
+    .replace(/^( *)<section id="Exports">\n[\s\S]*?^\1<\/section>/m, '')
+    .replace(/<li><a href="#Exports">.*?<\/ul><\/li>/, '')
 }
 
 function section(id, title, contents) {

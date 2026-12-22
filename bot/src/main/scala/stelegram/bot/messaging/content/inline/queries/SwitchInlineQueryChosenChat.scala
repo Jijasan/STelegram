@@ -5,17 +5,20 @@ package bot
 package messaging.content.inline.queries
 
 import io.circe.{Decoder, Encoder}
+import io.circe.derivation.ConfiguredDecoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · SwitchInlineQueryChosenChat](https://core.telegram.org/bots/api#switchinlinequerychosenchat) */
 final case class SwitchInlineQueryChosenChat(
   query: Option[nt.Query] = None,
-  allow_user_chats: Option[nt.AllowUserChats] = None,
-  allow_bot_chats: Option[nt.AllowBotChats] = None,
-  allow_group_chats: Option[nt.AllowGroupChats] = None,
-  allow_channel_chats: Option[nt.AllowChannelChats] = None
+  allowUserChats: Option[nt.AllowUserChats] = None,
+  allowBotChats: Option[nt.AllowBotChats] = None,
+  allowGroupChats: Option[nt.AllowGroupChats] = None,
+  allowChannelChats: Option[nt.AllowChannelChats] = None
 )
 
 object SwitchInlineQueryChosenChat:
-  given encoder: Encoder.AsObject[SwitchInlineQueryChosenChat] = Encoder.AsObject.derived
-  given decoder: Decoder[SwitchInlineQueryChosenChat] = Decoder.derived
+  given encoder: Encoder.AsObject[SwitchInlineQueryChosenChat] = ConfiguredEncoder.derived
+  given decoder: Decoder[SwitchInlineQueryChosenChat] = ConfiguredDecoder.derived

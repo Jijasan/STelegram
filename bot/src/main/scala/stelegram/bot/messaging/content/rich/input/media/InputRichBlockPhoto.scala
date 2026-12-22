@@ -5,6 +5,8 @@ package bot
 package messaging.content.rich.input.media
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 
 /** [Telegram Bot API · InputRichBlockPhoto](https://core.telegram.org/bots/api#inputrichblockphoto) */
 final case class InputRichBlockPhoto(
@@ -14,4 +16,4 @@ final case class InputRichBlockPhoto(
 )
 
 object InputRichBlockPhoto:
-  given encoder: Encoder.AsObject[InputRichBlockPhoto] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[InputRichBlockPhoto] = ConfiguredEncoder.derived

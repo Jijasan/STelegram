@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package commerce.payments.stars.subscriptions
+package commerce.payments.stars.subscriptions.fields.labels
 
 object TransactionHolder:
   opaque type Transaction = String
@@ -13,5 +13,4 @@ object TransactionHolder:
   extension (v: Transaction)
     def value: String = v
 
-type Transaction = TransactionHolder.Transaction
-val Transaction: TransactionHolder.Transaction.type = TransactionHolder.Transaction
+export TransactionHolder.Transaction

@@ -9,11 +9,12 @@ import stelegram.types as nt
 sealed trait FoundStories extends stelegram.tl.core.platform.common.TlObject
 
 object FoundStories:
+
   /** [Telegram TL constructor · stories.foundStories](https://core.telegram.org/constructor/stories.foundStories) */
   final case class FoundStories(
     count: nt.Count,
     stories: Vector[tl.FoundStory],
-    next_offset: Option[nt.NextOffset] = None,
+    nextOffset: Option[nt.NextOffset] = None,
     chats: Vector[tl.Chat],
     users: Vector[tl.User]
   ) extends stelegram.tl.namespaces.assets.stories.FoundStories:

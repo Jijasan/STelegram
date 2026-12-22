@@ -5,6 +5,8 @@ package bot
 package chats.appearance.themes
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 
 /** [Telegram Bot API · ChatShareThemeBackdrops](https://core.telegram.org/bots/api#chatsharethemebackdrops) */
 final case class ChatShareThemeBackdrops(
@@ -12,4 +14,4 @@ final case class ChatShareThemeBackdrops(
 )
 
 object ChatShareThemeBackdrops:
-  given decoder: Decoder[ChatShareThemeBackdrops] = Decoder.derived
+  given decoder: Decoder[ChatShareThemeBackdrops] = ConfiguredDecoder.derived

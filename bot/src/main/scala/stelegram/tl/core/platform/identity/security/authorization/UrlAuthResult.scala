@@ -10,28 +10,31 @@ import stelegram.types as nt
 sealed trait UrlAuthResult extends stelegram.tl.core.platform.common.TlObject
 
 object UrlAuthResult:
+
   /** [Telegram TL constructor · urlAuthResultRequest](https://core.telegram.org/constructor/urlAuthResultRequest) */
   final case class UrlAuthResultRequest(
-    request_write_access: nt.RequestWriteAccess = nt.RequestWriteAccess(false),
-    request_phone_number: nt.RequestPhoneNumber = nt.RequestPhoneNumber(false),
-    match_codes_first: nt.MatchCodesFirst = nt.MatchCodesFirst(false),
-    is_app: nt.IsApp = nt.IsApp(false),
+    requestWriteAccess: nt.RequestWriteAccess = nt.RequestWriteAccess(false),
+    requestPhoneNumber: nt.RequestPhoneNumber = nt.RequestPhoneNumber(false),
+    matchCodesFirst: nt.MatchCodesFirst = nt.MatchCodesFirst(false),
+    isApp: nt.IsApp = nt.IsApp(false),
     bot: tl.User,
     domain: nt.Domain,
     browser: Option[nt.Browser] = None,
     platform: Option[nt.Platform] = None,
     ip: Option[nt.Ip] = None,
     region: Option[nt.Region] = None,
-    match_codes: Option[Vector[nt.MatchCodes]] = None,
-    user_id_hint: Option[nt.UserIdHint] = None,
-    verified_app_name: Option[nt.VerifiedAppName] = None
+    matchCodes: Option[Vector[nt.MatchCodes]] = None,
+    userIdHint: Option[nt.UserIdHint] = None,
+    verifiedAppName: Option[nt.VerifiedAppName] = None
   ) extends stelegram.tl.core.platform.identity.security.authorization.UrlAuthResult:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1020666860)
+
   /** [Telegram TL constructor · urlAuthResultAccepted](https://core.telegram.org/constructor/urlAuthResultAccepted) */
   final case class UrlAuthResultAccepted(
     url: Option[nt.Url] = None
   ) extends stelegram.tl.core.platform.identity.security.authorization.UrlAuthResult:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1648005024)
+
   /** [Telegram TL constructor · urlAuthResultDefault](https://core.telegram.org/constructor/urlAuthResultDefault) */
   case object UrlAuthResultDefault extends stelegram.tl.core.platform.identity.security.authorization.UrlAuthResult:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1445536993)

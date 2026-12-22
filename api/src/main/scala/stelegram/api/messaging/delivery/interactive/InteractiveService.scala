@@ -7,10 +7,13 @@ import stelegram.api.messaging.delivery.interactive.domain.requests.*
 import stelegram.api.messaging.delivery.interactive.domain.responses.*
 
 trait InteractiveService[F[_]]:
+
   /** [Telegram Bot API · sendPoll](https://core.telegram.org/bots/api#sendpoll) */
   def sendPoll(request: SendPollRequest): F[SendPollResponse]
+
   /** [Telegram Bot API · sendChecklist](https://core.telegram.org/bots/api#sendchecklist) */
   def sendChecklist(request: SendChecklistRequest): F[SendChecklistResponse]
+
   /** [Telegram Bot API · sendDice](https://core.telegram.org/bots/api#senddice) */
   def sendDice(request: SendDiceRequest): F[SendDiceResponse]
 

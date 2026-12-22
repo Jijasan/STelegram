@@ -5,15 +5,17 @@ package bot
 package media.stories.areas.interactive
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · StoryAreaTypeSuggestedReaction](https://core.telegram.org/bots/api#storyareatypesuggestedreaction) */
 final case class StoryAreaTypeSuggestedReaction(
   `type`: "suggested_reaction" = "suggested_reaction",
-  reaction_type: ReactionType,
-  is_dark: Option[nt.IsDark] = None,
-  is_flipped: Option[nt.IsFlipped] = None
+  reactionType: ReactionType,
+  isDark: Option[nt.IsDark] = None,
+  isFlipped: Option[nt.IsFlipped] = None
 )
 
 object StoryAreaTypeSuggestedReaction:
-  given encoder: Encoder.AsObject[StoryAreaTypeSuggestedReaction] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[StoryAreaTypeSuggestedReaction] = ConfiguredEncoder.derived

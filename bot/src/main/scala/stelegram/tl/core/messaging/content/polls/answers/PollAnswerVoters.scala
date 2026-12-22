@@ -10,12 +10,13 @@ import stelegram.types as nt
 sealed trait PollAnswerVoters extends stelegram.tl.core.platform.common.TlObject
 
 object PollAnswerVoters:
+
   /** [Telegram TL constructor · pollAnswerVoters](https://core.telegram.org/constructor/pollAnswerVoters) */
   final case class PollAnswerVoters(
     chosen: nt.Chosen = nt.Chosen(false),
     correct: nt.Correct = nt.Correct(false),
     option: nt.Option,
     voters: Option[nt.Voters] = None,
-    recent_voters: Option[Vector[tl.Peer]] = None
+    recentVoters: Option[Vector[tl.Peer]] = None
   ) extends stelegram.tl.core.messaging.content.polls.answers.PollAnswerVoters:
     val constructorId: nt.ConstructorId = nt.ConstructorId(910500618)

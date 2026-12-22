@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package chats.groups.peers
+package chats.groups.peers.fields.identifiers
 
 object BusinessBotIdHolder:
   opaque type BusinessBotId = Long
@@ -13,5 +13,4 @@ object BusinessBotIdHolder:
   extension (v: BusinessBotId)
     def value: Long = v
 
-type BusinessBotId = BusinessBotIdHolder.BusinessBotId
-val BusinessBotId: BusinessBotIdHolder.BusinessBotId.type = BusinessBotIdHolder.BusinessBotId
+export BusinessBotIdHolder.BusinessBotId

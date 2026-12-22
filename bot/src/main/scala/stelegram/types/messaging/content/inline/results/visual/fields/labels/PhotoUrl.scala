@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.content.inline.results.visual
+package messaging.content.inline.results.visual.fields.labels
 
 import io.circe.Encoder
 
@@ -17,5 +17,4 @@ object PhotoUrlHolder:
   extension (v: PhotoUrl)
     def value: String = v
 
-type PhotoUrl = PhotoUrlHolder.PhotoUrl
-val PhotoUrl: PhotoUrlHolder.PhotoUrl.type = PhotoUrlHolder.PhotoUrl
+export PhotoUrlHolder.PhotoUrl

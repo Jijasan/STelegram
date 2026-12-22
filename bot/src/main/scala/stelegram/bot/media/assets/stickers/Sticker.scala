@@ -5,26 +5,28 @@ package bot
 package media.assets.stickers
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · Sticker](https://core.telegram.org/bots/api#sticker) */
 final case class Sticker(
-  file_id: nt.FileId,
-  file_unique_id: nt.FileUniqueId,
+  fileId: nt.FileId,
+  fileUniqueId: nt.FileUniqueId,
   `type`: nt.Type,
   width: nt.Width,
   height: nt.Height,
-  is_animated: nt.IsAnimated,
-  is_video: nt.IsVideo,
+  isAnimated: nt.IsAnimated,
+  isVideo: nt.IsVideo,
   thumbnail: Option[PhotoSize] = None,
   emoji: Option[nt.Emoji] = None,
-  set_name: Option[nt.SetName] = None,
-  premium_animation: Option[File] = None,
-  mask_position: Option[MaskPosition] = None,
-  custom_emoji_id: Option[nt.CustomEmojiId] = None,
-  needs_repainting: Option[true] = None,
-  file_size: Option[nt.FileSize] = None
+  setName: Option[nt.SetName] = None,
+  premiumAnimation: Option[File] = None,
+  maskPosition: Option[MaskPosition] = None,
+  customEmojiId: Option[nt.CustomEmojiId] = None,
+  needsRepainting: Option[true] = None,
+  fileSize: Option[nt.FileSize] = None
 )
 
 object Sticker:
-  given decoder: Decoder[Sticker] = Decoder.derived
+  given decoder: Decoder[Sticker] = ConfiguredDecoder.derived

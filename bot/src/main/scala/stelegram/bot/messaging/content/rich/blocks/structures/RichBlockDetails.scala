@@ -5,14 +5,16 @@ package bot
 package messaging.content.rich.blocks.structures
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 
 /** [Telegram Bot API · RichBlockDetails](https://core.telegram.org/bots/api#richblockdetails) */
 final case class RichBlockDetails(
   `type`: "details" = "details",
   summary: RichText,
   blocks: Vector[RichBlock],
-  is_open: Option[true] = None
+  isOpen: Option[true] = None
 )
 
 object RichBlockDetails:
-  given decoder: Decoder[RichBlockDetails] = Decoder.derived
+  given decoder: Decoder[RichBlockDetails] = ConfiguredDecoder.derived

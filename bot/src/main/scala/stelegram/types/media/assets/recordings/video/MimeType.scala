@@ -18,5 +18,4 @@ object MimeTypeHolder:
   extension (v: MimeType)
     def value: String = v
 
-type MimeType = MimeTypeHolder.MimeType
-val MimeType: MimeTypeHolder.MimeType.type = MimeTypeHolder.MimeType
+export MimeTypeHolder.MimeType

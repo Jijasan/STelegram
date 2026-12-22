@@ -3,18 +3,20 @@
 package stelegram.api.community.management.moderation.domain.requests
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.api.BotMethod
 import stelegram.api.community.management.moderation.domain.responses.SetChatMemberTagResponse
 import stelegram.types as nt
 
 /** Parameters for [setChatMemberTag](https://core.telegram.org/bots/api#setchatmembertag). */
 final case class SetChatMemberTagRequest(
-  chat_id: nt.ChatId | nt.ChatIdString,
-  user_id: nt.UserId,
+  chatId: nt.ChatId | nt.ChatIdString,
+  userId: nt.UserId,
   tag: Option[nt.Tag] = None
 )
 
 object SetChatMemberTagRequest:
-  given encoder: Encoder.AsObject[SetChatMemberTagRequest] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[SetChatMemberTagRequest] = ConfiguredEncoder.derived
   given method: BotMethod[SetChatMemberTagRequest, SetChatMemberTagResponse] =
     BotMethod(nt.BotMethodName("setChatMemberTag"))

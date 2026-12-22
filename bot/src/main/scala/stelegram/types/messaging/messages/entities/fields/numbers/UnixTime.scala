@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.messages.entities
+package messaging.messages.entities.fields.numbers
 
 import io.circe.{Decoder, Encoder}
 
@@ -18,5 +18,4 @@ object UnixTimeHolder:
   extension (v: UnixTime)
     def value: Long = v
 
-type UnixTime = UnixTimeHolder.UnixTime
-val UnixTime: UnixTimeHolder.UnixTime.type = UnixTimeHolder.UnixTime
+export UnixTimeHolder.UnixTime

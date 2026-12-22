@@ -10,15 +10,18 @@ import stelegram.types as nt
 sealed trait EmailVerifyPurpose extends stelegram.tl.core.platform.common.TlObject
 
 object EmailVerifyPurpose:
+
   /** [Telegram TL constructor · emailVerifyPurposeLoginSetup](https://core.telegram.org/constructor/emailVerifyPurposeLoginSetup) */
   final case class EmailVerifyPurposeLoginSetup(
-    phone_number: nt.PhoneNumber,
-    phone_code_hash: nt.PhoneCodeHash
+    phoneNumber: nt.PhoneNumber,
+    phoneCodeHash: nt.PhoneCodeHash
   ) extends stelegram.tl.core.platform.identity.security.passkeys.EmailVerifyPurpose:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1128644211)
+
   /** [Telegram TL constructor · emailVerifyPurposeLoginChange](https://core.telegram.org/constructor/emailVerifyPurposeLoginChange) */
   case object EmailVerifyPurposeLoginChange extends stelegram.tl.core.platform.identity.security.passkeys.EmailVerifyPurpose:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1383932651)
+
   /** [Telegram TL constructor · emailVerifyPurposePassport](https://core.telegram.org/constructor/emailVerifyPurposePassport) */
   case object EmailVerifyPurposePassport extends stelegram.tl.core.platform.identity.security.passkeys.EmailVerifyPurpose:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1141565819)

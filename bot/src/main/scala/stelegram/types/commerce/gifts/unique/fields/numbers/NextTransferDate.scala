@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package commerce.gifts.unique
+package commerce.gifts.unique.fields.numbers
 
 import io.circe.Decoder
 
@@ -17,5 +17,4 @@ object NextTransferDateHolder:
   extension (v: NextTransferDate)
     def value: Long = v
 
-type NextTransferDate = NextTransferDateHolder.NextTransferDate
-val NextTransferDate: NextTransferDateHolder.NextTransferDate.type = NextTransferDateHolder.NextTransferDate
+export NextTransferDateHolder.NextTransferDate

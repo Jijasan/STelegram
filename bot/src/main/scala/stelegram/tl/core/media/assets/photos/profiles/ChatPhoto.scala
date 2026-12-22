@@ -10,14 +10,16 @@ import stelegram.types as nt
 sealed trait ChatPhoto extends stelegram.tl.core.platform.common.TlObject
 
 object ChatPhoto:
+
   /** [Telegram TL constructor · chatPhotoEmpty](https://core.telegram.org/constructor/chatPhotoEmpty) */
   case object ChatPhotoEmpty extends stelegram.tl.core.media.assets.photos.profiles.ChatPhoto:
     val constructorId: nt.ConstructorId = nt.ConstructorId(935395612)
+
   /** [Telegram TL constructor · chatPhoto](https://core.telegram.org/constructor/chatPhoto) */
   final case class ChatPhoto(
-    has_video: nt.HasVideo = nt.HasVideo(false),
-    photo_id: nt.PhotoId,
-    stripped_thumb: Option[nt.StrippedThumb] = None,
-    dc_id: nt.DcId
+    hasVideo: nt.HasVideo = nt.HasVideo(false),
+    photoId: nt.PhotoId,
+    strippedThumb: Option[nt.StrippedThumb] = None,
+    dcId: nt.DcId
   ) extends stelegram.tl.core.media.assets.photos.profiles.ChatPhoto:
     val constructorId: nt.ConstructorId = nt.ConstructorId(476978193)

@@ -5,6 +5,8 @@ package bot
 package messaging.content.rich.blocks.layouts
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 
 /** [Telegram Bot API · RichBlockSlideshow](https://core.telegram.org/bots/api#richblockslideshow) */
 final case class RichBlockSlideshow(
@@ -14,4 +16,4 @@ final case class RichBlockSlideshow(
 )
 
 object RichBlockSlideshow:
-  given decoder: Decoder[RichBlockSlideshow] = Decoder.derived
+  given decoder: Decoder[RichBlockSlideshow] = ConfiguredDecoder.derived

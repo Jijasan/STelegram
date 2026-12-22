@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package platform.apps.widgets
+package platform.apps.widgets.fields.identifiers
 
 import io.circe.Decoder
 
@@ -17,5 +17,4 @@ object SharedWidgetQueryIdHolder:
   extension (v: SharedWidgetQueryId)
     def value: String = v
 
-type SharedWidgetQueryId = SharedWidgetQueryIdHolder.SharedWidgetQueryId
-val SharedWidgetQueryId: SharedWidgetQueryIdHolder.SharedWidgetQueryId.type = SharedWidgetQueryIdHolder.SharedWidgetQueryId
+export SharedWidgetQueryIdHolder.SharedWidgetQueryId

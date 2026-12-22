@@ -5,6 +5,8 @@ package bot
 package messaging.content.rich.input.text
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 
 /** [Telegram Bot API · InputRichBlockDivider](https://core.telegram.org/bots/api#inputrichblockdivider) */
 final case class InputRichBlockDivider(
@@ -12,4 +14,4 @@ final case class InputRichBlockDivider(
 )
 
 object InputRichBlockDivider:
-  given encoder: Encoder.AsObject[InputRichBlockDivider] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[InputRichBlockDivider] = ConfiguredEncoder.derived

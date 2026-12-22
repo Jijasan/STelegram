@@ -10,6 +10,7 @@ import stelegram.types as nt
 sealed trait BusinessChatLink extends stelegram.tl.core.platform.common.TlObject
 
 object BusinessChatLink:
+
   /** [Telegram TL constructor · businessChatLink](https://core.telegram.org/constructor/businessChatLink) */
   final case class BusinessChatLink(
     link: nt.Link,

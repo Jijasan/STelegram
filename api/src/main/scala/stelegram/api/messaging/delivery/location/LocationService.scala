@@ -7,10 +7,13 @@ import stelegram.api.messaging.delivery.location.domain.requests.*
 import stelegram.api.messaging.delivery.location.domain.responses.*
 
 trait LocationService[F[_]]:
+
   /** [Telegram Bot API · sendLocation](https://core.telegram.org/bots/api#sendlocation) */
   def sendLocation(request: SendLocationRequest): F[SendLocationResponse]
+
   /** [Telegram Bot API · sendVenue](https://core.telegram.org/bots/api#sendvenue) */
   def sendVenue(request: SendVenueRequest): F[SendVenueResponse]
+
   /** [Telegram Bot API · sendContact](https://core.telegram.org/bots/api#sendcontact) */
   def sendContact(request: SendContactRequest): F[SendContactResponse]
 

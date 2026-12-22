@@ -17,5 +17,4 @@ object RotationAngleHolder:
   extension (v: RotationAngle)
     def value: Long = v
 
-type RotationAngle = RotationAngleHolder.RotationAngle
-val RotationAngle: RotationAngleHolder.RotationAngle.type = RotationAngleHolder.RotationAngle
+export RotationAngleHolder.RotationAngle

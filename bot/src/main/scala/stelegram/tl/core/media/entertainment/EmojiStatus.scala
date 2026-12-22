@@ -10,32 +10,36 @@ import stelegram.types as nt
 sealed trait EmojiStatus extends stelegram.tl.core.platform.common.TlObject
 
 object EmojiStatus:
+
   /** [Telegram TL constructor · emojiStatusEmpty](https://core.telegram.org/constructor/emojiStatusEmpty) */
   case object EmojiStatusEmpty extends stelegram.tl.core.media.entertainment.EmojiStatus:
     val constructorId: nt.ConstructorId = nt.ConstructorId(769727150)
+
   /** [Telegram TL constructor · emojiStatus](https://core.telegram.org/constructor/emojiStatus) */
   final case class EmojiStatus(
-    document_id: nt.DocumentId,
+    documentId: nt.DocumentId,
     until: Option[nt.Until] = None
   ) extends stelegram.tl.core.media.entertainment.EmojiStatus:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-402717046)
+
   /** [Telegram TL constructor · emojiStatusCollectible](https://core.telegram.org/constructor/emojiStatusCollectible) */
   final case class EmojiStatusCollectible(
-    collectible_id: nt.CollectibleId,
-    document_id: nt.DocumentId,
+    collectibleId: nt.CollectibleId,
+    documentId: nt.DocumentId,
     title: nt.Title,
     slug: nt.Slug,
-    pattern_document_id: nt.PatternDocumentId,
-    center_color: nt.CenterColorInt,
-    edge_color: nt.EdgeColorInt,
-    pattern_color: nt.PatternColor,
-    text_color: nt.TextColorInt,
+    patternDocumentId: nt.PatternDocumentId,
+    centerColor: nt.CenterColorInt,
+    edgeColor: nt.EdgeColorInt,
+    patternColor: nt.PatternColor,
+    textColor: nt.TextColorInt,
     until: Option[nt.Until] = None
   ) extends stelegram.tl.core.media.entertainment.EmojiStatus:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1904500795)
+
   /** [Telegram TL constructor · inputEmojiStatusCollectible](https://core.telegram.org/constructor/inputEmojiStatusCollectible) */
   final case class InputEmojiStatusCollectible(
-    collectible_id: nt.CollectibleId,
+    collectibleId: nt.CollectibleId,
     until: Option[nt.Until] = None
   ) extends stelegram.tl.core.media.entertainment.EmojiStatus:
     val constructorId: nt.ConstructorId = nt.ConstructorId(118758847)

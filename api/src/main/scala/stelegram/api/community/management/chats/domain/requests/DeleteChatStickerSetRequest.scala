@@ -3,16 +3,18 @@
 package stelegram.api.community.management.chats.domain.requests
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.api.BotMethod
 import stelegram.api.community.management.chats.domain.responses.DeleteChatStickerSetResponse
 import stelegram.types as nt
 
 /** Parameters for [deleteChatStickerSet](https://core.telegram.org/bots/api#deletechatstickerset). */
 final case class DeleteChatStickerSetRequest(
-  chat_id: nt.ChatId | nt.ChatIdString
+  chatId: nt.ChatId | nt.ChatIdString
 )
 
 object DeleteChatStickerSetRequest:
-  given encoder: Encoder.AsObject[DeleteChatStickerSetRequest] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[DeleteChatStickerSetRequest] = ConfiguredEncoder.derived
   given method: BotMethod[DeleteChatStickerSetRequest, DeleteChatStickerSetResponse] =
     BotMethod(nt.BotMethodName("deleteChatStickerSet"))

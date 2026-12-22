@@ -17,5 +17,4 @@ object IsFlippedHolder:
   extension (v: IsFlipped)
     def value: Boolean = v
 
-type IsFlipped = IsFlippedHolder.IsFlipped
-val IsFlipped: IsFlippedHolder.IsFlipped.type = IsFlippedHolder.IsFlipped
+export IsFlippedHolder.IsFlipped

@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.content.rich.pages
+package messaging.content.rich.pages.fields.identifiers
 
 object PosterPhotoIdHolder:
   opaque type PosterPhotoId = Long
@@ -13,5 +13,4 @@ object PosterPhotoIdHolder:
   extension (v: PosterPhotoId)
     def value: Long = v
 
-type PosterPhotoId = PosterPhotoIdHolder.PosterPhotoId
-val PosterPhotoId: PosterPhotoIdHolder.PosterPhotoId.type = PosterPhotoIdHolder.PosterPhotoId
+export PosterPhotoIdHolder.PosterPhotoId

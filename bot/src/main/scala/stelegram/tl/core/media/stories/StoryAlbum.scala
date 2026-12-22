@@ -10,11 +10,12 @@ import stelegram.types as nt
 sealed trait StoryAlbum extends stelegram.tl.core.platform.common.TlObject
 
 object StoryAlbum:
+
   /** [Telegram TL constructor · storyAlbum](https://core.telegram.org/constructor/storyAlbum) */
   final case class StoryAlbum(
-    album_id: nt.AlbumId,
+    albumId: nt.AlbumId,
     title: nt.Title,
-    icon_photo: Option[tl.Photo] = None,
-    icon_video: Option[tl.Document] = None
+    iconPhoto: Option[tl.Photo] = None,
+    iconVideo: Option[tl.Document] = None
   ) extends stelegram.tl.core.media.stories.StoryAlbum:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1826262950)

@@ -13,5 +13,4 @@ object ThemeIdHolder:
   extension (v: ThemeId)
     def value: Long = v
 
-type ThemeId = ThemeIdHolder.ThemeId
-val ThemeId: ThemeIdHolder.ThemeId.type = ThemeIdHolder.ThemeId
+export ThemeIdHolder.ThemeId

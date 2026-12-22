@@ -10,6 +10,7 @@ import stelegram.types as nt
 sealed trait PrepaidGiveaway extends stelegram.tl.core.platform.common.TlObject
 
 object PrepaidGiveaway:
+
   /** [Telegram TL constructor · prepaidGiveaway](https://core.telegram.org/constructor/prepaidGiveaway) */
   final case class PrepaidGiveaway(
     id: nt.PrepaidGiveawayId,
@@ -18,6 +19,7 @@ object PrepaidGiveaway:
     date: nt.DateInt
   ) extends stelegram.tl.core.commerce.promotions.PrepaidGiveaway:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1303143084)
+
   /** [Telegram TL constructor · prepaidStarsGiveaway](https://core.telegram.org/constructor/prepaidStarsGiveaway) */
   final case class PrepaidStarsGiveaway(
     id: nt.PrepaidGiveawayId,

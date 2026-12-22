@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.messages.entities
+package messaging.messages.entities.fields.labels
 
 object OldTextHolder:
   opaque type OldText = String
@@ -13,5 +13,4 @@ object OldTextHolder:
   extension (v: OldText)
     def value: String = v
 
-type OldText = OldTextHolder.OldText
-val OldText: OldTextHolder.OldText.type = OldTextHolder.OldText
+export OldTextHolder.OldText

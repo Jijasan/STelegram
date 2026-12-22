@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package commerce.payments
+package commerce.payments.fields.labels
 
 object CredentialsTitleHolder:
   opaque type CredentialsTitle = String
@@ -13,5 +13,4 @@ object CredentialsTitleHolder:
   extension (v: CredentialsTitle)
     def value: String = v
 
-type CredentialsTitle = CredentialsTitleHolder.CredentialsTitle
-val CredentialsTitle: CredentialsTitleHolder.CredentialsTitle.type = CredentialsTitleHolder.CredentialsTitle
+export CredentialsTitleHolder.CredentialsTitle

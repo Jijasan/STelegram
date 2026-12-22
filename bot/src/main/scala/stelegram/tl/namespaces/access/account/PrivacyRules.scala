@@ -9,6 +9,7 @@ import stelegram.types as nt
 sealed trait PrivacyRules extends stelegram.tl.core.platform.common.TlObject
 
 object PrivacyRules:
+
   /** [Telegram TL constructor · account.privacyRules](https://core.telegram.org/constructor/account.privacyRules) */
   final case class PrivacyRules(
     rules: Vector[tl.PrivacyRule],

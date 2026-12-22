@@ -10,17 +10,19 @@ import stelegram.types as nt
 sealed trait StarGiftAuctionRound extends stelegram.tl.core.platform.common.TlObject
 
 object StarGiftAuctionRound:
+
   /** [Telegram TL constructor · starGiftAuctionRound](https://core.telegram.org/constructor/starGiftAuctionRound) */
   final case class StarGiftAuctionRound(
     num: nt.NumInt,
     duration: nt.DurationInt
   ) extends stelegram.tl.core.commerce.gifts.auctions.StarGiftAuctionRound:
     val constructorId: nt.ConstructorId = nt.ConstructorId(984483112)
+
   /** [Telegram TL constructor · starGiftAuctionRoundExtendable](https://core.telegram.org/constructor/starGiftAuctionRoundExtendable) */
   final case class StarGiftAuctionRoundExtendable(
     num: nt.NumInt,
     duration: nt.DurationInt,
-    extend_top: nt.ExtendTop,
-    extend_window: nt.ExtendWindow
+    extendTop: nt.ExtendTop,
+    extendWindow: nt.ExtendWindow
   ) extends stelegram.tl.core.commerce.gifts.auctions.StarGiftAuctionRound:
     val constructorId: nt.ConstructorId = nt.ConstructorId(178266597)

@@ -5,13 +5,15 @@ package bot
 package commerce.wallet
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · TonNftAttribute](https://core.telegram.org/bots/api#tonnftattribute) */
 final case class TonNftAttribute(
-  trait_type: nt.TraitType,
+  traitType: nt.TraitType,
   value: nt.ValueString
 )
 
 object TonNftAttribute:
-  given decoder: Decoder[TonNftAttribute] = Decoder.derived
+  given decoder: Decoder[TonNftAttribute] = ConfiguredDecoder.derived

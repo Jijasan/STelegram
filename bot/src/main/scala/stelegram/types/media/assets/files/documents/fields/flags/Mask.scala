@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.assets.files.documents
+package media.assets.files.documents.fields.flags
 
 object MaskHolder:
   opaque type Mask = Boolean
@@ -13,5 +13,4 @@ object MaskHolder:
   extension (v: Mask)
     def value: Boolean = v
 
-type Mask = MaskHolder.Mask
-val Mask: MaskHolder.Mask.type = MaskHolder.Mask
+export MaskHolder.Mask

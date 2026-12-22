@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package commerce.gifts.unique
+package commerce.gifts.unique.fields.numbers
 
 import io.circe.Decoder
 
@@ -17,5 +17,4 @@ object NumberHolder:
   extension (v: Number)
     def value: Long = v
 
-type Number = NumberHolder.Number
-val Number: NumberHolder.Number.type = NumberHolder.Number
+export NumberHolder.Number

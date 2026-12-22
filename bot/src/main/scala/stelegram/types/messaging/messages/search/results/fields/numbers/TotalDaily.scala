@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.messages.search.results
+package messaging.messages.search.results.fields.numbers
 
 object TotalDailyHolder:
   opaque type TotalDaily = Int
@@ -13,5 +13,4 @@ object TotalDailyHolder:
   extension (v: TotalDaily)
     def value: Int = v
 
-type TotalDaily = TotalDailyHolder.TotalDaily
-val TotalDaily: TotalDailyHolder.TotalDaily.type = TotalDailyHolder.TotalDaily
+export TotalDailyHolder.TotalDaily

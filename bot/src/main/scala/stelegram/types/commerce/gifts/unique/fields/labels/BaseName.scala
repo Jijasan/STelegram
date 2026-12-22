@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package commerce.gifts.unique
+package commerce.gifts.unique.fields.labels
 
 import io.circe.Decoder
 
@@ -17,5 +17,4 @@ object BaseNameHolder:
   extension (v: BaseName)
     def value: String = v
 
-type BaseName = BaseNameHolder.BaseName
-val BaseName: BaseNameHolder.BaseName.type = BaseNameHolder.BaseName
+export BaseNameHolder.BaseName

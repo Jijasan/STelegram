@@ -5,18 +5,21 @@ package bot
 package media.stories.areas
 
 import io.circe.{Decoder, Encoder}
+import io.circe.derivation.ConfiguredDecoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · AreaPosition](https://core.telegram.org/bots/api#areaposition) */
 final case class AreaPosition(
-  x_percentage: nt.XPercentage,
-  y_percentage: nt.YPercentage,
-  width_percentage: nt.WidthPercentage,
-  height_percentage: nt.HeightPercentage,
-  rotation_angle: nt.RotationAngleDouble,
-  corner_radius_percentage: nt.CornerRadiusPercentage
+  xPercentage: nt.XPercentage,
+  yPercentage: nt.YPercentage,
+  widthPercentage: nt.WidthPercentage,
+  heightPercentage: nt.HeightPercentage,
+  rotationAngle: nt.RotationAngleDouble,
+  cornerRadiusPercentage: nt.CornerRadiusPercentage
 )
 
 object AreaPosition:
-  given encoder: Encoder.AsObject[AreaPosition] = Encoder.AsObject.derived
-  given decoder: Decoder[AreaPosition] = Decoder.derived
+  given encoder: Encoder.AsObject[AreaPosition] = ConfiguredEncoder.derived
+  given decoder: Decoder[AreaPosition] = ConfiguredDecoder.derived

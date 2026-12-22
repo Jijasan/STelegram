@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.content.rich.pages
+package messaging.content.rich.pages.fields.numbers
 
 object PublishedDateHolder:
   opaque type PublishedDate = Int
@@ -13,5 +13,4 @@ object PublishedDateHolder:
   extension (v: PublishedDate)
     def value: Int = v
 
-type PublishedDate = PublishedDateHolder.PublishedDate
-val PublishedDate: PublishedDateHolder.PublishedDate.type = PublishedDateHolder.PublishedDate
+export PublishedDateHolder.PublishedDate

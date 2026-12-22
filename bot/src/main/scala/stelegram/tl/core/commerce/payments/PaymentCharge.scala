@@ -10,9 +10,10 @@ import stelegram.types as nt
 sealed trait PaymentCharge extends stelegram.tl.core.platform.common.TlObject
 
 object PaymentCharge:
+
   /** [Telegram TL constructor · paymentCharge](https://core.telegram.org/constructor/paymentCharge) */
   final case class PaymentCharge(
     id: nt.PaymentChargeId,
-    provider_charge_id: nt.ProviderChargeId
+    providerChargeId: nt.ProviderChargeId
   ) extends stelegram.tl.core.commerce.payments.PaymentCharge:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-368917890)

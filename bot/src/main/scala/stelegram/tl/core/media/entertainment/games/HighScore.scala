@@ -10,10 +10,11 @@ import stelegram.types as nt
 sealed trait HighScore extends stelegram.tl.core.platform.common.TlObject
 
 object HighScore:
+
   /** [Telegram TL constructor · highScore](https://core.telegram.org/constructor/highScore) */
   final case class HighScore(
     pos: nt.Pos,
-    user_id: nt.UserId,
+    userId: nt.UserId,
     score: nt.ScoreInt
   ) extends stelegram.tl.core.media.entertainment.games.HighScore:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1940093419)

@@ -10,17 +10,18 @@ import stelegram.types as nt
 sealed trait BotInfo extends stelegram.tl.core.platform.common.TlObject
 
 object BotInfo:
+
   /** [Telegram TL constructor · botInfo](https://core.telegram.org/constructor/botInfo) */
   final case class BotInfo(
-    has_preview_medias: nt.HasPreviewMedias = nt.HasPreviewMedias(false),
-    user_id: Option[nt.UserId] = None,
+    hasPreviewMedias: nt.HasPreviewMedias = nt.HasPreviewMedias(false),
+    userId: Option[nt.UserId] = None,
     description: Option[nt.Description] = None,
-    description_photo: Option[tl.Photo] = None,
-    description_document: Option[tl.Document] = None,
+    descriptionPhoto: Option[tl.Photo] = None,
+    descriptionDocument: Option[tl.Document] = None,
     commands: Option[Vector[tl.BotCommand]] = None,
-    menu_button: Option[tl.BotMenuButton] = None,
-    privacy_policy_url: Option[nt.PrivacyPolicyUrl] = None,
-    app_settings: Option[tl.BotAppSettings] = None,
-    verifier_settings: Option[tl.BotVerifierSettings] = None
+    menuButton: Option[tl.BotMenuButton] = None,
+    privacyPolicyUrl: Option[nt.PrivacyPolicyUrl] = None,
+    appSettings: Option[tl.BotAppSettings] = None,
+    verifierSettings: Option[tl.BotVerifierSettings] = None
   ) extends stelegram.tl.core.platform.bots.BotInfo:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1300890265)

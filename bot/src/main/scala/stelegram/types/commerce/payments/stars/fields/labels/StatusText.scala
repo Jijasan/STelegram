@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package commerce.payments.stars
+package commerce.payments.stars.fields.labels
 
 object StatusTextHolder:
   opaque type StatusText = String
@@ -13,5 +13,4 @@ object StatusTextHolder:
   extension (v: StatusText)
     def value: String = v
 
-type StatusText = StatusTextHolder.StatusText
-val StatusText: StatusTextHolder.StatusText.type = StatusTextHolder.StatusText
+export StatusTextHolder.StatusText

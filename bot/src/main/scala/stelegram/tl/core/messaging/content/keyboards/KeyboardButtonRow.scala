@@ -10,6 +10,7 @@ import stelegram.types as nt
 sealed trait KeyboardButtonRow extends stelegram.tl.core.platform.common.TlObject
 
 object KeyboardButtonRow:
+
   /** [Telegram TL constructor · keyboardButtonRow](https://core.telegram.org/constructor/keyboardButtonRow) */
   final case class KeyboardButtonRow(
     buttons: Vector[tl.KeyboardButton]

@@ -17,5 +17,4 @@ object TopColorHolder:
   extension (v: TopColor)
     def value: Long = v
 
-type TopColor = TopColorHolder.TopColor
-val TopColor: TopColorHolder.TopColor.type = TopColorHolder.TopColor
+export TopColorHolder.TopColor

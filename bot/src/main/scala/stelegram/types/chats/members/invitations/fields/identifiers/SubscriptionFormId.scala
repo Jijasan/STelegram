@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package chats.members.invitations
+package chats.members.invitations.fields.identifiers
 
 object SubscriptionFormIdHolder:
   opaque type SubscriptionFormId = Long
@@ -13,5 +13,4 @@ object SubscriptionFormIdHolder:
   extension (v: SubscriptionFormId)
     def value: Long = v
 
-type SubscriptionFormId = SubscriptionFormIdHolder.SubscriptionFormId
-val SubscriptionFormId: SubscriptionFormIdHolder.SubscriptionFormId.type = SubscriptionFormIdHolder.SubscriptionFormId
+export SubscriptionFormIdHolder.SubscriptionFormId

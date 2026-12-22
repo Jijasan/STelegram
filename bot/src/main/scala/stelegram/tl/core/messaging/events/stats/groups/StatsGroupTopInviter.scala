@@ -10,9 +10,10 @@ import stelegram.types as nt
 sealed trait StatsGroupTopInviter extends stelegram.tl.core.platform.common.TlObject
 
 object StatsGroupTopInviter:
+
   /** [Telegram TL constructor · statsGroupTopInviter](https://core.telegram.org/constructor/statsGroupTopInviter) */
   final case class StatsGroupTopInviter(
-    user_id: nt.UserId,
+    userId: nt.UserId,
     invitations: nt.Invitations
   ) extends stelegram.tl.core.messaging.events.stats.groups.StatsGroupTopInviter:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1398765469)

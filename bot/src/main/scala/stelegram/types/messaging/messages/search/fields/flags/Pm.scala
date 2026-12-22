@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.messages.search
+package messaging.messages.search.fields.flags
 
 object PmHolder:
   opaque type Pm = Boolean
@@ -13,5 +13,4 @@ object PmHolder:
   extension (v: Pm)
     def value: Boolean = v
 
-type Pm = PmHolder.Pm
-val Pm: PmHolder.Pm.type = PmHolder.Pm
+export PmHolder.Pm

@@ -5,17 +5,19 @@ package bot
 package commerce.payments.shipping
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · ShippingAddress](https://core.telegram.org/bots/api#shippingaddress) */
 final case class ShippingAddress(
-  country_code: nt.CountryCode,
+  countryCode: nt.CountryCode,
   state: nt.State,
   city: nt.City,
-  street_line1: nt.StreetLine1,
-  street_line2: nt.StreetLine2,
-  post_code: nt.PostCode
+  streetLine1: nt.StreetLine1,
+  streetLine2: nt.StreetLine2,
+  postCode: nt.PostCode
 )
 
 object ShippingAddress:
-  given decoder: Decoder[ShippingAddress] = Decoder.derived
+  given decoder: Decoder[ShippingAddress] = ConfiguredDecoder.derived

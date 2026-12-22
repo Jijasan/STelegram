@@ -3,6 +3,8 @@
 package stelegram.api.platform.lifecycle.commands.domain.requests
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.api.BotMethod
 import stelegram.api.platform.lifecycle.commands.domain.responses.SetChatMenuButtonResponse
 import stelegram.bot
@@ -10,11 +12,11 @@ import stelegram.types as nt
 
 /** Parameters for [setChatMenuButton](https://core.telegram.org/bots/api#setchatmenubutton). */
 final case class SetChatMenuButtonRequest(
-  chat_id: Option[nt.ChatId] = None,
-  menu_button: Option[bot.MenuButton] = None
+  chatId: Option[nt.ChatId] = None,
+  menuButton: Option[bot.MenuButton] = None
 )
 
 object SetChatMenuButtonRequest:
-  given encoder: Encoder.AsObject[SetChatMenuButtonRequest] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[SetChatMenuButtonRequest] = ConfiguredEncoder.derived
   given method: BotMethod[SetChatMenuButtonRequest, SetChatMenuButtonResponse] =
     BotMethod(nt.BotMethodName("setChatMenuButton"))

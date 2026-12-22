@@ -13,5 +13,4 @@ object ClientIdHolder:
   extension (v: ClientId)
     def value: Long = v
 
-type ClientId = ClientIdHolder.ClientId
-val ClientId: ClientIdHolder.ClientId.type = ClientIdHolder.ClientId
+export ClientIdHolder.ClientId

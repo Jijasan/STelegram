@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package commerce.payments.stars.subscriptions
+package commerce.payments.stars.subscriptions.fields.flags
 
 object BotCanceledHolder:
   opaque type BotCanceled = Boolean
@@ -13,5 +13,4 @@ object BotCanceledHolder:
   extension (v: BotCanceled)
     def value: Boolean = v
 
-type BotCanceled = BotCanceledHolder.BotCanceled
-val BotCanceled: BotCanceledHolder.BotCanceled.type = BotCanceledHolder.BotCanceled
+export BotCanceledHolder.BotCanceled

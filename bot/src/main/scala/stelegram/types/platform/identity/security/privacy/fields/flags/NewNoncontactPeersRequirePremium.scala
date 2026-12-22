@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package platform.identity.security.privacy
+package platform.identity.security.privacy.fields.flags
 
 object NewNoncontactPeersRequirePremiumHolder:
   opaque type NewNoncontactPeersRequirePremium = Boolean
@@ -13,5 +13,4 @@ object NewNoncontactPeersRequirePremiumHolder:
   extension (v: NewNoncontactPeersRequirePremium)
     def value: Boolean = v
 
-type NewNoncontactPeersRequirePremium = NewNoncontactPeersRequirePremiumHolder.NewNoncontactPeersRequirePremium
-val NewNoncontactPeersRequirePremium: NewNoncontactPeersRequirePremiumHolder.NewNoncontactPeersRequirePremium.type = NewNoncontactPeersRequirePremiumHolder.NewNoncontactPeersRequirePremium
+export NewNoncontactPeersRequirePremiumHolder.NewNoncontactPeersRequirePremium

@@ -10,64 +10,70 @@ import stelegram.types as nt
 sealed trait Updates extends stelegram.tl.core.platform.common.TlObject
 
 object Updates:
+
   /** [Telegram TL constructor · updatesTooLong](https://core.telegram.org/constructor/updatesTooLong) */
   case object UpdatesTooLong extends stelegram.tl.core.platform.updates.Updates:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-484987010)
+
   /** [Telegram TL constructor · updateShortMessage](https://core.telegram.org/constructor/updateShortMessage) */
   final case class UpdateShortMessage(
     out: nt.Out = nt.Out(false),
     mentioned: nt.Mentioned = nt.Mentioned(false),
-    media_unread: nt.MediaUnread = nt.MediaUnread(false),
+    mediaUnread: nt.MediaUnread = nt.MediaUnread(false),
     silent: nt.Silent = nt.Silent(false),
     id: nt.UpdatesId,
-    user_id: nt.UserId,
+    userId: nt.UserId,
     message: nt.Message,
     pts: nt.Pts,
-    pts_count: nt.PtsCount,
+    ptsCount: nt.PtsCount,
     date: nt.DateInt,
-    fwd_from: Option[tl.MessageFwdHeader] = None,
-    via_bot_id: Option[nt.ViaBotId] = None,
-    reply_to: Option[tl.MessageReplyHeader] = None,
+    fwdFrom: Option[tl.MessageFwdHeader] = None,
+    viaBotId: Option[nt.ViaBotId] = None,
+    replyTo: Option[tl.MessageReplyHeader] = None,
     entities: Option[Vector[tl.MessageEntity]] = None,
-    ttl_period: Option[nt.TtlPeriod] = None
+    ttlPeriod: Option[nt.TtlPeriod] = None
   ) extends stelegram.tl.core.platform.updates.Updates:
     val constructorId: nt.ConstructorId = nt.ConstructorId(826001400)
+
   /** [Telegram TL constructor · updateShortChatMessage](https://core.telegram.org/constructor/updateShortChatMessage) */
   final case class UpdateShortChatMessage(
     out: nt.Out = nt.Out(false),
     mentioned: nt.Mentioned = nt.Mentioned(false),
-    media_unread: nt.MediaUnread = nt.MediaUnread(false),
+    mediaUnread: nt.MediaUnread = nt.MediaUnread(false),
     silent: nt.Silent = nt.Silent(false),
     id: nt.UpdatesId,
-    from_id: nt.FromId,
-    chat_id: nt.ChatId,
+    fromId: nt.FromId,
+    chatId: nt.ChatId,
     message: nt.Message,
     pts: nt.Pts,
-    pts_count: nt.PtsCount,
+    ptsCount: nt.PtsCount,
     date: nt.DateInt,
-    fwd_from: Option[tl.MessageFwdHeader] = None,
-    via_bot_id: Option[nt.ViaBotId] = None,
-    reply_to: Option[tl.MessageReplyHeader] = None,
+    fwdFrom: Option[tl.MessageFwdHeader] = None,
+    viaBotId: Option[nt.ViaBotId] = None,
+    replyTo: Option[tl.MessageReplyHeader] = None,
     entities: Option[Vector[tl.MessageEntity]] = None,
-    ttl_period: Option[nt.TtlPeriod] = None
+    ttlPeriod: Option[nt.TtlPeriod] = None
   ) extends stelegram.tl.core.platform.updates.Updates:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1299050149)
+
   /** [Telegram TL constructor · updateShort](https://core.telegram.org/constructor/updateShort) */
   final case class UpdateShort(
     update: tl.Update,
     date: nt.DateInt
   ) extends stelegram.tl.core.platform.updates.Updates:
     val constructorId: nt.ConstructorId = nt.ConstructorId(2027216577)
+
   /** [Telegram TL constructor · updatesCombined](https://core.telegram.org/constructor/updatesCombined) */
   final case class UpdatesCombined(
     updates: Vector[tl.Update],
     users: Vector[tl.User],
     chats: Vector[tl.Chat],
     date: nt.DateInt,
-    seq_start: nt.SeqStart,
+    seqStart: nt.SeqStart,
     seq: nt.Seq
   ) extends stelegram.tl.core.platform.updates.Updates:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1918567619)
+
   /** [Telegram TL constructor · updates](https://core.telegram.org/constructor/updates) */
   final case class Updates(
     updates: Vector[tl.Update],
@@ -77,15 +83,16 @@ object Updates:
     seq: nt.Seq
   ) extends stelegram.tl.core.platform.updates.Updates:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1957577280)
+
   /** [Telegram TL constructor · updateShortSentMessage](https://core.telegram.org/constructor/updateShortSentMessage) */
   final case class UpdateShortSentMessage(
     out: nt.Out = nt.Out(false),
     id: nt.UpdatesId,
     pts: nt.Pts,
-    pts_count: nt.PtsCount,
+    ptsCount: nt.PtsCount,
     date: nt.DateInt,
     media: Option[tl.MessageMedia] = None,
     entities: Option[Vector[tl.MessageEntity]] = None,
-    ttl_period: Option[nt.TtlPeriod] = None
+    ttlPeriod: Option[nt.TtlPeriod] = None
   ) extends stelegram.tl.core.platform.updates.Updates:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1877614335)

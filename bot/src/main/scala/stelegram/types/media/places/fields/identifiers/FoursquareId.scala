@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.places
+package media.places.fields.identifiers
 
 import io.circe.{Decoder, Encoder}
 
@@ -18,5 +18,4 @@ object FoursquareIdHolder:
   extension (v: FoursquareId)
     def value: String = v
 
-type FoursquareId = FoursquareIdHolder.FoursquareId
-val FoursquareId: FoursquareIdHolder.FoursquareId.type = FoursquareIdHolder.FoursquareId
+export FoursquareIdHolder.FoursquareId

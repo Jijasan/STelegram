@@ -18,5 +18,4 @@ object HashtagHolder:
   extension (v: Hashtag)
     def value: String = v
 
-type Hashtag = HashtagHolder.Hashtag
-val Hashtag: HashtagHolder.Hashtag.type = HashtagHolder.Hashtag
+export HashtagHolder.Hashtag

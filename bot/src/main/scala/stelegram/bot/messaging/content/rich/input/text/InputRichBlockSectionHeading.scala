@@ -5,6 +5,8 @@ package bot
 package messaging.content.rich.input.text
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · InputRichBlockSectionHeading](https://core.telegram.org/bots/api#inputrichblocksectionheading) */
@@ -15,4 +17,4 @@ final case class InputRichBlockSectionHeading(
 )
 
 object InputRichBlockSectionHeading:
-  given encoder: Encoder.AsObject[InputRichBlockSectionHeading] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[InputRichBlockSectionHeading] = ConfiguredEncoder.derived

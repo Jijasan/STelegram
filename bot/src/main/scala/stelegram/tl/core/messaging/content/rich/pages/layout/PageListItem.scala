@@ -10,11 +10,13 @@ import stelegram.types as nt
 sealed trait PageListItem extends stelegram.tl.core.platform.common.TlObject
 
 object PageListItem:
+
   /** [Telegram TL constructor · pageListItemText](https://core.telegram.org/constructor/pageListItemText) */
   final case class PageListItemText(
     text: tl.RichText
   ) extends stelegram.tl.core.messaging.content.rich.pages.layout.PageListItem:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1188055347)
+
   /** [Telegram TL constructor · pageListItemBlocks](https://core.telegram.org/constructor/pageListItemBlocks) */
   final case class PageListItemBlocks(
     blocks: Vector[tl.PageBlock]

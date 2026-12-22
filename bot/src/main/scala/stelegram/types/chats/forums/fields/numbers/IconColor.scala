@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package chats.forums
+package chats.forums.fields.numbers
 
 import io.circe.{Decoder, Encoder}
 
@@ -18,5 +18,4 @@ object IconColorHolder:
   extension (v: IconColor)
     def value: Long = v
 
-type IconColor = IconColorHolder.IconColor
-val IconColor: IconColorHolder.IconColor.type = IconColorHolder.IconColor
+export IconColorHolder.IconColor

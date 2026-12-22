@@ -5,14 +5,16 @@ package bot
 package messaging.messages.inaccessible
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · InaccessibleMessage](https://core.telegram.org/bots/api#inaccessiblemessage) */
 final case class InaccessibleMessage(
   chat: Chat,
-  message_id: nt.MessageId,
+  messageId: nt.MessageId,
   date: nt.Date
 )
 
 object InaccessibleMessage:
-  given decoder: Decoder[InaccessibleMessage] = Decoder.derived
+  given decoder: Decoder[InaccessibleMessage] = ConfiguredDecoder.derived

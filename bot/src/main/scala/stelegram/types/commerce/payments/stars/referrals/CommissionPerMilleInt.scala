@@ -13,5 +13,4 @@ object CommissionPerMilleIntHolder:
   extension (v: CommissionPerMilleInt)
     def value: Int = v
 
-type CommissionPerMilleInt = CommissionPerMilleIntHolder.CommissionPerMilleInt
-val CommissionPerMilleInt: CommissionPerMilleIntHolder.CommissionPerMilleInt.type = CommissionPerMilleIntHolder.CommissionPerMilleInt
+export CommissionPerMilleIntHolder.CommissionPerMilleInt

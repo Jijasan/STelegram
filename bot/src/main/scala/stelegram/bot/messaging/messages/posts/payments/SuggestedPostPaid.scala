@@ -5,15 +5,17 @@ package bot
 package messaging.messages.posts.payments
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · SuggestedPostPaid](https://core.telegram.org/bots/api#suggestedpostpaid) */
 final case class SuggestedPostPaid(
-  suggested_post_message: Option[MessageContent] = None,
+  suggestedPostMessage: Option[MessageContent] = None,
   currency: nt.Currency,
   amount: Option[nt.Amount] = None,
-  star_amount: Option[StarAmount] = None
+  starAmount: Option[StarAmount] = None
 )
 
 object SuggestedPostPaid:
-  given decoder: Decoder[SuggestedPostPaid] = Decoder.derived
+  given decoder: Decoder[SuggestedPostPaid] = ConfiguredDecoder.derived

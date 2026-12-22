@@ -10,25 +10,28 @@ import stelegram.types as nt
 sealed trait RequestedPeer extends stelegram.tl.core.platform.common.TlObject
 
 object RequestedPeer:
+
   /** [Telegram TL constructor · requestedPeerUser](https://core.telegram.org/constructor/requestedPeerUser) */
   final case class RequestedPeerUser(
-    user_id: nt.UserId,
-    first_name: Option[nt.FirstName] = None,
-    last_name: Option[nt.LastName] = None,
+    userId: nt.UserId,
+    firstName: Option[nt.FirstName] = None,
+    lastName: Option[nt.LastName] = None,
     username: Option[nt.Username] = None,
     photo: Option[tl.Photo] = None
   ) extends stelegram.tl.core.chats.groups.peers.inputs.RequestedPeer:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-701500310)
+
   /** [Telegram TL constructor · requestedPeerChat](https://core.telegram.org/constructor/requestedPeerChat) */
   final case class RequestedPeerChat(
-    chat_id: nt.ChatId,
+    chatId: nt.ChatId,
     title: Option[nt.Title] = None,
     photo: Option[tl.Photo] = None
   ) extends stelegram.tl.core.chats.groups.peers.inputs.RequestedPeer:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1929860175)
+
   /** [Telegram TL constructor · requestedPeerChannel](https://core.telegram.org/constructor/requestedPeerChannel) */
   final case class RequestedPeerChannel(
-    channel_id: nt.ChannelId,
+    channelId: nt.ChannelId,
     title: Option[nt.Title] = None,
     username: Option[nt.Username] = None,
     photo: Option[tl.Photo] = None

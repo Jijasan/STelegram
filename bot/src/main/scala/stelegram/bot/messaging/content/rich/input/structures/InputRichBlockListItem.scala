@@ -5,16 +5,18 @@ package bot
 package messaging.content.rich.input.structures
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · InputRichBlockListItem](https://core.telegram.org/bots/api#inputrichblocklistitem) */
 final case class InputRichBlockListItem(
   blocks: Vector[InputRichBlock],
-  has_checkbox: Option[true] = None,
-  is_checked: Option[true] = None,
+  hasCheckbox: Option[true] = None,
+  isChecked: Option[true] = None,
   value: Option[nt.Value] = None,
   `type`: Option[nt.Type] = None
 )
 
 object InputRichBlockListItem:
-  given encoder: Encoder.AsObject[InputRichBlockListItem] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[InputRichBlockListItem] = ConfiguredEncoder.derived

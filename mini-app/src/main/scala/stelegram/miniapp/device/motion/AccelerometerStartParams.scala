@@ -8,5 +8,5 @@ import stelegram.types as nt
 
 /** [Telegram Mini Apps · AccelerometerStartParams](https://core.telegram.org/bots/webapps#accelerometerstartparams) */
 final case class AccelerometerStartParams(
-  refresh_rate: Option[nt.RefreshRate] = None
+  refreshRate: Option[nt.RefreshRate] = None
 )

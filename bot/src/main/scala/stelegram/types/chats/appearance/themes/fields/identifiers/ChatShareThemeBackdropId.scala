@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package chats.appearance.themes
+package chats.appearance.themes.fields.identifiers
 
 import io.circe.Decoder
 
@@ -17,5 +17,4 @@ object ChatShareThemeBackdropIdHolder:
   extension (v: ChatShareThemeBackdropId)
     def value: Long = v
 
-type ChatShareThemeBackdropId = ChatShareThemeBackdropIdHolder.ChatShareThemeBackdropId
-val ChatShareThemeBackdropId: ChatShareThemeBackdropIdHolder.ChatShareThemeBackdropId.type = ChatShareThemeBackdropIdHolder.ChatShareThemeBackdropId
+export ChatShareThemeBackdropIdHolder.ChatShareThemeBackdropId

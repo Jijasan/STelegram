@@ -10,23 +10,24 @@ import stelegram.types as nt
 sealed trait Authorization extends stelegram.tl.core.platform.common.TlObject
 
 object Authorization:
+
   /** [Telegram TL constructor · authorization](https://core.telegram.org/constructor/authorization) */
   final case class Authorization(
     current: nt.Current = nt.Current(false),
-    official_app: nt.OfficialApp = nt.OfficialApp(false),
-    password_pending: nt.PasswordPending = nt.PasswordPending(false),
-    encrypted_requests_disabled: nt.EncryptedRequestsDisabled = nt.EncryptedRequestsDisabled(false),
-    call_requests_disabled: nt.CallRequestsDisabled = nt.CallRequestsDisabled(false),
+    officialApp: nt.OfficialApp = nt.OfficialApp(false),
+    passwordPending: nt.PasswordPending = nt.PasswordPending(false),
+    encryptedRequestsDisabled: nt.EncryptedRequestsDisabled = nt.EncryptedRequestsDisabled(false),
+    callRequestsDisabled: nt.CallRequestsDisabled = nt.CallRequestsDisabled(false),
     unconfirmed: nt.Unconfirmed = nt.Unconfirmed(false),
     hash: nt.HashLong,
-    device_model: nt.DeviceModel,
+    deviceModel: nt.DeviceModel,
     platform: nt.Platform,
-    system_version: nt.SystemVersion,
-    api_id: nt.ApiId,
-    app_name: nt.AppName,
-    app_version: nt.AppVersion,
-    date_created: nt.DateCreated,
-    date_active: nt.DateActive,
+    systemVersion: nt.SystemVersion,
+    apiId: nt.ApiId,
+    appName: nt.AppName,
+    appVersion: nt.AppVersion,
+    dateCreated: nt.DateCreated,
+    dateActive: nt.DateActive,
     ip: nt.Ip,
     country: nt.Country,
     region: nt.Region

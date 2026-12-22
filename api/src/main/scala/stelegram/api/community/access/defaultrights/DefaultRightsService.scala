@@ -7,8 +7,10 @@ import stelegram.api.community.access.defaultrights.domain.requests.*
 import stelegram.api.community.access.defaultrights.domain.responses.*
 
 trait DefaultRightsService[F[_]]:
+
   /** [Telegram Bot API · setMyDefaultAdministratorRights](https://core.telegram.org/bots/api#setmydefaultadministratorrights) */
   def setMyDefaultAdministratorRights(request: SetMyDefaultAdministratorRightsRequest): F[SetMyDefaultAdministratorRightsResponse]
+
   /** [Telegram Bot API · getMyDefaultAdministratorRights](https://core.telegram.org/bots/api#getmydefaultadministratorrights) */
   def getMyDefaultAdministratorRights(request: GetMyDefaultAdministratorRightsRequest): F[GetMyDefaultAdministratorRightsResponse]
 

@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.messages.composition
+package messaging.messages.composition.fields.identifiers
 
 object InputMessageIdHolder:
   opaque type InputMessageId = Int
@@ -13,5 +13,4 @@ object InputMessageIdHolder:
   extension (v: InputMessageId)
     def value: Int = v
 
-type InputMessageId = InputMessageIdHolder.InputMessageId
-val InputMessageId: InputMessageIdHolder.InputMessageId.type = InputMessageIdHolder.InputMessageId
+export InputMessageIdHolder.InputMessageId

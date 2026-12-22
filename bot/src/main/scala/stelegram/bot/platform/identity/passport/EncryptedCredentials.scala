@@ -5,6 +5,8 @@ package bot
 package platform.identity.passport
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · EncryptedCredentials](https://core.telegram.org/bots/api#encryptedcredentials) */
@@ -15,4 +17,4 @@ final case class EncryptedCredentials(
 )
 
 object EncryptedCredentials:
-  given decoder: Decoder[EncryptedCredentials] = Decoder.derived
+  given decoder: Decoder[EncryptedCredentials] = ConfiguredDecoder.derived

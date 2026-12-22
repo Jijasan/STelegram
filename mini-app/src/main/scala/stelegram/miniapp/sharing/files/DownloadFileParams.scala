@@ -9,5 +9,5 @@ import stelegram.types as nt
 /** [Telegram Mini Apps · DownloadFileParams](https://core.telegram.org/bots/webapps#downloadfileparams) */
 final case class DownloadFileParams(
   url: nt.Url,
-  file_name: nt.FileName
+  fileName: nt.FileName
 )

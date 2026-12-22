@@ -3,17 +3,19 @@
 package stelegram.api.community.access.joinrequests.domain.requests
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.api.BotMethod
 import stelegram.api.community.access.joinrequests.domain.responses.ApproveChatJoinRequestResponse
 import stelegram.types as nt
 
 /** Parameters for [approveChatJoinRequest](https://core.telegram.org/bots/api#approvechatjoinrequest). */
 final case class ApproveChatJoinRequestRequest(
-  chat_id: nt.ChatId | nt.ChatIdString,
-  user_id: nt.UserId
+  chatId: nt.ChatId | nt.ChatIdString,
+  userId: nt.UserId
 )
 
 object ApproveChatJoinRequestRequest:
-  given encoder: Encoder.AsObject[ApproveChatJoinRequestRequest] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[ApproveChatJoinRequestRequest] = ConfiguredEncoder.derived
   given method: BotMethod[ApproveChatJoinRequestRequest, ApproveChatJoinRequestResponse] =
     BotMethod(nt.BotMethodName("approveChatJoinRequest"))

@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.assets.stickers
+package media.assets.stickers.fields.flags
 
 object ChannelEmojiStatusHolder:
   opaque type ChannelEmojiStatus = Boolean
@@ -13,5 +13,4 @@ object ChannelEmojiStatusHolder:
   extension (v: ChannelEmojiStatus)
     def value: Boolean = v
 
-type ChannelEmojiStatus = ChannelEmojiStatusHolder.ChannelEmojiStatus
-val ChannelEmojiStatus: ChannelEmojiStatusHolder.ChannelEmojiStatus.type = ChannelEmojiStatusHolder.ChannelEmojiStatus
+export ChannelEmojiStatusHolder.ChannelEmojiStatus

@@ -10,15 +10,16 @@ import stelegram.types as nt
 sealed trait WebAuthorization extends stelegram.tl.core.platform.common.TlObject
 
 object WebAuthorization:
+
   /** [Telegram TL constructor · webAuthorization](https://core.telegram.org/constructor/webAuthorization) */
   final case class WebAuthorization(
     hash: nt.HashLong,
-    bot_id: nt.BotId,
+    botId: nt.BotId,
     domain: nt.Domain,
     browser: nt.Browser,
     platform: nt.Platform,
-    date_created: nt.DateCreated,
-    date_active: nt.DateActive,
+    dateCreated: nt.DateCreated,
+    dateActive: nt.DateActive,
     ip: nt.Ip,
     region: nt.Region
   ) extends stelegram.tl.core.platform.identity.security.authorization.WebAuthorization:

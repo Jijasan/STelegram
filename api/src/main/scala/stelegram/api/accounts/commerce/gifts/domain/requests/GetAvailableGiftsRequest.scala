@@ -3,6 +3,8 @@
 package stelegram.api.accounts.commerce.gifts.domain.requests
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.api.BotMethod
 import stelegram.api.accounts.commerce.gifts.domain.responses.GetAvailableGiftsResponse
 import stelegram.types as nt
@@ -11,6 +13,6 @@ import stelegram.types as nt
 final case class GetAvailableGiftsRequest()
 
 object GetAvailableGiftsRequest:
-  given encoder: Encoder.AsObject[GetAvailableGiftsRequest] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[GetAvailableGiftsRequest] = ConfiguredEncoder.derived
   given method: BotMethod[GetAvailableGiftsRequest, GetAvailableGiftsResponse] =
     BotMethod(nt.BotMethodName("getAvailableGifts"))

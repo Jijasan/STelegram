@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.assets.photos.profiles
+package media.assets.photos.profiles.fields.labels
 
 import io.circe.Encoder
 
@@ -17,5 +17,4 @@ object AnimationHolder:
   extension (v: Animation)
     def value: String = v
 
-type Animation = AnimationHolder.Animation
-val Animation: AnimationHolder.Animation.type = AnimationHolder.Animation
+export AnimationHolder.Animation

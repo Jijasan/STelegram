@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package platform.common.network.servers
+package platform.common.network.servers.fields.numbers
 
 object PortHolder:
   opaque type Port = Int
@@ -13,5 +13,4 @@ object PortHolder:
   extension (v: Port)
     def value: Int = v
 
-type Port = PortHolder.Port
-val Port: PortHolder.Port.type = PortHolder.Port
+export PortHolder.Port

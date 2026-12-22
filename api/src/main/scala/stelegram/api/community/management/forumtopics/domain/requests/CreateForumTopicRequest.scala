@@ -3,19 +3,21 @@
 package stelegram.api.community.management.forumtopics.domain.requests
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.api.BotMethod
 import stelegram.api.community.management.forumtopics.domain.responses.CreateForumTopicResponse
 import stelegram.types as nt
 
 /** Parameters for [createForumTopic](https://core.telegram.org/bots/api#createforumtopic). */
 final case class CreateForumTopicRequest(
-  chat_id: nt.ChatId | nt.ChatIdString,
+  chatId: nt.ChatId | nt.ChatIdString,
   name: nt.Name,
-  icon_color: Option[nt.IconColor] = None,
-  icon_custom_emoji_id: Option[nt.IconCustomEmojiId] = None
+  iconColor: Option[nt.IconColor] = None,
+  iconCustomEmojiId: Option[nt.IconCustomEmojiId] = None
 )
 
 object CreateForumTopicRequest:
-  given encoder: Encoder.AsObject[CreateForumTopicRequest] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[CreateForumTopicRequest] = ConfiguredEncoder.derived
   given method: BotMethod[CreateForumTopicRequest, CreateForumTopicResponse] =
     BotMethod(nt.BotMethodName("createForumTopic"))

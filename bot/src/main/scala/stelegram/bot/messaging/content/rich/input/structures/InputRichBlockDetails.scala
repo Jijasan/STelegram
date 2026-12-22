@@ -5,14 +5,16 @@ package bot
 package messaging.content.rich.input.structures
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 
 /** [Telegram Bot API · InputRichBlockDetails](https://core.telegram.org/bots/api#inputrichblockdetails) */
 final case class InputRichBlockDetails(
   `type`: "details" = "details",
   summary: RichText,
   blocks: Vector[InputRichBlock],
-  is_open: Option[true] = None
+  isOpen: Option[true] = None
 )
 
 object InputRichBlockDetails:
-  given encoder: Encoder.AsObject[InputRichBlockDetails] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[InputRichBlockDetails] = ConfiguredEncoder.derived

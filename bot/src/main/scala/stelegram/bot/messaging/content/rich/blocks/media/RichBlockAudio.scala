@@ -5,6 +5,8 @@ package bot
 package messaging.content.rich.blocks.media
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 
 /** [Telegram Bot API · RichBlockAudio](https://core.telegram.org/bots/api#richblockaudio) */
 final case class RichBlockAudio(
@@ -14,4 +16,4 @@ final case class RichBlockAudio(
 )
 
 object RichBlockAudio:
-  given decoder: Decoder[RichBlockAudio] = Decoder.derived
+  given decoder: Decoder[RichBlockAudio] = ConfiguredDecoder.derived

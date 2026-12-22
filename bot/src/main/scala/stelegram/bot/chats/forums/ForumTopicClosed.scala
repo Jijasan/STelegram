@@ -5,9 +5,11 @@ package bot
 package chats.forums
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 
 /** [Telegram Bot API · ForumTopicClosed](https://core.telegram.org/bots/api#forumtopicclosed) */
 final case class ForumTopicClosed()
 
 object ForumTopicClosed:
-  given decoder: Decoder[ForumTopicClosed] = Decoder.derived
+  given decoder: Decoder[ForumTopicClosed] = ConfiguredDecoder.derived

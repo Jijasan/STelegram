@@ -5,13 +5,15 @@ package bot
 package messaging.content.rich.blocks.quotes
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 
 /** [Telegram Bot API · RichBlockVoiceNote](https://core.telegram.org/bots/api#richblockvoicenote) */
 final case class RichBlockVoiceNote(
   `type`: "voice_note" = "voice_note",
-  voice_note: Voice,
+  voiceNote: Voice,
   caption: Option[RichBlockCaption] = None
 )
 
 object RichBlockVoiceNote:
-  given decoder: Decoder[RichBlockVoiceNote] = Decoder.derived
+  given decoder: Decoder[RichBlockVoiceNote] = ConfiguredDecoder.derived

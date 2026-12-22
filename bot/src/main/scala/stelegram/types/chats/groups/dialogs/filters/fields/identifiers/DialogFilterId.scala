@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package chats.groups.dialogs.filters
+package chats.groups.dialogs.filters.fields.identifiers
 
 object DialogFilterIdHolder:
   opaque type DialogFilterId = Int
@@ -13,5 +13,4 @@ object DialogFilterIdHolder:
   extension (v: DialogFilterId)
     def value: Int = v
 
-type DialogFilterId = DialogFilterIdHolder.DialogFilterId
-val DialogFilterId: DialogFilterIdHolder.DialogFilterId.type = DialogFilterIdHolder.DialogFilterId
+export DialogFilterIdHolder.DialogFilterId

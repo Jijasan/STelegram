@@ -10,12 +10,13 @@ import stelegram.types as nt
 sealed trait BotBusinessConnection extends stelegram.tl.core.platform.common.TlObject
 
 object BotBusinessConnection:
+
   /** [Telegram TL constructor · botBusinessConnection](https://core.telegram.org/constructor/botBusinessConnection) */
   final case class BotBusinessConnection(
     disabled: nt.Disabled = nt.Disabled(false),
-    connection_id: nt.ConnectionId,
-    user_id: nt.UserId,
-    dc_id: nt.DcId,
+    connectionId: nt.ConnectionId,
+    userId: nt.UserId,
+    dcId: nt.DcId,
     date: nt.DateInt,
     rights: Option[tl.BusinessBotRights] = None
   ) extends stelegram.tl.core.commerce.business.BotBusinessConnection:

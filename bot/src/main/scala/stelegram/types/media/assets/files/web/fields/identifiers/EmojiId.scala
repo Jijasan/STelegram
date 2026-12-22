@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.assets.files.web
+package media.assets.files.web.fields.identifiers
 
 object EmojiIdHolder:
   opaque type EmojiId = Long
@@ -13,5 +13,4 @@ object EmojiIdHolder:
   extension (v: EmojiId)
     def value: Long = v
 
-type EmojiId = EmojiIdHolder.EmojiId
-val EmojiId: EmojiIdHolder.EmojiId.type = EmojiIdHolder.EmojiId
+export EmojiIdHolder.EmojiId

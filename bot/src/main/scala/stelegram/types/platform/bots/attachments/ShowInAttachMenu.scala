@@ -13,5 +13,4 @@ object ShowInAttachMenuHolder:
   extension (v: ShowInAttachMenu)
     def value: Boolean = v
 
-type ShowInAttachMenu = ShowInAttachMenuHolder.ShowInAttachMenu
-val ShowInAttachMenu: ShowInAttachMenuHolder.ShowInAttachMenu.type = ShowInAttachMenuHolder.ShowInAttachMenu
+export ShowInAttachMenuHolder.ShowInAttachMenu

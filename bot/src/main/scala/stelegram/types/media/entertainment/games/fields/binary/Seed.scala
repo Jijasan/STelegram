@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.entertainment.games
+package media.entertainment.games.fields.binary
 
 object SeedHolder:
   opaque type Seed = Vector[Byte]
@@ -13,5 +13,4 @@ object SeedHolder:
   extension (v: Seed)
     def value: Vector[Byte] = v
 
-type Seed = SeedHolder.Seed
-val Seed: SeedHolder.Seed.type = SeedHolder.Seed
+export SeedHolder.Seed

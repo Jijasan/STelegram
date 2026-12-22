@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.content.inline.results.visual
+package messaging.content.inline.results.visual.fields.labels
 
 import io.circe.Encoder
 
@@ -17,5 +17,4 @@ object ThumbnailMimeTypeHolder:
   extension (v: ThumbnailMimeType)
     def value: String = v
 
-type ThumbnailMimeType = ThumbnailMimeTypeHolder.ThumbnailMimeType
-val ThumbnailMimeType: ThumbnailMimeTypeHolder.ThumbnailMimeType.type = ThumbnailMimeTypeHolder.ThumbnailMimeType
+export ThumbnailMimeTypeHolder.ThumbnailMimeType

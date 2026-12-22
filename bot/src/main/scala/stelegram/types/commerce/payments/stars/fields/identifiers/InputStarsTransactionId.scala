@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package commerce.payments.stars
+package commerce.payments.stars.fields.identifiers
 
 object InputStarsTransactionIdHolder:
   opaque type InputStarsTransactionId = String
@@ -13,5 +13,4 @@ object InputStarsTransactionIdHolder:
   extension (v: InputStarsTransactionId)
     def value: String = v
 
-type InputStarsTransactionId = InputStarsTransactionIdHolder.InputStarsTransactionId
-val InputStarsTransactionId: InputStarsTransactionIdHolder.InputStarsTransactionId.type = InputStarsTransactionIdHolder.InputStarsTransactionId
+export InputStarsTransactionIdHolder.InputStarsTransactionId

@@ -18,5 +18,4 @@ object ReferenceNameHolder:
   extension (v: ReferenceName)
     def value: String = v
 
-type ReferenceName = ReferenceNameHolder.ReferenceName
-val ReferenceName: ReferenceNameHolder.ReferenceName.type = ReferenceNameHolder.ReferenceName
+export ReferenceNameHolder.ReferenceName

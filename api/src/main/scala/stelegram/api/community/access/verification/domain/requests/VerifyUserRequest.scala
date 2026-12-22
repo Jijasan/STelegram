@@ -3,6 +3,8 @@
 package stelegram.api.community.access.verification.domain.requests
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.api.BotMethod
 import stelegram.api.community.access.verification.domain.responses.VerifyUserResponse
 import stelegram.bot
@@ -10,14 +12,14 @@ import stelegram.types as nt
 
 /** Parameters for [verifyUser](https://core.telegram.org/bots/api#verifyuser). */
 final case class VerifyUserRequest(
-  user_id: nt.UserId,
-  custom_description: Option[nt.CustomDescription] = None,
-  custom_description_parse_mode: Option[nt.ParseMode] = None,
-  custom_description_entities: Vector[bot.MessageEntity] = Vector.empty
+  userId: nt.UserId,
+  customDescription: Option[nt.CustomDescription] = None,
+  customDescriptionParseMode: Option[nt.ParseMode] = None,
+  customDescriptionEntities: Vector[bot.MessageEntity] = Vector.empty
 )
 
 object VerifyUserRequest:
-  private given custom_description_entitiesEncoder: Encoder[Vector[bot.MessageEntity]] = stelegram.OptionalVector.encoder
-  given encoder: Encoder.AsObject[VerifyUserRequest] = Encoder.AsObject.derived
+  private given customDescriptionEntitiesEncoder: Encoder[Vector[bot.MessageEntity]] = stelegram.OptionalVector.encoder
+  given encoder: Encoder.AsObject[VerifyUserRequest] = ConfiguredEncoder.derived
   given method: BotMethod[VerifyUserRequest, VerifyUserResponse] =
     BotMethod(nt.BotMethodName("verifyUser"))

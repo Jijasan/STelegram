@@ -10,11 +10,12 @@ import stelegram.types as nt
 sealed trait InputWebDocument extends stelegram.tl.core.platform.common.TlObject
 
 object InputWebDocument:
+
   /** [Telegram TL constructor · inputWebDocument](https://core.telegram.org/constructor/inputWebDocument) */
   final case class InputWebDocument(
     url: nt.Url,
     size: nt.SizeInt,
-    mime_type: nt.MimeType,
+    mimeType: nt.MimeType,
     attributes: Vector[tl.DocumentAttribute]
   ) extends stelegram.tl.core.media.assets.files.web.InputWebDocument:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1678949555)

@@ -5,6 +5,8 @@ package bot
 package commerce.wallet
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · TonWalletCard](https://core.telegram.org/bots/api#tonwalletcard) */
@@ -12,8 +14,8 @@ final case class TonWalletCard(
   address: nt.Address,
   amount: nt.AmountString,
   stickers: Vector[TonWalletCardSticker],
-  background_nft_address: Option[nt.BackgroundNftAddress] = None
+  backgroundNftAddress: Option[nt.BackgroundNftAddress] = None
 )
 
 object TonWalletCard:
-  given decoder: Decoder[TonWalletCard] = Decoder.derived
+  given decoder: Decoder[TonWalletCard] = ConfiguredDecoder.derived

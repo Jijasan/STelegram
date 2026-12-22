@@ -5,6 +5,8 @@ package bot
 package platform.bots.scopes
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 
 /** [Telegram Bot API · BotCommandScopeDefault](https://core.telegram.org/bots/api#botcommandscopedefault) */
 final case class BotCommandScopeDefault(
@@ -14,4 +16,4 @@ final case class BotCommandScopeDefault(
 object BotCommandScopeDefault:
   export BotCommandScope.{encoder as botCommandScopeEncoder}
 
-  given encoder: Encoder.AsObject[BotCommandScopeDefault] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[BotCommandScopeDefault] = ConfiguredEncoder.derived

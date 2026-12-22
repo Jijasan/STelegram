@@ -9,15 +9,18 @@ import stelegram.types as nt
 sealed trait SponsoredMessageReportResult extends stelegram.tl.core.platform.common.TlObject
 
 object SponsoredMessageReportResult:
+
   /** [Telegram TL constructor · channels.sponsoredMessageReportResultChooseOption](https://core.telegram.org/constructor/channels.sponsoredMessageReportResultChooseOption) */
   final case class SponsoredMessageReportResultChooseOption(
     title: nt.Title,
     options: Vector[tl.SponsoredMessageReportOption]
   ) extends stelegram.tl.namespaces.conversations.channels.SponsoredMessageReportResult:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-2073059774)
+
   /** [Telegram TL constructor · channels.sponsoredMessageReportResultAdsHidden](https://core.telegram.org/constructor/channels.sponsoredMessageReportResultAdsHidden) */
   case object SponsoredMessageReportResultAdsHidden extends stelegram.tl.namespaces.conversations.channels.SponsoredMessageReportResult:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1044107055)
+
   /** [Telegram TL constructor · channels.sponsoredMessageReportResultReported](https://core.telegram.org/constructor/channels.sponsoredMessageReportResultReported) */
   case object SponsoredMessageReportResultReported extends stelegram.tl.namespaces.conversations.channels.SponsoredMessageReportResult:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1384544183)

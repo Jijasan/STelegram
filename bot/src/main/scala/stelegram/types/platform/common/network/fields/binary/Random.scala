@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package platform.common.network
+package platform.common.network.fields.binary
 
 object RandomHolder:
   opaque type Random = Vector[Byte]
@@ -13,5 +13,4 @@ object RandomHolder:
   extension (v: Random)
     def value: Vector[Byte] = v
 
-type Random = RandomHolder.Random
-val Random: RandomHolder.Random.type = RandomHolder.Random
+export RandomHolder.Random

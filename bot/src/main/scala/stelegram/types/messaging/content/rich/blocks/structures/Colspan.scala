@@ -18,5 +18,4 @@ object ColspanHolder:
   extension (v: Colspan)
     def value: Long = v
 
-type Colspan = ColspanHolder.Colspan
-val Colspan: ColspanHolder.Colspan.type = ColspanHolder.Colspan
+export ColspanHolder.Colspan

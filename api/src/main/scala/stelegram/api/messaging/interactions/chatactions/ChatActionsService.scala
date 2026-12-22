@@ -7,10 +7,13 @@ import stelegram.api.messaging.interactions.chatactions.domain.requests.*
 import stelegram.api.messaging.interactions.chatactions.domain.responses.*
 
 trait ChatActionsService[F[_]]:
+
   /** [Telegram Bot API · sendMessageDraft](https://core.telegram.org/bots/api#sendmessagedraft) */
   def sendMessageDraft(request: SendMessageDraftRequest): F[SendMessageDraftResponse]
+
   /** [Telegram Bot API · sendChatAction](https://core.telegram.org/bots/api#sendchataction) */
   def sendChatAction(request: SendChatActionRequest): F[SendChatActionResponse]
+
   /** [Telegram Bot API · setMessageReaction](https://core.telegram.org/bots/api#setmessagereaction) */
   def setMessageReaction(request: SetMessageReactionRequest): F[SetMessageReactionResponse]
 

@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.content.inline.results.visual
+package messaging.content.inline.results.visual.fields.labels
 
 import io.circe.Encoder
 
@@ -17,5 +17,4 @@ object GifUrlHolder:
   extension (v: GifUrl)
     def value: String = v
 
-type GifUrl = GifUrlHolder.GifUrl
-val GifUrl: GifUrlHolder.GifUrl.type = GifUrlHolder.GifUrl
+export GifUrlHolder.GifUrl

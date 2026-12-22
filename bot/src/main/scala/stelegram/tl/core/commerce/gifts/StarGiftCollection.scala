@@ -10,12 +10,13 @@ import stelegram.types as nt
 sealed trait StarGiftCollection extends stelegram.tl.core.platform.common.TlObject
 
 object StarGiftCollection:
+
   /** [Telegram TL constructor · starGiftCollection](https://core.telegram.org/constructor/starGiftCollection) */
   final case class StarGiftCollection(
-    collection_id: nt.CollectionId,
+    collectionId: nt.CollectionId,
     title: nt.Title,
     icon: Option[tl.Document] = None,
-    gifts_count: nt.GiftsCount,
+    giftsCount: nt.GiftsCount,
     hash: nt.HashLong
   ) extends stelegram.tl.core.commerce.gifts.StarGiftCollection:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1653926992)

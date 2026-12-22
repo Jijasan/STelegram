@@ -5,6 +5,8 @@ package bot
 package messaging.content.rich.blocks
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · RichBlockMathematicalExpression](https://core.telegram.org/bots/api#richblockmathematicalexpression) */
@@ -14,4 +16,4 @@ final case class RichBlockMathematicalExpression(
 )
 
 object RichBlockMathematicalExpression:
-  given decoder: Decoder[RichBlockMathematicalExpression] = Decoder.derived
+  given decoder: Decoder[RichBlockMathematicalExpression] = ConfiguredDecoder.derived

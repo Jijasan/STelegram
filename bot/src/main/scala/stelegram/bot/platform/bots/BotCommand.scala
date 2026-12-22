@@ -5,15 +5,18 @@ package bot
 package platform.bots
 
 import io.circe.{Decoder, Encoder}
+import io.circe.derivation.ConfiguredDecoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · BotCommand](https://core.telegram.org/bots/api#botcommand) */
 final case class BotCommand(
   command: nt.Command,
   description: nt.Description,
-  is_ephemeral: Option[nt.IsEphemeral] = None
+  isEphemeral: Option[nt.IsEphemeral] = None
 )
 
 object BotCommand:
-  given encoder: Encoder.AsObject[BotCommand] = Encoder.AsObject.derived
-  given decoder: Decoder[BotCommand] = Decoder.derived
+  given encoder: Encoder.AsObject[BotCommand] = ConfiguredEncoder.derived
+  given decoder: Decoder[BotCommand] = ConfiguredDecoder.derived

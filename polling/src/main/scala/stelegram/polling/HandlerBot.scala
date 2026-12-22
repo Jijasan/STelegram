@@ -44,7 +44,7 @@ class HandlerBot[F[_]: {Async, Network, Console as console}](
     UpdatesService[BotF[F]]
   ): BotF[F][Unit] =
     def handle(next: Option[Offset], update: Update): BotF[F][Option[Offset]] =
-      val id = update.update_id.value
+      val id = update.updateId.value
       if next.exists(_.value > id) then next.pure[BotF[F]]
       else
         process.handle(update)
@@ -54,9 +54,8 @@ class HandlerBot[F[_]: {Async, Network, Console as console}](
     // The next request confirms every update below its offset.
     none[Offset].iterateForeverM[BotF[F], Unit] { offset =>
       val request = config.into[GetUpdatesRequest]
-        .withFieldRenamed(_.allowedUpdates, _.allowed_updates)
         .withFieldConst(_.offset, offset)
         .transform
       UpdatesService[BotF[F]].getUpdates(request)
-        .flatMap(_.result.sortBy(_.update_id.value).foldLeftM(offset)(handle))
+        .flatMap(_.result.sortBy(_.updateId.value).foldLeftM(offset)(handle))
     }

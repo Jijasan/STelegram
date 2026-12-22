@@ -10,22 +10,25 @@ import stelegram.types as nt
 sealed trait InputWebFileLocation extends stelegram.tl.core.platform.common.TlObject
 
 object InputWebFileLocation:
+
   /** [Telegram TL constructor · inputWebFileLocation](https://core.telegram.org/constructor/inputWebFileLocation) */
   final case class InputWebFileLocation(
     url: nt.Url,
-    access_hash: nt.AccessHash
+    accessHash: nt.AccessHash
   ) extends stelegram.tl.core.media.assets.files.web.InputWebFileLocation:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1036396922)
+
   /** [Telegram TL constructor · inputWebFileGeoPointLocation](https://core.telegram.org/constructor/inputWebFileGeoPointLocation) */
   final case class InputWebFileGeoPointLocation(
-    geo_point: tl.InputGeoPoint,
-    access_hash: nt.AccessHash,
+    geoPoint: tl.InputGeoPoint,
+    accessHash: nt.AccessHash,
     w: nt.W,
     h: nt.H,
     zoom: nt.ZoomInt,
     scale: nt.ScaleInt
   ) extends stelegram.tl.core.media.assets.files.web.InputWebFileLocation:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1625153079)
+
   /** [Telegram TL constructor · inputWebFileAudioAlbumThumbLocation](https://core.telegram.org/constructor/inputWebFileAudioAlbumThumbLocation) */
   final case class InputWebFileAudioAlbumThumbLocation(
     small: nt.Small = nt.Small(false),

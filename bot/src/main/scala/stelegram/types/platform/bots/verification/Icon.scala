@@ -13,5 +13,4 @@ object IconHolder:
   extension (v: Icon)
     def value: Long = v
 
-type Icon = IconHolder.Icon
-val Icon: IconHolder.Icon.type = IconHolder.Icon
+export IconHolder.Icon

@@ -3,6 +3,8 @@
 package stelegram.api.platform.integrations.webapps.domain.requests
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.api.BotMethod
 import stelegram.api.platform.integrations.webapps.domain.responses.AnswerWebAppQueryResponse
 import stelegram.bot
@@ -10,12 +12,12 @@ import stelegram.types as nt
 
 /** Parameters for [answerWebAppQuery](https://core.telegram.org/bots/api#answerwebappquery). */
 final case class AnswerWebAppQueryRequest(
-  web_app_query_id: nt.WebAppQueryId,
+  webAppQueryId: nt.WebAppQueryId,
   result: bot.InlineQueryResult,
   attachments: Map[nt.AttachmentName, bot.InputFile] = Map.empty
 )
 
 object AnswerWebAppQueryRequest:
-  given encoder: Encoder.AsObject[AnswerWebAppQueryRequest] = Encoder.AsObject.derived[AnswerWebAppQueryRequest].mapJsonObject(_.remove("attachments"))
+  given encoder: Encoder.AsObject[AnswerWebAppQueryRequest] = ConfiguredEncoder.derived[AnswerWebAppQueryRequest].mapJsonObject(_.remove("attachments"))
   given method: BotMethod[AnswerWebAppQueryRequest, AnswerWebAppQueryResponse] =
     BotMethod(nt.BotMethodName("answerWebAppQuery"), r => r.attachments)

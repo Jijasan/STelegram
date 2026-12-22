@@ -5,6 +5,8 @@ package bot
 package media.stories.areas
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 
 /** [Telegram Bot API · StoryArea](https://core.telegram.org/bots/api#storyarea) */
 final case class StoryArea(
@@ -13,4 +15,4 @@ final case class StoryArea(
 )
 
 object StoryArea:
-  given encoder: Encoder.AsObject[StoryArea] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[StoryArea] = ConfiguredEncoder.derived

@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.routing.origins
+package messaging.routing.origins.fields.numbers
 
 object SavedDateHolder:
   opaque type SavedDate = Int
@@ -13,5 +13,4 @@ object SavedDateHolder:
   extension (v: SavedDate)
     def value: Int = v
 
-type SavedDate = SavedDateHolder.SavedDate
-val SavedDate: SavedDateHolder.SavedDate.type = SavedDateHolder.SavedDate
+export SavedDateHolder.SavedDate

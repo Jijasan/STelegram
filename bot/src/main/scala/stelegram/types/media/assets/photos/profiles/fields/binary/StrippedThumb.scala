@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.assets.photos.profiles
+package media.assets.photos.profiles.fields.binary
 
 object StrippedThumbHolder:
   opaque type StrippedThumb = Vector[Byte]
@@ -13,5 +13,4 @@ object StrippedThumbHolder:
   extension (v: StrippedThumb)
     def value: Vector[Byte] = v
 
-type StrippedThumb = StrippedThumbHolder.StrippedThumb
-val StrippedThumb: StrippedThumbHolder.StrippedThumb.type = StrippedThumbHolder.StrippedThumb
+export StrippedThumbHolder.StrippedThumb

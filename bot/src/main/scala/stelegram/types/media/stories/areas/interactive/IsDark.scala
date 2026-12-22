@@ -17,5 +17,4 @@ object IsDarkHolder:
   extension (v: IsDark)
     def value: Boolean = v
 
-type IsDark = IsDarkHolder.IsDark
-val IsDark: IsDarkHolder.IsDark.type = IsDarkHolder.IsDark
+export IsDarkHolder.IsDark

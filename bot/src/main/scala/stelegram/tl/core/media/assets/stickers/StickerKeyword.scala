@@ -10,9 +10,10 @@ import stelegram.types as nt
 sealed trait StickerKeyword extends stelegram.tl.core.platform.common.TlObject
 
 object StickerKeyword:
+
   /** [Telegram TL constructor · stickerKeyword](https://core.telegram.org/constructor/stickerKeyword) */
   final case class StickerKeyword(
-    document_id: nt.DocumentId,
+    documentId: nt.DocumentId,
     keyword: Vector[nt.Keyword]
   ) extends stelegram.tl.core.media.assets.stickers.StickerKeyword:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-50416996)

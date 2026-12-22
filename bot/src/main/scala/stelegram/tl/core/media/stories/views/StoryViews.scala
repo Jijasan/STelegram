@@ -10,13 +10,14 @@ import stelegram.types as nt
 sealed trait StoryViews extends stelegram.tl.core.platform.common.TlObject
 
 object StoryViews:
+
   /** [Telegram TL constructor · storyViews](https://core.telegram.org/constructor/storyViews) */
   final case class StoryViews(
-    has_viewers: nt.HasViewers = nt.HasViewers(false),
-    views_count: nt.ViewsCount,
-    forwards_count: Option[nt.ForwardsCount] = None,
+    hasViewers: nt.HasViewers = nt.HasViewers(false),
+    viewsCount: nt.ViewsCount,
+    forwardsCount: Option[nt.ForwardsCount] = None,
     reactions: Option[Vector[tl.ReactionCount]] = None,
-    reactions_count: Option[nt.ReactionsCount] = None,
-    recent_viewers: Option[Vector[nt.RecentViewers]] = None
+    reactionsCount: Option[nt.ReactionsCount] = None,
+    recentViewers: Option[Vector[nt.RecentViewers]] = None
   ) extends stelegram.tl.core.media.stories.views.StoryViews:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1923523370)

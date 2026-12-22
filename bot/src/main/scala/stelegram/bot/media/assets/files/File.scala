@@ -5,15 +5,17 @@ package bot
 package media.assets.files
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · File](https://core.telegram.org/bots/api#file) */
 final case class File(
-  file_id: nt.FileId,
-  file_unique_id: nt.FileUniqueId,
-  file_size: Option[nt.FileSize] = None,
-  file_path: Option[nt.FilePath] = None
+  fileId: nt.FileId,
+  fileUniqueId: nt.FileUniqueId,
+  fileSize: Option[nt.FileSize] = None,
+  filePath: Option[nt.FilePath] = None
 )
 
 object File:
-  given decoder: Decoder[File] = Decoder.derived
+  given decoder: Decoder[File] = ConfiguredDecoder.derived

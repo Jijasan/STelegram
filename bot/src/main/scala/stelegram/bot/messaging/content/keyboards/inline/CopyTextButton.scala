@@ -5,6 +5,9 @@ package bot
 package messaging.content.keyboards.inline
 
 import io.circe.{Decoder, Encoder}
+import io.circe.derivation.ConfiguredDecoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · CopyTextButton](https://core.telegram.org/bots/api#copytextbutton) */
@@ -13,5 +16,5 @@ final case class CopyTextButton(
 )
 
 object CopyTextButton:
-  given encoder: Encoder.AsObject[CopyTextButton] = Encoder.AsObject.derived
-  given decoder: Decoder[CopyTextButton] = Decoder.derived
+  given encoder: Encoder.AsObject[CopyTextButton] = ConfiguredEncoder.derived
+  given decoder: Decoder[CopyTextButton] = ConfiguredDecoder.derived

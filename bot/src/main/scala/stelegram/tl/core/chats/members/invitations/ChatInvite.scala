@@ -10,33 +10,36 @@ import stelegram.types as nt
 sealed trait ChatInvite extends stelegram.tl.core.platform.common.TlObject
 
 object ChatInvite:
+
   /** [Telegram TL constructor · chatInviteAlready](https://core.telegram.org/constructor/chatInviteAlready) */
   final case class ChatInviteAlready(
     chat: tl.Chat
   ) extends stelegram.tl.core.chats.members.invitations.ChatInvite:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1516793212)
+
   /** [Telegram TL constructor · chatInvite](https://core.telegram.org/constructor/chatInvite) */
   final case class ChatInvite(
     channel: nt.Channel = nt.Channel(false),
     broadcast: nt.Broadcast = nt.Broadcast(false),
     public: nt.Public = nt.Public(false),
     megagroup: nt.Megagroup = nt.Megagroup(false),
-    request_needed: nt.RequestNeeded = nt.RequestNeeded(false),
+    requestNeeded: nt.RequestNeeded = nt.RequestNeeded(false),
     verified: nt.Verified = nt.Verified(false),
     scam: nt.Scam = nt.Scam(false),
     fake: nt.Fake = nt.Fake(false),
-    can_refulfill_subscription: nt.CanRefulfillSubscription = nt.CanRefulfillSubscription(false),
+    canRefulfillSubscription: nt.CanRefulfillSubscription = nt.CanRefulfillSubscription(false),
     title: nt.Title,
     about: Option[nt.About] = None,
     photo: tl.Photo,
-    participants_count: nt.ParticipantsCount,
+    participantsCount: nt.ParticipantsCount,
     participants: Option[Vector[tl.User]] = None,
     color: nt.ColorInt,
-    subscription_pricing: Option[tl.StarsSubscriptionPricing] = None,
-    subscription_form_id: Option[nt.SubscriptionFormId] = None,
-    bot_verification: Option[tl.BotVerification] = None
+    subscriptionPricing: Option[tl.StarsSubscriptionPricing] = None,
+    subscriptionFormId: Option[nt.SubscriptionFormId] = None,
+    botVerification: Option[tl.BotVerification] = None
   ) extends stelegram.tl.core.chats.members.invitations.ChatInvite:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1553807106)
+
   /** [Telegram TL constructor · chatInvitePeek](https://core.telegram.org/constructor/chatInvitePeek) */
   final case class ChatInvitePeek(
     chat: tl.Chat,

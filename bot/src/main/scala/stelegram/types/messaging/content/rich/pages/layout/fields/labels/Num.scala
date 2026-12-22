@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.content.rich.pages.layout
+package messaging.content.rich.pages.layout.fields.labels
 
 object NumHolder:
   opaque type Num = String
@@ -13,5 +13,4 @@ object NumHolder:
   extension (v: Num)
     def value: String = v
 
-type Num = NumHolder.Num
-val Num: NumHolder.Num.type = NumHolder.Num
+export NumHolder.Num

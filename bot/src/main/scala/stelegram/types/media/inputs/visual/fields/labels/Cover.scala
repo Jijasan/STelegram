@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.inputs.visual
+package media.inputs.visual.fields.labels
 
 import io.circe.Encoder
 
@@ -17,5 +17,4 @@ object CoverHolder:
   extension (v: Cover)
     def value: String = v
 
-type Cover = CoverHolder.Cover
-val Cover: CoverHolder.Cover.type = CoverHolder.Cover
+export CoverHolder.Cover

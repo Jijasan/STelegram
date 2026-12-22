@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package chats.boosts
+package chats.boosts.fields.identifiers
 
 import io.circe.Decoder
 
@@ -17,5 +17,4 @@ object BoostIdHolder:
   extension (v: BoostId)
     def value: String = v
 
-type BoostId = BoostIdHolder.BoostId
-val BoostId: BoostIdHolder.BoostId.type = BoostIdHolder.BoostId
+export BoostIdHolder.BoostId

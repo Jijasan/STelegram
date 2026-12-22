@@ -5,17 +5,19 @@ package bot
 package chats.members.roles
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · ChatMemberOwner](https://core.telegram.org/bots/api#chatmemberowner) */
 final case class ChatMemberOwner(
   status: "creator" = "creator",
   user: User,
-  is_anonymous: nt.IsAnonymous,
-  custom_title: Option[nt.CustomTitle] = None
+  isAnonymous: nt.IsAnonymous,
+  customTitle: Option[nt.CustomTitle] = None
 )
 
 object ChatMemberOwner:
   export ChatMember.{decoder as chatMemberDecoder}
 
-  given decoder: Decoder[ChatMemberOwner] = Decoder.derived
+  given decoder: Decoder[ChatMemberOwner] = ConfiguredDecoder.derived

@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.stories.views
+package media.stories.views.fields.numbers
 
 object ReactionsCountHolder:
   opaque type ReactionsCount = Int
@@ -13,5 +13,4 @@ object ReactionsCountHolder:
   extension (v: ReactionsCount)
     def value: Int = v
 
-type ReactionsCount = ReactionsCountHolder.ReactionsCount
-val ReactionsCount: ReactionsCountHolder.ReactionsCount.type = ReactionsCountHolder.ReactionsCount
+export ReactionsCountHolder.ReactionsCount

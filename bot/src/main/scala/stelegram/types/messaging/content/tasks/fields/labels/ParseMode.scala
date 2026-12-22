@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.content.tasks
+package messaging.content.tasks.fields.labels
 
 import io.circe.Encoder
 
@@ -17,5 +17,4 @@ object ParseModeHolder:
   extension (v: ParseMode)
     def value: String = v
 
-type ParseMode = ParseModeHolder.ParseMode
-val ParseMode: ParseModeHolder.ParseMode.type = ParseModeHolder.ParseMode
+export ParseModeHolder.ParseMode

@@ -10,6 +10,7 @@ import stelegram.types as nt
 sealed trait StatsPercentValue extends stelegram.tl.core.platform.common.TlObject
 
 object StatsPercentValue:
+
   /** [Telegram TL constructor · statsPercentValue](https://core.telegram.org/constructor/statsPercentValue) */
   final case class StatsPercentValue(
     part: nt.PartDouble,

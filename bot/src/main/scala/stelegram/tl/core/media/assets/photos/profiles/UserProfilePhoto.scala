@@ -10,15 +10,17 @@ import stelegram.types as nt
 sealed trait UserProfilePhoto extends stelegram.tl.core.platform.common.TlObject
 
 object UserProfilePhoto:
+
   /** [Telegram TL constructor · userProfilePhotoEmpty](https://core.telegram.org/constructor/userProfilePhotoEmpty) */
   case object UserProfilePhotoEmpty extends stelegram.tl.core.media.assets.photos.profiles.UserProfilePhoto:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1326562017)
+
   /** [Telegram TL constructor · userProfilePhoto](https://core.telegram.org/constructor/userProfilePhoto) */
   final case class UserProfilePhoto(
-    has_video: nt.HasVideo = nt.HasVideo(false),
+    hasVideo: nt.HasVideo = nt.HasVideo(false),
     personal: nt.Personal = nt.Personal(false),
-    photo_id: nt.PhotoId,
-    stripped_thumb: Option[nt.StrippedThumb] = None,
-    dc_id: nt.DcId
+    photoId: nt.PhotoId,
+    strippedThumb: Option[nt.StrippedThumb] = None,
+    dcId: nt.DcId
   ) extends stelegram.tl.core.media.assets.photos.profiles.UserProfilePhoto:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-2100168954)

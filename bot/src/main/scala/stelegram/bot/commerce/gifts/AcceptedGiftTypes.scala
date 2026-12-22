@@ -5,17 +5,20 @@ package bot
 package commerce.gifts
 
 import io.circe.{Decoder, Encoder}
+import io.circe.derivation.ConfiguredDecoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · AcceptedGiftTypes](https://core.telegram.org/bots/api#acceptedgifttypes) */
 final case class AcceptedGiftTypes(
-  unlimited_gifts: nt.UnlimitedGifts,
-  limited_gifts: nt.LimitedGifts,
-  unique_gifts: nt.UniqueGifts,
-  premium_subscription: nt.PremiumSubscription,
-  gifts_from_channels: nt.GiftsFromChannels
+  unlimitedGifts: nt.UnlimitedGifts,
+  limitedGifts: nt.LimitedGifts,
+  uniqueGifts: nt.UniqueGifts,
+  premiumSubscription: nt.PremiumSubscription,
+  giftsFromChannels: nt.GiftsFromChannels
 )
 
 object AcceptedGiftTypes:
-  given encoder: Encoder.AsObject[AcceptedGiftTypes] = Encoder.AsObject.derived
-  given decoder: Decoder[AcceptedGiftTypes] = Decoder.derived
+  given encoder: Encoder.AsObject[AcceptedGiftTypes] = ConfiguredEncoder.derived
+  given decoder: Decoder[AcceptedGiftTypes] = ConfiguredDecoder.derived

@@ -3,17 +3,19 @@
 package stelegram.api.platform.integrations.widgets.domain.requests
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.api.BotMethod
 import stelegram.api.platform.integrations.widgets.domain.responses.AnswerWidgetQueryResponse
 import stelegram.types as nt
 
 /** Parameters for [answerWidgetQuery](https://core.telegram.org/bots/api#answerwidgetquery). */
 final case class AnswerWidgetQueryRequest(
-  widget_query_id: nt.WidgetQueryId,
+  widgetQueryId: nt.WidgetQueryId,
   data: Option[nt.Data] = None
 )
 
 object AnswerWidgetQueryRequest:
-  given encoder: Encoder.AsObject[AnswerWidgetQueryRequest] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[AnswerWidgetQueryRequest] = ConfiguredEncoder.derived
   given method: BotMethod[AnswerWidgetQueryRequest, AnswerWidgetQueryResponse] =
     BotMethod(nt.BotMethodName("answerWidgetQuery"))

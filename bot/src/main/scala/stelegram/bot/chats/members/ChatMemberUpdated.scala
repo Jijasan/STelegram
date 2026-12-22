@@ -5,6 +5,8 @@ package bot
 package chats.members
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · ChatMemberUpdated](https://core.telegram.org/bots/api#chatmemberupdated) */
@@ -12,12 +14,12 @@ final case class ChatMemberUpdated(
   chat: Chat,
   from: User,
   date: nt.Date,
-  old_chat_member: ChatMember,
-  new_chat_member: ChatMember,
-  invite_link: Option[ChatInviteLink] = None,
-  via_join_request: Option[nt.ViaJoinRequest] = None,
-  via_chat_folder_invite_link: Option[nt.ViaChatFolderInviteLink] = None
+  oldChatMember: ChatMember,
+  newChatMember: ChatMember,
+  inviteLink: Option[ChatInviteLink] = None,
+  viaJoinRequest: Option[nt.ViaJoinRequest] = None,
+  viaChatFolderInviteLink: Option[nt.ViaChatFolderInviteLink] = None
 )
 
 object ChatMemberUpdated:
-  given decoder: Decoder[ChatMemberUpdated] = Decoder.derived
+  given decoder: Decoder[ChatMemberUpdated] = ConfiguredDecoder.derived

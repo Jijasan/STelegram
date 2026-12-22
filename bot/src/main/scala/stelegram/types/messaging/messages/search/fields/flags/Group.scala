@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.messages.search
+package messaging.messages.search.fields.flags
 
 object GroupHolder:
   opaque type Group = Boolean
@@ -13,5 +13,4 @@ object GroupHolder:
   extension (v: Group)
     def value: Boolean = v
 
-type Group = GroupHolder.Group
-val Group: GroupHolder.Group.type = GroupHolder.Group
+export GroupHolder.Group

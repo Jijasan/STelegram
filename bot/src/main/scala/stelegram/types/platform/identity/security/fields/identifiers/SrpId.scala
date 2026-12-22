@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package platform.identity.security
+package platform.identity.security.fields.identifiers
 
 object SrpIdHolder:
   opaque type SrpId = Long
@@ -13,5 +13,4 @@ object SrpIdHolder:
   extension (v: SrpId)
     def value: Long = v
 
-type SrpId = SrpIdHolder.SrpId
-val SrpId: SrpIdHolder.SrpId.type = SrpIdHolder.SrpId
+export SrpIdHolder.SrpId

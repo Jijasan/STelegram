@@ -7,10 +7,13 @@ import stelegram.api.platform.integrations.widgets.domain.requests.*
 import stelegram.api.platform.integrations.widgets.domain.responses.*
 
 trait WidgetsService[F[_]]:
+
   /** [Telegram Bot API · sendWidget](https://core.telegram.org/bots/api#sendwidget) */
   def sendWidget(request: SendWidgetRequest): F[SendWidgetResponse]
+
   /** [Telegram Bot API · sendSharedWidget](https://core.telegram.org/bots/api#sendsharedwidget) */
   def sendSharedWidget(request: SendSharedWidgetRequest): F[SendSharedWidgetResponse]
+
   /** [Telegram Bot API · answerWidgetQuery](https://core.telegram.org/bots/api#answerwidgetquery) */
   def answerWidgetQuery(request: AnswerWidgetQueryRequest): F[AnswerWidgetQueryResponse]
 

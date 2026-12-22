@@ -10,53 +10,59 @@ import stelegram.types as nt
 sealed trait ChannelParticipant extends stelegram.tl.core.platform.common.TlObject
 
 object ChannelParticipant:
+
   /** [Telegram TL constructor · channelParticipant](https://core.telegram.org/constructor/channelParticipant) */
   final case class ChannelParticipant(
-    user_id: nt.UserId,
+    userId: nt.UserId,
     date: nt.DateInt,
-    subscription_until_date: Option[nt.SubscriptionUntilDate] = None,
+    subscriptionUntilDate: Option[nt.SubscriptionUntilDate] = None,
     rank: Option[nt.Rank] = None
   ) extends stelegram.tl.core.chats.members.ChannelParticipant:
     val constructorId: nt.ConstructorId = nt.ConstructorId(466961494)
+
   /** [Telegram TL constructor · channelParticipantSelf](https://core.telegram.org/constructor/channelParticipantSelf) */
   final case class ChannelParticipantSelf(
-    via_request: nt.ViaRequest = nt.ViaRequest(false),
-    user_id: nt.UserId,
-    inviter_id: nt.InviterId,
+    viaRequest: nt.ViaRequest = nt.ViaRequest(false),
+    userId: nt.UserId,
+    inviterId: nt.InviterId,
     date: nt.DateInt,
-    subscription_until_date: Option[nt.SubscriptionUntilDate] = None,
+    subscriptionUntilDate: Option[nt.SubscriptionUntilDate] = None,
     rank: Option[nt.Rank] = None
   ) extends stelegram.tl.core.chats.members.ChannelParticipant:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1454929382)
+
   /** [Telegram TL constructor · channelParticipantCreator](https://core.telegram.org/constructor/channelParticipantCreator) */
   final case class ChannelParticipantCreator(
-    user_id: nt.UserId,
-    admin_rights: tl.ChatAdminRights,
+    userId: nt.UserId,
+    adminRights: tl.ChatAdminRights,
     rank: Option[nt.Rank] = None
   ) extends stelegram.tl.core.chats.members.ChannelParticipant:
     val constructorId: nt.ConstructorId = nt.ConstructorId(803602899)
+
   /** [Telegram TL constructor · channelParticipantAdmin](https://core.telegram.org/constructor/channelParticipantAdmin) */
   final case class ChannelParticipantAdmin(
-    can_edit: nt.CanEdit = nt.CanEdit(false),
+    canEdit: nt.CanEdit = nt.CanEdit(false),
     self: nt.Self = nt.Self(false),
-    user_id: nt.UserId,
-    inviter_id: Option[nt.InviterId] = None,
-    promoted_by: nt.PromotedBy,
+    userId: nt.UserId,
+    inviterId: Option[nt.InviterId] = None,
+    promotedBy: nt.PromotedBy,
     date: nt.DateInt,
-    admin_rights: tl.ChatAdminRights,
+    adminRights: tl.ChatAdminRights,
     rank: Option[nt.Rank] = None
   ) extends stelegram.tl.core.chats.members.ChannelParticipant:
     val constructorId: nt.ConstructorId = nt.ConstructorId(885242707)
+
   /** [Telegram TL constructor · channelParticipantBanned](https://core.telegram.org/constructor/channelParticipantBanned) */
   final case class ChannelParticipantBanned(
     left: nt.Left = nt.Left(false),
     peer: tl.Peer,
-    kicked_by: nt.KickedBy,
+    kickedBy: nt.KickedBy,
     date: nt.DateInt,
-    banned_rights: tl.ChatBannedRights,
+    bannedRights: tl.ChatBannedRights,
     rank: Option[nt.Rank] = None
   ) extends stelegram.tl.core.chats.members.ChannelParticipant:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-705647215)
+
   /** [Telegram TL constructor · channelParticipantLeft](https://core.telegram.org/constructor/channelParticipantLeft) */
   final case class ChannelParticipantLeft(
     peer: tl.Peer

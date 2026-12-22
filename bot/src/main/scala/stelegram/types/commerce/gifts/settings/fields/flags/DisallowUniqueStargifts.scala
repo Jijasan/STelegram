@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package commerce.gifts.settings
+package commerce.gifts.settings.fields.flags
 
 object DisallowUniqueStargiftsHolder:
   opaque type DisallowUniqueStargifts = Boolean
@@ -13,5 +13,4 @@ object DisallowUniqueStargiftsHolder:
   extension (v: DisallowUniqueStargifts)
     def value: Boolean = v
 
-type DisallowUniqueStargifts = DisallowUniqueStargiftsHolder.DisallowUniqueStargifts
-val DisallowUniqueStargifts: DisallowUniqueStargiftsHolder.DisallowUniqueStargifts.type = DisallowUniqueStargiftsHolder.DisallowUniqueStargifts
+export DisallowUniqueStargiftsHolder.DisallowUniqueStargifts

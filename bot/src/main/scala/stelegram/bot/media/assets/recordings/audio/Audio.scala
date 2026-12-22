@@ -5,20 +5,22 @@ package bot
 package media.assets.recordings.audio
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · Audio](https://core.telegram.org/bots/api#audio) */
 final case class Audio(
-  file_id: nt.FileId,
-  file_unique_id: nt.FileUniqueId,
+  fileId: nt.FileId,
+  fileUniqueId: nt.FileUniqueId,
   duration: nt.Duration,
   performer: Option[nt.Performer] = None,
   title: Option[nt.Title] = None,
-  file_name: Option[nt.FileName] = None,
-  mime_type: Option[nt.MimeType] = None,
-  file_size: Option[nt.FileSize] = None,
+  fileName: Option[nt.FileName] = None,
+  mimeType: Option[nt.MimeType] = None,
+  fileSize: Option[nt.FileSize] = None,
   thumbnail: Option[PhotoSize] = None
 )
 
 object Audio:
-  given decoder: Decoder[Audio] = Decoder.derived
+  given decoder: Decoder[Audio] = ConfiguredDecoder.derived

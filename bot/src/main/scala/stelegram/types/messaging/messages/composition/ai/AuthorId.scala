@@ -13,5 +13,4 @@ object AuthorIdHolder:
   extension (v: AuthorId)
     def value: Long = v
 
-type AuthorId = AuthorIdHolder.AuthorId
-val AuthorId: AuthorIdHolder.AuthorId.type = AuthorIdHolder.AuthorId
+export AuthorIdHolder.AuthorId

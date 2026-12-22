@@ -5,6 +5,9 @@ package bot
 package messaging.content.rich.text.contacts.financial
 
 import io.circe.{Decoder, Encoder}
+import io.circe.derivation.ConfiguredDecoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · RichTextTonAddress](https://core.telegram.org/bots/api#richtexttonaddress) */
@@ -15,5 +18,5 @@ final case class RichTextTonAddress(
 )
 
 object RichTextTonAddress:
-  given encoder: Encoder.AsObject[RichTextTonAddress] = Encoder.AsObject.derived
-  given decoder: Decoder[RichTextTonAddress] = Decoder.derived
+  given encoder: Encoder.AsObject[RichTextTonAddress] = ConfiguredEncoder.derived
+  given decoder: Decoder[RichTextTonAddress] = ConfiguredDecoder.derived

@@ -17,5 +17,4 @@ object InlineQueryResultContactIdHolder:
   extension (v: InlineQueryResultContactId)
     def value: String = v
 
-type InlineQueryResultContactId = InlineQueryResultContactIdHolder.InlineQueryResultContactId
-val InlineQueryResultContactId: InlineQueryResultContactIdHolder.InlineQueryResultContactId.type = InlineQueryResultContactIdHolder.InlineQueryResultContactId
+export InlineQueryResultContactIdHolder.InlineQueryResultContactId

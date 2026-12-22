@@ -10,11 +10,12 @@ import stelegram.types as nt
 sealed trait Game extends stelegram.tl.core.platform.common.TlObject
 
 object Game:
+
   /** [Telegram TL constructor · game](https://core.telegram.org/constructor/game) */
   final case class Game(
     id: nt.GameId,
-    access_hash: nt.AccessHash,
-    short_name: nt.ShortName,
+    accessHash: nt.AccessHash,
+    shortName: nt.ShortName,
     title: nt.Title,
     description: nt.Description,
     photo: tl.Photo,

@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.assets.files.web
+package media.assets.files.web.fields.numbers
 
 object EmbedHeightHolder:
   opaque type EmbedHeight = Int
@@ -13,5 +13,4 @@ object EmbedHeightHolder:
   extension (v: EmbedHeight)
     def value: Int = v
 
-type EmbedHeight = EmbedHeightHolder.EmbedHeight
-val EmbedHeight: EmbedHeightHolder.EmbedHeight.type = EmbedHeightHolder.EmbedHeight
+export EmbedHeightHolder.EmbedHeight

@@ -9,17 +9,19 @@ import stelegram.types as nt
 sealed trait Authorization extends stelegram.tl.core.platform.common.TlObject
 
 object Authorization:
+
   /** [Telegram TL constructor · auth.authorization](https://core.telegram.org/constructor/auth.authorization) */
   final case class Authorization(
-    setup_password_required: nt.SetupPasswordRequired = nt.SetupPasswordRequired(false),
-    otherwise_relogin_days: Option[nt.OtherwiseReloginDays] = None,
-    tmp_sessions: Option[nt.TmpSessions] = None,
-    future_auth_token: Option[nt.FutureAuthToken] = None,
+    setupPasswordRequired: nt.SetupPasswordRequired = nt.SetupPasswordRequired(false),
+    otherwiseReloginDays: Option[nt.OtherwiseReloginDays] = None,
+    tmpSessions: Option[nt.TmpSessions] = None,
+    futureAuthToken: Option[nt.FutureAuthToken] = None,
     user: tl.User
   ) extends stelegram.tl.namespaces.access.auth.Authorization:
     val constructorId: nt.ConstructorId = nt.ConstructorId(782418132)
+
   /** [Telegram TL constructor · auth.authorizationSignUpRequired](https://core.telegram.org/constructor/auth.authorizationSignUpRequired) */
   final case class AuthorizationSignUpRequired(
-    terms_of_service: Option[tl.help.TermsOfService] = None
+    termsOfService: Option[tl.help.TermsOfService] = None
   ) extends stelegram.tl.namespaces.access.auth.Authorization:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1148485274)

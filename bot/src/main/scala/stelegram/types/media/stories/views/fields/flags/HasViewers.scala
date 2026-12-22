@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.stories.views
+package media.stories.views.fields.flags
 
 object HasViewersHolder:
   opaque type HasViewers = Boolean
@@ -13,5 +13,4 @@ object HasViewersHolder:
   extension (v: HasViewers)
     def value: Boolean = v
 
-type HasViewers = HasViewersHolder.HasViewers
-val HasViewers: HasViewersHolder.HasViewers.type = HasViewersHolder.HasViewers
+export HasViewersHolder.HasViewers

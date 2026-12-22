@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.assets.photos.wallpapers
+package media.assets.photos.wallpapers.fields.flags
 
 object DefaultHolder:
   opaque type Default = Boolean
@@ -13,5 +13,4 @@ object DefaultHolder:
   extension (v: Default)
     def value: Boolean = v
 
-type Default = DefaultHolder.Default
-val Default: DefaultHolder.Default.type = DefaultHolder.Default
+export DefaultHolder.Default

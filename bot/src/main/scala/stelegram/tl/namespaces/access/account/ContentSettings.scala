@@ -9,9 +9,10 @@ import stelegram.types as nt
 sealed trait ContentSettings extends stelegram.tl.core.platform.common.TlObject
 
 object ContentSettings:
+
   /** [Telegram TL constructor · account.contentSettings](https://core.telegram.org/constructor/account.contentSettings) */
   final case class ContentSettings(
-    sensitive_enabled: nt.SensitiveEnabled = nt.SensitiveEnabled(false),
-    sensitive_can_change: nt.SensitiveCanChange = nt.SensitiveCanChange(false)
+    sensitiveEnabled: nt.SensitiveEnabled = nt.SensitiveEnabled(false),
+    sensitiveCanChange: nt.SensitiveCanChange = nt.SensitiveCanChange(false)
   ) extends stelegram.tl.namespaces.access.account.ContentSettings:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1474462241)

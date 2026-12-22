@@ -10,74 +10,84 @@ import stelegram.types as nt
 sealed trait InputFileLocation extends stelegram.tl.core.platform.common.TlObject
 
 object InputFileLocation:
+
   /** [Telegram TL constructor · inputFileLocation](https://core.telegram.org/constructor/inputFileLocation) */
   final case class InputFileLocation(
-    volume_id: nt.VolumeId,
-    local_id: nt.LocalId,
+    volumeId: nt.VolumeId,
+    localId: nt.LocalId,
     secret: nt.SecretLong,
-    file_reference: nt.FileReference
+    fileReference: nt.FileReference
   ) extends stelegram.tl.core.media.assets.files.InputFileLocation:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-539317279)
+
   /** [Telegram TL constructor · inputEncryptedFileLocation](https://core.telegram.org/constructor/inputEncryptedFileLocation) */
   final case class InputEncryptedFileLocation(
     id: nt.InputFileLocationId,
-    access_hash: nt.AccessHash
+    accessHash: nt.AccessHash
   ) extends stelegram.tl.core.media.assets.files.InputFileLocation:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-182231723)
+
   /** [Telegram TL constructor · inputDocumentFileLocation](https://core.telegram.org/constructor/inputDocumentFileLocation) */
   final case class InputDocumentFileLocation(
     id: nt.InputFileLocationId,
-    access_hash: nt.AccessHash,
-    file_reference: nt.FileReference,
-    thumb_size: nt.ThumbSize
+    accessHash: nt.AccessHash,
+    fileReference: nt.FileReference,
+    thumbSize: nt.ThumbSize
   ) extends stelegram.tl.core.media.assets.files.InputFileLocation:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1160743548)
+
   /** [Telegram TL constructor · inputSecureFileLocation](https://core.telegram.org/constructor/inputSecureFileLocation) */
   final case class InputSecureFileLocation(
     id: nt.InputFileLocationId,
-    access_hash: nt.AccessHash
+    accessHash: nt.AccessHash
   ) extends stelegram.tl.core.media.assets.files.InputFileLocation:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-876089816)
+
   /** [Telegram TL constructor · inputTakeoutFileLocation](https://core.telegram.org/constructor/inputTakeoutFileLocation) */
   case object InputTakeoutFileLocation extends stelegram.tl.core.media.assets.files.InputFileLocation:
     val constructorId: nt.ConstructorId = nt.ConstructorId(700340377)
+
   /** [Telegram TL constructor · inputPhotoFileLocation](https://core.telegram.org/constructor/inputPhotoFileLocation) */
   final case class InputPhotoFileLocation(
     id: nt.InputFileLocationId,
-    access_hash: nt.AccessHash,
-    file_reference: nt.FileReference,
-    thumb_size: nt.ThumbSize
+    accessHash: nt.AccessHash,
+    fileReference: nt.FileReference,
+    thumbSize: nt.ThumbSize
   ) extends stelegram.tl.core.media.assets.files.InputFileLocation:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1075322878)
+
   /** [Telegram TL constructor · inputPhotoLegacyFileLocation](https://core.telegram.org/constructor/inputPhotoLegacyFileLocation) */
   final case class InputPhotoLegacyFileLocation(
     id: nt.InputFileLocationId,
-    access_hash: nt.AccessHash,
-    file_reference: nt.FileReference,
-    volume_id: nt.VolumeId,
-    local_id: nt.LocalId,
+    accessHash: nt.AccessHash,
+    fileReference: nt.FileReference,
+    volumeId: nt.VolumeId,
+    localId: nt.LocalId,
     secret: nt.SecretLong
   ) extends stelegram.tl.core.media.assets.files.InputFileLocation:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-667654413)
+
   /** [Telegram TL constructor · inputPeerPhotoFileLocation](https://core.telegram.org/constructor/inputPeerPhotoFileLocation) */
   final case class InputPeerPhotoFileLocation(
     big: nt.Big = nt.Big(false),
     peer: tl.InputPeer,
-    photo_id: nt.PhotoId
+    photoId: nt.PhotoId
   ) extends stelegram.tl.core.media.assets.files.InputFileLocation:
     val constructorId: nt.ConstructorId = nt.ConstructorId(925204121)
+
   /** [Telegram TL constructor · inputStickerSetThumb](https://core.telegram.org/constructor/inputStickerSetThumb) */
   final case class InputStickerSetThumb(
     stickerset: tl.InputStickerSet,
-    thumb_version: nt.ThumbVersion
+    thumbVersion: nt.ThumbVersion
   ) extends stelegram.tl.core.media.assets.files.InputFileLocation:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1652231205)
+
   /** [Telegram TL constructor · inputGroupCallStream](https://core.telegram.org/constructor/inputGroupCallStream) */
   final case class InputGroupCallStream(
     call: tl.InputGroupCall,
-    time_ms: nt.TimeMs,
+    timeMs: nt.TimeMs,
     scale: nt.ScaleInt,
-    video_channel: Option[nt.VideoChannel] = None,
-    video_quality: Option[nt.VideoQuality] = None
+    videoChannel: Option[nt.VideoChannel] = None,
+    videoQuality: Option[nt.VideoQuality] = None
   ) extends stelegram.tl.core.media.assets.files.InputFileLocation:
     val constructorId: nt.ConstructorId = nt.ConstructorId(93890858)

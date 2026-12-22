@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package platform.identity.security.passkeys
+package platform.identity.security.passkeys.fields.binary
 
 object SignatureHolder:
   opaque type Signature = Vector[Byte]
@@ -13,5 +13,4 @@ object SignatureHolder:
   extension (v: Signature)
     def value: Vector[Byte] = v
 
-type Signature = SignatureHolder.Signature
-val Signature: SignatureHolder.Signature.type = SignatureHolder.Signature
+export SignatureHolder.Signature

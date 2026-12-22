@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.messages.search.results
+package messaging.messages.search.results.fields.flags
 
 object QueryIsFreeHolder:
   opaque type QueryIsFree = Boolean
@@ -13,5 +13,4 @@ object QueryIsFreeHolder:
   extension (v: QueryIsFree)
     def value: Boolean = v
 
-type QueryIsFree = QueryIsFreeHolder.QueryIsFree
-val QueryIsFree: QueryIsFreeHolder.QueryIsFree.type = QueryIsFreeHolder.QueryIsFree
+export QueryIsFreeHolder.QueryIsFree

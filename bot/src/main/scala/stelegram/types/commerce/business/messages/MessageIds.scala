@@ -17,5 +17,4 @@ object MessageIdsHolder:
   extension (v: MessageIds)
     def value: Long = v
 
-type MessageIds = MessageIdsHolder.MessageIds
-val MessageIds: MessageIdsHolder.MessageIds.type = MessageIdsHolder.MessageIds
+export MessageIdsHolder.MessageIds

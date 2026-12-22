@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package commerce.promotions
+package commerce.promotions.fields.identifiers
 
 import io.circe.Decoder
 
@@ -17,5 +17,4 @@ object GiveawayMessageIdHolder:
   extension (v: GiveawayMessageId)
     def value: Long = v
 
-type GiveawayMessageId = GiveawayMessageIdHolder.GiveawayMessageId
-val GiveawayMessageId: GiveawayMessageIdHolder.GiveawayMessageId.type = GiveawayMessageIdHolder.GiveawayMessageId
+export GiveawayMessageIdHolder.GiveawayMessageId

@@ -13,5 +13,4 @@ object UnsavedHolder:
   extension (v: Unsaved)
     def value: Boolean = v
 
-type Unsaved = UnsavedHolder.Unsaved
-val Unsaved: UnsavedHolder.Unsaved.type = UnsavedHolder.Unsaved
+export UnsavedHolder.Unsaved

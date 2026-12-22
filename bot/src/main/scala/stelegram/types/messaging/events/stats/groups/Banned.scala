@@ -13,5 +13,4 @@ object BannedHolder:
   extension (v: Banned)
     def value: Int = v
 
-type Banned = BannedHolder.Banned
-val Banned: BannedHolder.Banned.type = BannedHolder.Banned
+export BannedHolder.Banned

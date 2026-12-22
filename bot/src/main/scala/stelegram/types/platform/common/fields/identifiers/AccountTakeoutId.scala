@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package platform.common
+package platform.common.fields.identifiers
 
 object AccountTakeoutIdHolder:
   opaque type AccountTakeoutId = Long
@@ -13,5 +13,4 @@ object AccountTakeoutIdHolder:
   extension (v: AccountTakeoutId)
     def value: Long = v
 
-type AccountTakeoutId = AccountTakeoutIdHolder.AccountTakeoutId
-val AccountTakeoutId: AccountTakeoutIdHolder.AccountTakeoutId.type = AccountTakeoutIdHolder.AccountTakeoutId
+export AccountTakeoutIdHolder.AccountTakeoutId

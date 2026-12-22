@@ -9,17 +9,18 @@ import stelegram.types as nt
 sealed trait BoostsStatus extends stelegram.tl.core.platform.common.TlObject
 
 object BoostsStatus:
+
   /** [Telegram TL constructor · premium.boostsStatus](https://core.telegram.org/constructor/premium.boostsStatus) */
   final case class BoostsStatus(
-    my_boost: nt.MyBoost = nt.MyBoost(false),
+    myBoost: nt.MyBoost = nt.MyBoost(false),
     level: nt.LevelInt,
-    current_level_boosts: nt.CurrentLevelBoosts,
+    currentLevelBoosts: nt.CurrentLevelBoosts,
     boosts: nt.Boosts,
-    gift_boosts: Option[nt.GiftBoosts] = None,
-    next_level_boosts: Option[nt.NextLevelBoosts] = None,
-    premium_audience: Option[tl.StatsPercentValue] = None,
-    boost_url: nt.BoostUrl,
-    prepaid_giveaways: Option[Vector[tl.PrepaidGiveaway]] = None,
-    my_boost_slots: Option[Vector[nt.MyBoostSlots]] = None
+    giftBoosts: Option[nt.GiftBoosts] = None,
+    nextLevelBoosts: Option[nt.NextLevelBoosts] = None,
+    premiumAudience: Option[tl.StatsPercentValue] = None,
+    boostUrl: nt.BoostUrl,
+    prepaidGiveaways: Option[Vector[tl.PrepaidGiveaway]] = None,
+    myBoostSlots: Option[Vector[nt.MyBoostSlots]] = None
   ) extends stelegram.tl.namespaces.services.premium.BoostsStatus:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1230586490)

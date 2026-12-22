@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package platform.identity.security.authorization
+package platform.identity.security.authorization.fields.identifiers
 
 object AuthExportedAuthorizationIdHolder:
   opaque type AuthExportedAuthorizationId = Long
@@ -13,5 +13,4 @@ object AuthExportedAuthorizationIdHolder:
   extension (v: AuthExportedAuthorizationId)
     def value: Long = v
 
-type AuthExportedAuthorizationId = AuthExportedAuthorizationIdHolder.AuthExportedAuthorizationId
-val AuthExportedAuthorizationId: AuthExportedAuthorizationIdHolder.AuthExportedAuthorizationId.type = AuthExportedAuthorizationIdHolder.AuthExportedAuthorizationId
+export AuthExportedAuthorizationIdHolder.AuthExportedAuthorizationId

@@ -9,5 +9,5 @@ import stelegram.types as nt
 /** [Telegram Bot API · TransactionPartnerTelegramApi](https://core.telegram.org/bots/api#transactionpartnertelegramapi) */
 final case class TransactionPartnerTelegramApi(
   `type`: "telegram_api" = "telegram_api",
-  request_count: nt.RequestCount
+  requestCount: nt.RequestCount
 )

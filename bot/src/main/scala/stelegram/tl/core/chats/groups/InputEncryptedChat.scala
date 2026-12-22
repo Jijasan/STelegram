@@ -10,9 +10,10 @@ import stelegram.types as nt
 sealed trait InputEncryptedChat extends stelegram.tl.core.platform.common.TlObject
 
 object InputEncryptedChat:
+
   /** [Telegram TL constructor · inputEncryptedChat](https://core.telegram.org/constructor/inputEncryptedChat) */
   final case class InputEncryptedChat(
-    chat_id: nt.ChatIdInt,
-    access_hash: nt.AccessHash
+    chatId: nt.ChatIdInt,
+    accessHash: nt.AccessHash
   ) extends stelegram.tl.core.chats.groups.InputEncryptedChat:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-247351839)

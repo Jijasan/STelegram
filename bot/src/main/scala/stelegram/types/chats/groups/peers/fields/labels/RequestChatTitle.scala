@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package chats.groups.peers
+package chats.groups.peers.fields.labels
 
 object RequestChatTitleHolder:
   opaque type RequestChatTitle = String
@@ -13,5 +13,4 @@ object RequestChatTitleHolder:
   extension (v: RequestChatTitle)
     def value: String = v
 
-type RequestChatTitle = RequestChatTitleHolder.RequestChatTitle
-val RequestChatTitle: RequestChatTitleHolder.RequestChatTitle.type = RequestChatTitleHolder.RequestChatTitle
+export RequestChatTitleHolder.RequestChatTitle

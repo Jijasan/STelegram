@@ -10,24 +10,25 @@ import stelegram.types as nt
 sealed trait Poll extends stelegram.tl.core.platform.common.TlObject
 
 object Poll:
+
   /** [Telegram TL constructor · poll](https://core.telegram.org/constructor/poll) */
   final case class Poll(
     id: nt.PollIdLong,
     closed: nt.Closed = nt.Closed(false),
-    public_voters: nt.PublicVoters = nt.PublicVoters(false),
-    multiple_choice: nt.MultipleChoice = nt.MultipleChoice(false),
+    publicVoters: nt.PublicVoters = nt.PublicVoters(false),
+    multipleChoice: nt.MultipleChoice = nt.MultipleChoice(false),
     quiz: nt.Quiz = nt.Quiz(false),
-    open_answers: nt.OpenAnswers = nt.OpenAnswers(false),
-    revoting_disabled: nt.RevotingDisabled = nt.RevotingDisabled(false),
-    shuffle_answers: nt.ShuffleAnswers = nt.ShuffleAnswers(false),
-    hide_results_until_close: nt.HideResultsUntilClose = nt.HideResultsUntilClose(false),
+    openAnswers: nt.OpenAnswers = nt.OpenAnswers(false),
+    revotingDisabled: nt.RevotingDisabled = nt.RevotingDisabled(false),
+    shuffleAnswers: nt.ShuffleAnswers = nt.ShuffleAnswers(false),
+    hideResultsUntilClose: nt.HideResultsUntilClose = nt.HideResultsUntilClose(false),
     creator: nt.Creator = nt.Creator(false),
-    subscribers_only: nt.SubscribersOnly = nt.SubscribersOnly(false),
+    subscribersOnly: nt.SubscribersOnly = nt.SubscribersOnly(false),
     question: tl.TextWithEntities,
     answers: Vector[tl.PollAnswer],
-    close_period: Option[nt.ClosePeriod] = None,
-    close_date: Option[nt.CloseDateInt] = None,
-    countries_iso2: Option[Vector[nt.CountriesIso2]] = None,
+    closePeriod: Option[nt.ClosePeriod] = None,
+    closeDate: Option[nt.CloseDateInt] = None,
+    countriesIso2: Option[Vector[nt.CountriesIso2]] = None,
     hash: nt.HashLong
   ) extends stelegram.tl.core.messaging.content.polls.Poll:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1771164225)

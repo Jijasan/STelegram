@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package commerce.payments.stars
+package commerce.payments.stars.fields.labels
 
 object VideoSectionsHolder:
   opaque type VideoSections = String
@@ -13,5 +13,4 @@ object VideoSectionsHolder:
   extension (v: VideoSections)
     def value: String = v
 
-type VideoSections = VideoSectionsHolder.VideoSections
-val VideoSections: VideoSectionsHolder.VideoSections.type = VideoSectionsHolder.VideoSections
+export VideoSectionsHolder.VideoSections

@@ -10,27 +10,30 @@ import stelegram.types as nt
 sealed trait InputReplyTo extends stelegram.tl.core.platform.common.TlObject
 
 object InputReplyTo:
+
   /** [Telegram TL constructor · inputReplyToMessage](https://core.telegram.org/constructor/inputReplyToMessage) */
   final case class InputReplyToMessage(
-    reply_to_msg_id: nt.ReplyToMsgId,
-    top_msg_id: Option[nt.TopMsgId] = None,
-    reply_to_peer_id: Option[tl.InputPeer] = None,
-    quote_text: Option[nt.QuoteText] = None,
-    quote_entities: Option[Vector[tl.MessageEntity]] = None,
-    quote_offset: Option[nt.QuoteOffset] = None,
-    monoforum_peer_id: Option[tl.InputPeer] = None,
-    todo_item_id: Option[nt.TodoItemId] = None,
-    poll_option: Option[nt.PollOption] = None
+    replyToMsgId: nt.ReplyToMsgId,
+    topMsgId: Option[nt.TopMsgId] = None,
+    replyToPeerId: Option[tl.InputPeer] = None,
+    quoteText: Option[nt.QuoteText] = None,
+    quoteEntities: Option[Vector[tl.MessageEntity]] = None,
+    quoteOffset: Option[nt.QuoteOffset] = None,
+    monoforumPeerId: Option[tl.InputPeer] = None,
+    todoItemId: Option[nt.TodoItemId] = None,
+    pollOption: Option[nt.PollOption] = None
   ) extends stelegram.tl.core.messaging.routing.replies.InputReplyTo:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1003796418)
+
   /** [Telegram TL constructor · inputReplyToStory](https://core.telegram.org/constructor/inputReplyToStory) */
   final case class InputReplyToStory(
     peer: tl.InputPeer,
-    story_id: nt.StoryIdInt
+    storyId: nt.StoryIdInt
   ) extends stelegram.tl.core.messaging.routing.replies.InputReplyTo:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1484862010)
+
   /** [Telegram TL constructor · inputReplyToMonoForum](https://core.telegram.org/constructor/inputReplyToMonoForum) */
   final case class InputReplyToMonoForum(
-    monoforum_peer_id: tl.InputPeer
+    monoforumPeerId: tl.InputPeer
   ) extends stelegram.tl.core.messaging.routing.replies.InputReplyTo:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1775660101)

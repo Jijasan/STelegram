@@ -10,15 +10,16 @@ import stelegram.types as nt
 sealed trait StarGiftAuctionAcquiredGift extends stelegram.tl.core.platform.common.TlObject
 
 object StarGiftAuctionAcquiredGift:
+
   /** [Telegram TL constructor · starGiftAuctionAcquiredGift](https://core.telegram.org/constructor/starGiftAuctionAcquiredGift) */
   final case class StarGiftAuctionAcquiredGift(
-    name_hidden: nt.NameHidden = nt.NameHidden(false),
+    nameHidden: nt.NameHidden = nt.NameHidden(false),
     peer: tl.Peer,
     date: nt.DateInt,
-    bid_amount: nt.BidAmount,
+    bidAmount: nt.BidAmount,
     round: nt.RoundInt,
     pos: nt.Pos,
     message: Option[tl.TextWithEntities] = None,
-    gift_num: Option[nt.GiftNum] = None
+    giftNum: Option[nt.GiftNum] = None
   ) extends stelegram.tl.core.commerce.gifts.auctions.StarGiftAuctionAcquiredGift:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1118831432)

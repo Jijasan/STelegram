@@ -5,6 +5,8 @@ package bot
 package commerce.payments
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · LabeledPrice](https://core.telegram.org/bots/api#labeledprice) */
@@ -14,4 +16,4 @@ final case class LabeledPrice(
 )
 
 object LabeledPrice:
-  given encoder: Encoder.AsObject[LabeledPrice] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[LabeledPrice] = ConfiguredEncoder.derived

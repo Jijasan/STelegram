@@ -5,6 +5,8 @@ package bot
 package chats.appearance.themes
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 
 /** [Telegram Bot API · ChatShareThemeUniqueGift](https://core.telegram.org/bots/api#chatsharethemeuniquegift) */
 final case class ChatShareThemeUniqueGift(
@@ -13,4 +15,4 @@ final case class ChatShareThemeUniqueGift(
 )
 
 object ChatShareThemeUniqueGift:
-  given decoder: Decoder[ChatShareThemeUniqueGift] = Decoder.derived
+  given decoder: Decoder[ChatShareThemeUniqueGift] = ConfiguredDecoder.derived

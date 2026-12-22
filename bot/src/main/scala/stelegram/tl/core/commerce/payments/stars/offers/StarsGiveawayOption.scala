@@ -10,13 +10,14 @@ import stelegram.types as nt
 sealed trait StarsGiveawayOption extends stelegram.tl.core.platform.common.TlObject
 
 object StarsGiveawayOption:
+
   /** [Telegram TL constructor · starsGiveawayOption](https://core.telegram.org/constructor/starsGiveawayOption) */
   final case class StarsGiveawayOption(
     extended: nt.Extended = nt.Extended(false),
     default: nt.Default = nt.Default(false),
     stars: nt.Stars,
-    yearly_boosts: nt.YearlyBoosts,
-    store_product: Option[nt.StoreProduct] = None,
+    yearlyBoosts: nt.YearlyBoosts,
+    storeProduct: Option[nt.StoreProduct] = None,
     currency: nt.Currency,
     amount: nt.Amount,
     winners: Vector[tl.StarsGiveawayWinnersOption]

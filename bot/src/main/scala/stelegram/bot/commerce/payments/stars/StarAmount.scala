@@ -5,13 +5,15 @@ package bot
 package commerce.payments.stars
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · StarAmount](https://core.telegram.org/bots/api#staramount) */
 final case class StarAmount(
   amount: nt.Amount,
-  nanostar_amount: Option[nt.NanostarAmount] = None
+  nanostarAmount: Option[nt.NanostarAmount] = None
 )
 
 object StarAmount:
-  given decoder: Decoder[StarAmount] = Decoder.derived
+  given decoder: Decoder[StarAmount] = ConfiguredDecoder.derived

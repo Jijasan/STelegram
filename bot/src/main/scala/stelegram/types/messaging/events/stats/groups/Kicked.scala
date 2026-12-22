@@ -13,5 +13,4 @@ object KickedHolder:
   extension (v: Kicked)
     def value: Int = v
 
-type Kicked = KickedHolder.Kicked
-val Kicked: KickedHolder.Kicked.type = KickedHolder.Kicked
+export KickedHolder.Kicked

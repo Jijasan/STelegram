@@ -3,6 +3,8 @@
 package stelegram.api.accounts.profiles.stories.domain.requests
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.api.BotMethod
 import stelegram.api.accounts.profiles.stories.domain.responses.PostStoryResponse
 import stelegram.bot
@@ -10,21 +12,21 @@ import stelegram.types as nt
 
 /** Parameters for [postStory](https://core.telegram.org/bots/api#poststory). */
 final case class PostStoryRequest(
-  business_connection_id: nt.BusinessConnectionId,
+  businessConnectionId: nt.BusinessConnectionId,
   content: bot.InputStoryContent,
-  active_period: nt.ActivePeriod,
+  activePeriod: nt.ActivePeriod,
   caption: Option[nt.Caption] = None,
-  parse_mode: Option[nt.ParseMode] = None,
-  caption_entities: Vector[bot.MessageEntity] = Vector.empty,
+  parseMode: Option[nt.ParseMode] = None,
+  captionEntities: Vector[bot.MessageEntity] = Vector.empty,
   areas: Vector[bot.StoryArea] = Vector.empty,
-  post_to_chat_page: Option[nt.PostToChatPage] = None,
-  protect_content: Option[nt.ProtectContent] = None,
+  postToChatPage: Option[nt.PostToChatPage] = None,
+  protectContent: Option[nt.ProtectContent] = None,
   attachments: Map[nt.AttachmentName, bot.InputFile] = Map.empty
 )
 
 object PostStoryRequest:
-  private given caption_entitiesEncoder: Encoder[Vector[bot.MessageEntity]] = stelegram.OptionalVector.encoder
+  private given captionEntitiesEncoder: Encoder[Vector[bot.MessageEntity]] = stelegram.OptionalVector.encoder
   private given areasEncoder: Encoder[Vector[bot.StoryArea]] = stelegram.OptionalVector.encoder
-  given encoder: Encoder.AsObject[PostStoryRequest] = Encoder.AsObject.derived[PostStoryRequest].mapJsonObject(_.remove("attachments"))
+  given encoder: Encoder.AsObject[PostStoryRequest] = ConfiguredEncoder.derived[PostStoryRequest].mapJsonObject(_.remove("attachments"))
   given method: BotMethod[PostStoryRequest, PostStoryResponse] =
     BotMethod(nt.BotMethodName("postStory"), r => r.attachments)

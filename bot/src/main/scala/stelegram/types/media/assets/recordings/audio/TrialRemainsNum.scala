@@ -13,5 +13,4 @@ object TrialRemainsNumHolder:
   extension (v: TrialRemainsNum)
     def value: Int = v
 
-type TrialRemainsNum = TrialRemainsNumHolder.TrialRemainsNum
-val TrialRemainsNum: TrialRemainsNumHolder.TrialRemainsNum.type = TrialRemainsNumHolder.TrialRemainsNum
+export TrialRemainsNumHolder.TrialRemainsNum

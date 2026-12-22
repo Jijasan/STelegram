@@ -13,5 +13,4 @@ object OpenNowHolder:
   extension (v: OpenNow)
     def value: Boolean = v
 
-type OpenNow = OpenNowHolder.OpenNow
-val OpenNow: OpenNowHolder.OpenNow.type = OpenNowHolder.OpenNow
+export OpenNowHolder.OpenNow

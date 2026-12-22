@@ -3,19 +3,21 @@
 package stelegram.api.community.management.forumtopics.domain.requests
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.api.BotMethod
 import stelegram.api.community.management.forumtopics.domain.responses.EditForumTopicResponse
 import stelegram.types as nt
 
 /** Parameters for [editForumTopic](https://core.telegram.org/bots/api#editforumtopic). */
 final case class EditForumTopicRequest(
-  chat_id: nt.ChatId | nt.ChatIdString,
-  message_thread_id: nt.MessageThreadId,
+  chatId: nt.ChatId | nt.ChatIdString,
+  messageThreadId: nt.MessageThreadId,
   name: Option[nt.Name] = None,
-  icon_custom_emoji_id: Option[nt.IconCustomEmojiId] = None
+  iconCustomEmojiId: Option[nt.IconCustomEmojiId] = None
 )
 
 object EditForumTopicRequest:
-  given encoder: Encoder.AsObject[EditForumTopicRequest] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[EditForumTopicRequest] = ConfiguredEncoder.derived
   given method: BotMethod[EditForumTopicRequest, EditForumTopicResponse] =
     BotMethod(nt.BotMethodName("editForumTopic"))

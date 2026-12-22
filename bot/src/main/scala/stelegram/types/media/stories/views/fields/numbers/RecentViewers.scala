@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.stories.views
+package media.stories.views.fields.numbers
 
 object RecentViewersHolder:
   opaque type RecentViewers = Long
@@ -13,5 +13,4 @@ object RecentViewersHolder:
   extension (v: RecentViewers)
     def value: Long = v
 
-type RecentViewers = RecentViewersHolder.RecentViewers
-val RecentViewers: RecentViewersHolder.RecentViewers.type = RecentViewersHolder.RecentViewers
+export RecentViewersHolder.RecentViewers

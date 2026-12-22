@@ -10,11 +10,12 @@ import stelegram.types as nt
 sealed trait BotVerifierSettings extends stelegram.tl.core.platform.common.TlObject
 
 object BotVerifierSettings:
+
   /** [Telegram TL constructor · botVerifierSettings](https://core.telegram.org/constructor/botVerifierSettings) */
   final case class BotVerifierSettings(
-    can_modify_custom_description: nt.CanModifyCustomDescription = nt.CanModifyCustomDescription(false),
+    canModifyCustomDescription: nt.CanModifyCustomDescription = nt.CanModifyCustomDescription(false),
     icon: nt.Icon,
     company: nt.Company,
-    custom_description: Option[nt.CustomDescription] = None
+    customDescription: Option[nt.CustomDescription] = None
   ) extends stelegram.tl.core.platform.bots.verification.BotVerifierSettings:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1328716265)

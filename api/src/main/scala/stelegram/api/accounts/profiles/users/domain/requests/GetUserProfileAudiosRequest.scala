@@ -3,18 +3,20 @@
 package stelegram.api.accounts.profiles.users.domain.requests
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.api.BotMethod
 import stelegram.api.accounts.profiles.users.domain.responses.GetUserProfileAudiosResponse
 import stelegram.types as nt
 
 /** Parameters for [getUserProfileAudios](https://core.telegram.org/bots/api#getuserprofileaudios). */
 final case class GetUserProfileAudiosRequest(
-  user_id: nt.UserId,
+  userId: nt.UserId,
   offset: Option[nt.Offset] = None,
   limit: Option[nt.Limit] = None
 )
 
 object GetUserProfileAudiosRequest:
-  given encoder: Encoder.AsObject[GetUserProfileAudiosRequest] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[GetUserProfileAudiosRequest] = ConfiguredEncoder.derived
   given method: BotMethod[GetUserProfileAudiosRequest, GetUserProfileAudiosResponse] =
     BotMethod(nt.BotMethodName("getUserProfileAudios"))

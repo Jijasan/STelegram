@@ -3,6 +3,8 @@
 package stelegram.api.platform.lifecycle.session.domain.requests
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.api.BotMethod
 import stelegram.api.platform.lifecycle.session.domain.responses.LogOutResponse
 import stelegram.types as nt
@@ -11,6 +13,6 @@ import stelegram.types as nt
 final case class LogOutRequest()
 
 object LogOutRequest:
-  given encoder: Encoder.AsObject[LogOutRequest] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[LogOutRequest] = ConfiguredEncoder.derived
   given method: BotMethod[LogOutRequest, LogOutResponse] =
     BotMethod(nt.BotMethodName("logOut"))

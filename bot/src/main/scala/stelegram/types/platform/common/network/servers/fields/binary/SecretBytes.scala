@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package platform.common.network.servers
+package platform.common.network.servers.fields.binary
 
 object SecretBytesHolder:
   opaque type SecretBytes = Vector[Byte]
@@ -13,5 +13,4 @@ object SecretBytesHolder:
   extension (v: SecretBytes)
     def value: Vector[Byte] = v
 
-type SecretBytes = SecretBytesHolder.SecretBytes
-val SecretBytes: SecretBytesHolder.SecretBytes.type = SecretBytesHolder.SecretBytes
+export SecretBytesHolder.SecretBytes

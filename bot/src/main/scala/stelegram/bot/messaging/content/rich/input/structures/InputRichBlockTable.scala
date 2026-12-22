@@ -5,16 +5,18 @@ package bot
 package messaging.content.rich.input.structures
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 
 /** [Telegram Bot API · InputRichBlockTable](https://core.telegram.org/bots/api#inputrichblocktable) */
 final case class InputRichBlockTable(
   `type`: "table" = "table",
   cells: Vector[Vector[RichBlockTableCell]],
-  is_bordered: Option[true] = None,
-  is_striped: Option[true] = None,
-  is_compact: Option[true] = None,
+  isBordered: Option[true] = None,
+  isStriped: Option[true] = None,
+  isCompact: Option[true] = None,
   caption: Option[RichText] = None
 )
 
 object InputRichBlockTable:
-  given encoder: Encoder.AsObject[InputRichBlockTable] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[InputRichBlockTable] = ConfiguredEncoder.derived

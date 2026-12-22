@@ -13,5 +13,4 @@ object PinnedToTopBooleanHolder:
   extension (v: PinnedToTopBoolean)
     def value: Boolean = v
 
-type PinnedToTopBoolean = PinnedToTopBooleanHolder.PinnedToTopBoolean
-val PinnedToTopBoolean: PinnedToTopBooleanHolder.PinnedToTopBoolean.type = PinnedToTopBooleanHolder.PinnedToTopBoolean
+export PinnedToTopBooleanHolder.PinnedToTopBoolean

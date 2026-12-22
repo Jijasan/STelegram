@@ -10,10 +10,11 @@ import stelegram.types as nt
 sealed trait LangPackDifference extends stelegram.tl.core.platform.common.TlObject
 
 object LangPackDifference:
+
   /** [Telegram TL constructor · langPackDifference](https://core.telegram.org/constructor/langPackDifference) */
   final case class LangPackDifference(
-    lang_code: nt.LangCode,
-    from_version: nt.FromVersion,
+    langCode: nt.LangCode,
+    fromVersion: nt.FromVersion,
     version: nt.Version,
     strings: Vector[tl.LangPackString]
   ) extends stelegram.tl.core.platform.common.network.language.LangPackDifference:

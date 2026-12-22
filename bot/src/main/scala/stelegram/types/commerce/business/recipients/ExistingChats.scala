@@ -13,5 +13,4 @@ object ExistingChatsHolder:
   extension (v: ExistingChats)
     def value: Boolean = v
 
-type ExistingChats = ExistingChatsHolder.ExistingChats
-val ExistingChats: ExistingChatsHolder.ExistingChats.type = ExistingChatsHolder.ExistingChats
+export ExistingChatsHolder.ExistingChats

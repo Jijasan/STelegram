@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package commerce.promotions
+package commerce.promotions.fields.binary
 
 object RandomIdBytesHolder:
   opaque type RandomIdBytes = Vector[Byte]
@@ -13,5 +13,4 @@ object RandomIdBytesHolder:
   extension (v: RandomIdBytes)
     def value: Vector[Byte] = v
 
-type RandomIdBytes = RandomIdBytesHolder.RandomIdBytes
-val RandomIdBytes: RandomIdBytesHolder.RandomIdBytes.type = RandomIdBytesHolder.RandomIdBytes
+export RandomIdBytesHolder.RandomIdBytes

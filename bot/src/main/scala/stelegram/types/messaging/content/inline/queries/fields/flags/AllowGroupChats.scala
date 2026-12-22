@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.content.inline.queries
+package messaging.content.inline.queries.fields.flags
 
 import io.circe.{Decoder, Encoder}
 
@@ -18,5 +18,4 @@ object AllowGroupChatsHolder:
   extension (v: AllowGroupChats)
     def value: Boolean = v
 
-type AllowGroupChats = AllowGroupChatsHolder.AllowGroupChats
-val AllowGroupChats: AllowGroupChatsHolder.AllowGroupChats.type = AllowGroupChatsHolder.AllowGroupChats
+export AllowGroupChatsHolder.AllowGroupChats

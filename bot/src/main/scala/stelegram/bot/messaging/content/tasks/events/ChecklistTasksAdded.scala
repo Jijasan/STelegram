@@ -5,12 +5,14 @@ package bot
 package messaging.content.tasks.events
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 
 /** [Telegram Bot API · ChecklistTasksAdded](https://core.telegram.org/bots/api#checklisttasksadded) */
 final case class ChecklistTasksAdded(
-  checklist_message: Option[MessageContent] = None,
+  checklistMessage: Option[MessageContent] = None,
   tasks: Vector[ChecklistTask]
 )
 
 object ChecklistTasksAdded:
-  given decoder: Decoder[ChecklistTasksAdded] = Decoder.derived
+  given decoder: Decoder[ChecklistTasksAdded] = ConfiguredDecoder.derived

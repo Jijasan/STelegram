@@ -10,10 +10,11 @@ import stelegram.types as nt
 sealed trait BusinessGreetingMessage extends stelegram.tl.core.platform.common.TlObject
 
 object BusinessGreetingMessage:
+
   /** [Telegram TL constructor · businessGreetingMessage](https://core.telegram.org/constructor/businessGreetingMessage) */
   final case class BusinessGreetingMessage(
-    shortcut_id: nt.ShortcutId,
+    shortcutId: nt.ShortcutId,
     recipients: tl.BusinessRecipients,
-    no_activity_days: nt.NoActivityDays
+    noActivityDays: nt.NoActivityDays
   ) extends stelegram.tl.core.commerce.business.messages.BusinessGreetingMessage:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-451302485)

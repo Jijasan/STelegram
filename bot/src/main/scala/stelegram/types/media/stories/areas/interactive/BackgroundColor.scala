@@ -17,5 +17,4 @@ object BackgroundColorHolder:
   extension (v: BackgroundColor)
     def value: Long = v
 
-type BackgroundColor = BackgroundColorHolder.BackgroundColor
-val BackgroundColor: BackgroundColorHolder.BackgroundColor.type = BackgroundColorHolder.BackgroundColor
+export BackgroundColorHolder.BackgroundColor

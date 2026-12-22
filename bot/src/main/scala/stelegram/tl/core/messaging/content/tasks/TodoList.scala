@@ -10,10 +10,11 @@ import stelegram.types as nt
 sealed trait TodoList extends stelegram.tl.core.platform.common.TlObject
 
 object TodoList:
+
   /** [Telegram TL constructor · todoList](https://core.telegram.org/constructor/todoList) */
   final case class TodoList(
-    others_can_append: nt.OthersCanAppend = nt.OthersCanAppend(false),
-    others_can_complete: nt.OthersCanComplete = nt.OthersCanComplete(false),
+    othersCanAppend: nt.OthersCanAppend = nt.OthersCanAppend(false),
+    othersCanComplete: nt.OthersCanComplete = nt.OthersCanComplete(false),
     title: tl.TextWithEntities,
     list: Vector[tl.TodoItem]
   ) extends stelegram.tl.core.messaging.content.tasks.TodoList:

@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.assets.photos.profiles
+package media.assets.photos.profiles.fields.flags
 
 object PersonalHolder:
   opaque type Personal = Boolean
@@ -13,5 +13,4 @@ object PersonalHolder:
   extension (v: Personal)
     def value: Boolean = v
 
-type Personal = PersonalHolder.Personal
-val Personal: PersonalHolder.Personal.type = PersonalHolder.Personal
+export PersonalHolder.Personal

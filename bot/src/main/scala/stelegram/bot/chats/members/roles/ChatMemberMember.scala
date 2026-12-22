@@ -5,6 +5,8 @@ package bot
 package chats.members.roles
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · ChatMemberMember](https://core.telegram.org/bots/api#chatmembermember) */
@@ -12,8 +14,8 @@ final case class ChatMemberMember(
   status: "member" = "member",
   tag: Option[nt.Tag] = None,
   user: User,
-  until_date: Option[nt.UntilDate] = None
+  untilDate: Option[nt.UntilDate] = None
 )
 
 object ChatMemberMember:
-  given decoder: Decoder[ChatMemberMember] = Decoder.derived
+  given decoder: Decoder[ChatMemberMember] = ConfiguredDecoder.derived

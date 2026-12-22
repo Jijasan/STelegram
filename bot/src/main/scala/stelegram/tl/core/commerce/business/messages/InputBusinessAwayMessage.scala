@@ -10,10 +10,11 @@ import stelegram.types as nt
 sealed trait InputBusinessAwayMessage extends stelegram.tl.core.platform.common.TlObject
 
 object InputBusinessAwayMessage:
+
   /** [Telegram TL constructor · inputBusinessAwayMessage](https://core.telegram.org/constructor/inputBusinessAwayMessage) */
   final case class InputBusinessAwayMessage(
-    offline_only: nt.OfflineOnly = nt.OfflineOnly(false),
-    shortcut_id: nt.ShortcutId,
+    offlineOnly: nt.OfflineOnly = nt.OfflineOnly(false),
+    shortcutId: nt.ShortcutId,
     schedule: tl.BusinessAwayMessageSchedule,
     recipients: tl.InputBusinessRecipients
   ) extends stelegram.tl.core.commerce.business.messages.InputBusinessAwayMessage:

@@ -8,6 +8,6 @@ import stelegram.types as nt
 
 /** [Telegram Bot API · ResponseParameters](https://core.telegram.org/bots/api#responseparameters) */
 final case class ResponseParameters(
-  migrate_to_chat_id: Option[nt.MigrateToChatId] = None,
-  retry_after: Option[nt.RetryAfter] = None
+  migrateToChatId: Option[nt.MigrateToChatId] = None,
+  retryAfter: Option[nt.RetryAfter] = None
 )

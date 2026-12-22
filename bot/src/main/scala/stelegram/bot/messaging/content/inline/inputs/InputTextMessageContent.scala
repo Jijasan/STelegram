@@ -5,18 +5,20 @@ package bot
 package messaging.content.inline.inputs
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · InputTextMessageContent](https://core.telegram.org/bots/api#inputtextmessagecontent) */
 final case class InputTextMessageContent(
-  message_text: nt.MessageText,
-  parse_mode: Option[nt.ParseMode] = None,
+  messageText: nt.MessageText,
+  parseMode: Option[nt.ParseMode] = None,
   entities: Vector[MessageEntity] = Vector.empty,
-  link_preview_options: Option[LinkPreviewOptions] = None
+  linkPreviewOptions: Option[LinkPreviewOptions] = None
 )
 
 object InputTextMessageContent:
   export InputMessageContent.{encoder as inputMessageContentEncoder}
 
   private given entitiesEncoder: Encoder[Vector[MessageEntity]] = stelegram.OptionalVector.encoder
-  given encoder: Encoder.AsObject[InputTextMessageContent] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[InputTextMessageContent] = ConfiguredEncoder.derived

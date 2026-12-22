@@ -5,16 +5,19 @@ package bot
 package messaging.content.rich.text
 
 import io.circe.{Decoder, Encoder}
+import io.circe.derivation.ConfiguredDecoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · RichTextDateTime](https://core.telegram.org/bots/api#richtextdatetime) */
 final case class RichTextDateTime(
   `type`: "date_time" = "date_time",
   text: RichText,
-  unix_time: nt.UnixTime,
-  date_time_format: nt.DateTimeFormat
+  unixTime: nt.UnixTime,
+  dateTimeFormat: nt.DateTimeFormat
 )
 
 object RichTextDateTime:
-  given encoder: Encoder.AsObject[RichTextDateTime] = Encoder.AsObject.derived
-  given decoder: Decoder[RichTextDateTime] = Decoder.derived
+  given encoder: Encoder.AsObject[RichTextDateTime] = ConfiguredEncoder.derived
+  given decoder: Decoder[RichTextDateTime] = ConfiguredDecoder.derived

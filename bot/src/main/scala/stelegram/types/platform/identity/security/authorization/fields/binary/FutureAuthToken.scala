@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package platform.identity.security.authorization
+package platform.identity.security.authorization.fields.binary
 
 object FutureAuthTokenHolder:
   opaque type FutureAuthToken = Vector[Byte]
@@ -13,5 +13,4 @@ object FutureAuthTokenHolder:
   extension (v: FutureAuthToken)
     def value: Vector[Byte] = v
 
-type FutureAuthToken = FutureAuthTokenHolder.FutureAuthToken
-val FutureAuthToken: FutureAuthTokenHolder.FutureAuthToken.type = FutureAuthTokenHolder.FutureAuthToken
+export FutureAuthTokenHolder.FutureAuthToken

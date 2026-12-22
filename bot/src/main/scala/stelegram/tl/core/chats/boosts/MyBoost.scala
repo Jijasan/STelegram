@@ -10,12 +10,13 @@ import stelegram.types as nt
 sealed trait MyBoost extends stelegram.tl.core.platform.common.TlObject
 
 object MyBoost:
+
   /** [Telegram TL constructor · myBoost](https://core.telegram.org/constructor/myBoost) */
   final case class MyBoost(
     slot: nt.Slot,
     peer: Option[tl.Peer] = None,
     date: nt.DateInt,
     expires: nt.Expires,
-    cooldown_until_date: Option[nt.CooldownUntilDate] = None
+    cooldownUntilDate: Option[nt.CooldownUntilDate] = None
   ) extends stelegram.tl.core.chats.boosts.MyBoost:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1001897636)

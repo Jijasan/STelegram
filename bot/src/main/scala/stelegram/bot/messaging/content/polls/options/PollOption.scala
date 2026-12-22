@@ -5,20 +5,22 @@ package bot
 package messaging.content.polls.options
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · PollOption](https://core.telegram.org/bots/api#polloption) */
 final case class PollOption(
-  persistent_id: nt.PersistentId,
+  persistentId: nt.PersistentId,
   text: nt.Text,
-  text_entities: Vector[MessageEntity] = Vector.empty,
+  textEntities: Vector[MessageEntity] = Vector.empty,
   media: Option[PollMedia] = None,
-  voter_count: nt.VoterCount,
-  added_by_user: Option[User] = None,
-  added_by_chat: Option[Chat] = None,
-  addition_date: Option[nt.AdditionDate] = None
+  voterCount: nt.VoterCount,
+  addedByUser: Option[User] = None,
+  addedByChat: Option[Chat] = None,
+  additionDate: Option[nt.AdditionDate] = None
 )
 
 object PollOption:
-  private given text_entitiesDecoder: Decoder[Vector[MessageEntity]] = stelegram.OptionalVector.decoder
-  given decoder: Decoder[PollOption] = Decoder.derived
+  private given textEntitiesDecoder: Decoder[Vector[MessageEntity]] = stelegram.OptionalVector.decoder
+  given decoder: Decoder[PollOption] = ConfiguredDecoder.derived

@@ -9,11 +9,12 @@ import stelegram.types as nt
 sealed trait GroupCall extends stelegram.tl.core.platform.common.TlObject
 
 object GroupCall:
+
   /** [Telegram TL constructor · phone.groupCall](https://core.telegram.org/constructor/phone.groupCall) */
   final case class GroupCall(
     call: tl.GroupCall,
     participants: Vector[tl.GroupCallParticipant],
-    participants_next_offset: nt.ParticipantsNextOffset,
+    participantsNextOffset: nt.ParticipantsNextOffset,
     chats: Vector[tl.Chat],
     users: Vector[tl.User]
   ) extends stelegram.tl.namespaces.conversations.phone.GroupCall:

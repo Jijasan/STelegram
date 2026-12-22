@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.assets.files
+package media.assets.files.fields.identifiers
 
 object LocalIdHolder:
   opaque type LocalId = Int
@@ -13,5 +13,4 @@ object LocalIdHolder:
   extension (v: LocalId)
     def value: Int = v
 
-type LocalId = LocalIdHolder.LocalId
-val LocalId: LocalIdHolder.LocalId.type = LocalIdHolder.LocalId
+export LocalIdHolder.LocalId

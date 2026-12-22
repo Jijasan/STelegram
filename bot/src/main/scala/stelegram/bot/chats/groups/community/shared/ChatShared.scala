@@ -5,12 +5,14 @@ package bot
 package chats.groups.community.shared
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · ChatShared](https://core.telegram.org/bots/api#chatshared) */
 final case class ChatShared(
-  request_id: nt.RequestId,
-  chat_id: nt.ChatId,
+  requestId: nt.RequestId,
+  chatId: nt.ChatId,
   title: Option[nt.Title] = None,
   username: Option[nt.Username] = None,
   photo: Vector[PhotoSize] = Vector.empty
@@ -18,4 +20,4 @@ final case class ChatShared(
 
 object ChatShared:
   private given photoDecoder: Decoder[Vector[PhotoSize]] = stelegram.OptionalVector.decoder
-  given decoder: Decoder[ChatShared] = Decoder.derived
+  given decoder: Decoder[ChatShared] = ConfiguredDecoder.derived

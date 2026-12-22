@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.messages.composition
+package messaging.messages.composition.fields.numbers
 
 object HeightToViewportRatioPermilleHolder:
   opaque type HeightToViewportRatioPermille = Int
@@ -13,5 +13,4 @@ object HeightToViewportRatioPermilleHolder:
   extension (v: HeightToViewportRatioPermille)
     def value: Int = v
 
-type HeightToViewportRatioPermille = HeightToViewportRatioPermilleHolder.HeightToViewportRatioPermille
-val HeightToViewportRatioPermille: HeightToViewportRatioPermilleHolder.HeightToViewportRatioPermille.type = HeightToViewportRatioPermilleHolder.HeightToViewportRatioPermille
+export HeightToViewportRatioPermilleHolder.HeightToViewportRatioPermille

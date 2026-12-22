@@ -17,5 +17,4 @@ object AreDirectMessagesEnabledHolder:
   extension (v: AreDirectMessagesEnabled)
     def value: Boolean = v
 
-type AreDirectMessagesEnabled = AreDirectMessagesEnabledHolder.AreDirectMessagesEnabled
-val AreDirectMessagesEnabled: AreDirectMessagesEnabledHolder.AreDirectMessagesEnabled.type = AreDirectMessagesEnabledHolder.AreDirectMessagesEnabled
+export AreDirectMessagesEnabledHolder.AreDirectMessagesEnabled

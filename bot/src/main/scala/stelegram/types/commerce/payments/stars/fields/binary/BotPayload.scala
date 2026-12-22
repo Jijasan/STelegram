@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package commerce.payments.stars
+package commerce.payments.stars.fields.binary
 
 object BotPayloadHolder:
   opaque type BotPayload = Vector[Byte]
@@ -13,5 +13,4 @@ object BotPayloadHolder:
   extension (v: BotPayload)
     def value: Vector[Byte] = v
 
-type BotPayload = BotPayloadHolder.BotPayload
-val BotPayload: BotPayloadHolder.BotPayload.type = BotPayloadHolder.BotPayload
+export BotPayloadHolder.BotPayload

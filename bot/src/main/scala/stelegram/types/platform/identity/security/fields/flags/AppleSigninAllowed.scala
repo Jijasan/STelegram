@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package platform.identity.security
+package platform.identity.security.fields.flags
 
 object AppleSigninAllowedHolder:
   opaque type AppleSigninAllowed = Boolean
@@ -13,5 +13,4 @@ object AppleSigninAllowedHolder:
   extension (v: AppleSigninAllowed)
     def value: Boolean = v
 
-type AppleSigninAllowed = AppleSigninAllowedHolder.AppleSigninAllowed
-val AppleSigninAllowed: AppleSigninAllowedHolder.AppleSigninAllowed.type = AppleSigninAllowedHolder.AppleSigninAllowed
+export AppleSigninAllowedHolder.AppleSigninAllowed

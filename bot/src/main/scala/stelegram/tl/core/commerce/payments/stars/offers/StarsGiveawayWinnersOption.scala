@@ -10,10 +10,11 @@ import stelegram.types as nt
 sealed trait StarsGiveawayWinnersOption extends stelegram.tl.core.platform.common.TlObject
 
 object StarsGiveawayWinnersOption:
+
   /** [Telegram TL constructor · starsGiveawayWinnersOption](https://core.telegram.org/constructor/starsGiveawayWinnersOption) */
   final case class StarsGiveawayWinnersOption(
     default: nt.Default = nt.Default(false),
     users: nt.UsersInt,
-    per_user_stars: nt.PerUserStars
+    perUserStars: nt.PerUserStars
   ) extends stelegram.tl.core.commerce.payments.stars.offers.StarsGiveawayWinnersOption:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1411605001)

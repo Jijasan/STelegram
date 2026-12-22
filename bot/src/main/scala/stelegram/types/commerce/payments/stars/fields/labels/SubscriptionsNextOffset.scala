@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package commerce.payments.stars
+package commerce.payments.stars.fields.labels
 
 object SubscriptionsNextOffsetHolder:
   opaque type SubscriptionsNextOffset = String
@@ -13,5 +13,4 @@ object SubscriptionsNextOffsetHolder:
   extension (v: SubscriptionsNextOffset)
     def value: String = v
 
-type SubscriptionsNextOffset = SubscriptionsNextOffsetHolder.SubscriptionsNextOffset
-val SubscriptionsNextOffset: SubscriptionsNextOffsetHolder.SubscriptionsNextOffset.type = SubscriptionsNextOffsetHolder.SubscriptionsNextOffset
+export SubscriptionsNextOffsetHolder.SubscriptionsNextOffset

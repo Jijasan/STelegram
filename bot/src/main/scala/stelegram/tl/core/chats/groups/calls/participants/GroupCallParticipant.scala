@@ -10,27 +10,28 @@ import stelegram.types as nt
 sealed trait GroupCallParticipant extends stelegram.tl.core.platform.common.TlObject
 
 object GroupCallParticipant:
+
   /** [Telegram TL constructor · groupCallParticipant](https://core.telegram.org/constructor/groupCallParticipant) */
   final case class GroupCallParticipant(
     muted: nt.Muted = nt.Muted(false),
     left: nt.Left = nt.Left(false),
-    can_self_unmute: nt.CanSelfUnmute = nt.CanSelfUnmute(false),
-    just_joined: nt.JustJoined = nt.JustJoined(false),
+    canSelfUnmute: nt.CanSelfUnmute = nt.CanSelfUnmute(false),
+    justJoined: nt.JustJoined = nt.JustJoined(false),
     versioned: nt.Versioned = nt.Versioned(false),
     min: nt.Min = nt.Min(false),
-    muted_by_you: nt.MutedByYou = nt.MutedByYou(false),
-    volume_by_admin: nt.VolumeByAdmin = nt.VolumeByAdmin(false),
+    mutedByYou: nt.MutedByYou = nt.MutedByYou(false),
+    volumeByAdmin: nt.VolumeByAdmin = nt.VolumeByAdmin(false),
     self: nt.Self = nt.Self(false),
-    video_joined: nt.VideoJoined = nt.VideoJoined(false),
+    videoJoined: nt.VideoJoined = nt.VideoJoined(false),
     peer: tl.Peer,
     date: nt.DateInt,
-    active_date: Option[nt.ActiveDate] = None,
+    activeDate: Option[nt.ActiveDate] = None,
     source: nt.Source,
     volume: Option[nt.Volume] = None,
     about: Option[nt.About] = None,
-    raise_hand_rating: Option[nt.RaiseHandRating] = None,
+    raiseHandRating: Option[nt.RaiseHandRating] = None,
     video: Option[tl.GroupCallParticipantVideo] = None,
     presentation: Option[tl.GroupCallParticipantVideo] = None,
-    paid_stars_total: Option[nt.PaidStarsTotal] = None
+    paidStarsTotal: Option[nt.PaidStarsTotal] = None
   ) extends stelegram.tl.core.chats.groups.calls.participants.GroupCallParticipant:
     val constructorId: nt.ConstructorId = nt.ConstructorId(708691884)

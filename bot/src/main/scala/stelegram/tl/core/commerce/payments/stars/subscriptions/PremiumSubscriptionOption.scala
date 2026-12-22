@@ -10,15 +10,16 @@ import stelegram.types as nt
 sealed trait PremiumSubscriptionOption extends stelegram.tl.core.platform.common.TlObject
 
 object PremiumSubscriptionOption:
+
   /** [Telegram TL constructor · premiumSubscriptionOption](https://core.telegram.org/constructor/premiumSubscriptionOption) */
   final case class PremiumSubscriptionOption(
     current: nt.Current = nt.Current(false),
-    can_purchase_upgrade: nt.CanPurchaseUpgrade = nt.CanPurchaseUpgrade(false),
+    canPurchaseUpgrade: nt.CanPurchaseUpgrade = nt.CanPurchaseUpgrade(false),
     transaction: Option[nt.Transaction] = None,
     months: nt.Months,
     currency: nt.Currency,
     amount: nt.Amount,
-    bot_url: nt.BotUrl,
-    store_product: Option[nt.StoreProduct] = None
+    botUrl: nt.BotUrl,
+    storeProduct: Option[nt.StoreProduct] = None
   ) extends stelegram.tl.core.commerce.payments.stars.subscriptions.PremiumSubscriptionOption:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1596792306)

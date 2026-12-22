@@ -10,32 +10,35 @@ import stelegram.types as nt
 sealed trait StarGiftAuctionState extends stelegram.tl.core.platform.common.TlObject
 
 object StarGiftAuctionState:
+
   /** [Telegram TL constructor · starGiftAuctionStateNotModified](https://core.telegram.org/constructor/starGiftAuctionStateNotModified) */
   case object StarGiftAuctionStateNotModified extends stelegram.tl.core.commerce.gifts.auctions.states.StarGiftAuctionState:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-30197422)
+
   /** [Telegram TL constructor · starGiftAuctionState](https://core.telegram.org/constructor/starGiftAuctionState) */
   final case class StarGiftAuctionState(
     version: nt.Version,
-    start_date: nt.StartDateInt,
-    end_date: nt.EndDate,
-    min_bid_amount: nt.MinBidAmount,
-    bid_levels: Vector[tl.AuctionBidLevel],
-    top_bidders: Vector[nt.TopBidders],
-    next_round_at: nt.NextRoundAt,
-    last_gift_num: nt.LastGiftNum,
-    gifts_left: nt.GiftsLeft,
-    current_round: nt.CurrentRound,
-    total_rounds: nt.TotalRounds,
+    startDate: nt.StartDateInt,
+    endDate: nt.EndDate,
+    minBidAmount: nt.MinBidAmount,
+    bidLevels: Vector[tl.AuctionBidLevel],
+    topBidders: Vector[nt.TopBidders],
+    nextRoundAt: nt.NextRoundAt,
+    lastGiftNum: nt.LastGiftNum,
+    giftsLeft: nt.GiftsLeft,
+    currentRound: nt.CurrentRound,
+    totalRounds: nt.TotalRounds,
     rounds: Vector[tl.StarGiftAuctionRound]
   ) extends stelegram.tl.core.commerce.gifts.auctions.states.StarGiftAuctionState:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1998212710)
+
   /** [Telegram TL constructor · starGiftAuctionStateFinished](https://core.telegram.org/constructor/starGiftAuctionStateFinished) */
   final case class StarGiftAuctionStateFinished(
-    start_date: nt.StartDateInt,
-    end_date: nt.EndDate,
-    average_price: nt.AveragePrice,
-    listed_count: Option[nt.ListedCount] = None,
-    fragment_listed_count: Option[nt.FragmentListedCount] = None,
-    fragment_listed_url: Option[nt.FragmentListedUrl] = None
+    startDate: nt.StartDateInt,
+    endDate: nt.EndDate,
+    averagePrice: nt.AveragePrice,
+    listedCount: Option[nt.ListedCount] = None,
+    fragmentListedCount: Option[nt.FragmentListedCount] = None,
+    fragmentListedUrl: Option[nt.FragmentListedUrl] = None
   ) extends stelegram.tl.core.commerce.gifts.auctions.states.StarGiftAuctionState:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1758614593)

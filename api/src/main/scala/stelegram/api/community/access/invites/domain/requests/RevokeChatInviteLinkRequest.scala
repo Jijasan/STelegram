@@ -3,17 +3,19 @@
 package stelegram.api.community.access.invites.domain.requests
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.api.BotMethod
 import stelegram.api.community.access.invites.domain.responses.RevokeChatInviteLinkResponse
 import stelegram.types as nt
 
 /** Parameters for [revokeChatInviteLink](https://core.telegram.org/bots/api#revokechatinvitelink). */
 final case class RevokeChatInviteLinkRequest(
-  chat_id: nt.ChatId | nt.ChatIdString,
-  invite_link: nt.InviteLink
+  chatId: nt.ChatId | nt.ChatIdString,
+  inviteLink: nt.InviteLink
 )
 
 object RevokeChatInviteLinkRequest:
-  given encoder: Encoder.AsObject[RevokeChatInviteLinkRequest] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[RevokeChatInviteLinkRequest] = ConfiguredEncoder.derived
   given method: BotMethod[RevokeChatInviteLinkRequest, RevokeChatInviteLinkResponse] =
     BotMethod(nt.BotMethodName("revokeChatInviteLink"))

@@ -5,14 +5,16 @@ package bot
 package messaging.routing.origins
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · MessageOriginHiddenUser](https://core.telegram.org/bots/api#messageoriginhiddenuser) */
 final case class MessageOriginHiddenUser(
   `type`: "hidden_user" = "hidden_user",
   date: nt.Date,
-  sender_user_name: nt.SenderUserName
+  senderUserName: nt.SenderUserName
 )
 
 object MessageOriginHiddenUser:
-  given decoder: Decoder[MessageOriginHiddenUser] = Decoder.derived
+  given decoder: Decoder[MessageOriginHiddenUser] = ConfiguredDecoder.derived

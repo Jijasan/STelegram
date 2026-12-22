@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package platform.apps
+package platform.apps.fields.identifiers
 
 object HelpAppUpdateIdHolder:
   opaque type HelpAppUpdateId = Int
@@ -13,5 +13,4 @@ object HelpAppUpdateIdHolder:
   extension (v: HelpAppUpdateId)
     def value: Int = v
 
-type HelpAppUpdateId = HelpAppUpdateIdHolder.HelpAppUpdateId
-val HelpAppUpdateId: HelpAppUpdateIdHolder.HelpAppUpdateId.type = HelpAppUpdateIdHolder.HelpAppUpdateId
+export HelpAppUpdateIdHolder.HelpAppUpdateId

@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package commerce.promotions
+package commerce.promotions.fields.identifiers
 
 object PrepaidGiveawayIdHolder:
   opaque type PrepaidGiveawayId = Long
@@ -13,5 +13,4 @@ object PrepaidGiveawayIdHolder:
   extension (v: PrepaidGiveawayId)
     def value: Long = v
 
-type PrepaidGiveawayId = PrepaidGiveawayIdHolder.PrepaidGiveawayId
-val PrepaidGiveawayId: PrepaidGiveawayIdHolder.PrepaidGiveawayId.type = PrepaidGiveawayIdHolder.PrepaidGiveawayId
+export PrepaidGiveawayIdHolder.PrepaidGiveawayId

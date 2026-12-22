@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package chats.appearance.themes
+package chats.appearance.themes.fields.flags
 
 object MessageColorsAnimatedHolder:
   opaque type MessageColorsAnimated = Boolean
@@ -13,5 +13,4 @@ object MessageColorsAnimatedHolder:
   extension (v: MessageColorsAnimated)
     def value: Boolean = v
 
-type MessageColorsAnimated = MessageColorsAnimatedHolder.MessageColorsAnimated
-val MessageColorsAnimated: MessageColorsAnimatedHolder.MessageColorsAnimated.type = MessageColorsAnimatedHolder.MessageColorsAnimated
+export MessageColorsAnimatedHolder.MessageColorsAnimated

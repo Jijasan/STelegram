@@ -10,45 +10,50 @@ import stelegram.types as nt
 sealed trait EncryptedChat extends stelegram.tl.core.platform.common.TlObject
 
 object EncryptedChat:
+
   /** [Telegram TL constructor · encryptedChatEmpty](https://core.telegram.org/constructor/encryptedChatEmpty) */
   final case class EncryptedChatEmpty(
     id: nt.EncryptedChatId
   ) extends stelegram.tl.core.chats.groups.EncryptedChat:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1417756512)
+
   /** [Telegram TL constructor · encryptedChatWaiting](https://core.telegram.org/constructor/encryptedChatWaiting) */
   final case class EncryptedChatWaiting(
     id: nt.EncryptedChatId,
-    access_hash: nt.AccessHash,
+    accessHash: nt.AccessHash,
     date: nt.DateInt,
-    admin_id: nt.AdminId,
-    participant_id: nt.ParticipantId
+    adminId: nt.AdminId,
+    participantId: nt.ParticipantId
   ) extends stelegram.tl.core.chats.groups.EncryptedChat:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1722964307)
+
   /** [Telegram TL constructor · encryptedChatRequested](https://core.telegram.org/constructor/encryptedChatRequested) */
   final case class EncryptedChatRequested(
-    folder_id: Option[nt.FolderId] = None,
+    folderId: Option[nt.FolderId] = None,
     id: nt.EncryptedChatId,
-    access_hash: nt.AccessHash,
+    accessHash: nt.AccessHash,
     date: nt.DateInt,
-    admin_id: nt.AdminId,
-    participant_id: nt.ParticipantId,
-    g_a: nt.GA
+    adminId: nt.AdminId,
+    participantId: nt.ParticipantId,
+    gA: nt.GA
   ) extends stelegram.tl.core.chats.groups.EncryptedChat:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1223809356)
+
   /** [Telegram TL constructor · encryptedChat](https://core.telegram.org/constructor/encryptedChat) */
   final case class EncryptedChat(
     id: nt.EncryptedChatId,
-    access_hash: nt.AccessHash,
+    accessHash: nt.AccessHash,
     date: nt.DateInt,
-    admin_id: nt.AdminId,
-    participant_id: nt.ParticipantId,
-    g_a_or_b: nt.GAOrB,
-    key_fingerprint: nt.KeyFingerprint
+    adminId: nt.AdminId,
+    participantId: nt.ParticipantId,
+    gAOrB: nt.GAOrB,
+    keyFingerprint: nt.KeyFingerprint
   ) extends stelegram.tl.core.chats.groups.EncryptedChat:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1643173063)
+
   /** [Telegram TL constructor · encryptedChatDiscarded](https://core.telegram.org/constructor/encryptedChatDiscarded) */
   final case class EncryptedChatDiscarded(
-    history_deleted: nt.HistoryDeleted = nt.HistoryDeleted(false),
+    historyDeleted: nt.HistoryDeleted = nt.HistoryDeleted(false),
     id: nt.EncryptedChatId
   ) extends stelegram.tl.core.chats.groups.EncryptedChat:
     val constructorId: nt.ConstructorId = nt.ConstructorId(505183301)

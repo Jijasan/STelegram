@@ -5,6 +5,8 @@ package bot
 package media.stories
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · InputStoryContentVideo](https://core.telegram.org/bots/api#inputstorycontentvideo) */
@@ -12,9 +14,9 @@ final case class InputStoryContentVideo(
   `type`: "video" = "video",
   video: nt.Video,
   duration: Option[nt.DurationDouble] = None,
-  cover_frame_timestamp: Option[nt.CoverFrameTimestamp] = None,
-  is_animation: Option[nt.IsAnimation] = None
+  coverFrameTimestamp: Option[nt.CoverFrameTimestamp] = None,
+  isAnimation: Option[nt.IsAnimation] = None
 )
 
 object InputStoryContentVideo:
-  given encoder: Encoder.AsObject[InputStoryContentVideo] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[InputStoryContentVideo] = ConfiguredEncoder.derived

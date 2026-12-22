@@ -5,6 +5,8 @@ package bot
 package messaging.content.inline.queries
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · CallbackQuery](https://core.telegram.org/bots/api#callbackquery) */
@@ -12,11 +14,11 @@ final case class CallbackQuery(
   id: nt.CallbackQueryId,
   from: User,
   message: Option[MaybeInaccessibleMessage] = None,
-  inline_message_id: Option[nt.InlineMessageId] = None,
-  chat_instance: nt.ChatInstance,
+  inlineMessageId: Option[nt.InlineMessageId] = None,
+  chatInstance: nt.ChatInstance,
   data: Option[nt.Data] = None,
-  game_short_name: Option[nt.GameShortName] = None
+  gameShortName: Option[nt.GameShortName] = None
 )
 
 object CallbackQuery:
-  given decoder: Decoder[CallbackQuery] = Decoder.derived
+  given decoder: Decoder[CallbackQuery] = ConfiguredDecoder.derived

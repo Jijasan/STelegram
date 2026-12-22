@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.content.tasks
+package messaging.content.tasks.fields.flags
 
 object OthersCanCompleteHolder:
   opaque type OthersCanComplete = Boolean
@@ -13,5 +13,4 @@ object OthersCanCompleteHolder:
   extension (v: OthersCanComplete)
     def value: Boolean = v
 
-type OthersCanComplete = OthersCanCompleteHolder.OthersCanComplete
-val OthersCanComplete: OthersCanCompleteHolder.OthersCanComplete.type = OthersCanCompleteHolder.OthersCanComplete
+export OthersCanCompleteHolder.OthersCanComplete

@@ -5,6 +5,8 @@ package bot
 package messaging.content.inline.results.places
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · InlineQueryResultLocation](https://core.telegram.org/bots/api#inlinequeryresultlocation) */
@@ -14,16 +16,16 @@ final case class InlineQueryResultLocation(
   latitude: nt.Latitude,
   longitude: nt.Longitude,
   title: nt.Title,
-  horizontal_accuracy: Option[nt.HorizontalAccuracy] = None,
-  live_period: Option[nt.LivePeriod] = None,
+  horizontalAccuracy: Option[nt.HorizontalAccuracy] = None,
+  livePeriod: Option[nt.LivePeriod] = None,
   heading: Option[nt.Heading] = None,
-  proximity_alert_radius: Option[nt.ProximityAlertRadius] = None,
-  reply_markup: Option[InlineKeyboardMarkup] = None,
-  input_message_content: Option[InputMessageContent] = None,
-  thumbnail_url: Option[nt.ThumbnailUrl] = None,
-  thumbnail_width: Option[nt.ThumbnailWidth] = None,
-  thumbnail_height: Option[nt.ThumbnailHeight] = None
+  proximityAlertRadius: Option[nt.ProximityAlertRadius] = None,
+  replyMarkup: Option[InlineKeyboardMarkup] = None,
+  inputMessageContent: Option[InputMessageContent] = None,
+  thumbnailUrl: Option[nt.ThumbnailUrl] = None,
+  thumbnailWidth: Option[nt.ThumbnailWidth] = None,
+  thumbnailHeight: Option[nt.ThumbnailHeight] = None
 )
 
 object InlineQueryResultLocation:
-  given encoder: Encoder.AsObject[InlineQueryResultLocation] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[InlineQueryResultLocation] = ConfiguredEncoder.derived

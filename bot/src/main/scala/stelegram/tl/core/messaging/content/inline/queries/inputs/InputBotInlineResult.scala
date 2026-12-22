@@ -10,6 +10,7 @@ import stelegram.types as nt
 sealed trait InputBotInlineResult extends stelegram.tl.core.platform.common.TlObject
 
 object InputBotInlineResult:
+
   /** [Telegram TL constructor · inputBotInlineResult](https://core.telegram.org/constructor/inputBotInlineResult) */
   final case class InputBotInlineResult(
     id: nt.InputBotInlineResultId,
@@ -19,17 +20,19 @@ object InputBotInlineResult:
     url: Option[nt.Url] = None,
     thumb: Option[tl.InputWebDocument] = None,
     content: Option[tl.InputWebDocument] = None,
-    send_message: tl.InputBotInlineMessage
+    sendMessage: tl.InputBotInlineMessage
   ) extends stelegram.tl.core.messaging.content.inline.queries.inputs.InputBotInlineResult:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-2000710887)
+
   /** [Telegram TL constructor · inputBotInlineResultPhoto](https://core.telegram.org/constructor/inputBotInlineResultPhoto) */
   final case class InputBotInlineResultPhoto(
     id: nt.InputBotInlineResultId,
     `type`: nt.Type,
     photo: tl.InputPhoto,
-    send_message: tl.InputBotInlineMessage
+    sendMessage: tl.InputBotInlineMessage
   ) extends stelegram.tl.core.messaging.content.inline.queries.inputs.InputBotInlineResult:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1462213465)
+
   /** [Telegram TL constructor · inputBotInlineResultDocument](https://core.telegram.org/constructor/inputBotInlineResultDocument) */
   final case class InputBotInlineResultDocument(
     id: nt.InputBotInlineResultId,
@@ -37,13 +40,14 @@ object InputBotInlineResult:
     title: Option[nt.Title] = None,
     description: Option[nt.Description] = None,
     document: tl.InputDocument,
-    send_message: tl.InputBotInlineMessage
+    sendMessage: tl.InputBotInlineMessage
   ) extends stelegram.tl.core.messaging.content.inline.queries.inputs.InputBotInlineResult:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-459324)
+
   /** [Telegram TL constructor · inputBotInlineResultGame](https://core.telegram.org/constructor/inputBotInlineResultGame) */
   final case class InputBotInlineResultGame(
     id: nt.InputBotInlineResultId,
-    short_name: nt.ShortName,
-    send_message: tl.InputBotInlineMessage
+    shortName: nt.ShortName,
+    sendMessage: tl.InputBotInlineMessage
   ) extends stelegram.tl.core.messaging.content.inline.queries.inputs.InputBotInlineResult:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1336154098)

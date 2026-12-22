@@ -5,6 +5,9 @@ package bot
 package messaging.content.rich.text.symbols
 
 import io.circe.{Decoder, Encoder}
+import io.circe.derivation.ConfiguredDecoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · RichTextCashtag](https://core.telegram.org/bots/api#richtextcashtag) */
@@ -15,5 +18,5 @@ final case class RichTextCashtag(
 )
 
 object RichTextCashtag:
-  given encoder: Encoder.AsObject[RichTextCashtag] = Encoder.AsObject.derived
-  given decoder: Decoder[RichTextCashtag] = Decoder.derived
+  given encoder: Encoder.AsObject[RichTextCashtag] = ConfiguredEncoder.derived
+  given decoder: Decoder[RichTextCashtag] = ConfiguredDecoder.derived

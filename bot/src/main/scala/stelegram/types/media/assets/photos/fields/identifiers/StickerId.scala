@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.assets.photos
+package media.assets.photos.fields.identifiers
 
 object StickerIdHolder:
   opaque type StickerId = Long
@@ -13,5 +13,4 @@ object StickerIdHolder:
   extension (v: StickerId)
     def value: Long = v
 
-type StickerId = StickerIdHolder.StickerId
-val StickerId: StickerIdHolder.StickerId.type = StickerIdHolder.StickerId
+export StickerIdHolder.StickerId

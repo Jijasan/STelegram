@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package platform.identity.security.credentials
+package platform.identity.security.credentials.fields.flags
 
 object SelfieRequiredHolder:
   opaque type SelfieRequired = Boolean
@@ -13,5 +13,4 @@ object SelfieRequiredHolder:
   extension (v: SelfieRequired)
     def value: Boolean = v
 
-type SelfieRequired = SelfieRequiredHolder.SelfieRequired
-val SelfieRequired: SelfieRequiredHolder.SelfieRequired.type = SelfieRequiredHolder.SelfieRequired
+export SelfieRequiredHolder.SelfieRequired

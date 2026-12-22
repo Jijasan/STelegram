@@ -10,81 +10,84 @@ import stelegram.types as nt
 sealed trait Message extends stelegram.tl.core.platform.common.TlObject
 
 object Message:
+
   /** [Telegram TL constructor · messageEmpty](https://core.telegram.org/constructor/messageEmpty) */
   final case class MessageEmpty(
     id: nt.MessageIdInt,
-    peer_id: Option[tl.Peer] = None
+    peerId: Option[tl.Peer] = None
   ) extends stelegram.tl.core.messaging.messages.Message:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1868117372)
+
   /** [Telegram TL constructor · message](https://core.telegram.org/constructor/message) */
   final case class Message(
     out: nt.Out = nt.Out(false),
     mentioned: nt.Mentioned = nt.Mentioned(false),
-    media_unread: nt.MediaUnread = nt.MediaUnread(false),
+    mediaUnread: nt.MediaUnread = nt.MediaUnread(false),
     silent: nt.Silent = nt.Silent(false),
     post: nt.Post = nt.Post(false),
-    from_scheduled: nt.FromScheduled = nt.FromScheduled(false),
+    fromScheduled: nt.FromScheduled = nt.FromScheduled(false),
     legacy: nt.Legacy = nt.Legacy(false),
-    edit_hide: nt.EditHide = nt.EditHide(false),
+    editHide: nt.EditHide = nt.EditHide(false),
     pinned: nt.Pinned = nt.Pinned(false),
     noforwards: nt.Noforwards = nt.Noforwards(false),
-    invert_media: nt.InvertMedia = nt.InvertMedia(false),
+    invertMedia: nt.InvertMedia = nt.InvertMedia(false),
     offline: nt.Offline = nt.Offline(false),
-    video_processing_pending: nt.VideoProcessingPending = nt.VideoProcessingPending(false),
-    paid_suggested_post_stars: nt.PaidSuggestedPostStars = nt.PaidSuggestedPostStars(false),
-    paid_suggested_post_ton: nt.PaidSuggestedPostTon = nt.PaidSuggestedPostTon(false),
+    videoProcessingPending: nt.VideoProcessingPending = nt.VideoProcessingPending(false),
+    paidSuggestedPostStars: nt.PaidSuggestedPostStars = nt.PaidSuggestedPostStars(false),
+    paidSuggestedPostTon: nt.PaidSuggestedPostTon = nt.PaidSuggestedPostTon(false),
     id: nt.MessageIdInt,
-    from_id: Option[tl.Peer] = None,
-    from_boosts_applied: Option[nt.FromBoostsApplied] = None,
-    from_rank: Option[nt.FromRank] = None,
-    peer_id: tl.Peer,
-    saved_peer_id: Option[tl.Peer] = None,
-    fwd_from: Option[tl.MessageFwdHeader] = None,
-    via_bot_id: Option[nt.ViaBotId] = None,
-    via_business_bot_id: Option[nt.ViaBusinessBotId] = None,
-    guestchat_via_from: Option[tl.Peer] = None,
-    reply_to: Option[tl.MessageReplyHeader] = None,
+    fromId: Option[tl.Peer] = None,
+    fromBoostsApplied: Option[nt.FromBoostsApplied] = None,
+    fromRank: Option[nt.FromRank] = None,
+    peerId: tl.Peer,
+    savedPeerId: Option[tl.Peer] = None,
+    fwdFrom: Option[tl.MessageFwdHeader] = None,
+    viaBotId: Option[nt.ViaBotId] = None,
+    viaBusinessBotId: Option[nt.ViaBusinessBotId] = None,
+    guestchatViaFrom: Option[tl.Peer] = None,
+    replyTo: Option[tl.MessageReplyHeader] = None,
     date: nt.DateInt,
     message: nt.Message,
     media: Option[tl.MessageMedia] = None,
-    reply_markup: Option[tl.ReplyMarkup] = None,
+    replyMarkup: Option[tl.ReplyMarkup] = None,
     entities: Option[Vector[tl.MessageEntity]] = None,
     views: Option[nt.Views] = None,
     forwards: Option[nt.Forwards] = None,
     replies: Option[tl.MessageReplies] = None,
-    edit_date: Option[nt.EditDateInt] = None,
-    post_author: Option[nt.PostAuthor] = None,
-    grouped_id: Option[nt.GroupedId] = None,
+    editDate: Option[nt.EditDateInt] = None,
+    postAuthor: Option[nt.PostAuthor] = None,
+    groupedId: Option[nt.GroupedId] = None,
     reactions: Option[tl.MessageReactions] = None,
-    restriction_reason: Option[Vector[tl.RestrictionReason]] = None,
-    ttl_period: Option[nt.TtlPeriod] = None,
-    quick_reply_shortcut_id: Option[nt.QuickReplyShortcutId] = None,
+    restrictionReason: Option[Vector[tl.RestrictionReason]] = None,
+    ttlPeriod: Option[nt.TtlPeriod] = None,
+    quickReplyShortcutId: Option[nt.QuickReplyShortcutId] = None,
     effect: Option[nt.Effect] = None,
     factcheck: Option[tl.FactCheck] = None,
-    report_delivery_until_date: Option[nt.ReportDeliveryUntilDate] = None,
-    paid_message_stars: Option[nt.PaidMessageStars] = None,
-    suggested_post: Option[tl.SuggestedPost] = None,
-    schedule_repeat_period: Option[nt.ScheduleRepeatPeriod] = None,
-    summary_from_language: Option[nt.SummaryFromLanguage] = None
+    reportDeliveryUntilDate: Option[nt.ReportDeliveryUntilDate] = None,
+    paidMessageStars: Option[nt.PaidMessageStars] = None,
+    suggestedPost: Option[tl.SuggestedPost] = None,
+    scheduleRepeatPeriod: Option[nt.ScheduleRepeatPeriod] = None,
+    summaryFromLanguage: Option[nt.SummaryFromLanguage] = None
   ) extends stelegram.tl.core.messaging.messages.Message:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1779470549)
+
   /** [Telegram TL constructor · messageService](https://core.telegram.org/constructor/messageService) */
   final case class MessageService(
     out: nt.Out = nt.Out(false),
     mentioned: nt.Mentioned = nt.Mentioned(false),
-    media_unread: nt.MediaUnread = nt.MediaUnread(false),
-    reactions_are_possible: nt.ReactionsArePossible = nt.ReactionsArePossible(false),
+    mediaUnread: nt.MediaUnread = nt.MediaUnread(false),
+    reactionsArePossible: nt.ReactionsArePossible = nt.ReactionsArePossible(false),
     silent: nt.Silent = nt.Silent(false),
     post: nt.Post = nt.Post(false),
     legacy: nt.Legacy = nt.Legacy(false),
     id: nt.MessageIdInt,
-    from_id: Option[tl.Peer] = None,
-    peer_id: tl.Peer,
-    saved_peer_id: Option[tl.Peer] = None,
-    reply_to: Option[tl.MessageReplyHeader] = None,
+    fromId: Option[tl.Peer] = None,
+    peerId: tl.Peer,
+    savedPeerId: Option[tl.Peer] = None,
+    replyTo: Option[tl.MessageReplyHeader] = None,
     date: nt.DateInt,
     action: tl.MessageAction,
     reactions: Option[tl.MessageReactions] = None,
-    ttl_period: Option[nt.TtlPeriod] = None
+    ttlPeriod: Option[nt.TtlPeriod] = None
   ) extends stelegram.tl.core.messaging.messages.Message:
     val constructorId: nt.ConstructorId = nt.ConstructorId(2055212554)

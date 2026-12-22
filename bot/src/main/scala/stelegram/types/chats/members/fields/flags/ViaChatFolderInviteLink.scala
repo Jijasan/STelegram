@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package chats.members
+package chats.members.fields.flags
 
 import io.circe.Decoder
 
@@ -17,5 +17,4 @@ object ViaChatFolderInviteLinkHolder:
   extension (v: ViaChatFolderInviteLink)
     def value: Boolean = v
 
-type ViaChatFolderInviteLink = ViaChatFolderInviteLinkHolder.ViaChatFolderInviteLink
-val ViaChatFolderInviteLink: ViaChatFolderInviteLinkHolder.ViaChatFolderInviteLink.type = ViaChatFolderInviteLinkHolder.ViaChatFolderInviteLink
+export ViaChatFolderInviteLinkHolder.ViaChatFolderInviteLink

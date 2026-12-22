@@ -13,5 +13,4 @@ object MutualHolder:
   extension (v: Mutual)
     def value: Boolean = v
 
-type Mutual = MutualHolder.Mutual
-val Mutual: MutualHolder.Mutual.type = MutualHolder.Mutual
+export MutualHolder.Mutual

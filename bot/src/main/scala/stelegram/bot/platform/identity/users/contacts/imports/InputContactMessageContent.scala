@@ -5,15 +5,17 @@ package bot
 package platform.identity.users.contacts.imports
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · InputContactMessageContent](https://core.telegram.org/bots/api#inputcontactmessagecontent) */
 final case class InputContactMessageContent(
-  phone_number: nt.PhoneNumber,
-  first_name: nt.FirstName,
-  last_name: Option[nt.LastName] = None,
+  phoneNumber: nt.PhoneNumber,
+  firstName: nt.FirstName,
+  lastName: Option[nt.LastName] = None,
   vcard: Option[nt.Vcard] = None
 )
 
 object InputContactMessageContent:
-  given encoder: Encoder.AsObject[InputContactMessageContent] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[InputContactMessageContent] = ConfiguredEncoder.derived

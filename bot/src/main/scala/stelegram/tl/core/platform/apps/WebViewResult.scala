@@ -10,11 +10,12 @@ import stelegram.types as nt
 sealed trait WebViewResult extends stelegram.tl.core.platform.common.TlObject
 
 object WebViewResult:
+
   /** [Telegram TL constructor · webViewResultUrl](https://core.telegram.org/constructor/webViewResultUrl) */
   final case class WebViewResultUrl(
     fullsize: nt.Fullsize = nt.Fullsize(false),
     fullscreen: nt.Fullscreen = nt.Fullscreen(false),
-    query_id: Option[nt.QueryIdLong] = None,
+    queryId: Option[nt.QueryIdLong] = None,
     url: nt.Url
   ) extends stelegram.tl.core.platform.apps.WebViewResult:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1294139288)

@@ -5,6 +5,8 @@ package bot
 package messaging.content.rich.blocks.text
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · RichBlockSectionHeading](https://core.telegram.org/bots/api#richblocksectionheading) */
@@ -15,4 +17,4 @@ final case class RichBlockSectionHeading(
 )
 
 object RichBlockSectionHeading:
-  given decoder: Decoder[RichBlockSectionHeading] = Decoder.derived
+  given decoder: Decoder[RichBlockSectionHeading] = ConfiguredDecoder.derived

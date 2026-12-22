@@ -13,5 +13,4 @@ object FilterIdHolder:
   extension (v: FilterId)
     def value: Int = v
 
-type FilterId = FilterIdHolder.FilterId
-val FilterId: FilterIdHolder.FilterId.type = FilterIdHolder.FilterId
+export FilterIdHolder.FilterId

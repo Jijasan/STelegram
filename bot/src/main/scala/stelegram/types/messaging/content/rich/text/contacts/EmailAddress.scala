@@ -18,5 +18,4 @@ object EmailAddressHolder:
   extension (v: EmailAddress)
     def value: String = v
 
-type EmailAddress = EmailAddressHolder.EmailAddress
-val EmailAddress: EmailAddressHolder.EmailAddress.type = EmailAddressHolder.EmailAddress
+export EmailAddressHolder.EmailAddress

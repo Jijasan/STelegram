@@ -10,19 +10,21 @@ import stelegram.types as nt
 sealed trait EncryptedMessage extends stelegram.tl.core.platform.common.TlObject
 
 object EncryptedMessage:
+
   /** [Telegram TL constructor · encryptedMessage](https://core.telegram.org/constructor/encryptedMessage) */
   final case class EncryptedMessage(
-    random_id: nt.RandomId,
-    chat_id: nt.ChatIdInt,
+    randomId: nt.RandomId,
+    chatId: nt.ChatIdInt,
     date: nt.DateInt,
     bytes: nt.Bytes,
     file: tl.EncryptedFile
   ) extends stelegram.tl.core.platform.identity.security.EncryptedMessage:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-317144808)
+
   /** [Telegram TL constructor · encryptedMessageService](https://core.telegram.org/constructor/encryptedMessageService) */
   final case class EncryptedMessageService(
-    random_id: nt.RandomId,
-    chat_id: nt.ChatIdInt,
+    randomId: nt.RandomId,
+    chatId: nt.ChatIdInt,
     date: nt.DateInt,
     bytes: nt.Bytes
   ) extends stelegram.tl.core.platform.identity.security.EncryptedMessage:

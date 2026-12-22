@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.events.stats
+package messaging.events.stats.fields.labels
 
 object ErrorHolder:
   opaque type Error = String
@@ -13,5 +13,4 @@ object ErrorHolder:
   extension (v: Error)
     def value: String = v
 
-type Error = ErrorHolder.Error
-val Error: ErrorHolder.Error.type = ErrorHolder.Error
+export ErrorHolder.Error

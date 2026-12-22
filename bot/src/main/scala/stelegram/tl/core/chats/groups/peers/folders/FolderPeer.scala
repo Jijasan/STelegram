@@ -10,9 +10,10 @@ import stelegram.types as nt
 sealed trait FolderPeer extends stelegram.tl.core.platform.common.TlObject
 
 object FolderPeer:
+
   /** [Telegram TL constructor · folderPeer](https://core.telegram.org/constructor/folderPeer) */
   final case class FolderPeer(
     peer: tl.Peer,
-    folder_id: nt.FolderId
+    folderId: nt.FolderId
   ) extends stelegram.tl.core.chats.groups.peers.folders.FolderPeer:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-373643672)

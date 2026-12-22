@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package platform.common.network
+package platform.common.network.fields.identifiers
 
 object WebfileDcIdHolder:
   opaque type WebfileDcId = Int
@@ -13,5 +13,4 @@ object WebfileDcIdHolder:
   extension (v: WebfileDcId)
     def value: Int = v
 
-type WebfileDcId = WebfileDcIdHolder.WebfileDcId
-val WebfileDcId: WebfileDcIdHolder.WebfileDcId.type = WebfileDcIdHolder.WebfileDcId
+export WebfileDcIdHolder.WebfileDcId

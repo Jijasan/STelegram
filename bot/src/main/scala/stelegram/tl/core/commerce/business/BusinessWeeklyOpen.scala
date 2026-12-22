@@ -10,9 +10,10 @@ import stelegram.types as nt
 sealed trait BusinessWeeklyOpen extends stelegram.tl.core.platform.common.TlObject
 
 object BusinessWeeklyOpen:
+
   /** [Telegram TL constructor · businessWeeklyOpen](https://core.telegram.org/constructor/businessWeeklyOpen) */
   final case class BusinessWeeklyOpen(
-    start_minute: nt.StartMinute,
-    end_minute: nt.EndMinute
+    startMinute: nt.StartMinute,
+    endMinute: nt.EndMinute
   ) extends stelegram.tl.core.commerce.business.BusinessWeeklyOpen:
     val constructorId: nt.ConstructorId = nt.ConstructorId(302717625)

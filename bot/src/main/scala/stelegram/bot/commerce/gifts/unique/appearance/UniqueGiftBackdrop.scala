@@ -5,14 +5,16 @@ package bot
 package commerce.gifts.unique.appearance
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · UniqueGiftBackdrop](https://core.telegram.org/bots/api#uniquegiftbackdrop) */
 final case class UniqueGiftBackdrop(
   name: nt.Name,
   colors: UniqueGiftBackdropColors,
-  rarity_per_mille: nt.RarityPerMille
+  rarityPerMille: nt.RarityPerMille
 )
 
 object UniqueGiftBackdrop:
-  given decoder: Decoder[UniqueGiftBackdrop] = Decoder.derived
+  given decoder: Decoder[UniqueGiftBackdrop] = ConfiguredDecoder.derived

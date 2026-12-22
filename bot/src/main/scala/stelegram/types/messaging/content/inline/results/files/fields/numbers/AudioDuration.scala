@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.content.inline.results.files
+package messaging.content.inline.results.files.fields.numbers
 
 import io.circe.Encoder
 
@@ -17,5 +17,4 @@ object AudioDurationHolder:
   extension (v: AudioDuration)
     def value: Long = v
 
-type AudioDuration = AudioDurationHolder.AudioDuration
-val AudioDuration: AudioDurationHolder.AudioDuration.type = AudioDurationHolder.AudioDuration
+export AudioDurationHolder.AudioDuration

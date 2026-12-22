@@ -13,5 +13,4 @@ object IdsHolder:
   extension (v: Ids)
     def value: Long = v
 
-type Ids = IdsHolder.Ids
-val Ids: IdsHolder.Ids.type = IdsHolder.Ids
+export IdsHolder.Ids

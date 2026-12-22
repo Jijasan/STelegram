@@ -18,5 +18,4 @@ object CurrencyHolder:
   extension (v: Currency)
     def value: String = v
 
-type Currency = CurrencyHolder.Currency
-val Currency: CurrencyHolder.Currency.type = CurrencyHolder.Currency
+export CurrencyHolder.Currency

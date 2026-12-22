@@ -17,5 +17,4 @@ object SkipEntityDetectionHolder:
   extension (v: SkipEntityDetection)
     def value: Boolean = v
 
-type SkipEntityDetection = SkipEntityDetectionHolder.SkipEntityDetection
-val SkipEntityDetection: SkipEntityDetectionHolder.SkipEntityDetection.type = SkipEntityDetectionHolder.SkipEntityDetection
+export SkipEntityDetectionHolder.SkipEntityDetection

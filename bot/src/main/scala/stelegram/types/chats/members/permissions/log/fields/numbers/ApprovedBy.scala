@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package chats.members.permissions.log
+package chats.members.permissions.log.fields.numbers
 
 object ApprovedByHolder:
   opaque type ApprovedBy = Long
@@ -13,5 +13,4 @@ object ApprovedByHolder:
   extension (v: ApprovedBy)
     def value: Long = v
 
-type ApprovedBy = ApprovedByHolder.ApprovedBy
-val ApprovedBy: ApprovedByHolder.ApprovedBy.type = ApprovedByHolder.ApprovedBy
+export ApprovedByHolder.ApprovedBy

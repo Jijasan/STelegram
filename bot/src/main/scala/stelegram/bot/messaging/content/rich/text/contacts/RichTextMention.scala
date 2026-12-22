@@ -5,6 +5,9 @@ package bot
 package messaging.content.rich.text.contacts
 
 import io.circe.{Decoder, Encoder}
+import io.circe.derivation.ConfiguredDecoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · RichTextMention](https://core.telegram.org/bots/api#richtextmention) */
@@ -15,5 +18,5 @@ final case class RichTextMention(
 )
 
 object RichTextMention:
-  given encoder: Encoder.AsObject[RichTextMention] = Encoder.AsObject.derived
-  given decoder: Decoder[RichTextMention] = Decoder.derived
+  given encoder: Encoder.AsObject[RichTextMention] = ConfiguredEncoder.derived
+  given decoder: Decoder[RichTextMention] = ConfiguredDecoder.derived

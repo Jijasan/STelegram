@@ -10,6 +10,7 @@ import stelegram.types as nt
 sealed trait MessageViews extends stelegram.tl.core.platform.common.TlObject
 
 object MessageViews:
+
   /** [Telegram TL constructor · messageViews](https://core.telegram.org/constructor/messageViews) */
   final case class MessageViews(
     views: Option[nt.Views] = None,

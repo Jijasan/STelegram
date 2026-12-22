@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.entertainment.effects
+package media.entertainment.effects.fields.labels
 
 object KeywordHolder:
   opaque type Keyword = String
@@ -13,5 +13,4 @@ object KeywordHolder:
   extension (v: Keyword)
     def value: String = v
 
-type Keyword = KeywordHolder.Keyword
-val Keyword: KeywordHolder.Keyword.type = KeywordHolder.Keyword
+export KeywordHolder.Keyword

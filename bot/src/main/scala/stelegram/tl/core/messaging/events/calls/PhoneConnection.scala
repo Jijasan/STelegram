@@ -10,6 +10,7 @@ import stelegram.types as nt
 sealed trait PhoneConnection extends stelegram.tl.core.platform.common.TlObject
 
 object PhoneConnection:
+
   /** [Telegram TL constructor · phoneConnection](https://core.telegram.org/constructor/phoneConnection) */
   final case class PhoneConnection(
     tcp: nt.Tcp = nt.Tcp(false),
@@ -17,9 +18,10 @@ object PhoneConnection:
     ip: nt.Ip,
     ipv6: nt.Ipv6String,
     port: nt.Port,
-    peer_tag: nt.PeerTag
+    peerTag: nt.PeerTag
   ) extends stelegram.tl.core.messaging.events.calls.PhoneConnection:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1665063993)
+
   /** [Telegram TL constructor · phoneConnectionWebrtc](https://core.telegram.org/constructor/phoneConnectionWebrtc) */
   final case class PhoneConnectionWebrtc(
     turn: nt.Turn = nt.Turn(false),

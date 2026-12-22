@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.assets.stickers.inputs
+package media.assets.stickers.inputs.fields.labels
 
 object EmojiListHolder:
   opaque type EmojiList = String
@@ -13,5 +13,4 @@ object EmojiListHolder:
   extension (v: EmojiList)
     def value: String = v
 
-type EmojiList = EmojiListHolder.EmojiList
-val EmojiList: EmojiListHolder.EmojiList.type = EmojiListHolder.EmojiList
+export EmojiListHolder.EmojiList

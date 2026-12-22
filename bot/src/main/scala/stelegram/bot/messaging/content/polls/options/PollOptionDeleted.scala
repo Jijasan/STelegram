@@ -5,16 +5,18 @@ package bot
 package messaging.content.polls.options
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · PollOptionDeleted](https://core.telegram.org/bots/api#polloptiondeleted) */
 final case class PollOptionDeleted(
-  poll_message: Option[MaybeInaccessibleMessage] = None,
-  option_persistent_id: nt.OptionPersistentId,
-  option_text: nt.OptionText,
-  option_text_entities: Vector[MessageEntity] = Vector.empty
+  pollMessage: Option[MaybeInaccessibleMessage] = None,
+  optionPersistentId: nt.OptionPersistentId,
+  optionText: nt.OptionText,
+  optionTextEntities: Vector[MessageEntity] = Vector.empty
 )
 
 object PollOptionDeleted:
-  private given option_text_entitiesDecoder: Decoder[Vector[MessageEntity]] = stelegram.OptionalVector.decoder
-  given decoder: Decoder[PollOptionDeleted] = Decoder.derived
+  private given optionTextEntitiesDecoder: Decoder[Vector[MessageEntity]] = stelegram.OptionalVector.decoder
+  given decoder: Decoder[PollOptionDeleted] = ConfiguredDecoder.derived

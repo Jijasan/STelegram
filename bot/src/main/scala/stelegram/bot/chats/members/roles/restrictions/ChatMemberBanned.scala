@@ -5,14 +5,16 @@ package bot
 package chats.members.roles.restrictions
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · ChatMemberBanned](https://core.telegram.org/bots/api#chatmemberbanned) */
 final case class ChatMemberBanned(
   status: "kicked" = "kicked",
   user: User,
-  until_date: nt.UntilDate
+  untilDate: nt.UntilDate
 )
 
 object ChatMemberBanned:
-  given decoder: Decoder[ChatMemberBanned] = Decoder.derived
+  given decoder: Decoder[ChatMemberBanned] = ConfiguredDecoder.derived

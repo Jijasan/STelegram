@@ -17,5 +17,4 @@ object FileNameHolder:
   extension (v: FileName)
     def value: String = v
 
-type FileName = FileNameHolder.FileName
-val FileName: FileNameHolder.FileName.type = FileNameHolder.FileName
+export FileNameHolder.FileName

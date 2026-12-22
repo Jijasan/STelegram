@@ -2,7 +2,7 @@ package stelegram.polling.routing
 
 import cats.Eval
 import stelegram.bot.{MessageContent, MessageEntity}
-import stelegram.types.{Caption, Command, Length, Offset, Text, Username}
+import stelegram.types.{Option as _, *}
 
 private[routing] final case class CommandInvocation(
   name: Command,

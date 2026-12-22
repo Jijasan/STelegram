@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package commerce.gifts.unique
+package commerce.gifts.unique.fields.labels
 
 import io.circe.Decoder
 
@@ -17,5 +17,4 @@ object LastResaleCurrencyHolder:
   extension (v: LastResaleCurrency)
     def value: String = v
 
-type LastResaleCurrency = LastResaleCurrencyHolder.LastResaleCurrency
-val LastResaleCurrency: LastResaleCurrencyHolder.LastResaleCurrency.type = LastResaleCurrencyHolder.LastResaleCurrency
+export LastResaleCurrencyHolder.LastResaleCurrency

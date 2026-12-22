@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.stories
+package media.stories.fields.identifiers
 
 import io.circe.{Decoder, Encoder}
 
@@ -18,5 +18,4 @@ object StoryIdHolder:
   extension (v: StoryId)
     def value: Long = v
 
-type StoryId = StoryIdHolder.StoryId
-val StoryId: StoryIdHolder.StoryId.type = StoryIdHolder.StoryId
+export StoryIdHolder.StoryId

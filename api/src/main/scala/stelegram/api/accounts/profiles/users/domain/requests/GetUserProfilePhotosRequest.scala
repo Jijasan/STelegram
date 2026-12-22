@@ -3,18 +3,20 @@
 package stelegram.api.accounts.profiles.users.domain.requests
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.api.BotMethod
 import stelegram.api.accounts.profiles.users.domain.responses.GetUserProfilePhotosResponse
 import stelegram.types as nt
 
 /** Parameters for [getUserProfilePhotos](https://core.telegram.org/bots/api#getuserprofilephotos). */
 final case class GetUserProfilePhotosRequest(
-  user_id: nt.UserId,
+  userId: nt.UserId,
   offset: Option[nt.Offset] = None,
   limit: Option[nt.Limit] = None
 )
 
 object GetUserProfilePhotosRequest:
-  given encoder: Encoder.AsObject[GetUserProfilePhotosRequest] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[GetUserProfilePhotosRequest] = ConfiguredEncoder.derived
   given method: BotMethod[GetUserProfilePhotosRequest, GetUserProfilePhotosResponse] =
     BotMethod(nt.BotMethodName("getUserProfilePhotos"))

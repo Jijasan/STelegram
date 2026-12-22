@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package chats.forums
+package chats.forums.fields.flags
 
 object ShortHolder:
   opaque type Short = Boolean
@@ -13,5 +13,4 @@ object ShortHolder:
   extension (v: Short)
     def value: Boolean = v
 
-type Short = ShortHolder.Short
-val Short: ShortHolder.Short.type = ShortHolder.Short
+export ShortHolder.Short

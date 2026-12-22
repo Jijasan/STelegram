@@ -13,5 +13,4 @@ object FileHashHolder:
   extension (v: FileHash)
     def value: String = v
 
-type FileHash = FileHashHolder.FileHash
-val FileHash: FileHashHolder.FileHash.type = FileHashHolder.FileHash
+export FileHashHolder.FileHash

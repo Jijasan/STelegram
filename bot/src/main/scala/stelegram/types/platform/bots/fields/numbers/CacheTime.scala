@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package platform.bots
+package platform.bots.fields.numbers
 
 import io.circe.Encoder
 
@@ -17,5 +17,4 @@ object CacheTimeHolder:
   extension (v: CacheTime)
     def value: Int = v
 
-type CacheTime = CacheTimeHolder.CacheTime
-val CacheTime: CacheTimeHolder.CacheTime.type = CacheTimeHolder.CacheTime
+export CacheTimeHolder.CacheTime

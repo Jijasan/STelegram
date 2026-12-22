@@ -5,18 +5,21 @@ package bot
 package messaging.content.keyboards.inline
 
 import io.circe.{Decoder, Encoder}
+import io.circe.derivation.ConfiguredDecoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import io.circe.syntax.*
 import stelegram.types as nt
 
 /** [Telegram Bot API · InlineKeyboardMarkup](https://core.telegram.org/bots/api#inlinekeyboardmarkup) */
 final case class InlineKeyboardMarkup(
-  inline_keyboard: Vector[Vector[InlineKeyboardButton]],
-  force_reply: Option[nt.ForceReply] = None
+  inlineKeyboard: Vector[Vector[InlineKeyboardButton]],
+  forceReply: Option[nt.ForceReply] = None
 )
 
 object InlineKeyboardMarkup:
-  given encoder: Encoder.AsObject[InlineKeyboardMarkup] = Encoder.AsObject.derived
-  given decoder: Decoder[InlineKeyboardMarkup] = Decoder.derived
+  given encoder: Encoder.AsObject[InlineKeyboardMarkup] = ConfiguredEncoder.derived
+  given decoder: Decoder[InlineKeyboardMarkup] = ConfiguredDecoder.derived
 
   given replyMarkupEncoder: Encoder[InlineKeyboardMarkup | ReplyKeyboardMarkup | ReplyKeyboardRemove | ForceReply] = Encoder.instance {
     case item: InlineKeyboardMarkup => item.asJson

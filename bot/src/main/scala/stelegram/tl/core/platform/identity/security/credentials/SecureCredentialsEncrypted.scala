@@ -10,6 +10,7 @@ import stelegram.types as nt
 sealed trait SecureCredentialsEncrypted extends stelegram.tl.core.platform.common.TlObject
 
 object SecureCredentialsEncrypted:
+
   /** [Telegram TL constructor · secureCredentialsEncrypted](https://core.telegram.org/constructor/secureCredentialsEncrypted) */
   final case class SecureCredentialsEncrypted(
     data: nt.DataBytes,

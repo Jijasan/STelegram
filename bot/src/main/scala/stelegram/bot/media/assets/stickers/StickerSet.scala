@@ -10,7 +10,7 @@ import stelegram.types as nt
 final case class StickerSet(
   name: nt.Name,
   title: nt.Title,
-  sticker_type: nt.StickerType,
+  stickerType: nt.StickerType,
   stickers: Vector[Sticker],
   thumbnail: Option[PhotoSize] = None
 )

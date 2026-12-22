@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.events.calls
+package messaging.events.calls.fields.labels
 
 object Ipv6StringHolder:
   opaque type Ipv6String = String
@@ -13,5 +13,4 @@ object Ipv6StringHolder:
   extension (v: Ipv6String)
     def value: String = v
 
-type Ipv6String = Ipv6StringHolder.Ipv6String
-val Ipv6String: Ipv6StringHolder.Ipv6String.type = Ipv6StringHolder.Ipv6String
+export Ipv6StringHolder.Ipv6String

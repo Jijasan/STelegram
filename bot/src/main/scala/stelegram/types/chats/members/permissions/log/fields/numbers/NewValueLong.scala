@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package chats.members.permissions.log
+package chats.members.permissions.log.fields.numbers
 
 object NewValueLongHolder:
   opaque type NewValueLong = Long
@@ -13,5 +13,4 @@ object NewValueLongHolder:
   extension (v: NewValueLong)
     def value: Long = v
 
-type NewValueLong = NewValueLongHolder.NewValueLong
-val NewValueLong: NewValueLongHolder.NewValueLong.type = NewValueLongHolder.NewValueLong
+export NewValueLongHolder.NewValueLong

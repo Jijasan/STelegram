@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.assets.files.documents
+package media.assets.files.documents.fields.flags
 
 object RoundMessageHolder:
   opaque type RoundMessage = Boolean
@@ -13,5 +13,4 @@ object RoundMessageHolder:
   extension (v: RoundMessage)
     def value: Boolean = v
 
-type RoundMessage = RoundMessageHolder.RoundMessage
-val RoundMessage: RoundMessageHolder.RoundMessage.type = RoundMessageHolder.RoundMessage
+export RoundMessageHolder.RoundMessage

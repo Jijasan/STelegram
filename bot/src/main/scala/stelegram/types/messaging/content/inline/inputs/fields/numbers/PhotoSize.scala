@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.content.inline.inputs
+package messaging.content.inline.inputs.fields.numbers
 
 import io.circe.Encoder
 
@@ -17,5 +17,4 @@ object PhotoSizeHolder:
   extension (v: PhotoSize)
     def value: Long = v
 
-type PhotoSize = PhotoSizeHolder.PhotoSize
-val PhotoSize: PhotoSizeHolder.PhotoSize.type = PhotoSizeHolder.PhotoSize
+export PhotoSizeHolder.PhotoSize

@@ -10,24 +10,25 @@ import stelegram.types as nt
 sealed trait StickerSet extends stelegram.tl.core.platform.common.TlObject
 
 object StickerSet:
+
   /** [Telegram TL constructor · stickerSet](https://core.telegram.org/constructor/stickerSet) */
   final case class StickerSet(
     archived: nt.Archived = nt.Archived(false),
     official: nt.Official = nt.Official(false),
     masks: nt.Masks = nt.Masks(false),
     emojis: nt.Emojis = nt.Emojis(false),
-    text_color: nt.TextColorBoolean = nt.TextColorBoolean(false),
-    channel_emoji_status: nt.ChannelEmojiStatus = nt.ChannelEmojiStatus(false),
+    textColor: nt.TextColorBoolean = nt.TextColorBoolean(false),
+    channelEmojiStatus: nt.ChannelEmojiStatus = nt.ChannelEmojiStatus(false),
     creator: nt.Creator = nt.Creator(false),
-    installed_date: Option[nt.InstalledDate] = None,
+    installedDate: Option[nt.InstalledDate] = None,
     id: nt.StickerSetId,
-    access_hash: nt.AccessHash,
+    accessHash: nt.AccessHash,
     title: nt.Title,
-    short_name: nt.ShortName,
+    shortName: nt.ShortName,
     thumbs: Option[Vector[tl.PhotoSize]] = None,
-    thumb_dc_id: Option[nt.ThumbDcId] = None,
-    thumb_version: Option[nt.ThumbVersion] = None,
-    thumb_document_id: Option[nt.ThumbDocumentId] = None,
+    thumbDcId: Option[nt.ThumbDcId] = None,
+    thumbVersion: Option[nt.ThumbVersion] = None,
+    thumbDocumentId: Option[nt.ThumbDocumentId] = None,
     count: nt.Count,
     hash: nt.HashInt
   ) extends stelegram.tl.core.media.assets.stickers.StickerSet:

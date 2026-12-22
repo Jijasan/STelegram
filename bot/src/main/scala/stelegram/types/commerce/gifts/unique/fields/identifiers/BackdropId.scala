@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package commerce.gifts.unique
+package commerce.gifts.unique.fields.identifiers
 
 object BackdropIdHolder:
   opaque type BackdropId = Int
@@ -13,5 +13,4 @@ object BackdropIdHolder:
   extension (v: BackdropId)
     def value: Int = v
 
-type BackdropId = BackdropIdHolder.BackdropId
-val BackdropId: BackdropIdHolder.BackdropId.type = BackdropIdHolder.BackdropId
+export BackdropIdHolder.BackdropId

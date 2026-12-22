@@ -5,14 +5,16 @@ package bot
 package media.assets.photos.profiles
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · InputProfilePhotoAnimated](https://core.telegram.org/bots/api#inputprofilephotoanimated) */
 final case class InputProfilePhotoAnimated(
   `type`: "animated" = "animated",
   animation: nt.Animation,
-  main_frame_timestamp: Option[nt.MainFrameTimestamp] = None
+  mainFrameTimestamp: Option[nt.MainFrameTimestamp] = None
 )
 
 object InputProfilePhotoAnimated:
-  given encoder: Encoder.AsObject[InputProfilePhotoAnimated] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[InputProfilePhotoAnimated] = ConfiguredEncoder.derived

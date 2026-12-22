@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.entertainment.effects
+package media.entertainment.effects.fields.identifiers
 
 object StaticIconIdHolder:
   opaque type StaticIconId = Long
@@ -13,5 +13,4 @@ object StaticIconIdHolder:
   extension (v: StaticIconId)
     def value: Long = v
 
-type StaticIconId = StaticIconIdHolder.StaticIconId
-val StaticIconId: StaticIconIdHolder.StaticIconId.type = StaticIconIdHolder.StaticIconId
+export StaticIconIdHolder.StaticIconId

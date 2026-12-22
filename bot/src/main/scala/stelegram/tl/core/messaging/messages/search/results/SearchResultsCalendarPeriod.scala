@@ -10,11 +10,12 @@ import stelegram.types as nt
 sealed trait SearchResultsCalendarPeriod extends stelegram.tl.core.platform.common.TlObject
 
 object SearchResultsCalendarPeriod:
+
   /** [Telegram TL constructor · searchResultsCalendarPeriod](https://core.telegram.org/constructor/searchResultsCalendarPeriod) */
   final case class SearchResultsCalendarPeriod(
     date: nt.DateInt,
-    min_msg_id: nt.MinMsgId,
-    max_msg_id: nt.MaxMsgId,
+    minMsgId: nt.MinMsgId,
+    maxMsgId: nt.MaxMsgId,
     count: nt.Count
   ) extends stelegram.tl.core.messaging.messages.search.results.SearchResultsCalendarPeriod:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-911191137)

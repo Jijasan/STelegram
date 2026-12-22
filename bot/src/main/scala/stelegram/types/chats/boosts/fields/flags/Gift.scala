@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package chats.boosts
+package chats.boosts.fields.flags
 
 object GiftHolder:
   opaque type Gift = Boolean
@@ -13,5 +13,4 @@ object GiftHolder:
   extension (v: Gift)
     def value: Boolean = v
 
-type Gift = GiftHolder.Gift
-val Gift: GiftHolder.Gift.type = GiftHolder.Gift
+export GiftHolder.Gift

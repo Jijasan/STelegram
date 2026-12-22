@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package platform.identity.security.credentials
+package platform.identity.security.credentials.fields.identifiers
 
 object SecureSecretIdHolder:
   opaque type SecureSecretId = Long
@@ -13,5 +13,4 @@ object SecureSecretIdHolder:
   extension (v: SecureSecretId)
     def value: Long = v
 
-type SecureSecretId = SecureSecretIdHolder.SecureSecretId
-val SecureSecretId: SecureSecretIdHolder.SecureSecretId.type = SecureSecretIdHolder.SecureSecretId
+export SecureSecretIdHolder.SecureSecretId

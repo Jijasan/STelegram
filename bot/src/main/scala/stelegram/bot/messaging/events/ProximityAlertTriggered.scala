@@ -5,6 +5,8 @@ package bot
 package messaging.events
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · ProximityAlertTriggered](https://core.telegram.org/bots/api#proximityalerttriggered) */
@@ -15,4 +17,4 @@ final case class ProximityAlertTriggered(
 )
 
 object ProximityAlertTriggered:
-  given decoder: Decoder[ProximityAlertTriggered] = Decoder.derived
+  given decoder: Decoder[ProximityAlertTriggered] = ConfiguredDecoder.derived

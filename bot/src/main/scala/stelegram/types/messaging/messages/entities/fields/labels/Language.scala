@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.messages.entities
+package messaging.messages.entities.fields.labels
 
 import io.circe.{Decoder, Encoder}
 
@@ -18,5 +18,4 @@ object LanguageHolder:
   extension (v: Language)
     def value: String = v
 
-type Language = LanguageHolder.Language
-val Language: LanguageHolder.Language.type = LanguageHolder.Language
+export LanguageHolder.Language

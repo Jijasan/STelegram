@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.assets.stickers.inputs
+package media.assets.stickers.inputs.fields.identifiers
 
 object InputStickerSetIdHolder:
   opaque type InputStickerSetId = Long
@@ -13,5 +13,4 @@ object InputStickerSetIdHolder:
   extension (v: InputStickerSetId)
     def value: Long = v
 
-type InputStickerSetId = InputStickerSetIdHolder.InputStickerSetId
-val InputStickerSetId: InputStickerSetIdHolder.InputStickerSetId.type = InputStickerSetIdHolder.InputStickerSetId
+export InputStickerSetIdHolder.InputStickerSetId

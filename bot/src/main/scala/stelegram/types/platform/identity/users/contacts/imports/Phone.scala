@@ -13,5 +13,4 @@ object PhoneHolder:
   extension (v: Phone)
     def value: String = v
 
-type Phone = PhoneHolder.Phone
-val Phone: PhoneHolder.Phone.type = PhoneHolder.Phone
+export PhoneHolder.Phone

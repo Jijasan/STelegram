@@ -5,14 +5,16 @@ package bot
 package commerce.gifts
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · GiftBackground](https://core.telegram.org/bots/api#giftbackground) */
 final case class GiftBackground(
-  center_color: nt.CenterColor,
-  edge_color: nt.EdgeColor,
-  text_color: nt.TextColor
+  centerColor: nt.CenterColor,
+  edgeColor: nt.EdgeColor,
+  textColor: nt.TextColor
 )
 
 object GiftBackground:
-  given decoder: Decoder[GiftBackground] = Decoder.derived
+  given decoder: Decoder[GiftBackground] = ConfiguredDecoder.derived

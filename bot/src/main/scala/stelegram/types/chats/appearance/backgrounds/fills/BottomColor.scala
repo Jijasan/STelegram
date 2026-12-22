@@ -17,5 +17,4 @@ object BottomColorHolder:
   extension (v: BottomColor)
     def value: Long = v
 
-type BottomColor = BottomColorHolder.BottomColor
-val BottomColor: BottomColorHolder.BottomColor.type = BottomColorHolder.BottomColor
+export BottomColorHolder.BottomColor

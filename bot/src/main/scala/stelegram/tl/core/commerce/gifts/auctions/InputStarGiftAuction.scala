@@ -10,11 +10,13 @@ import stelegram.types as nt
 sealed trait InputStarGiftAuction extends stelegram.tl.core.platform.common.TlObject
 
 object InputStarGiftAuction:
+
   /** [Telegram TL constructor · inputStarGiftAuction](https://core.telegram.org/constructor/inputStarGiftAuction) */
   final case class InputStarGiftAuction(
-    gift_id: nt.GiftIdLong
+    giftId: nt.GiftIdLong
   ) extends stelegram.tl.core.commerce.gifts.auctions.InputStarGiftAuction:
     val constructorId: nt.ConstructorId = nt.ConstructorId(48327832)
+
   /** [Telegram TL constructor · inputStarGiftAuctionSlug](https://core.telegram.org/constructor/inputStarGiftAuctionSlug) */
   final case class InputStarGiftAuctionSlug(
     slug: nt.Slug

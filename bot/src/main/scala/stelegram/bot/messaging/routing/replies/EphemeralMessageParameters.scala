@@ -5,14 +5,16 @@ package bot
 package messaging.routing.replies
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · EphemeralMessageParameters](https://core.telegram.org/bots/api#ephemeralmessageparameters) */
 final case class EphemeralMessageParameters(
-  receiver_user_id: Option[nt.ReceiverUserId] = None,
-  callback_query_id: Option[nt.CallbackQueryId] = None,
-  replace_callback_query_message: Option[nt.ReplaceCallbackQueryMessage] = None
+  receiverUserId: Option[nt.ReceiverUserId] = None,
+  callbackQueryId: Option[nt.CallbackQueryId] = None,
+  replaceCallbackQueryMessage: Option[nt.ReplaceCallbackQueryMessage] = None
 )
 
 object EphemeralMessageParameters:
-  given encoder: Encoder.AsObject[EphemeralMessageParameters] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[EphemeralMessageParameters] = ConfiguredEncoder.derived

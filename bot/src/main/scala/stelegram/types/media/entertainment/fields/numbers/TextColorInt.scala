@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.entertainment
+package media.entertainment.fields.numbers
 
 object TextColorIntHolder:
   opaque type TextColorInt = Int
@@ -13,5 +13,4 @@ object TextColorIntHolder:
   extension (v: TextColorInt)
     def value: Int = v
 
-type TextColorInt = TextColorIntHolder.TextColorInt
-val TextColorInt: TextColorIntHolder.TextColorInt.type = TextColorIntHolder.TextColorInt
+export TextColorIntHolder.TextColorInt

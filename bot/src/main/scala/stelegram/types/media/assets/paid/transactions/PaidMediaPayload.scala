@@ -17,5 +17,4 @@ object PaidMediaPayloadHolder:
   extension (v: PaidMediaPayload)
     def value: String = v
 
-type PaidMediaPayload = PaidMediaPayloadHolder.PaidMediaPayload
-val PaidMediaPayload: PaidMediaPayloadHolder.PaidMediaPayload.type = PaidMediaPayloadHolder.PaidMediaPayload
+export PaidMediaPayloadHolder.PaidMediaPayload

@@ -5,15 +5,18 @@ package bot
 package messaging.content.rich.text.links
 
 import io.circe.{Decoder, Encoder}
+import io.circe.derivation.ConfiguredDecoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · RichTextReferenceLink](https://core.telegram.org/bots/api#richtextreferencelink) */
 final case class RichTextReferenceLink(
   `type`: "reference_link" = "reference_link",
   text: RichText,
-  reference_name: nt.ReferenceName
+  referenceName: nt.ReferenceName
 )
 
 object RichTextReferenceLink:
-  given encoder: Encoder.AsObject[RichTextReferenceLink] = Encoder.AsObject.derived
-  given decoder: Decoder[RichTextReferenceLink] = Decoder.derived
+  given encoder: Encoder.AsObject[RichTextReferenceLink] = ConfiguredEncoder.derived
+  given decoder: Decoder[RichTextReferenceLink] = ConfiguredDecoder.derived

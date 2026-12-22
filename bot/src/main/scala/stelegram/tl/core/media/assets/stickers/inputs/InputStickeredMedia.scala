@@ -10,11 +10,13 @@ import stelegram.types as nt
 sealed trait InputStickeredMedia extends stelegram.tl.core.platform.common.TlObject
 
 object InputStickeredMedia:
+
   /** [Telegram TL constructor · inputStickeredMediaPhoto](https://core.telegram.org/constructor/inputStickeredMediaPhoto) */
   final case class InputStickeredMediaPhoto(
     id: tl.InputPhoto
   ) extends stelegram.tl.core.media.assets.stickers.inputs.InputStickeredMedia:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1251549527)
+
   /** [Telegram TL constructor · inputStickeredMediaDocument](https://core.telegram.org/constructor/inputStickeredMediaDocument) */
   final case class InputStickeredMediaDocument(
     id: tl.InputDocument

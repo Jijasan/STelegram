@@ -10,9 +10,10 @@ import stelegram.types as nt
 sealed trait StarGiftUpgradePrice extends stelegram.tl.core.platform.common.TlObject
 
 object StarGiftUpgradePrice:
+
   /** [Telegram TL constructor · starGiftUpgradePrice](https://core.telegram.org/constructor/starGiftUpgradePrice) */
   final case class StarGiftUpgradePrice(
     date: nt.DateInt,
-    upgrade_stars: nt.UpgradeStars
+    upgradeStars: nt.UpgradeStars
   ) extends stelegram.tl.core.commerce.gifts.settings.StarGiftUpgradePrice:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1712704739)

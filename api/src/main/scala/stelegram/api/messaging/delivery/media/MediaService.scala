@@ -7,24 +7,34 @@ import stelegram.api.messaging.delivery.media.domain.requests.*
 import stelegram.api.messaging.delivery.media.domain.responses.*
 
 trait MediaService[F[_]]:
+
   /** [Telegram Bot API · sendPhoto](https://core.telegram.org/bots/api#sendphoto) */
   def sendPhoto(request: SendPhotoRequest): F[SendPhotoResponse]
+
   /** [Telegram Bot API · sendLivePhoto](https://core.telegram.org/bots/api#sendlivephoto) */
   def sendLivePhoto(request: SendLivePhotoRequest): F[SendLivePhotoResponse]
+
   /** [Telegram Bot API · sendAudio](https://core.telegram.org/bots/api#sendaudio) */
   def sendAudio(request: SendAudioRequest): F[SendAudioResponse]
+
   /** [Telegram Bot API · sendDocument](https://core.telegram.org/bots/api#senddocument) */
   def sendDocument(request: SendDocumentRequest): F[SendDocumentResponse]
+
   /** [Telegram Bot API · sendVideo](https://core.telegram.org/bots/api#sendvideo) */
   def sendVideo(request: SendVideoRequest): F[SendVideoResponse]
+
   /** [Telegram Bot API · sendAnimation](https://core.telegram.org/bots/api#sendanimation) */
   def sendAnimation(request: SendAnimationRequest): F[SendAnimationResponse]
+
   /** [Telegram Bot API · sendVoice](https://core.telegram.org/bots/api#sendvoice) */
   def sendVoice(request: SendVoiceRequest): F[SendVoiceResponse]
+
   /** [Telegram Bot API · sendVideoNote](https://core.telegram.org/bots/api#sendvideonote) */
   def sendVideoNote(request: SendVideoNoteRequest): F[SendVideoNoteResponse]
+
   /** [Telegram Bot API · sendPaidMedia](https://core.telegram.org/bots/api#sendpaidmedia) */
   def sendPaidMedia(request: SendPaidMediaRequest): F[SendPaidMediaResponse]
+
   /** [Telegram Bot API · sendMediaGroup](https://core.telegram.org/bots/api#sendmediagroup) */
   def sendMediaGroup(request: SendMediaGroupRequest): F[SendMediaGroupResponse]
 

@@ -10,12 +10,13 @@ import stelegram.types as nt
 sealed trait InputContact extends stelegram.tl.core.platform.common.TlObject
 
 object InputContact:
+
   /** [Telegram TL constructor · inputPhoneContact](https://core.telegram.org/constructor/inputPhoneContact) */
   final case class InputPhoneContact(
-    client_id: nt.ClientId,
+    clientId: nt.ClientId,
     phone: nt.Phone,
-    first_name: nt.FirstName,
-    last_name: nt.LastName,
+    firstName: nt.FirstName,
+    lastName: nt.LastName,
     note: Option[tl.TextWithEntities] = None
   ) extends stelegram.tl.core.platform.identity.users.contacts.imports.InputContact:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1780335806)

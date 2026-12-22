@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.content.polls
+package messaging.content.polls.fields.labels
 
 import io.circe.{Decoder, Encoder}
 
@@ -18,5 +18,4 @@ object CountryCodesHolder:
   extension (v: CountryCodes)
     def value: String = v
 
-type CountryCodes = CountryCodesHolder.CountryCodes
-val CountryCodes: CountryCodesHolder.CountryCodes.type = CountryCodesHolder.CountryCodes
+export CountryCodesHolder.CountryCodes

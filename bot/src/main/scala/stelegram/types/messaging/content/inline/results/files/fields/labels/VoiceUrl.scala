@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.content.inline.results.files
+package messaging.content.inline.results.files.fields.labels
 
 import io.circe.Encoder
 
@@ -17,5 +17,4 @@ object VoiceUrlHolder:
   extension (v: VoiceUrl)
     def value: String = v
 
-type VoiceUrl = VoiceUrlHolder.VoiceUrl
-val VoiceUrl: VoiceUrlHolder.VoiceUrl.type = VoiceUrlHolder.VoiceUrl
+export VoiceUrlHolder.VoiceUrl

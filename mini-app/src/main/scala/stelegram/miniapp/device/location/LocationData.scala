@@ -13,8 +13,8 @@ final case class LocationData(
   altitude: Option[nt.Altitude] = None,
   course: Option[nt.Course] = None,
   speed: Option[nt.Speed] = None,
-  horizontal_accuracy: Option[nt.HorizontalAccuracy] = None,
-  vertical_accuracy: Option[nt.VerticalAccuracy] = None,
-  course_accuracy: Option[nt.CourseAccuracy] = None,
-  speed_accuracy: Option[nt.SpeedAccuracy] = None
+  horizontalAccuracy: Option[nt.HorizontalAccuracy] = None,
+  verticalAccuracy: Option[nt.VerticalAccuracy] = None,
+  courseAccuracy: Option[nt.CourseAccuracy] = None,
+  speedAccuracy: Option[nt.SpeedAccuracy] = None
 )

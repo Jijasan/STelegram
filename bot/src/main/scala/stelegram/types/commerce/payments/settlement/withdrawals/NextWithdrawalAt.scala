@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package commerce.payments.withdrawals
+package commerce.payments.settlement.withdrawals
 
 object NextWithdrawalAtHolder:
   opaque type NextWithdrawalAt = Int
@@ -13,5 +13,4 @@ object NextWithdrawalAtHolder:
   extension (v: NextWithdrawalAt)
     def value: Int = v
 
-type NextWithdrawalAt = NextWithdrawalAtHolder.NextWithdrawalAt
-val NextWithdrawalAt: NextWithdrawalAtHolder.NextWithdrawalAt.type = NextWithdrawalAtHolder.NextWithdrawalAt
+export NextWithdrawalAtHolder.NextWithdrawalAt

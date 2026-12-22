@@ -13,5 +13,4 @@ object InstallsCountHolder:
   extension (v: InstallsCount)
     def value: Int = v
 
-type InstallsCount = InstallsCountHolder.InstallsCount
-val InstallsCount: InstallsCountHolder.InstallsCount.type = InstallsCountHolder.InstallsCount
+export InstallsCountHolder.InstallsCount

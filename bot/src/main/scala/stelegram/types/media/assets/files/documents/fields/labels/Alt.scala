@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.assets.files.documents
+package media.assets.files.documents.fields.labels
 
 object AltHolder:
   opaque type Alt = String
@@ -13,5 +13,4 @@ object AltHolder:
   extension (v: Alt)
     def value: String = v
 
-type Alt = AltHolder.Alt
-val Alt: AltHolder.Alt.type = AltHolder.Alt
+export AltHolder.Alt

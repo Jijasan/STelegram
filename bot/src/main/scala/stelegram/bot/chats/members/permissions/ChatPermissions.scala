@@ -5,28 +5,31 @@ package bot
 package chats.members.permissions
 
 import io.circe.{Decoder, Encoder}
+import io.circe.derivation.ConfiguredDecoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · ChatPermissions](https://core.telegram.org/bots/api#chatpermissions) */
 final case class ChatPermissions(
-  can_send_messages: Option[nt.CanSendMessages] = None,
-  can_send_audios: Option[nt.CanSendAudios] = None,
-  can_send_documents: Option[nt.CanSendDocuments] = None,
-  can_send_photos: Option[nt.CanSendPhotos] = None,
-  can_send_videos: Option[nt.CanSendVideos] = None,
-  can_send_video_notes: Option[nt.CanSendVideoNotes] = None,
-  can_send_voice_notes: Option[nt.CanSendVoiceNotes] = None,
-  can_send_polls: Option[nt.CanSendPolls] = None,
-  can_send_other_messages: Option[nt.CanSendOtherMessages] = None,
-  can_add_web_page_previews: Option[nt.CanAddWebPagePreviews] = None,
-  can_react_to_messages: Option[nt.CanReactToMessages] = None,
-  can_edit_tag: Option[nt.CanEditTag] = None,
-  can_change_info: Option[nt.CanChangeInfo] = None,
-  can_invite_users: Option[nt.CanInviteUsers] = None,
-  can_pin_messages: Option[nt.CanPinMessages] = None,
-  can_manage_topics: Option[nt.CanManageTopics] = None
+  canSendMessages: Option[nt.CanSendMessages] = None,
+  canSendAudios: Option[nt.CanSendAudios] = None,
+  canSendDocuments: Option[nt.CanSendDocuments] = None,
+  canSendPhotos: Option[nt.CanSendPhotos] = None,
+  canSendVideos: Option[nt.CanSendVideos] = None,
+  canSendVideoNotes: Option[nt.CanSendVideoNotes] = None,
+  canSendVoiceNotes: Option[nt.CanSendVoiceNotes] = None,
+  canSendPolls: Option[nt.CanSendPolls] = None,
+  canSendOtherMessages: Option[nt.CanSendOtherMessages] = None,
+  canAddWebPagePreviews: Option[nt.CanAddWebPagePreviews] = None,
+  canReactToMessages: Option[nt.CanReactToMessages] = None,
+  canEditTag: Option[nt.CanEditTag] = None,
+  canChangeInfo: Option[nt.CanChangeInfo] = None,
+  canInviteUsers: Option[nt.CanInviteUsers] = None,
+  canPinMessages: Option[nt.CanPinMessages] = None,
+  canManageTopics: Option[nt.CanManageTopics] = None
 )
 
 object ChatPermissions:
-  given encoder: Encoder.AsObject[ChatPermissions] = Encoder.AsObject.derived
-  given decoder: Decoder[ChatPermissions] = Decoder.derived
+  given encoder: Encoder.AsObject[ChatPermissions] = ConfiguredEncoder.derived
+  given decoder: Decoder[ChatPermissions] = ConfiguredDecoder.derived

@@ -5,15 +5,17 @@ package bot
 package platform.apps.widgets
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · WidgetQueryWallet](https://core.telegram.org/bots/api#widgetquerywallet) */
 final case class WidgetQueryWallet(
   address: nt.Address,
   amount: nt.AmountString,
-  public_key: Option[nt.PublicKey] = None,
-  state_init: Option[nt.StateInit] = None
+  publicKey: Option[nt.PublicKey] = None,
+  stateInit: Option[nt.StateInit] = None
 )
 
 object WidgetQueryWallet:
-  given decoder: Decoder[WidgetQueryWallet] = Decoder.derived
+  given decoder: Decoder[WidgetQueryWallet] = ConfiguredDecoder.derived

@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package platform.identity.security.passkeys
+package platform.identity.security.passkeys.fields.identifiers
 
 object PasskeyIdHolder:
   opaque type PasskeyId = String
@@ -13,5 +13,4 @@ object PasskeyIdHolder:
   extension (v: PasskeyId)
     def value: String = v
 
-type PasskeyId = PasskeyIdHolder.PasskeyId
-val PasskeyId: PasskeyIdHolder.PasskeyId.type = PasskeyIdHolder.PasskeyId
+export PasskeyIdHolder.PasskeyId

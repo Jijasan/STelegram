@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.places
+package media.places.fields.identifiers
 
 import io.circe.{Decoder, Encoder}
 
@@ -18,5 +18,4 @@ object GooglePlaceIdHolder:
   extension (v: GooglePlaceId)
     def value: String = v
 
-type GooglePlaceId = GooglePlaceIdHolder.GooglePlaceId
-val GooglePlaceId: GooglePlaceIdHolder.GooglePlaceId.type = GooglePlaceIdHolder.GooglePlaceId
+export GooglePlaceIdHolder.GooglePlaceId

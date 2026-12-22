@@ -3,16 +3,18 @@
 package stelegram.api.accounts.commerce.business.domain.requests
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.api.BotMethod
 import stelegram.api.accounts.commerce.business.domain.responses.GetBusinessConnectionResponse
 import stelegram.types as nt
 
 /** Parameters for [getBusinessConnection](https://core.telegram.org/bots/api#getbusinessconnection). */
 final case class GetBusinessConnectionRequest(
-  business_connection_id: nt.BusinessConnectionId
+  businessConnectionId: nt.BusinessConnectionId
 )
 
 object GetBusinessConnectionRequest:
-  given encoder: Encoder.AsObject[GetBusinessConnectionRequest] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[GetBusinessConnectionRequest] = ConfiguredEncoder.derived
   given method: BotMethod[GetBusinessConnectionRequest, GetBusinessConnectionResponse] =
     BotMethod(nt.BotMethodName("getBusinessConnection"))

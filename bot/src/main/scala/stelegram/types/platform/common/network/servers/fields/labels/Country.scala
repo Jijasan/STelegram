@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package platform.common.network.servers
+package platform.common.network.servers.fields.labels
 
 object CountryHolder:
   opaque type Country = String
@@ -13,5 +13,4 @@ object CountryHolder:
   extension (v: Country)
     def value: String = v
 
-type Country = CountryHolder.Country
-val Country: CountryHolder.Country.type = CountryHolder.Country
+export CountryHolder.Country

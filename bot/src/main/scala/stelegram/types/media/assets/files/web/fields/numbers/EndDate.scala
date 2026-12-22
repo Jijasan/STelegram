@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.assets.files.web
+package media.assets.files.web.fields.numbers
 
 object EndDateHolder:
   opaque type EndDate = Int
@@ -13,5 +13,4 @@ object EndDateHolder:
   extension (v: EndDate)
     def value: Int = v
 
-type EndDate = EndDateHolder.EndDate
-val EndDate: EndDateHolder.EndDate.type = EndDateHolder.EndDate
+export EndDateHolder.EndDate

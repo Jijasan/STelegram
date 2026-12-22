@@ -5,6 +5,8 @@ package bot
 package media.stories
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · InputStoryContentPhoto](https://core.telegram.org/bots/api#inputstorycontentphoto) */
@@ -16,4 +18,4 @@ final case class InputStoryContentPhoto(
 object InputStoryContentPhoto:
   export InputStoryContent.{encoder as inputStoryContentEncoder}
 
-  given encoder: Encoder.AsObject[InputStoryContentPhoto] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[InputStoryContentPhoto] = ConfiguredEncoder.derived

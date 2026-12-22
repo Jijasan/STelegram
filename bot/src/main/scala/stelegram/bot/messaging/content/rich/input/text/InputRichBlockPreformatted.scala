@@ -5,6 +5,8 @@ package bot
 package messaging.content.rich.input.text
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · InputRichBlockPreformatted](https://core.telegram.org/bots/api#inputrichblockpreformatted) */
@@ -15,4 +17,4 @@ final case class InputRichBlockPreformatted(
 )
 
 object InputRichBlockPreformatted:
-  given encoder: Encoder.AsObject[InputRichBlockPreformatted] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[InputRichBlockPreformatted] = ConfiguredEncoder.derived

@@ -5,12 +5,14 @@ package bot
 package platform.apps
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · SentWebAppMessage](https://core.telegram.org/bots/api#sentwebappmessage) */
 final case class SentWebAppMessage(
-  inline_message_id: Option[nt.InlineMessageId] = None
+  inlineMessageId: Option[nt.InlineMessageId] = None
 )
 
 object SentWebAppMessage:
-  given decoder: Decoder[SentWebAppMessage] = Decoder.derived
+  given decoder: Decoder[SentWebAppMessage] = ConfiguredDecoder.derived

@@ -9,6 +9,7 @@ import stelegram.types as nt
 sealed trait Messages extends stelegram.tl.core.platform.common.TlObject
 
 object Messages:
+
   /** [Telegram TL constructor · messages.messages](https://core.telegram.org/constructor/messages.messages) */
   final case class Messages(
     messages: Vector[tl.Message],
@@ -17,31 +18,34 @@ object Messages:
     users: Vector[tl.User]
   ) extends stelegram.tl.namespaces.conversations.messages.Messages:
     val constructorId: nt.ConstructorId = nt.ConstructorId(494135274)
+
   /** [Telegram TL constructor · messages.messagesSlice](https://core.telegram.org/constructor/messages.messagesSlice) */
   final case class MessagesSlice(
     inexact: nt.Inexact = nt.Inexact(false),
     count: nt.Count,
-    next_rate: Option[nt.NextRate] = None,
-    offset_id_offset: Option[nt.OffsetIdOffset] = None,
-    search_flood: Option[tl.SearchPostsFlood] = None,
+    nextRate: Option[nt.NextRate] = None,
+    offsetIdOffset: Option[nt.OffsetIdOffset] = None,
+    searchFlood: Option[tl.SearchPostsFlood] = None,
     messages: Vector[tl.Message],
     topics: Vector[tl.ForumTopic],
     chats: Vector[tl.Chat],
     users: Vector[tl.User]
   ) extends stelegram.tl.namespaces.conversations.messages.Messages:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1595959062)
+
   /** [Telegram TL constructor · messages.channelMessages](https://core.telegram.org/constructor/messages.channelMessages) */
   final case class ChannelMessages(
     inexact: nt.Inexact = nt.Inexact(false),
     pts: nt.Pts,
     count: nt.Count,
-    offset_id_offset: Option[nt.OffsetIdOffset] = None,
+    offsetIdOffset: Option[nt.OffsetIdOffset] = None,
     messages: Vector[tl.Message],
     topics: Vector[tl.ForumTopic],
     chats: Vector[tl.Chat],
     users: Vector[tl.User]
   ) extends stelegram.tl.namespaces.conversations.messages.Messages:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-948520370)
+
   /** [Telegram TL constructor · messages.messagesNotModified](https://core.telegram.org/constructor/messages.messagesNotModified) */
   final case class MessagesNotModified(
     count: nt.Count

@@ -13,5 +13,4 @@ object TimezoneIdHolder:
   extension (v: TimezoneId)
     def value: String = v
 
-type TimezoneId = TimezoneIdHolder.TimezoneId
-val TimezoneId: TimezoneIdHolder.TimezoneId.type = TimezoneIdHolder.TimezoneId
+export TimezoneIdHolder.TimezoneId

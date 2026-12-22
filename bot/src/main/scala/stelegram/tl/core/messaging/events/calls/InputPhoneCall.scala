@@ -10,9 +10,10 @@ import stelegram.types as nt
 sealed trait InputPhoneCall extends stelegram.tl.core.platform.common.TlObject
 
 object InputPhoneCall:
+
   /** [Telegram TL constructor · inputPhoneCall](https://core.telegram.org/constructor/inputPhoneCall) */
   final case class InputPhoneCall(
     id: nt.InputPhoneCallId,
-    access_hash: nt.AccessHash
+    accessHash: nt.AccessHash
   ) extends stelegram.tl.core.messaging.events.calls.InputPhoneCall:
     val constructorId: nt.ConstructorId = nt.ConstructorId(506920429)

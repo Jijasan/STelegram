@@ -10,28 +10,32 @@ import stelegram.types as nt
 sealed trait ReplyMarkup extends stelegram.tl.core.platform.common.TlObject
 
 object ReplyMarkup:
+
   /** [Telegram TL constructor · replyKeyboardHide](https://core.telegram.org/constructor/replyKeyboardHide) */
   final case class ReplyKeyboardHide(
     selective: nt.Selective = nt.Selective(false)
   ) extends stelegram.tl.core.messaging.content.keyboards.ReplyMarkup:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1606526075)
+
   /** [Telegram TL constructor · replyKeyboardForceReply](https://core.telegram.org/constructor/replyKeyboardForceReply) */
   final case class ReplyKeyboardForceReply(
-    single_use: nt.SingleUse = nt.SingleUse(false),
+    singleUse: nt.SingleUse = nt.SingleUse(false),
     selective: nt.Selective = nt.Selective(false),
     placeholder: Option[nt.Placeholder] = None
   ) extends stelegram.tl.core.messaging.content.keyboards.ReplyMarkup:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-2035021048)
+
   /** [Telegram TL constructor · replyKeyboardMarkup](https://core.telegram.org/constructor/replyKeyboardMarkup) */
   final case class ReplyKeyboardMarkup(
     resize: nt.Resize = nt.Resize(false),
-    single_use: nt.SingleUse = nt.SingleUse(false),
+    singleUse: nt.SingleUse = nt.SingleUse(false),
     selective: nt.Selective = nt.Selective(false),
     persistent: nt.Persistent = nt.Persistent(false),
     rows: Vector[tl.KeyboardButtonRow],
     placeholder: Option[nt.Placeholder] = None
   ) extends stelegram.tl.core.messaging.content.keyboards.ReplyMarkup:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-2049074735)
+
   /** [Telegram TL constructor · replyInlineMarkup](https://core.telegram.org/constructor/replyInlineMarkup) */
   final case class ReplyInlineMarkup(
     rows: Vector[tl.KeyboardButtonRow]

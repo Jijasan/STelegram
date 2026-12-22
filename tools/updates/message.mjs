@@ -11,8 +11,9 @@ const modifiers = ['entities', 'link_preview_options', 'caption', 'caption_entit
   'show_caption_above_media', 'has_media_spoiler']
 const quote = s => JSON.stringify(s)
 const strings = keys => keys.map(quote).join(', ')
-const payload = f => f.type.replace(/^Option\[(.+)\]$/, '$1')
-  .replace(/(?<![.\w])([A-Z]\w*)/g, n => n === 'Vector' ? n : 'bot.' + n)
+const qualify = value => botType(value).replace(/(?<![.\w])([A-Z]\w*)/g,
+  name => ['None', 'Option', 'Vector'].includes(name) ? name : 'bot.' + name)
+const payload = f => qualify(f.type.replace(/^Option\[(.+)\]$/, '$1'))
 
 export function messages(fields, declarations, params) {
   const byKey = new Map(fields.map(f => [f.key, f]))
@@ -23,14 +24,34 @@ export function messages(fields, declarations, params) {
   const kinds = fields.filter(f => !metadata.includes(f) && !modifiers.includes(f.key))
   for (const key of [...modifiers, ...captioned, ...spoilers, ...Object.keys(paired), ...Object.values(paired)])
     assert(byKey.has(key), 'Missing Message field ' + key)
-  const args = params([...metadata.map(f => declarations[fields.indexOf(f)]),
+  const grouped = [
+    'message_id', 'ephemeral_message_id', 'receiver_user', 'guest_bot_caller_user', 'guest_bot_caller_chat',
+    'business_connection_id', 'sender_business_bot', 'forward_origin', 'is_automatic_forward',
+    'message_thread_id', 'is_topic_message', 'direct_messages_topic', 'reply_to_message', 'external_reply',
+    'reply_to_story', 'quote', 'reply_to_checklist_task_id', 'reply_to_poll_option_id',
+    'has_protected_content', 'is_from_offline', 'is_paid_post'
+  ]
+  for (const key of grouped) assert(metadata.includes(byKey.get(key)), 'Missing metadata field ' + key)
+  const args = params([
+    'identity: MessageContext.Identity',
+    ...metadata.filter(f => !grouped.includes(f.key)).map(f => qualify(declarations[fields.indexOf(f)])),
+    'guestCaller: MessageContext.GuestCaller = MessageContext.GuestCaller.Absent',
+    'business: MessageContext.Business = MessageContext.Business.Personal',
+    'forward: MessageContext.Forward = MessageContext.Forward.Original',
+    'conversation: MessageContext.Conversation = MessageContext.Conversation.InChat()',
+    'flags: Set[MessageContext.Flag] = Set.empty',
     'content: MessageContent.Data = MessageContent.Empty'])
   const source = [
     'final case class MessageContent' + args + ':',
+    '  def messageId: nt.MessageId = identity.messageId',
+    '  def businessConnectionId: Option[nt.BusinessConnectionId] = business.connectionId',
+    '  def topic: MessageContext.Topic = conversation.topic',
+    '  def replyTarget: MessageContext.ReplyTarget = conversation.target',
+    '  def replyToMessage: Option[bot.MessageContent] = conversation.replyToMessage',
     '  def text: Option[nt.Text] = content.text',
-    '  def entities: Vector[MessageEntity] = content.entities',
+    '  def entities: Vector[bot.MessageEntity] = content.entities',
     '  def caption: Option[nt.Caption] = content.caption',
-    '  def caption_entities: Vector[MessageEntity] = content.caption_entities'
+    '  def captionEntities: Vector[bot.MessageEntity] = content.captionEntities'
   ]
   const decoder = ['  given decoder: Decoder[MessageContent] = TelegramMessage.decoder']
   const cases = []
@@ -49,7 +70,7 @@ export function messages(fields, declarations, params) {
     }
     if (key === 'text') {
       inputs.push('entities: Vector[bot.MessageEntity] = Vector.empty',
-        'link_preview_options: Option[bot.LinkPreviewOptions] = None')
+        'linkPreviewOptions: Option[bot.LinkPreviewOptions] = None')
       reads.push('readEntities(c, "entities")', 'c.get[Option[bot.LinkPreviewOptions]]("link_preview_options")')
     }
     if (captioned.includes(key)) {
@@ -57,8 +78,8 @@ export function messages(fields, declarations, params) {
       reads.push(above.includes(key) ? 'mediaCaption(c)' : 'below(c)')
     }
     if (spoilers.includes(key)) {
-      inputs.push('has_media_spoiler: Option[true] = None')
-      reads.push('c.get[Option[true]]("has_media_spoiler")')
+      inputs.push('spoiler: Spoiler = Spoiler.Visible')
+      reads.push('c.get[Option[true]]("has_media_spoiler").map(_.fold(Spoiler.Visible)(_ => Spoiler.Hidden))')
     }
     const decl = type === 'true' ? '' : inputs.length === 1 ? '(' + inputs[0] + ')' : params(inputs, '  ')
     cases.push('  case ' + name + decl + (captioned.includes(key)
@@ -71,6 +92,7 @@ export function messages(fields, declarations, params) {
   const content = [
     ...source, '',
     'object MessageContent:',
+    '  export MessageContext.*', '',
     '  /** Standalone data without a source identity or Telegram operations. */',
     '  enum Data:',
     '    case Empty',
@@ -88,8 +110,8 @@ export function messages(fields, declarations, params) {
     '        case media: Captioned => media.caption',
     '        case _ => None', '',
     '      def caption: Option[nt.Caption] = formattedCaption.map(_.text)',
-    '      def caption_entities: Vector[bot.MessageEntity] = formattedCaption.fold(Vector.empty[bot.MessageEntity])(_.entities)', '',
-    '  export Data.{text as _, entities as _, caption as _, caption_entities as _, *}', '',
+    '      def captionEntities: Vector[bot.MessageEntity] = formattedCaption.fold(Vector.empty[bot.MessageEntity])(_.entities)', '',
+    '  export Data.{text as _, entities as _, caption as _, captionEntities as _, *}', '',
     '  /** Only supported media can place their caption above the attachment. */',
     '  enum Caption:',
     '    def text: nt.Caption',
@@ -111,7 +133,7 @@ export function messages(fields, declarations, params) {
   const telegram = [
     '/** Wire fields decoded alongside the single content branch of the same JSON object. */',
     'private[messages] final case class TelegramMessage' +
-      params(metadata.map(f => f.id + ': ' + botType(f.type))), '',
+      params(metadata.map(f => f.id + ': ' + qualify(f.type))), '',
     'private[messages] object TelegramMessage:',
     '  import MessageContent.*', '',
     '  private def readEntities(c: HCursor, key: String): Decoder.Result[Vector[bot.MessageEntity]] =',
@@ -151,9 +173,7 @@ export function messages(fields, declarations, params) {
     '    else primary.headOption.fold[Decoder.Result[Data]](Right(Empty))(key => readers(key)(c))',
     '  }', '',
     '  val decoder: Decoder[MessageContent] =',
-    '    (Decoder.derived[TelegramMessage], dataDecoder).mapN { (header, content) =>',
-    '      header.into[MessageContent].withFieldConst(_.content, content).transform',
-    '    }'
+    '    (ConfiguredDecoder.derived[TelegramMessage], dataDecoder).tupled.emap(context.MessageDecoder.decode)'
   ]
   return { telegram, content, decoder }
 }

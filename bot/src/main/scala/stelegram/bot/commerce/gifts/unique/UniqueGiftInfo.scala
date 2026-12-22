@@ -5,6 +5,8 @@ package bot
 package commerce.gifts.unique
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · UniqueGiftInfo](https://core.telegram.org/bots/api#uniquegiftinfo) */
@@ -13,14 +15,14 @@ final case class UniqueGiftInfo(
   origin: nt.Origin,
   text: Option[nt.Text] = None,
   entities: Vector[MessageEntity] = Vector.empty,
-  is_private: Option[true] = None,
-  last_resale_currency: Option[nt.LastResaleCurrency] = None,
-  last_resale_amount: Option[nt.LastResaleAmount] = None,
-  owned_gift_id: Option[nt.OwnedGiftId] = None,
-  transfer_star_count: Option[nt.TransferStarCount] = None,
-  next_transfer_date: Option[nt.NextTransferDate] = None
+  isPrivate: Option[true] = None,
+  lastResaleCurrency: Option[nt.LastResaleCurrency] = None,
+  lastResaleAmount: Option[nt.LastResaleAmount] = None,
+  ownedGiftId: Option[nt.OwnedGiftId] = None,
+  transferStarCount: Option[nt.TransferStarCount] = None,
+  nextTransferDate: Option[nt.NextTransferDate] = None
 )
 
 object UniqueGiftInfo:
   private given entitiesDecoder: Decoder[Vector[MessageEntity]] = stelegram.OptionalVector.decoder
-  given decoder: Decoder[UniqueGiftInfo] = Decoder.derived
+  given decoder: Decoder[UniqueGiftInfo] = ConfiguredDecoder.derived

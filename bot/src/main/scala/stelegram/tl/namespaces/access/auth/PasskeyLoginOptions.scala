@@ -9,6 +9,7 @@ import stelegram.types as nt
 sealed trait PasskeyLoginOptions extends stelegram.tl.core.platform.common.TlObject
 
 object PasskeyLoginOptions:
+
   /** [Telegram TL constructor · auth.passkeyLoginOptions](https://core.telegram.org/constructor/auth.passkeyLoginOptions) */
   final case class PasskeyLoginOptions(
     options: tl.DataJSON

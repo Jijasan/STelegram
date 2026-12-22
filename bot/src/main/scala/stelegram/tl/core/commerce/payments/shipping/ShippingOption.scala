@@ -10,6 +10,7 @@ import stelegram.types as nt
 sealed trait ShippingOption extends stelegram.tl.core.platform.common.TlObject
 
 object ShippingOption:
+
   /** [Telegram TL constructor · shippingOption](https://core.telegram.org/constructor/shippingOption) */
   final case class ShippingOption(
     id: nt.ShippingOptionId,

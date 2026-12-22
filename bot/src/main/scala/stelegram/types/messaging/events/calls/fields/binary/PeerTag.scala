@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.events.calls
+package messaging.events.calls.fields.binary
 
 object PeerTagHolder:
   opaque type PeerTag = Vector[Byte]
@@ -13,5 +13,4 @@ object PeerTagHolder:
   extension (v: PeerTag)
     def value: Vector[Byte] = v
 
-type PeerTag = PeerTagHolder.PeerTag
-val PeerTag: PeerTagHolder.PeerTag.type = PeerTagHolder.PeerTag
+export PeerTagHolder.PeerTag

@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.entertainment
+package media.entertainment.fields.identifiers
 
 object PatternDocumentIdHolder:
   opaque type PatternDocumentId = Long
@@ -13,5 +13,4 @@ object PatternDocumentIdHolder:
   extension (v: PatternDocumentId)
     def value: Long = v
 
-type PatternDocumentId = PatternDocumentIdHolder.PatternDocumentId
-val PatternDocumentId: PatternDocumentIdHolder.PatternDocumentId.type = PatternDocumentIdHolder.PatternDocumentId
+export PatternDocumentIdHolder.PatternDocumentId

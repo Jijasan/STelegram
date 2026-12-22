@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.assets.photos.profiles
+package media.assets.photos.profiles.fields.numbers
 
 import io.circe.Encoder
 
@@ -17,5 +17,4 @@ object MainFrameTimestampHolder:
   extension (v: MainFrameTimestamp)
     def value: Double = v
 
-type MainFrameTimestamp = MainFrameTimestampHolder.MainFrameTimestamp
-val MainFrameTimestamp: MainFrameTimestampHolder.MainFrameTimestamp.type = MainFrameTimestampHolder.MainFrameTimestamp
+export MainFrameTimestampHolder.MainFrameTimestamp

@@ -10,14 +10,15 @@ import stelegram.types as nt
 sealed trait WallPaperSettings extends stelegram.tl.core.platform.common.TlObject
 
 object WallPaperSettings:
+
   /** [Telegram TL constructor · wallPaperSettings](https://core.telegram.org/constructor/wallPaperSettings) */
   final case class WallPaperSettings(
     blur: nt.Blur = nt.Blur(false),
     motion: nt.Motion = nt.Motion(false),
-    background_color: Option[nt.BackgroundColorInt] = None,
-    second_background_color: Option[nt.SecondBackgroundColor] = None,
-    third_background_color: Option[nt.ThirdBackgroundColor] = None,
-    fourth_background_color: Option[nt.FourthBackgroundColor] = None,
+    backgroundColor: Option[nt.BackgroundColorInt] = None,
+    secondBackgroundColor: Option[nt.SecondBackgroundColor] = None,
+    thirdBackgroundColor: Option[nt.ThirdBackgroundColor] = None,
+    fourthBackgroundColor: Option[nt.FourthBackgroundColor] = None,
     intensity: Option[nt.IntensityInt] = None,
     rotation: Option[nt.Rotation] = None,
     emoticon: Option[nt.Emoticon] = None

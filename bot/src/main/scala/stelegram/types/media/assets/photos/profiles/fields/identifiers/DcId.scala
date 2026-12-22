@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.assets.photos.profiles
+package media.assets.photos.profiles.fields.identifiers
 
 object DcIdHolder:
   opaque type DcId = Int
@@ -13,5 +13,4 @@ object DcIdHolder:
   extension (v: DcId)
     def value: Int = v
 
-type DcId = DcIdHolder.DcId
-val DcId: DcIdHolder.DcId.type = DcIdHolder.DcId
+export DcIdHolder.DcId

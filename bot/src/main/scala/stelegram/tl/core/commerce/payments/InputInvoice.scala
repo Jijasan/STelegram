@@ -10,97 +10,112 @@ import stelegram.types as nt
 sealed trait InputInvoice extends stelegram.tl.core.platform.common.TlObject
 
 object InputInvoice:
+
   /** [Telegram TL constructor · inputInvoiceMessage](https://core.telegram.org/constructor/inputInvoiceMessage) */
   final case class InputInvoiceMessage(
     peer: tl.InputPeer,
-    msg_id: nt.MsgId
+    msgId: nt.MsgId
   ) extends stelegram.tl.core.commerce.payments.InputInvoice:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-977967015)
+
   /** [Telegram TL constructor · inputInvoiceSlug](https://core.telegram.org/constructor/inputInvoiceSlug) */
   final case class InputInvoiceSlug(
     slug: nt.Slug
   ) extends stelegram.tl.core.commerce.payments.InputInvoice:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1020867857)
+
   /** [Telegram TL constructor · inputInvoicePremiumGiftCode](https://core.telegram.org/constructor/inputInvoicePremiumGiftCode) */
   final case class InputInvoicePremiumGiftCode(
     purpose: tl.InputStorePaymentPurpose,
     option: tl.PremiumGiftCodeOption
   ) extends stelegram.tl.core.commerce.payments.InputInvoice:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1734841331)
+
   /** [Telegram TL constructor · inputInvoiceStars](https://core.telegram.org/constructor/inputInvoiceStars) */
   final case class InputInvoiceStars(
     purpose: tl.InputStorePaymentPurpose
   ) extends stelegram.tl.core.commerce.payments.InputInvoice:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1710230755)
+
   /** [Telegram TL constructor · inputInvoiceChatInviteSubscription](https://core.telegram.org/constructor/inputInvoiceChatInviteSubscription) */
   final case class InputInvoiceChatInviteSubscription(
     hash: nt.Hash
   ) extends stelegram.tl.core.commerce.payments.InputInvoice:
     val constructorId: nt.ConstructorId = nt.ConstructorId(887591921)
+
   /** [Telegram TL constructor · inputInvoiceStarGift](https://core.telegram.org/constructor/inputInvoiceStarGift) */
   final case class InputInvoiceStarGift(
-    hide_name: nt.HideName = nt.HideName(false),
-    include_upgrade: nt.IncludeUpgrade = nt.IncludeUpgrade(false),
+    hideName: nt.HideName = nt.HideName(false),
+    includeUpgrade: nt.IncludeUpgrade = nt.IncludeUpgrade(false),
     peer: tl.InputPeer,
-    gift_id: nt.GiftIdLong,
+    giftId: nt.GiftIdLong,
     message: Option[tl.TextWithEntities] = None
   ) extends stelegram.tl.core.commerce.payments.InputInvoice:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-396206446)
+
   /** [Telegram TL constructor · inputInvoiceStarGiftUpgrade](https://core.telegram.org/constructor/inputInvoiceStarGiftUpgrade) */
   final case class InputInvoiceStarGiftUpgrade(
-    keep_original_details: nt.KeepOriginalDetails = nt.KeepOriginalDetails(false),
+    keepOriginalDetails: nt.KeepOriginalDetails = nt.KeepOriginalDetails(false),
     stargift: tl.InputSavedStarGift
   ) extends stelegram.tl.core.commerce.payments.InputInvoice:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1300335965)
+
   /** [Telegram TL constructor · inputInvoiceStarGiftTransfer](https://core.telegram.org/constructor/inputInvoiceStarGiftTransfer) */
   final case class InputInvoiceStarGiftTransfer(
     stargift: tl.InputSavedStarGift,
-    to_id: tl.InputPeer
+    toId: tl.InputPeer
   ) extends stelegram.tl.core.commerce.payments.InputInvoice:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1247763417)
+
   /** [Telegram TL constructor · inputInvoicePremiumGiftStars](https://core.telegram.org/constructor/inputInvoicePremiumGiftStars) */
   final case class InputInvoicePremiumGiftStars(
-    user_id: tl.InputUser,
+    userId: tl.InputUser,
     months: nt.Months,
     message: Option[tl.TextWithEntities] = None
   ) extends stelegram.tl.core.commerce.payments.InputInvoice:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-625298705)
+
   /** [Telegram TL constructor · inputInvoiceBusinessBotTransferStars](https://core.telegram.org/constructor/inputInvoiceBusinessBotTransferStars) */
   final case class InputInvoiceBusinessBotTransferStars(
     bot: tl.InputUser,
     stars: nt.Stars
   ) extends stelegram.tl.core.commerce.payments.InputInvoice:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-191267262)
+
   /** [Telegram TL constructor · inputInvoiceStarGiftResale](https://core.telegram.org/constructor/inputInvoiceStarGiftResale) */
   final case class InputInvoiceStarGiftResale(
     ton: nt.Ton = nt.Ton(false),
     slug: nt.Slug,
-    to_id: tl.InputPeer
+    toId: tl.InputPeer
   ) extends stelegram.tl.core.commerce.payments.InputInvoice:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1012968668)
+
   /** [Telegram TL constructor · inputInvoiceStarGiftPrepaidUpgrade](https://core.telegram.org/constructor/inputInvoiceStarGiftPrepaidUpgrade) */
   final case class InputInvoiceStarGiftPrepaidUpgrade(
     peer: tl.InputPeer,
     hash: nt.Hash
   ) extends stelegram.tl.core.commerce.payments.InputInvoice:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1710536520)
+
   /** [Telegram TL constructor · inputInvoicePremiumAuthCode](https://core.telegram.org/constructor/inputInvoicePremiumAuthCode) */
   final case class InputInvoicePremiumAuthCode(
     purpose: tl.InputStorePaymentPurpose
   ) extends stelegram.tl.core.commerce.payments.InputInvoice:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1048049172)
+
   /** [Telegram TL constructor · inputInvoiceStarGiftDropOriginalDetails](https://core.telegram.org/constructor/inputInvoiceStarGiftDropOriginalDetails) */
   final case class InputInvoiceStarGiftDropOriginalDetails(
     stargift: tl.InputSavedStarGift
   ) extends stelegram.tl.core.commerce.payments.InputInvoice:
     val constructorId: nt.ConstructorId = nt.ConstructorId(153344209)
+
   /** [Telegram TL constructor · inputInvoiceStarGiftAuctionBid](https://core.telegram.org/constructor/inputInvoiceStarGiftAuctionBid) */
   final case class InputInvoiceStarGiftAuctionBid(
-    hide_name: nt.HideName = nt.HideName(false),
-    update_bid: nt.UpdateBid = nt.UpdateBid(false),
+    hideName: nt.HideName = nt.HideName(false),
+    updateBid: nt.UpdateBid = nt.UpdateBid(false),
     peer: Option[tl.InputPeer] = None,
-    gift_id: nt.GiftIdLong,
-    bid_amount: nt.BidAmount,
+    giftId: nt.GiftIdLong,
+    bidAmount: nt.BidAmount,
     message: Option[tl.TextWithEntities] = None
   ) extends stelegram.tl.core.commerce.payments.InputInvoice:
     val constructorId: nt.ConstructorId = nt.ConstructorId(516618768)

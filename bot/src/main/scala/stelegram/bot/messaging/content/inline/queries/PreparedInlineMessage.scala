@@ -5,13 +5,15 @@ package bot
 package messaging.content.inline.queries
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · PreparedInlineMessage](https://core.telegram.org/bots/api#preparedinlinemessage) */
 final case class PreparedInlineMessage(
   id: nt.PreparedInlineMessageId,
-  expiration_date: nt.ExpirationDate
+  expirationDate: nt.ExpirationDate
 )
 
 object PreparedInlineMessage:
-  given decoder: Decoder[PreparedInlineMessage] = Decoder.derived
+  given decoder: Decoder[PreparedInlineMessage] = ConfiguredDecoder.derived

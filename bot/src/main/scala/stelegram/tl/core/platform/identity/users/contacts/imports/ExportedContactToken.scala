@@ -10,6 +10,7 @@ import stelegram.types as nt
 sealed trait ExportedContactToken extends stelegram.tl.core.platform.common.TlObject
 
 object ExportedContactToken:
+
   /** [Telegram TL constructor · exportedContactToken](https://core.telegram.org/constructor/exportedContactToken) */
   final case class ExportedContactToken(
     url: nt.Url,

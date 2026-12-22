@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package chats.members.invitations
+package chats.members.invitations.fields.labels
 
 import io.circe.Encoder
 
@@ -17,5 +17,4 @@ object ChatJoinRequestResultHolder:
   extension (v: ChatJoinRequestResult)
     def value: String = v
 
-type ChatJoinRequestResult = ChatJoinRequestResultHolder.ChatJoinRequestResult
-val ChatJoinRequestResult: ChatJoinRequestResultHolder.ChatJoinRequestResult.type = ChatJoinRequestResultHolder.ChatJoinRequestResult
+export ChatJoinRequestResultHolder.ChatJoinRequestResult

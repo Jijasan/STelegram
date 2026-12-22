@@ -9,11 +9,13 @@ import stelegram.types as nt
 sealed trait SavedMusic extends stelegram.tl.core.platform.common.TlObject
 
 object SavedMusic:
+
   /** [Telegram TL constructor · users.savedMusicNotModified](https://core.telegram.org/constructor/users.savedMusicNotModified) */
   final case class SavedMusicNotModified(
     count: nt.Count
   ) extends stelegram.tl.namespaces.access.users.SavedMusic:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-477656412)
+
   /** [Telegram TL constructor · users.savedMusic](https://core.telegram.org/constructor/users.savedMusic) */
   final case class SavedMusic(
     count: nt.Count,

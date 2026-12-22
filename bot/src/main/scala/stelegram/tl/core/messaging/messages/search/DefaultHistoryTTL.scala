@@ -10,6 +10,7 @@ import stelegram.types as nt
 sealed trait DefaultHistoryTTL extends stelegram.tl.core.platform.common.TlObject
 
 object DefaultHistoryTTL:
+
   /** [Telegram TL constructor · defaultHistoryTTL](https://core.telegram.org/constructor/defaultHistoryTTL) */
   final case class DefaultHistoryTTL(
     period: nt.Period

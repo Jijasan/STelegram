@@ -9,5 +9,5 @@ import stelegram.types as nt
 /** [Telegram Mini Apps · StoryShareParams](https://core.telegram.org/bots/webapps#storyshareparams) */
 final case class StoryShareParams(
   text: Option[nt.Text] = None,
-  widget_link: Option[StoryWidgetLink] = None
+  widgetLink: Option[StoryWidgetLink] = None
 )

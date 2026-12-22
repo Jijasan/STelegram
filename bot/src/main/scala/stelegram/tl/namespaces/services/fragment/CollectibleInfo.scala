@@ -9,13 +9,14 @@ import stelegram.types as nt
 sealed trait CollectibleInfo extends stelegram.tl.core.platform.common.TlObject
 
 object CollectibleInfo:
+
   /** [Telegram TL constructor · fragment.collectibleInfo](https://core.telegram.org/constructor/fragment.collectibleInfo) */
   final case class CollectibleInfo(
-    purchase_date: nt.PurchaseDate,
+    purchaseDate: nt.PurchaseDate,
     currency: nt.Currency,
     amount: nt.Amount,
-    crypto_currency: nt.CryptoCurrency,
-    crypto_amount: nt.CryptoAmount,
+    cryptoCurrency: nt.CryptoCurrency,
+    cryptoAmount: nt.CryptoAmount,
     url: nt.Url
   ) extends stelegram.tl.namespaces.services.fragment.CollectibleInfo:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1857945489)

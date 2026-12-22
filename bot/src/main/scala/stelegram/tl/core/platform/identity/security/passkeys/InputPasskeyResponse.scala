@@ -10,17 +10,19 @@ import stelegram.types as nt
 sealed trait InputPasskeyResponse extends stelegram.tl.core.platform.common.TlObject
 
 object InputPasskeyResponse:
+
   /** [Telegram TL constructor · inputPasskeyResponseRegister](https://core.telegram.org/constructor/inputPasskeyResponseRegister) */
   final case class InputPasskeyResponseRegister(
-    client_data: tl.DataJSON,
-    attestation_data: nt.AttestationData
+    clientData: tl.DataJSON,
+    attestationData: nt.AttestationData
   ) extends stelegram.tl.core.platform.identity.security.passkeys.InputPasskeyResponse:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1046713180)
+
   /** [Telegram TL constructor · inputPasskeyResponseLogin](https://core.telegram.org/constructor/inputPasskeyResponseLogin) */
   final case class InputPasskeyResponseLogin(
-    client_data: tl.DataJSON,
-    authenticator_data: nt.AuthenticatorData,
+    clientData: tl.DataJSON,
+    authenticatorData: nt.AuthenticatorData,
     signature: nt.Signature,
-    user_handle: nt.UserHandle
+    userHandle: nt.UserHandle
   ) extends stelegram.tl.core.platform.identity.security.passkeys.InputPasskeyResponse:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1021329078)

@@ -9,11 +9,13 @@ import stelegram.types as nt
 sealed trait CdnFile extends stelegram.tl.core.platform.common.TlObject
 
 object CdnFile:
+
   /** [Telegram TL constructor · upload.cdnFileReuploadNeeded](https://core.telegram.org/constructor/upload.cdnFileReuploadNeeded) */
   final case class CdnFileReuploadNeeded(
-    request_token: nt.RequestToken
+    requestToken: nt.RequestToken
   ) extends stelegram.tl.namespaces.assets.upload.CdnFile:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-290921362)
+
   /** [Telegram TL constructor · upload.cdnFile](https://core.telegram.org/constructor/upload.cdnFile) */
   final case class CdnFile(
     bytes: nt.Bytes

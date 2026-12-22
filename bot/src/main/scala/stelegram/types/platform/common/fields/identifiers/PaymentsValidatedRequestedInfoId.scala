@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package platform.common
+package platform.common.fields.identifiers
 
 object PaymentsValidatedRequestedInfoIdHolder:
   opaque type PaymentsValidatedRequestedInfoId = String
@@ -13,5 +13,4 @@ object PaymentsValidatedRequestedInfoIdHolder:
   extension (v: PaymentsValidatedRequestedInfoId)
     def value: String = v
 
-type PaymentsValidatedRequestedInfoId = PaymentsValidatedRequestedInfoIdHolder.PaymentsValidatedRequestedInfoId
-val PaymentsValidatedRequestedInfoId: PaymentsValidatedRequestedInfoIdHolder.PaymentsValidatedRequestedInfoId.type = PaymentsValidatedRequestedInfoIdHolder.PaymentsValidatedRequestedInfoId
+export PaymentsValidatedRequestedInfoIdHolder.PaymentsValidatedRequestedInfoId

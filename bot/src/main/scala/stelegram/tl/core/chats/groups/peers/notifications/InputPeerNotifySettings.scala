@@ -10,14 +10,15 @@ import stelegram.types as nt
 sealed trait InputPeerNotifySettings extends stelegram.tl.core.platform.common.TlObject
 
 object InputPeerNotifySettings:
+
   /** [Telegram TL constructor · inputPeerNotifySettings](https://core.telegram.org/constructor/inputPeerNotifySettings) */
   final case class InputPeerNotifySettings(
-    show_previews: Option[nt.ShowPreviews] = None,
+    showPreviews: Option[nt.ShowPreviews] = None,
     silent: Option[nt.Silent] = None,
-    mute_until: Option[nt.MuteUntil] = None,
+    muteUntil: Option[nt.MuteUntil] = None,
     sound: Option[tl.NotificationSound] = None,
-    stories_muted: Option[nt.StoriesMuted] = None,
-    stories_hide_sender: Option[nt.StoriesHideSender] = None,
-    stories_sound: Option[tl.NotificationSound] = None
+    storiesMuted: Option[nt.StoriesMuted] = None,
+    storiesHideSender: Option[nt.StoriesHideSender] = None,
+    storiesSound: Option[tl.NotificationSound] = None
   ) extends stelegram.tl.core.chats.groups.peers.notifications.InputPeerNotifySettings:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-892638494)

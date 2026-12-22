@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.inputs
+package media.inputs.fields.identifiers
 
 object VenueIdHolder:
   opaque type VenueId = String
@@ -13,5 +13,4 @@ object VenueIdHolder:
   extension (v: VenueId)
     def value: String = v
 
-type VenueId = VenueIdHolder.VenueId
-val VenueId: VenueIdHolder.VenueId.type = VenueIdHolder.VenueId
+export VenueIdHolder.VenueId

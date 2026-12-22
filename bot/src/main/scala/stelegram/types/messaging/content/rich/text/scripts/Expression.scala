@@ -18,5 +18,4 @@ object ExpressionHolder:
   extension (v: Expression)
     def value: String = v
 
-type Expression = ExpressionHolder.Expression
-val Expression: ExpressionHolder.Expression.type = ExpressionHolder.Expression
+export ExpressionHolder.Expression

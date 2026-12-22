@@ -5,6 +5,9 @@ package bot
 package messaging.messages.posts.payments
 
 import io.circe.{Decoder, Encoder}
+import io.circe.derivation.ConfiguredDecoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · SuggestedPostPrice](https://core.telegram.org/bots/api#suggestedpostprice) */
@@ -14,5 +17,5 @@ final case class SuggestedPostPrice(
 )
 
 object SuggestedPostPrice:
-  given encoder: Encoder.AsObject[SuggestedPostPrice] = Encoder.AsObject.derived
-  given decoder: Decoder[SuggestedPostPrice] = Decoder.derived
+  given encoder: Encoder.AsObject[SuggestedPostPrice] = ConfiguredEncoder.derived
+  given decoder: Decoder[SuggestedPostPrice] = ConfiguredDecoder.derived

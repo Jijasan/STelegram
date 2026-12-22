@@ -10,10 +10,11 @@ import stelegram.types as nt
 sealed trait AutoSaveSettings extends stelegram.tl.core.platform.common.TlObject
 
 object AutoSaveSettings:
+
   /** [Telegram TL constructor · autoSaveSettings](https://core.telegram.org/constructor/autoSaveSettings) */
   final case class AutoSaveSettings(
     photos: nt.Photos = nt.Photos(false),
     videos: nt.Videos = nt.Videos(false),
-    video_max_size: Option[nt.VideoMaxSize] = None
+    videoMaxSize: Option[nt.VideoMaxSize] = None
   ) extends stelegram.tl.core.platform.common.settings.AutoSaveSettings:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-934791986)

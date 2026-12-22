@@ -9,6 +9,7 @@ import stelegram.types as nt
 sealed trait ContactBirthdays extends stelegram.tl.core.platform.common.TlObject
 
 object ContactBirthdays:
+
   /** [Telegram TL constructor · contacts.contactBirthdays](https://core.telegram.org/constructor/contacts.contactBirthdays) */
   final case class ContactBirthdays(
     contacts: Vector[tl.ContactBirthday],

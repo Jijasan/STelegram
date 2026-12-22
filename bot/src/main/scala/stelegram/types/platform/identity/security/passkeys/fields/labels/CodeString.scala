@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package platform.identity.security.passkeys
+package platform.identity.security.passkeys.fields.labels
 
 object CodeStringHolder:
   opaque type CodeString = String
@@ -13,5 +13,4 @@ object CodeStringHolder:
   extension (v: CodeString)
     def value: String = v
 
-type CodeString = CodeStringHolder.CodeString
-val CodeString: CodeStringHolder.CodeString.type = CodeStringHolder.CodeString
+export CodeStringHolder.CodeString

@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package platform.identity.security.passkeys
+package platform.identity.security.passkeys.fields.binary
 
 object AuthenticatorDataHolder:
   opaque type AuthenticatorData = Vector[Byte]
@@ -13,5 +13,4 @@ object AuthenticatorDataHolder:
   extension (v: AuthenticatorData)
     def value: Vector[Byte] = v
 
-type AuthenticatorData = AuthenticatorDataHolder.AuthenticatorData
-val AuthenticatorData: AuthenticatorDataHolder.AuthenticatorData.type = AuthenticatorDataHolder.AuthenticatorData
+export AuthenticatorDataHolder.AuthenticatorData

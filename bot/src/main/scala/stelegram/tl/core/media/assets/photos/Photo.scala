@@ -10,20 +10,22 @@ import stelegram.types as nt
 sealed trait Photo extends stelegram.tl.core.platform.common.TlObject
 
 object Photo:
+
   /** [Telegram TL constructor · photoEmpty](https://core.telegram.org/constructor/photoEmpty) */
   final case class PhotoEmpty(
     id: nt.PhotoId
   ) extends stelegram.tl.core.media.assets.photos.Photo:
     val constructorId: nt.ConstructorId = nt.ConstructorId(590459437)
+
   /** [Telegram TL constructor · photo](https://core.telegram.org/constructor/photo) */
   final case class Photo(
-    has_stickers: nt.HasStickers = nt.HasStickers(false),
+    hasStickers: nt.HasStickers = nt.HasStickers(false),
     id: nt.PhotoId,
-    access_hash: nt.AccessHash,
-    file_reference: nt.FileReference,
+    accessHash: nt.AccessHash,
+    fileReference: nt.FileReference,
     date: nt.DateInt,
     sizes: Vector[tl.PhotoSize],
-    video_sizes: Option[Vector[tl.VideoSize]] = None,
-    dc_id: nt.DcId
+    videoSizes: Option[Vector[tl.VideoSize]] = None,
+    dcId: nt.DcId
   ) extends stelegram.tl.core.media.assets.photos.Photo:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-82216347)

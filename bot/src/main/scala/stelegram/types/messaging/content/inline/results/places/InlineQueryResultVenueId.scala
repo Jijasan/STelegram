@@ -17,5 +17,4 @@ object InlineQueryResultVenueIdHolder:
   extension (v: InlineQueryResultVenueId)
     def value: String = v
 
-type InlineQueryResultVenueId = InlineQueryResultVenueIdHolder.InlineQueryResultVenueId
-val InlineQueryResultVenueId: InlineQueryResultVenueIdHolder.InlineQueryResultVenueId.type = InlineQueryResultVenueIdHolder.InlineQueryResultVenueId
+export InlineQueryResultVenueIdHolder.InlineQueryResultVenueId

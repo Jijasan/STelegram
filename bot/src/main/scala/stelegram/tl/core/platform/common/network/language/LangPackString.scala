@@ -10,23 +10,26 @@ import stelegram.types as nt
 sealed trait LangPackString extends stelegram.tl.core.platform.common.TlObject
 
 object LangPackString:
+
   /** [Telegram TL constructor · langPackString](https://core.telegram.org/constructor/langPackString) */
   final case class LangPackString(
     key: nt.Key,
     value: nt.ValueString
   ) extends stelegram.tl.core.platform.common.network.language.LangPackString:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-892239370)
+
   /** [Telegram TL constructor · langPackStringPluralized](https://core.telegram.org/constructor/langPackStringPluralized) */
   final case class LangPackStringPluralized(
     key: nt.Key,
-    zero_value: Option[nt.ZeroValue] = None,
-    one_value: Option[nt.OneValue] = None,
-    two_value: Option[nt.TwoValue] = None,
-    few_value: Option[nt.FewValue] = None,
-    many_value: Option[nt.ManyValue] = None,
-    other_value: nt.OtherValue
+    zeroValue: Option[nt.ZeroValue] = None,
+    oneValue: Option[nt.OneValue] = None,
+    twoValue: Option[nt.TwoValue] = None,
+    fewValue: Option[nt.FewValue] = None,
+    manyValue: Option[nt.ManyValue] = None,
+    otherValue: nt.OtherValue
   ) extends stelegram.tl.core.platform.common.network.language.LangPackString:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1816636575)
+
   /** [Telegram TL constructor · langPackStringDeleted](https://core.telegram.org/constructor/langPackStringDeleted) */
   final case class LangPackStringDeleted(
     key: nt.Key

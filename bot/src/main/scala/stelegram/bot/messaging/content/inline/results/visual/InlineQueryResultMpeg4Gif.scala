@@ -5,27 +5,29 @@ package bot
 package messaging.content.inline.results.visual
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · InlineQueryResultMpeg4Gif](https://core.telegram.org/bots/api#inlinequeryresultmpeg4gif) */
 final case class InlineQueryResultMpeg4Gif(
   `type`: "mpeg4_gif" = "mpeg4_gif",
   id: nt.InlineQueryResultMpeg4GifId,
-  mpeg4_url: nt.Mpeg4Url,
-  mpeg4_width: Option[nt.Mpeg4Width] = None,
-  mpeg4_height: Option[nt.Mpeg4Height] = None,
-  mpeg4_duration: Option[nt.Mpeg4Duration] = None,
-  thumbnail_url: nt.ThumbnailUrl,
-  thumbnail_mime_type: Option[nt.ThumbnailMimeType] = None,
+  mpeg4Url: nt.Mpeg4Url,
+  mpeg4Width: Option[nt.Mpeg4Width] = None,
+  mpeg4Height: Option[nt.Mpeg4Height] = None,
+  mpeg4Duration: Option[nt.Mpeg4Duration] = None,
+  thumbnailUrl: nt.ThumbnailUrl,
+  thumbnailMimeType: Option[nt.ThumbnailMimeType] = None,
   title: Option[nt.Title] = None,
   caption: Option[nt.Caption] = None,
-  parse_mode: Option[nt.ParseMode] = None,
-  caption_entities: Vector[MessageEntity] = Vector.empty,
-  show_caption_above_media: Option[nt.ShowCaptionAboveMedia] = None,
-  reply_markup: Option[InlineKeyboardMarkup] = None,
-  input_message_content: Option[InputMessageContent] = None
+  parseMode: Option[nt.ParseMode] = None,
+  captionEntities: Vector[MessageEntity] = Vector.empty,
+  showCaptionAboveMedia: Option[nt.ShowCaptionAboveMedia] = None,
+  replyMarkup: Option[InlineKeyboardMarkup] = None,
+  inputMessageContent: Option[InputMessageContent] = None
 )
 
 object InlineQueryResultMpeg4Gif:
-  private given caption_entitiesEncoder: Encoder[Vector[MessageEntity]] = stelegram.OptionalVector.encoder
-  given encoder: Encoder.AsObject[InlineQueryResultMpeg4Gif] = Encoder.AsObject.derived
+  private given captionEntitiesEncoder: Encoder[Vector[MessageEntity]] = stelegram.OptionalVector.encoder
+  given encoder: Encoder.AsObject[InlineQueryResultMpeg4Gif] = ConfiguredEncoder.derived

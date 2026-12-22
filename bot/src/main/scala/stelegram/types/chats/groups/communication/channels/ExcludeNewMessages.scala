@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package chats.groups.channels
+package chats.groups.communication.channels
 
 object ExcludeNewMessagesHolder:
   opaque type ExcludeNewMessages = Boolean
@@ -13,5 +13,4 @@ object ExcludeNewMessagesHolder:
   extension (v: ExcludeNewMessages)
     def value: Boolean = v
 
-type ExcludeNewMessages = ExcludeNewMessagesHolder.ExcludeNewMessages
-val ExcludeNewMessages: ExcludeNewMessagesHolder.ExcludeNewMessages.type = ExcludeNewMessagesHolder.ExcludeNewMessages
+export ExcludeNewMessagesHolder.ExcludeNewMessages

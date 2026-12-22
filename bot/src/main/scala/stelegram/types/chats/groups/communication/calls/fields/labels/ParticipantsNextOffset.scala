@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package chats.groups.calls
+package chats.groups.communication.calls.fields.labels
 
 object ParticipantsNextOffsetHolder:
   opaque type ParticipantsNextOffset = String
@@ -13,5 +13,4 @@ object ParticipantsNextOffsetHolder:
   extension (v: ParticipantsNextOffset)
     def value: String = v
 
-type ParticipantsNextOffset = ParticipantsNextOffsetHolder.ParticipantsNextOffset
-val ParticipantsNextOffset: ParticipantsNextOffsetHolder.ParticipantsNextOffset.type = ParticipantsNextOffsetHolder.ParticipantsNextOffset
+export ParticipantsNextOffsetHolder.ParticipantsNextOffset

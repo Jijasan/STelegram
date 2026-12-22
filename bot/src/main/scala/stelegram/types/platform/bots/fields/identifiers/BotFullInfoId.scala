@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package platform.bots
+package platform.bots.fields.identifiers
 
 import io.circe.Decoder
 
@@ -17,5 +17,4 @@ object BotFullInfoIdHolder:
   extension (v: BotFullInfoId)
     def value: Long = v
 
-type BotFullInfoId = BotFullInfoIdHolder.BotFullInfoId
-val BotFullInfoId: BotFullInfoIdHolder.BotFullInfoId.type = BotFullInfoIdHolder.BotFullInfoId
+export BotFullInfoIdHolder.BotFullInfoId

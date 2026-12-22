@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.assets.files.web
+package media.assets.files.web.fields.flags
 
 object HasLargeMediaHolder:
   opaque type HasLargeMedia = Boolean
@@ -13,5 +13,4 @@ object HasLargeMediaHolder:
   extension (v: HasLargeMedia)
     def value: Boolean = v
 
-type HasLargeMedia = HasLargeMediaHolder.HasLargeMedia
-val HasLargeMedia: HasLargeMediaHolder.HasLargeMedia.type = HasLargeMediaHolder.HasLargeMedia
+export HasLargeMediaHolder.HasLargeMedia

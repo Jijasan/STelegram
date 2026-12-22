@@ -5,12 +5,14 @@ package bot
 package messaging.messages.posts
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 
 /** [Telegram Bot API · SuggestedPostApprovalFailed](https://core.telegram.org/bots/api#suggestedpostapprovalfailed) */
 final case class SuggestedPostApprovalFailed(
-  suggested_post_message: Option[MessageContent] = None,
+  suggestedPostMessage: Option[MessageContent] = None,
   price: SuggestedPostPrice
 )
 
 object SuggestedPostApprovalFailed:
-  given decoder: Decoder[SuggestedPostApprovalFailed] = Decoder.derived
+  given decoder: Decoder[SuggestedPostApprovalFailed] = ConfiguredDecoder.derived

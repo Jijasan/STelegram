@@ -39,6 +39,7 @@ enum UpdateEvent:
   case StoppedMessageGeneration(value: bot.MessageGenerationStopped)
 
 object UpdateEvent:
+
   /** Events whose top-level payload is a message, including edits and channel posts. */
   sealed trait WithMessage:
     def message: bot.MessageContent

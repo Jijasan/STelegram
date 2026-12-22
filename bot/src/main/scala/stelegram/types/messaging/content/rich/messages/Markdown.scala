@@ -17,5 +17,4 @@ object MarkdownHolder:
   extension (v: Markdown)
     def value: String = v
 
-type Markdown = MarkdownHolder.Markdown
-val Markdown: MarkdownHolder.Markdown.type = MarkdownHolder.Markdown
+export MarkdownHolder.Markdown

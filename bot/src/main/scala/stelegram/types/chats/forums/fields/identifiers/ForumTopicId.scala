@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package chats.forums
+package chats.forums.fields.identifiers
 
 object ForumTopicIdHolder:
   opaque type ForumTopicId = Int
@@ -13,5 +13,4 @@ object ForumTopicIdHolder:
   extension (v: ForumTopicId)
     def value: Int = v
 
-type ForumTopicId = ForumTopicIdHolder.ForumTopicId
-val ForumTopicId: ForumTopicIdHolder.ForumTopicId.type = ForumTopicIdHolder.ForumTopicId
+export ForumTopicIdHolder.ForumTopicId

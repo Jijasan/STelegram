@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package chats.groups.peers.inputs
+package chats.groups.peers.inputs.fields.flags
 
 object HasUsernameHolder:
   opaque type HasUsername = Boolean
@@ -13,5 +13,4 @@ object HasUsernameHolder:
   extension (v: HasUsername)
     def value: Boolean = v
 
-type HasUsername = HasUsernameHolder.HasUsername
-val HasUsername: HasUsernameHolder.HasUsername.type = HasUsernameHolder.HasUsername
+export HasUsernameHolder.HasUsername

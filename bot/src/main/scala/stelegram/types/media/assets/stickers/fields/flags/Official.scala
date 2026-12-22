@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.assets.stickers
+package media.assets.stickers.fields.flags
 
 object OfficialHolder:
   opaque type Official = Boolean
@@ -13,5 +13,4 @@ object OfficialHolder:
   extension (v: Official)
     def value: Boolean = v
 
-type Official = OfficialHolder.Official
-val Official: OfficialHolder.Official.type = OfficialHolder.Official
+export OfficialHolder.Official

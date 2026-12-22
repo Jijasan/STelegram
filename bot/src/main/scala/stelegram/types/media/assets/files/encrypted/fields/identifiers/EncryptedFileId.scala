@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.assets.files.encrypted
+package media.assets.files.encrypted.fields.identifiers
 
 object EncryptedFileIdHolder:
   opaque type EncryptedFileId = Long
@@ -13,5 +13,4 @@ object EncryptedFileIdHolder:
   extension (v: EncryptedFileId)
     def value: Long = v
 
-type EncryptedFileId = EncryptedFileIdHolder.EncryptedFileId
-val EncryptedFileId: EncryptedFileIdHolder.EncryptedFileId.type = EncryptedFileIdHolder.EncryptedFileId
+export EncryptedFileIdHolder.EncryptedFileId

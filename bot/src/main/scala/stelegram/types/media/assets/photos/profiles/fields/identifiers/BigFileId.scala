@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.assets.photos.profiles
+package media.assets.photos.profiles.fields.identifiers
 
 import io.circe.Decoder
 
@@ -17,5 +17,4 @@ object BigFileIdHolder:
   extension (v: BigFileId)
     def value: String = v
 
-type BigFileId = BigFileIdHolder.BigFileId
-val BigFileId: BigFileIdHolder.BigFileId.type = BigFileIdHolder.BigFileId
+export BigFileIdHolder.BigFileId

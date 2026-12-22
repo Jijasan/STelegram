@@ -3,17 +3,19 @@
 package stelegram.api.accounts.commerce.business.domain.requests
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.api.BotMethod
 import stelegram.api.accounts.commerce.business.domain.responses.DeleteBusinessMessagesResponse
 import stelegram.types as nt
 
 /** Parameters for [deleteBusinessMessages](https://core.telegram.org/bots/api#deletebusinessmessages). */
 final case class DeleteBusinessMessagesRequest(
-  business_connection_id: nt.BusinessConnectionId,
-  message_ids: Vector[nt.MessageId]
+  businessConnectionId: nt.BusinessConnectionId,
+  messageIds: Vector[nt.MessageId]
 )
 
 object DeleteBusinessMessagesRequest:
-  given encoder: Encoder.AsObject[DeleteBusinessMessagesRequest] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[DeleteBusinessMessagesRequest] = ConfiguredEncoder.derived
   given method: BotMethod[DeleteBusinessMessagesRequest, DeleteBusinessMessagesResponse] =
     BotMethod(nt.BotMethodName("deleteBusinessMessages"))

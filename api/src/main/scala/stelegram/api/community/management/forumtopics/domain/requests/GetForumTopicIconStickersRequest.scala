@@ -3,6 +3,8 @@
 package stelegram.api.community.management.forumtopics.domain.requests
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.api.BotMethod
 import stelegram.api.community.management.forumtopics.domain.responses.GetForumTopicIconStickersResponse
 import stelegram.types as nt
@@ -11,6 +13,6 @@ import stelegram.types as nt
 final case class GetForumTopicIconStickersRequest()
 
 object GetForumTopicIconStickersRequest:
-  given encoder: Encoder.AsObject[GetForumTopicIconStickersRequest] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[GetForumTopicIconStickersRequest] = ConfiguredEncoder.derived
   given method: BotMethod[GetForumTopicIconStickersRequest, GetForumTopicIconStickersResponse] =
     BotMethod(nt.BotMethodName("getForumTopicIconStickers"))

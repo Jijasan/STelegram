@@ -3,18 +3,20 @@
 package stelegram.api.accounts.commerce.business.domain.requests
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.api.BotMethod
 import stelegram.api.accounts.commerce.business.domain.responses.ReadBusinessMessageResponse
 import stelegram.types as nt
 
 /** Parameters for [readBusinessMessage](https://core.telegram.org/bots/api#readbusinessmessage). */
 final case class ReadBusinessMessageRequest(
-  business_connection_id: nt.BusinessConnectionId,
-  chat_id: nt.ChatId,
-  message_id: nt.MessageId
+  businessConnectionId: nt.BusinessConnectionId,
+  chatId: nt.ChatId,
+  messageId: nt.MessageId
 )
 
 object ReadBusinessMessageRequest:
-  given encoder: Encoder.AsObject[ReadBusinessMessageRequest] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[ReadBusinessMessageRequest] = ConfiguredEncoder.derived
   given method: BotMethod[ReadBusinessMessageRequest, ReadBusinessMessageResponse] =
     BotMethod(nt.BotMethodName("readBusinessMessage"))

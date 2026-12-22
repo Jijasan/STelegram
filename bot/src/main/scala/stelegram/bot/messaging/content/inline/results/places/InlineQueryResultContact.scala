@@ -5,22 +5,24 @@ package bot
 package messaging.content.inline.results.places
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · InlineQueryResultContact](https://core.telegram.org/bots/api#inlinequeryresultcontact) */
 final case class InlineQueryResultContact(
   `type`: "contact" = "contact",
   id: nt.InlineQueryResultContactId,
-  phone_number: nt.PhoneNumber,
-  first_name: nt.FirstName,
-  last_name: Option[nt.LastName] = None,
+  phoneNumber: nt.PhoneNumber,
+  firstName: nt.FirstName,
+  lastName: Option[nt.LastName] = None,
   vcard: Option[nt.Vcard] = None,
-  reply_markup: Option[InlineKeyboardMarkup] = None,
-  input_message_content: Option[InputMessageContent] = None,
-  thumbnail_url: Option[nt.ThumbnailUrl] = None,
-  thumbnail_width: Option[nt.ThumbnailWidth] = None,
-  thumbnail_height: Option[nt.ThumbnailHeight] = None
+  replyMarkup: Option[InlineKeyboardMarkup] = None,
+  inputMessageContent: Option[InputMessageContent] = None,
+  thumbnailUrl: Option[nt.ThumbnailUrl] = None,
+  thumbnailWidth: Option[nt.ThumbnailWidth] = None,
+  thumbnailHeight: Option[nt.ThumbnailHeight] = None
 )
 
 object InlineQueryResultContact:
-  given encoder: Encoder.AsObject[InlineQueryResultContact] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[InlineQueryResultContact] = ConfiguredEncoder.derived

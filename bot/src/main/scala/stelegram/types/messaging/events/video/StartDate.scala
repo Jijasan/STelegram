@@ -17,5 +17,4 @@ object StartDateHolder:
   extension (v: StartDate)
     def value: Long = v
 
-type StartDate = StartDateHolder.StartDate
-val StartDate: StartDateHolder.StartDate.type = StartDateHolder.StartDate
+export StartDateHolder.StartDate

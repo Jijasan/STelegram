@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.content.keyboards.requests
+package messaging.content.keyboards.requests.fields.numbers
 
 import io.circe.Encoder
 
@@ -17,5 +17,4 @@ object MaxQuantityHolder:
   extension (v: MaxQuantity)
     def value: Long = v
 
-type MaxQuantity = MaxQuantityHolder.MaxQuantity
-val MaxQuantity: MaxQuantityHolder.MaxQuantity.type = MaxQuantityHolder.MaxQuantity
+export MaxQuantityHolder.MaxQuantity

@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.inputs
+package media.inputs.fields.identifiers
 
 object InputMediaIdHolder:
   opaque type InputMediaId = Int
@@ -13,5 +13,4 @@ object InputMediaIdHolder:
   extension (v: InputMediaId)
     def value: Int = v
 
-type InputMediaId = InputMediaIdHolder.InputMediaId
-val InputMediaId: InputMediaIdHolder.InputMediaId.type = InputMediaIdHolder.InputMediaId
+export InputMediaIdHolder.InputMediaId

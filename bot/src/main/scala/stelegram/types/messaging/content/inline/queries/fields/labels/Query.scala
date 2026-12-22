@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.content.inline.queries
+package messaging.content.inline.queries.fields.labels
 
 import io.circe.{Decoder, Encoder}
 
@@ -18,5 +18,4 @@ object QueryHolder:
   extension (v: Query)
     def value: String = v
 
-type Query = QueryHolder.Query
-val Query: QueryHolder.Query.type = QueryHolder.Query
+export QueryHolder.Query

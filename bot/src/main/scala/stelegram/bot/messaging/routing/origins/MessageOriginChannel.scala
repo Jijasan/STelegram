@@ -5,6 +5,8 @@ package bot
 package messaging.routing.origins
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · MessageOriginChannel](https://core.telegram.org/bots/api#messageoriginchannel) */
@@ -12,9 +14,9 @@ final case class MessageOriginChannel(
   `type`: "channel" = "channel",
   date: nt.Date,
   chat: Chat,
-  message_id: nt.MessageId,
-  author_signature: Option[nt.AuthorSignature] = None
+  messageId: nt.MessageId,
+  authorSignature: Option[nt.AuthorSignature] = None
 )
 
 object MessageOriginChannel:
-  given decoder: Decoder[MessageOriginChannel] = Decoder.derived
+  given decoder: Decoder[MessageOriginChannel] = ConfiguredDecoder.derived

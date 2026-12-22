@@ -5,6 +5,8 @@ package bot
 package media.inputs.places
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · InputMediaLink](https://core.telegram.org/bots/api#inputmedialink) */
@@ -14,4 +16,4 @@ final case class InputMediaLink(
 )
 
 object InputMediaLink:
-  given encoder: Encoder.AsObject[InputMediaLink] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[InputMediaLink] = ConfiguredEncoder.derived

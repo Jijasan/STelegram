@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package chats.groups.peers
+package chats.groups.peers.fields.identifiers
 
 object BackgroundEmojiIdHolder:
   opaque type BackgroundEmojiId = Long
@@ -13,5 +13,4 @@ object BackgroundEmojiIdHolder:
   extension (v: BackgroundEmojiId)
     def value: Long = v
 
-type BackgroundEmojiId = BackgroundEmojiIdHolder.BackgroundEmojiId
-val BackgroundEmojiId: BackgroundEmojiIdHolder.BackgroundEmojiId.type = BackgroundEmojiIdHolder.BackgroundEmojiId
+export BackgroundEmojiIdHolder.BackgroundEmojiId

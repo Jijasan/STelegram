@@ -13,5 +13,4 @@ object SideMenuDisclaimerNeededHolder:
   extension (v: SideMenuDisclaimerNeeded)
     def value: Boolean = v
 
-type SideMenuDisclaimerNeeded = SideMenuDisclaimerNeededHolder.SideMenuDisclaimerNeeded
-val SideMenuDisclaimerNeeded: SideMenuDisclaimerNeededHolder.SideMenuDisclaimerNeeded.type = SideMenuDisclaimerNeededHolder.SideMenuDisclaimerNeeded
+export SideMenuDisclaimerNeededHolder.SideMenuDisclaimerNeeded

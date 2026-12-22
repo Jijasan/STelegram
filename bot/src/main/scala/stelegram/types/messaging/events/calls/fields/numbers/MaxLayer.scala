@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.events.calls
+package messaging.events.calls.fields.numbers
 
 object MaxLayerHolder:
   opaque type MaxLayer = Int
@@ -13,5 +13,4 @@ object MaxLayerHolder:
   extension (v: MaxLayer)
     def value: Int = v
 
-type MaxLayer = MaxLayerHolder.MaxLayer
-val MaxLayer: MaxLayerHolder.MaxLayer.type = MaxLayerHolder.MaxLayer
+export MaxLayerHolder.MaxLayer

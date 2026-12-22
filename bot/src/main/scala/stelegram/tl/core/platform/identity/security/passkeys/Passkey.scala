@@ -10,12 +10,13 @@ import stelegram.types as nt
 sealed trait Passkey extends stelegram.tl.core.platform.common.TlObject
 
 object Passkey:
+
   /** [Telegram TL constructor · passkey](https://core.telegram.org/constructor/passkey) */
   final case class Passkey(
     id: nt.PasskeyId,
     name: nt.Name,
     date: nt.DateInt,
-    software_emoji_id: Option[nt.SoftwareEmojiId] = None,
-    last_usage_date: Option[nt.LastUsageDate] = None
+    softwareEmojiId: Option[nt.SoftwareEmojiId] = None,
+    lastUsageDate: Option[nt.LastUsageDate] = None
   ) extends stelegram.tl.core.platform.identity.security.passkeys.Passkey:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1738457409)

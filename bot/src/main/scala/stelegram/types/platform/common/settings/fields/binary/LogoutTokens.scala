@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package platform.common.settings
+package platform.common.settings.fields.binary
 
 object LogoutTokensHolder:
   opaque type LogoutTokens = Vector[Byte]
@@ -13,5 +13,4 @@ object LogoutTokensHolder:
   extension (v: LogoutTokens)
     def value: Vector[Byte] = v
 
-type LogoutTokens = LogoutTokensHolder.LogoutTokens
-val LogoutTokens: LogoutTokensHolder.LogoutTokens.type = LogoutTokensHolder.LogoutTokens
+export LogoutTokensHolder.LogoutTokens

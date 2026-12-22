@@ -9,6 +9,7 @@ import stelegram.types as nt
 sealed trait MessageEditData extends stelegram.tl.core.platform.common.TlObject
 
 object MessageEditData:
+
   /** [Telegram TL constructor · messages.messageEditData](https://core.telegram.org/constructor/messages.messageEditData) */
   final case class MessageEditData(
     caption: nt.CaptionBoolean = nt.CaptionBoolean(false)

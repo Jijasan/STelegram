@@ -10,11 +10,12 @@ import stelegram.types as nt
 sealed trait KeyboardButtonStyle extends stelegram.tl.core.platform.common.TlObject
 
 object KeyboardButtonStyle:
+
   /** [Telegram TL constructor · keyboardButtonStyle](https://core.telegram.org/constructor/keyboardButtonStyle) */
   final case class KeyboardButtonStyle(
-    bg_primary: nt.BgPrimary = nt.BgPrimary(false),
-    bg_danger: nt.BgDanger = nt.BgDanger(false),
-    bg_success: nt.BgSuccess = nt.BgSuccess(false),
+    bgPrimary: nt.BgPrimary = nt.BgPrimary(false),
+    bgDanger: nt.BgDanger = nt.BgDanger(false),
+    bgSuccess: nt.BgSuccess = nt.BgSuccess(false),
     icon: Option[nt.Icon] = None
   ) extends stelegram.tl.core.messaging.content.keyboards.KeyboardButtonStyle:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1339896880)

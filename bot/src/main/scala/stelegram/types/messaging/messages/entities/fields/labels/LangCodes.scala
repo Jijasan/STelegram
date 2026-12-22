@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.messages.entities
+package messaging.messages.entities.fields.labels
 
 object LangCodesHolder:
   opaque type LangCodes = String
@@ -13,5 +13,4 @@ object LangCodesHolder:
   extension (v: LangCodes)
     def value: String = v
 
-type LangCodes = LangCodesHolder.LangCodes
-val LangCodes: LangCodesHolder.LangCodes.type = LangCodesHolder.LangCodes
+export LangCodesHolder.LangCodes

@@ -10,12 +10,14 @@ import stelegram.types as nt
 sealed trait InputTheme extends stelegram.tl.core.platform.common.TlObject
 
 object InputTheme:
+
   /** [Telegram TL constructor · inputTheme](https://core.telegram.org/constructor/inputTheme) */
   final case class InputTheme(
     id: nt.InputThemeId,
-    access_hash: nt.AccessHash
+    accessHash: nt.AccessHash
   ) extends stelegram.tl.core.chats.appearance.themes.InputTheme:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1012306921)
+
   /** [Telegram TL constructor · inputThemeSlug](https://core.telegram.org/constructor/inputThemeSlug) */
   final case class InputThemeSlug(
     slug: nt.Slug

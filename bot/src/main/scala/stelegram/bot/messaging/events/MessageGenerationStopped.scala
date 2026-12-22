@@ -5,14 +5,16 @@ package bot
 package messaging.events
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · MessageGenerationStopped](https://core.telegram.org/bots/api#messagegenerationstopped) */
 final case class MessageGenerationStopped(
   chat: Chat,
-  message_thread_id: Option[nt.MessageThreadId] = None,
-  draft_id: nt.DraftId
+  messageThreadId: Option[nt.MessageThreadId] = None,
+  draftId: nt.DraftId
 )
 
 object MessageGenerationStopped:
-  given decoder: Decoder[MessageGenerationStopped] = Decoder.derived
+  given decoder: Decoder[MessageGenerationStopped] = ConfiguredDecoder.derived

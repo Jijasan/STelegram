@@ -10,17 +10,20 @@ import stelegram.types as nt
 sealed trait InputChatPhoto extends stelegram.tl.core.platform.common.TlObject
 
 object InputChatPhoto:
+
   /** [Telegram TL constructor · inputChatPhotoEmpty](https://core.telegram.org/constructor/inputChatPhotoEmpty) */
   case object InputChatPhotoEmpty extends stelegram.tl.core.media.assets.photos.profiles.InputChatPhoto:
     val constructorId: nt.ConstructorId = nt.ConstructorId(480546647)
+
   /** [Telegram TL constructor · inputChatUploadedPhoto](https://core.telegram.org/constructor/inputChatUploadedPhoto) */
   final case class InputChatUploadedPhoto(
     file: Option[tl.InputFile] = None,
     video: Option[tl.InputFile] = None,
-    video_start_ts: Option[nt.VideoStartTs] = None,
-    video_emoji_markup: Option[tl.VideoSize] = None
+    videoStartTs: Option[nt.VideoStartTs] = None,
+    videoEmojiMarkup: Option[tl.VideoSize] = None
   ) extends stelegram.tl.core.media.assets.photos.profiles.InputChatPhoto:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1110593856)
+
   /** [Telegram TL constructor · inputChatPhoto](https://core.telegram.org/constructor/inputChatPhoto) */
   final case class InputChatPhoto(
     id: tl.InputPhoto

@@ -5,14 +5,16 @@ package bot
 package platform.bots.managed
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · KeyboardButtonRequestManagedBot](https://core.telegram.org/bots/api#keyboardbuttonrequestmanagedbot) */
 final case class KeyboardButtonRequestManagedBot(
-  request_id: nt.RequestId,
-  suggested_name: Option[nt.SuggestedName] = None,
-  suggested_username: Option[nt.SuggestedUsername] = None
+  requestId: nt.RequestId,
+  suggestedName: Option[nt.SuggestedName] = None,
+  suggestedUsername: Option[nt.SuggestedUsername] = None
 )
 
 object KeyboardButtonRequestManagedBot:
-  given encoder: Encoder.AsObject[KeyboardButtonRequestManagedBot] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[KeyboardButtonRequestManagedBot] = ConfiguredEncoder.derived

@@ -9,6 +9,7 @@ import stelegram.types as nt
 sealed trait MegagroupStats extends stelegram.tl.core.platform.common.TlObject
 
 object MegagroupStats:
+
   /** [Telegram TL constructor · stats.megagroupStats](https://core.telegram.org/constructor/stats.megagroupStats) */
   final case class MegagroupStats(
     period: tl.StatsDateRangeDays,
@@ -16,17 +17,17 @@ object MegagroupStats:
     messages: tl.StatsAbsValueAndPrev,
     viewers: tl.StatsAbsValueAndPrev,
     posters: tl.StatsAbsValueAndPrev,
-    growth_graph: tl.StatsGraph,
-    members_graph: tl.StatsGraph,
-    new_members_by_source_graph: tl.StatsGraph,
-    languages_graph: tl.StatsGraph,
-    messages_graph: tl.StatsGraph,
-    actions_graph: tl.StatsGraph,
-    top_hours_graph: tl.StatsGraph,
-    weekdays_graph: tl.StatsGraph,
-    top_posters: Vector[tl.StatsGroupTopPoster],
-    top_admins: Vector[tl.StatsGroupTopAdmin],
-    top_inviters: Vector[tl.StatsGroupTopInviter],
+    growthGraph: tl.StatsGraph,
+    membersGraph: tl.StatsGraph,
+    newMembersBySourceGraph: tl.StatsGraph,
+    languagesGraph: tl.StatsGraph,
+    messagesGraph: tl.StatsGraph,
+    actionsGraph: tl.StatsGraph,
+    topHoursGraph: tl.StatsGraph,
+    weekdaysGraph: tl.StatsGraph,
+    topPosters: Vector[tl.StatsGroupTopPoster],
+    topAdmins: Vector[tl.StatsGroupTopAdmin],
+    topInviters: Vector[tl.StatsGroupTopInviter],
     users: Vector[tl.User]
   ) extends stelegram.tl.namespaces.system.stats.MegagroupStats:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-276825834)

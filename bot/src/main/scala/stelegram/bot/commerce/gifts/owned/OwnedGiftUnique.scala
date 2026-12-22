@@ -5,20 +5,22 @@ package bot
 package commerce.gifts.owned
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · OwnedGiftUnique](https://core.telegram.org/bots/api#ownedgiftunique) */
 final case class OwnedGiftUnique(
   `type`: "unique" = "unique",
   gift: UniqueGift,
-  owned_gift_id: Option[nt.OwnedGiftId] = None,
-  sender_user: Option[User] = None,
-  send_date: nt.SendDate,
-  is_saved: Option[true] = None,
-  can_be_transferred: Option[true] = None,
-  transfer_star_count: Option[nt.TransferStarCount] = None,
-  next_transfer_date: Option[nt.NextTransferDate] = None
+  ownedGiftId: Option[nt.OwnedGiftId] = None,
+  senderUser: Option[User] = None,
+  sendDate: nt.SendDate,
+  isSaved: Option[true] = None,
+  canBeTransferred: Option[true] = None,
+  transferStarCount: Option[nt.TransferStarCount] = None,
+  nextTransferDate: Option[nt.NextTransferDate] = None
 )
 
 object OwnedGiftUnique:
-  given decoder: Decoder[OwnedGiftUnique] = Decoder.derived
+  given decoder: Decoder[OwnedGiftUnique] = ConfiguredDecoder.derived

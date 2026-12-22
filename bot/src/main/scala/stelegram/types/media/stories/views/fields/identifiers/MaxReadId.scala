@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.stories.views
+package media.stories.views.fields.identifiers
 
 object MaxReadIdHolder:
   opaque type MaxReadId = Int
@@ -13,5 +13,4 @@ object MaxReadIdHolder:
   extension (v: MaxReadId)
     def value: Int = v
 
-type MaxReadId = MaxReadIdHolder.MaxReadId
-val MaxReadId: MaxReadIdHolder.MaxReadId.type = MaxReadIdHolder.MaxReadId
+export MaxReadIdHolder.MaxReadId

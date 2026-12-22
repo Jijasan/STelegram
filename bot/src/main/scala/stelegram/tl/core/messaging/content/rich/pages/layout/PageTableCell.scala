@@ -10,13 +10,14 @@ import stelegram.types as nt
 sealed trait PageTableCell extends stelegram.tl.core.platform.common.TlObject
 
 object PageTableCell:
+
   /** [Telegram TL constructor · pageTableCell](https://core.telegram.org/constructor/pageTableCell) */
   final case class PageTableCell(
     header: nt.Header = nt.Header(false),
-    align_center: nt.AlignCenter = nt.AlignCenter(false),
-    align_right: nt.AlignRight = nt.AlignRight(false),
-    valign_middle: nt.ValignMiddle = nt.ValignMiddle(false),
-    valign_bottom: nt.ValignBottom = nt.ValignBottom(false),
+    alignCenter: nt.AlignCenter = nt.AlignCenter(false),
+    alignRight: nt.AlignRight = nt.AlignRight(false),
+    valignMiddle: nt.ValignMiddle = nt.ValignMiddle(false),
+    valignBottom: nt.ValignBottom = nt.ValignBottom(false),
     text: Option[tl.RichText] = None,
     colspan: Option[nt.ColspanInt] = None,
     rowspan: Option[nt.RowspanInt] = None

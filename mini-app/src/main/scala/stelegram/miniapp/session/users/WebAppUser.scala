@@ -9,13 +9,13 @@ import stelegram.types as nt
 /** [Telegram Mini Apps · WebAppUser](https://core.telegram.org/bots/webapps#webappuser) */
 final case class WebAppUser(
   id: nt.UserId,
-  is_bot: Option[nt.IsBot] = None,
-  first_name: nt.FirstName,
-  last_name: Option[nt.LastName] = None,
+  isBot: Option[nt.IsBot] = None,
+  firstName: nt.FirstName,
+  lastName: Option[nt.LastName] = None,
   username: Option[nt.Username] = None,
-  language_code: Option[nt.LanguageCode] = None,
-  is_premium: Option[true] = None,
-  added_to_attachment_menu: Option[true] = None,
-  allows_write_to_pm: Option[true] = None,
-  photo_url: Option[nt.PhotoUrl] = None
+  languageCode: Option[nt.LanguageCode] = None,
+  isPremium: Option[true] = None,
+  addedToAttachmentMenu: Option[true] = None,
+  allowsWriteToPm: Option[true] = None,
+  photoUrl: Option[nt.PhotoUrl] = None
 )

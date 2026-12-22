@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package platform.identity.security.privacy
+package platform.identity.security.privacy.fields.flags
 
 object ArchiveAndMuteNewNoncontactPeersHolder:
   opaque type ArchiveAndMuteNewNoncontactPeers = Boolean
@@ -13,5 +13,4 @@ object ArchiveAndMuteNewNoncontactPeersHolder:
   extension (v: ArchiveAndMuteNewNoncontactPeers)
     def value: Boolean = v
 
-type ArchiveAndMuteNewNoncontactPeers = ArchiveAndMuteNewNoncontactPeersHolder.ArchiveAndMuteNewNoncontactPeers
-val ArchiveAndMuteNewNoncontactPeers: ArchiveAndMuteNewNoncontactPeersHolder.ArchiveAndMuteNewNoncontactPeers.type = ArchiveAndMuteNewNoncontactPeersHolder.ArchiveAndMuteNewNoncontactPeers
+export ArchiveAndMuteNewNoncontactPeersHolder.ArchiveAndMuteNewNoncontactPeers

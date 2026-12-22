@@ -5,13 +5,15 @@ package bot
 package commerce.business.hours
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · BusinessOpeningHours](https://core.telegram.org/bots/api#businessopeninghours) */
 final case class BusinessOpeningHours(
-  time_zone_name: nt.TimeZoneName,
-  opening_hours: Vector[BusinessOpeningHoursInterval]
+  timeZoneName: nt.TimeZoneName,
+  openingHours: Vector[BusinessOpeningHoursInterval]
 )
 
 object BusinessOpeningHours:
-  given decoder: Decoder[BusinessOpeningHours] = Decoder.derived
+  given decoder: Decoder[BusinessOpeningHours] = ConfiguredDecoder.derived

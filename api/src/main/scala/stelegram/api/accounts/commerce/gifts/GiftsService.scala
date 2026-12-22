@@ -7,16 +7,22 @@ import stelegram.api.accounts.commerce.gifts.domain.requests.*
 import stelegram.api.accounts.commerce.gifts.domain.responses.*
 
 trait GiftsService[F[_]]:
+
   /** [Telegram Bot API · getAvailableGifts](https://core.telegram.org/bots/api#getavailablegifts) */
   def getAvailableGifts(request: GetAvailableGiftsRequest): F[GetAvailableGiftsResponse]
+
   /** [Telegram Bot API · sendGift](https://core.telegram.org/bots/api#sendgift) */
   def sendGift(request: SendGiftRequest): F[SendGiftResponse]
+
   /** [Telegram Bot API · giftPremiumSubscription](https://core.telegram.org/bots/api#giftpremiumsubscription) */
   def giftPremiumSubscription(request: GiftPremiumSubscriptionRequest): F[GiftPremiumSubscriptionResponse]
+
   /** [Telegram Bot API · getUserGifts](https://core.telegram.org/bots/api#getusergifts) */
   def getUserGifts(request: GetUserGiftsRequest): F[GetUserGiftsResponse]
+
   /** [Telegram Bot API · getChatGifts](https://core.telegram.org/bots/api#getchatgifts) */
   def getChatGifts(request: GetChatGiftsRequest): F[GetChatGiftsResponse]
+
   /** [Telegram Bot API · getUniqueGift](https://core.telegram.org/bots/api#getuniquegift) */
   def getUniqueGift(request: GetUniqueGiftRequest): F[GetUniqueGiftResponse]
 

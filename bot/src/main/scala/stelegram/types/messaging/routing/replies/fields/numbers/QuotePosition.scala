@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.routing.replies
+package messaging.routing.replies.fields.numbers
 
 import io.circe.Encoder
 
@@ -17,5 +17,4 @@ object QuotePositionHolder:
   extension (v: QuotePosition)
     def value: Long = v
 
-type QuotePosition = QuotePositionHolder.QuotePosition
-val QuotePosition: QuotePositionHolder.QuotePosition.type = QuotePositionHolder.QuotePosition
+export QuotePositionHolder.QuotePosition

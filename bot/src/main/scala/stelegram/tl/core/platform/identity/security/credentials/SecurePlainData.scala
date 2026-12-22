@@ -10,11 +10,13 @@ import stelegram.types as nt
 sealed trait SecurePlainData extends stelegram.tl.core.platform.common.TlObject
 
 object SecurePlainData:
+
   /** [Telegram TL constructor · securePlainPhone](https://core.telegram.org/constructor/securePlainPhone) */
   final case class SecurePlainPhone(
     phone: nt.Phone
   ) extends stelegram.tl.core.platform.identity.security.credentials.SecurePlainData:
     val constructorId: nt.ConstructorId = nt.ConstructorId(2103482845)
+
   /** [Telegram TL constructor · securePlainEmail](https://core.telegram.org/constructor/securePlainEmail) */
   final case class SecurePlainEmail(
     email: nt.Email

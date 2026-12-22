@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.entertainment.effects
+package media.entertainment.effects.fields.identifiers
 
 object EffectStickerIdHolder:
   opaque type EffectStickerId = Long
@@ -13,5 +13,4 @@ object EffectStickerIdHolder:
   extension (v: EffectStickerId)
     def value: Long = v
 
-type EffectStickerId = EffectStickerIdHolder.EffectStickerId
-val EffectStickerId: EffectStickerIdHolder.EffectStickerId.type = EffectStickerIdHolder.EffectStickerId
+export EffectStickerIdHolder.EffectStickerId

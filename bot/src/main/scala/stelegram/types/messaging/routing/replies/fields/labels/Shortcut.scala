@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.routing.replies
+package messaging.routing.replies.fields.labels
 
 object ShortcutHolder:
   opaque type Shortcut = String
@@ -13,5 +13,4 @@ object ShortcutHolder:
   extension (v: Shortcut)
     def value: String = v
 
-type Shortcut = ShortcutHolder.Shortcut
-val Shortcut: ShortcutHolder.Shortcut.type = ShortcutHolder.Shortcut
+export ShortcutHolder.Shortcut

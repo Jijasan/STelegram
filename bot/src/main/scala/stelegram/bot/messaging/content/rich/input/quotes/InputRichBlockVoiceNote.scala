@@ -5,13 +5,15 @@ package bot
 package messaging.content.rich.input.quotes
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 
 /** [Telegram Bot API · InputRichBlockVoiceNote](https://core.telegram.org/bots/api#inputrichblockvoicenote) */
 final case class InputRichBlockVoiceNote(
   `type`: "voice_note" = "voice_note",
-  voice_note: InputMediaVoiceNote,
+  voiceNote: InputMediaVoiceNote,
   caption: Option[RichBlockCaption] = None
 )
 
 object InputRichBlockVoiceNote:
-  given encoder: Encoder.AsObject[InputRichBlockVoiceNote] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[InputRichBlockVoiceNote] = ConfiguredEncoder.derived

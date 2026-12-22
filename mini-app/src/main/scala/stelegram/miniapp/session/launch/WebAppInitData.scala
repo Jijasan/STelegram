@@ -8,16 +8,16 @@ import stelegram.types as nt
 
 /** [Telegram Mini Apps · WebAppInitData](https://core.telegram.org/bots/webapps#webappinitdata) */
 final case class WebAppInitData(
-  query_id: Option[nt.QueryId] = None,
-  chat_join_request_query_id: Option[nt.ChatJoinRequestQueryId] = None,
+  queryId: Option[nt.QueryId] = None,
+  chatJoinRequestQueryId: Option[nt.ChatJoinRequestQueryId] = None,
   user: Option[WebAppUser] = None,
   receiver: Option[WebAppUser] = None,
   chat: Option[WebAppChat] = None,
-  chat_type: Option[LaunchChatType] = None,
-  chat_instance: Option[nt.ChatInstance] = None,
-  start_param: Option[nt.StartParam] = None,
-  can_send_after: Option[nt.CanSendAfter] = None,
-  auth_date: nt.AuthDate,
+  chatType: Option[LaunchChatType] = None,
+  chatInstance: Option[nt.ChatInstance] = None,
+  startParam: Option[nt.StartParam] = None,
+  canSendAfter: Option[nt.CanSendAfter] = None,
+  authDate: nt.AuthDate,
   hash: nt.Hash,
   signature: nt.SignatureString
 )

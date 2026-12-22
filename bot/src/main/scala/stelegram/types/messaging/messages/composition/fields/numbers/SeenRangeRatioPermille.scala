@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.messages.composition
+package messaging.messages.composition.fields.numbers
 
 object SeenRangeRatioPermilleHolder:
   opaque type SeenRangeRatioPermille = Int
@@ -13,5 +13,4 @@ object SeenRangeRatioPermilleHolder:
   extension (v: SeenRangeRatioPermille)
     def value: Int = v
 
-type SeenRangeRatioPermille = SeenRangeRatioPermilleHolder.SeenRangeRatioPermille
-val SeenRangeRatioPermille: SeenRangeRatioPermilleHolder.SeenRangeRatioPermille.type = SeenRangeRatioPermilleHolder.SeenRangeRatioPermille
+export SeenRangeRatioPermilleHolder.SeenRangeRatioPermille

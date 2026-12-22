@@ -7,14 +7,19 @@ import stelegram.api.accounts.profiles.users.domain.requests.*
 import stelegram.api.accounts.profiles.users.domain.responses.*
 
 trait UsersService[F[_]]:
+
   /** [Telegram Bot API · getUserProfilePhotos](https://core.telegram.org/bots/api#getuserprofilephotos) */
   def getUserProfilePhotos(request: GetUserProfilePhotosRequest): F[GetUserProfilePhotosResponse]
+
   /** [Telegram Bot API · getUserProfileAudios](https://core.telegram.org/bots/api#getuserprofileaudios) */
   def getUserProfileAudios(request: GetUserProfileAudiosRequest): F[GetUserProfileAudiosResponse]
+
   /** [Telegram Bot API · setUserEmojiStatus](https://core.telegram.org/bots/api#setuseremojistatus) */
   def setUserEmojiStatus(request: SetUserEmojiStatusRequest): F[SetUserEmojiStatusResponse]
+
   /** [Telegram Bot API · getUserChatBoosts](https://core.telegram.org/bots/api#getuserchatboosts) */
   def getUserChatBoosts(request: GetUserChatBoostsRequest): F[GetUserChatBoostsResponse]
+
   /** [Telegram Bot API · getUserPersonalChatMessages](https://core.telegram.org/bots/api#getuserpersonalchatmessages) */
   def getUserPersonalChatMessages(request: GetUserPersonalChatMessagesRequest): F[GetUserPersonalChatMessagesResponse]
 

@@ -5,6 +5,8 @@ package bot
 package media.entertainment.games
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · Game](https://core.telegram.org/bots/api#game) */
@@ -13,10 +15,10 @@ final case class Game(
   description: nt.Description,
   photo: Vector[PhotoSize],
   text: Option[nt.Text] = None,
-  text_entities: Vector[MessageEntity] = Vector.empty,
+  textEntities: Vector[MessageEntity] = Vector.empty,
   animation: Option[Animation] = None
 )
 
 object Game:
-  private given text_entitiesDecoder: Decoder[Vector[MessageEntity]] = stelegram.OptionalVector.decoder
-  given decoder: Decoder[Game] = Decoder.derived
+  private given textEntitiesDecoder: Decoder[Vector[MessageEntity]] = stelegram.OptionalVector.decoder
+  given decoder: Decoder[Game] = ConfiguredDecoder.derived

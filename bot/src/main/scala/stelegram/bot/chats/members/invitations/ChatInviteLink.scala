@@ -5,22 +5,24 @@ package bot
 package chats.members.invitations
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · ChatInviteLink](https://core.telegram.org/bots/api#chatinvitelink) */
 final case class ChatInviteLink(
-  invite_link: nt.InviteLink,
+  inviteLink: nt.InviteLink,
   creator: User,
-  creates_join_request: nt.CreatesJoinRequest,
-  is_primary: nt.IsPrimary,
-  is_revoked: nt.IsRevoked,
+  createsJoinRequest: nt.CreatesJoinRequest,
+  isPrimary: nt.IsPrimary,
+  isRevoked: nt.IsRevoked,
   name: Option[nt.Name] = None,
-  expire_date: Option[nt.ExpireDate] = None,
-  member_limit: Option[nt.MemberLimit] = None,
-  pending_join_request_count: Option[nt.PendingJoinRequestCount] = None,
-  subscription_period: Option[nt.SubscriptionPeriod] = None,
-  subscription_price: Option[nt.SubscriptionPrice] = None
+  expireDate: Option[nt.ExpireDate] = None,
+  memberLimit: Option[nt.MemberLimit] = None,
+  pendingJoinRequestCount: Option[nt.PendingJoinRequestCount] = None,
+  subscriptionPeriod: Option[nt.SubscriptionPeriod] = None,
+  subscriptionPrice: Option[nt.SubscriptionPrice] = None
 )
 
 object ChatInviteLink:
-  given decoder: Decoder[ChatInviteLink] = Decoder.derived
+  given decoder: Decoder[ChatInviteLink] = ConfiguredDecoder.derived

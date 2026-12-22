@@ -5,6 +5,9 @@ package bot
 package messaging.content.rich.messages
 
 import io.circe.{Decoder, Encoder}
+import io.circe.derivation.ConfiguredDecoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · RichMessageButton](https://core.telegram.org/bots/api#richmessagebutton) */
@@ -12,16 +15,16 @@ final case class RichMessageButton(
   text: RichText,
   style: Option[nt.Style] = None,
   url: Option[nt.Url] = None,
-  callback_data: Option[nt.CallbackData] = None,
-  web_app: Option[WebAppInfo] = None,
-  login_url: Option[LoginUrl] = None,
-  switch_inline_query: Option[nt.SwitchInlineQuery] = None,
-  switch_inline_query_current_chat: Option[nt.SwitchInlineQueryCurrentChat] = None,
-  switch_inline_query_chosen_chat: Option[SwitchInlineQueryChosenChat] = None,
-  copy_text: Option[CopyTextButton] = None,
+  callbackData: Option[nt.CallbackData] = None,
+  webApp: Option[WebAppInfo] = None,
+  loginUrl: Option[LoginUrl] = None,
+  switchInlineQuery: Option[nt.SwitchInlineQuery] = None,
+  switchInlineQueryCurrentChat: Option[nt.SwitchInlineQueryCurrentChat] = None,
+  switchInlineQueryChosenChat: Option[SwitchInlineQueryChosenChat] = None,
+  copyText: Option[CopyTextButton] = None,
   disabled: Option[DisabledButton] = None
 )
 
 object RichMessageButton:
-  given encoder: Encoder.AsObject[RichMessageButton] = Encoder.AsObject.derived
-  given decoder: Decoder[RichMessageButton] = Decoder.derived
+  given encoder: Encoder.AsObject[RichMessageButton] = ConfiguredEncoder.derived
+  given decoder: Decoder[RichMessageButton] = ConfiguredDecoder.derived

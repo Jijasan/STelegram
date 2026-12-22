@@ -5,6 +5,9 @@ package bot
 package messaging.content.rich.text.symbols
 
 import io.circe.{Decoder, Encoder}
+import io.circe.derivation.ConfiguredDecoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 
 /** [Telegram Bot API · RichTextButton](https://core.telegram.org/bots/api#richtextbutton) */
 final case class RichTextButton(
@@ -13,5 +16,5 @@ final case class RichTextButton(
 )
 
 object RichTextButton:
-  given encoder: Encoder.AsObject[RichTextButton] = Encoder.AsObject.derived
-  given decoder: Decoder[RichTextButton] = Decoder.derived
+  given encoder: Encoder.AsObject[RichTextButton] = ConfiguredEncoder.derived
+  given decoder: Decoder[RichTextButton] = ConfiguredDecoder.derived

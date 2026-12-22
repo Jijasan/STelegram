@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package chats.members
+package chats.members.fields.numbers
 
 import io.circe.Decoder
 
@@ -17,5 +17,4 @@ object ChatMemberCountHolder:
   extension (v: ChatMemberCount)
     def value: Long = v
 
-type ChatMemberCount = ChatMemberCountHolder.ChatMemberCount
-val ChatMemberCount: ChatMemberCountHolder.ChatMemberCount.type = ChatMemberCountHolder.ChatMemberCount
+export ChatMemberCountHolder.ChatMemberCount

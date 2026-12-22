@@ -5,12 +5,14 @@ package bot
 package messaging.messages
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · MessageId](https://core.telegram.org/bots/api#messageid) */
 final case class MessageId(
-  message_id: nt.MessageId
+  messageId: nt.MessageId
 )
 
 object MessageId:
-  given decoder: Decoder[MessageId] = Decoder.derived
+  given decoder: Decoder[MessageId] = ConfiguredDecoder.derived

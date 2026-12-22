@@ -19,7 +19,7 @@ enum MiniAppEvent:
   case BackButtonClicked
   case SettingsButtonClicked
   case InvoiceClosed(url: nt.Url, status: InvoiceStatus)
-  case PopupClosed(button_id: Option[nt.PopupButtonId] = None)
+  case PopupClosed(buttonId: Option[nt.PopupButtonId] = None)
   case QrTextReceived(data: nt.QrText)
   case ScanQrPopupClosed
   case ClipboardTextReceived(data: Option[nt.ClipboardText] = None)

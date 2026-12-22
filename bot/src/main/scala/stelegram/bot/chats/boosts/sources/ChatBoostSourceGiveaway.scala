@@ -5,16 +5,18 @@ package bot
 package chats.boosts.sources
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · ChatBoostSourceGiveaway](https://core.telegram.org/bots/api#chatboostsourcegiveaway) */
 final case class ChatBoostSourceGiveaway(
   source: "giveaway" = "giveaway",
-  giveaway_message_id: nt.GiveawayMessageId,
+  giveawayMessageId: nt.GiveawayMessageId,
   user: Option[User] = None,
-  prize_star_count: Option[nt.PrizeStarCount] = None,
-  is_unclaimed: Option[true] = None
+  prizeStarCount: Option[nt.PrizeStarCount] = None,
+  isUnclaimed: Option[true] = None
 )
 
 object ChatBoostSourceGiveaway:
-  given decoder: Decoder[ChatBoostSourceGiveaway] = Decoder.derived
+  given decoder: Decoder[ChatBoostSourceGiveaway] = ConfiguredDecoder.derived

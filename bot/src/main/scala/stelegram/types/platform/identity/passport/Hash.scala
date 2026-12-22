@@ -17,5 +17,4 @@ object HashHolder:
   extension (v: Hash)
     def value: String = v
 
-type Hash = HashHolder.Hash
-val Hash: HashHolder.Hash.type = HashHolder.Hash
+export HashHolder.Hash

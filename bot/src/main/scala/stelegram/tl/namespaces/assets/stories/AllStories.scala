@@ -9,20 +9,22 @@ import stelegram.types as nt
 sealed trait AllStories extends stelegram.tl.core.platform.common.TlObject
 
 object AllStories:
+
   /** [Telegram TL constructor · stories.allStoriesNotModified](https://core.telegram.org/constructor/stories.allStoriesNotModified) */
   final case class AllStoriesNotModified(
     state: nt.State,
-    stealth_mode: tl.StoriesStealthMode
+    stealthMode: tl.StoriesStealthMode
   ) extends stelegram.tl.namespaces.assets.stories.AllStories:
     val constructorId: nt.ConstructorId = nt.ConstructorId(291044926)
+
   /** [Telegram TL constructor · stories.allStories](https://core.telegram.org/constructor/stories.allStories) */
   final case class AllStories(
-    has_more: nt.HasMore = nt.HasMore(false),
+    hasMore: nt.HasMore = nt.HasMore(false),
     count: nt.Count,
     state: nt.State,
-    peer_stories: Vector[tl.PeerStories],
+    peerStories: Vector[tl.PeerStories],
     chats: Vector[tl.Chat],
     users: Vector[tl.User],
-    stealth_mode: tl.StoriesStealthMode
+    stealthMode: tl.StoriesStealthMode
   ) extends stelegram.tl.namespaces.assets.stories.AllStories:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1862033025)

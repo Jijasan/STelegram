@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package chats.groups.dialogs
+package chats.groups.dialogs.fields.flags
 
 object UnreadMarkHolder:
   opaque type UnreadMark = Boolean
@@ -13,5 +13,4 @@ object UnreadMarkHolder:
   extension (v: UnreadMark)
     def value: Boolean = v
 
-type UnreadMark = UnreadMarkHolder.UnreadMark
-val UnreadMark: UnreadMarkHolder.UnreadMark.type = UnreadMarkHolder.UnreadMark
+export UnreadMarkHolder.UnreadMark

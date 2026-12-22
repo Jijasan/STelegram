@@ -10,9 +10,10 @@ import stelegram.types as nt
 sealed trait InlineBotSwitchPM extends stelegram.tl.core.platform.common.TlObject
 
 object InlineBotSwitchPM:
+
   /** [Telegram TL constructor · inlineBotSwitchPM](https://core.telegram.org/constructor/inlineBotSwitchPM) */
   final case class InlineBotSwitchPM(
     text: nt.Text,
-    start_param: nt.StartParam
+    startParam: nt.StartParam
   ) extends stelegram.tl.core.messaging.content.inline.queries.InlineBotSwitchPM:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1008755359)

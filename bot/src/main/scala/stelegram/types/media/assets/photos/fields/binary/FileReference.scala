@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.assets.photos
+package media.assets.photos.fields.binary
 
 object FileReferenceHolder:
   opaque type FileReference = Vector[Byte]
@@ -13,5 +13,4 @@ object FileReferenceHolder:
   extension (v: FileReference)
     def value: Vector[Byte] = v
 
-type FileReference = FileReferenceHolder.FileReference
-val FileReference: FileReferenceHolder.FileReference.type = FileReferenceHolder.FileReference
+export FileReferenceHolder.FileReference

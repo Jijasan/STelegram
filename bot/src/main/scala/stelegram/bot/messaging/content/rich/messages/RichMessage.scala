@@ -5,13 +5,15 @@ package bot
 package messaging.content.rich.messages
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · RichMessage](https://core.telegram.org/bots/api#richmessage) */
 final case class RichMessage(
   blocks: Vector[RichBlock],
-  is_rtl: Option[nt.IsRtl] = None
+  isRtl: Option[nt.IsRtl] = None
 )
 
 object RichMessage:
-  given decoder: Decoder[RichMessage] = Decoder.derived
+  given decoder: Decoder[RichMessage] = ConfiguredDecoder.derived

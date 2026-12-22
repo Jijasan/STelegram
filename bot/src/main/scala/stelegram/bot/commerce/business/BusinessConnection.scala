@@ -5,17 +5,19 @@ package bot
 package commerce.business
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · BusinessConnection](https://core.telegram.org/bots/api#businessconnection) */
 final case class BusinessConnection(
   id: nt.BusinessConnectionId,
   user: User,
-  user_chat_id: nt.UserChatId,
+  userChatId: nt.UserChatId,
   date: nt.Date,
   rights: Option[BusinessBotRights] = None,
-  is_enabled: nt.IsEnabled
+  isEnabled: nt.IsEnabled
 )
 
 object BusinessConnection:
-  given decoder: Decoder[BusinessConnection] = Decoder.derived
+  given decoder: Decoder[BusinessConnection] = ConfiguredDecoder.derived

@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package chats.members.permissions.log
+package chats.members.permissions.log.fields.identifiers
 
 object ChannelAdminLogEventIdHolder:
   opaque type ChannelAdminLogEventId = Long
@@ -13,5 +13,4 @@ object ChannelAdminLogEventIdHolder:
   extension (v: ChannelAdminLogEventId)
     def value: Long = v
 
-type ChannelAdminLogEventId = ChannelAdminLogEventIdHolder.ChannelAdminLogEventId
-val ChannelAdminLogEventId: ChannelAdminLogEventIdHolder.ChannelAdminLogEventId.type = ChannelAdminLogEventIdHolder.ChannelAdminLogEventId
+export ChannelAdminLogEventIdHolder.ChannelAdminLogEventId

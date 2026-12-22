@@ -10,12 +10,14 @@ import stelegram.types as nt
 sealed trait KeyboardButton extends stelegram.tl.core.platform.common.TlObject
 
 object KeyboardButton:
+
   /** [Telegram TL constructor · keyboardButton](https://core.telegram.org/constructor/keyboardButton) */
   final case class KeyboardButton(
     style: Option[tl.KeyboardButtonStyle] = None,
     text: nt.Text
   ) extends stelegram.tl.core.messaging.content.keyboards.KeyboardButton:
     val constructorId: nt.ConstructorId = nt.ConstructorId(2098662655)
+
   /** [Telegram TL constructor · keyboardButtonUrl](https://core.telegram.org/constructor/keyboardButtonUrl) */
   final case class KeyboardButtonUrl(
     style: Option[tl.KeyboardButtonStyle] = None,
@@ -23,66 +25,75 @@ object KeyboardButton:
     url: nt.Url
   ) extends stelegram.tl.core.messaging.content.keyboards.KeyboardButton:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-670292500)
+
   /** [Telegram TL constructor · keyboardButtonCallback](https://core.telegram.org/constructor/keyboardButtonCallback) */
   final case class KeyboardButtonCallback(
-    requires_password: nt.RequiresPassword = nt.RequiresPassword(false),
+    requiresPassword: nt.RequiresPassword = nt.RequiresPassword(false),
     style: Option[tl.KeyboardButtonStyle] = None,
     text: nt.Text,
     data: nt.DataBytes
   ) extends stelegram.tl.core.messaging.content.keyboards.KeyboardButton:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-433338016)
+
   /** [Telegram TL constructor · keyboardButtonRequestPhone](https://core.telegram.org/constructor/keyboardButtonRequestPhone) */
   final case class KeyboardButtonRequestPhone(
     style: Option[tl.KeyboardButtonStyle] = None,
     text: nt.Text
   ) extends stelegram.tl.core.messaging.content.keyboards.KeyboardButton:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1098841487)
+
   /** [Telegram TL constructor · keyboardButtonRequestGeoLocation](https://core.telegram.org/constructor/keyboardButtonRequestGeoLocation) */
   final case class KeyboardButtonRequestGeoLocation(
     style: Option[tl.KeyboardButtonStyle] = None,
     text: nt.Text
   ) extends stelegram.tl.core.messaging.content.keyboards.KeyboardButton:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1438582451)
+
   /** [Telegram TL constructor · keyboardButtonSwitchInline](https://core.telegram.org/constructor/keyboardButtonSwitchInline) */
   final case class KeyboardButtonSwitchInline(
-    same_peer: nt.SamePeer = nt.SamePeer(false),
+    samePeer: nt.SamePeer = nt.SamePeer(false),
     style: Option[tl.KeyboardButtonStyle] = None,
     text: nt.Text,
     query: nt.Query,
-    peer_types: Option[Vector[tl.InlineQueryPeerType]] = None
+    peerTypes: Option[Vector[tl.InlineQueryPeerType]] = None
   ) extends stelegram.tl.core.messaging.content.keyboards.KeyboardButton:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1726768644)
+
   /** [Telegram TL constructor · keyboardButtonGame](https://core.telegram.org/constructor/keyboardButtonGame) */
   final case class KeyboardButtonGame(
     style: Option[tl.KeyboardButtonStyle] = None,
     text: nt.Text
   ) extends stelegram.tl.core.messaging.content.keyboards.KeyboardButton:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1983540999)
+
   /** [Telegram TL constructor · keyboardButtonBuy](https://core.telegram.org/constructor/keyboardButtonBuy) */
   final case class KeyboardButtonBuy(
     style: Option[tl.KeyboardButtonStyle] = None,
     text: nt.Text
   ) extends stelegram.tl.core.messaging.content.keyboards.KeyboardButton:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1067792645)
+
   /** [Telegram TL constructor · keyboardButtonUrlAuth](https://core.telegram.org/constructor/keyboardButtonUrlAuth) */
   final case class KeyboardButtonUrlAuth(
     style: Option[tl.KeyboardButtonStyle] = None,
     text: nt.Text,
-    fwd_text: Option[nt.FwdText] = None,
+    fwdText: Option[nt.FwdText] = None,
     url: nt.Url,
-    button_id: nt.ButtonId
+    buttonId: nt.ButtonId
   ) extends stelegram.tl.core.messaging.content.keyboards.KeyboardButton:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-183499015)
+
   /** [Telegram TL constructor · inputKeyboardButtonUrlAuth](https://core.telegram.org/constructor/inputKeyboardButtonUrlAuth) */
   final case class InputKeyboardButtonUrlAuth(
-    request_write_access: nt.RequestWriteAccess = nt.RequestWriteAccess(false),
+    requestWriteAccess: nt.RequestWriteAccess = nt.RequestWriteAccess(false),
     style: Option[tl.KeyboardButtonStyle] = None,
     text: nt.Text,
-    fwd_text: Option[nt.FwdText] = None,
+    fwdText: Option[nt.FwdText] = None,
     url: nt.Url,
     bot: tl.InputUser
   ) extends stelegram.tl.core.messaging.content.keyboards.KeyboardButton:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1744911986)
+
   /** [Telegram TL constructor · keyboardButtonRequestPoll](https://core.telegram.org/constructor/keyboardButtonRequestPoll) */
   final case class KeyboardButtonRequestPoll(
     style: Option[tl.KeyboardButtonStyle] = None,
@@ -90,20 +101,23 @@ object KeyboardButton:
     text: nt.Text
   ) extends stelegram.tl.core.messaging.content.keyboards.KeyboardButton:
     val constructorId: nt.ConstructorId = nt.ConstructorId(2047989634)
+
   /** [Telegram TL constructor · inputKeyboardButtonUserProfile](https://core.telegram.org/constructor/inputKeyboardButtonUserProfile) */
   final case class InputKeyboardButtonUserProfile(
     style: Option[tl.KeyboardButtonStyle] = None,
     text: nt.Text,
-    user_id: tl.InputUser
+    userId: tl.InputUser
   ) extends stelegram.tl.core.messaging.content.keyboards.KeyboardButton:
     val constructorId: nt.ConstructorId = nt.ConstructorId(2103314375)
+
   /** [Telegram TL constructor · keyboardButtonUserProfile](https://core.telegram.org/constructor/keyboardButtonUserProfile) */
   final case class KeyboardButtonUserProfile(
     style: Option[tl.KeyboardButtonStyle] = None,
     text: nt.Text,
-    user_id: nt.UserId
+    userId: nt.UserId
   ) extends stelegram.tl.core.messaging.content.keyboards.KeyboardButton:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1057137399)
+
   /** [Telegram TL constructor · keyboardButtonWebView](https://core.telegram.org/constructor/keyboardButtonWebView) */
   final case class KeyboardButtonWebView(
     style: Option[tl.KeyboardButtonStyle] = None,
@@ -111,6 +125,7 @@ object KeyboardButton:
     url: nt.Url
   ) extends stelegram.tl.core.messaging.content.keyboards.KeyboardButton:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-398020192)
+
   /** [Telegram TL constructor · keyboardButtonSimpleWebView](https://core.telegram.org/constructor/keyboardButtonSimpleWebView) */
   final case class KeyboardButtonSimpleWebView(
     style: Option[tl.KeyboardButtonStyle] = None,
@@ -118,31 +133,34 @@ object KeyboardButton:
     url: nt.Url
   ) extends stelegram.tl.core.messaging.content.keyboards.KeyboardButton:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-514047120)
+
   /** [Telegram TL constructor · keyboardButtonRequestPeer](https://core.telegram.org/constructor/keyboardButtonRequestPeer) */
   final case class KeyboardButtonRequestPeer(
     style: Option[tl.KeyboardButtonStyle] = None,
     text: nt.Text,
-    button_id: nt.ButtonId,
-    peer_type: tl.RequestPeerType,
-    max_quantity: nt.MaxQuantityInt
+    buttonId: nt.ButtonId,
+    peerType: tl.RequestPeerType,
+    maxQuantity: nt.MaxQuantityInt
   ) extends stelegram.tl.core.messaging.content.keyboards.KeyboardButton:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1527715317)
+
   /** [Telegram TL constructor · inputKeyboardButtonRequestPeer](https://core.telegram.org/constructor/inputKeyboardButtonRequestPeer) */
   final case class InputKeyboardButtonRequestPeer(
-    name_requested: nt.NameRequested = nt.NameRequested(false),
-    username_requested: nt.UsernameRequested = nt.UsernameRequested(false),
-    photo_requested: nt.PhotoRequested = nt.PhotoRequested(false),
+    nameRequested: nt.NameRequested = nt.NameRequested(false),
+    usernameRequested: nt.UsernameRequested = nt.UsernameRequested(false),
+    photoRequested: nt.PhotoRequested = nt.PhotoRequested(false),
     style: Option[tl.KeyboardButtonStyle] = None,
     text: nt.Text,
-    button_id: nt.ButtonId,
-    peer_type: tl.RequestPeerType,
-    max_quantity: nt.MaxQuantityInt
+    buttonId: nt.ButtonId,
+    peerType: tl.RequestPeerType,
+    maxQuantity: nt.MaxQuantityInt
   ) extends stelegram.tl.core.messaging.content.keyboards.KeyboardButton:
     val constructorId: nt.ConstructorId = nt.ConstructorId(45580630)
+
   /** [Telegram TL constructor · keyboardButtonCopy](https://core.telegram.org/constructor/keyboardButtonCopy) */
   final case class KeyboardButtonCopy(
     style: Option[tl.KeyboardButtonStyle] = None,
     text: nt.Text,
-    copy_text: nt.CopyText
+    copyText: nt.CopyText
   ) extends stelegram.tl.core.messaging.content.keyboards.KeyboardButton:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1127960816)

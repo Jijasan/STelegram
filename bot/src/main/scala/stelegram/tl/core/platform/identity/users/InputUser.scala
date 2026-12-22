@@ -10,22 +10,26 @@ import stelegram.types as nt
 sealed trait InputUser extends stelegram.tl.core.platform.common.TlObject
 
 object InputUser:
+
   /** [Telegram TL constructor · inputUserEmpty](https://core.telegram.org/constructor/inputUserEmpty) */
   case object InputUserEmpty extends stelegram.tl.core.platform.identity.users.InputUser:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1182234929)
+
   /** [Telegram TL constructor · inputUserSelf](https://core.telegram.org/constructor/inputUserSelf) */
   case object InputUserSelf extends stelegram.tl.core.platform.identity.users.InputUser:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-138301121)
+
   /** [Telegram TL constructor · inputUser](https://core.telegram.org/constructor/inputUser) */
   final case class InputUser(
-    user_id: nt.UserId,
-    access_hash: nt.AccessHash
+    userId: nt.UserId,
+    accessHash: nt.AccessHash
   ) extends stelegram.tl.core.platform.identity.users.InputUser:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-233744186)
+
   /** [Telegram TL constructor · inputUserFromMessage](https://core.telegram.org/constructor/inputUserFromMessage) */
   final case class InputUserFromMessage(
     peer: tl.InputPeer,
-    msg_id: nt.MsgId,
-    user_id: nt.UserId
+    msgId: nt.MsgId,
+    userId: nt.UserId
   ) extends stelegram.tl.core.platform.identity.users.InputUser:
     val constructorId: nt.ConstructorId = nt.ConstructorId(497305826)

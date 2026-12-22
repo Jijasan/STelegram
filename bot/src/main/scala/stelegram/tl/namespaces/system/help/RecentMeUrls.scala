@@ -9,6 +9,7 @@ import stelegram.types as nt
 sealed trait RecentMeUrls extends stelegram.tl.core.platform.common.TlObject
 
 object RecentMeUrls:
+
   /** [Telegram TL constructor · help.recentMeUrls](https://core.telegram.org/constructor/help.recentMeUrls) */
   final case class RecentMeUrls(
     urls: Vector[tl.RecentMeUrl],

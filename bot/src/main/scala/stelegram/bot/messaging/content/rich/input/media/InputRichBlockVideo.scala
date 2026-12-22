@@ -5,6 +5,8 @@ package bot
 package messaging.content.rich.input.media
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 
 /** [Telegram Bot API · InputRichBlockVideo](https://core.telegram.org/bots/api#inputrichblockvideo) */
 final case class InputRichBlockVideo(
@@ -14,4 +16,4 @@ final case class InputRichBlockVideo(
 )
 
 object InputRichBlockVideo:
-  given encoder: Encoder.AsObject[InputRichBlockVideo] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[InputRichBlockVideo] = ConfiguredEncoder.derived

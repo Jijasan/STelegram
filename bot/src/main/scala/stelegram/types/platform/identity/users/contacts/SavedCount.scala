@@ -13,5 +13,4 @@ object SavedCountHolder:
   extension (v: SavedCount)
     def value: Int = v
 
-type SavedCount = SavedCountHolder.SavedCount
-val SavedCount: SavedCountHolder.SavedCount.type = SavedCountHolder.SavedCount
+export SavedCountHolder.SavedCount

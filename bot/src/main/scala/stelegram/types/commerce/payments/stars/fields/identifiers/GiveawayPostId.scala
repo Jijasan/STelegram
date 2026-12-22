@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package commerce.payments.stars
+package commerce.payments.stars.fields.identifiers
 
 object GiveawayPostIdHolder:
   opaque type GiveawayPostId = Int
@@ -13,5 +13,4 @@ object GiveawayPostIdHolder:
   extension (v: GiveawayPostId)
     def value: Int = v
 
-type GiveawayPostId = GiveawayPostIdHolder.GiveawayPostId
-val GiveawayPostId: GiveawayPostIdHolder.GiveawayPostId.type = GiveawayPostIdHolder.GiveawayPostId
+export GiveawayPostIdHolder.GiveawayPostId

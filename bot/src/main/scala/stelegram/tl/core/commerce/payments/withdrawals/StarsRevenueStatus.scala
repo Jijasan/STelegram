@@ -10,12 +10,13 @@ import stelegram.types as nt
 sealed trait StarsRevenueStatus extends stelegram.tl.core.platform.common.TlObject
 
 object StarsRevenueStatus:
+
   /** [Telegram TL constructor · starsRevenueStatus](https://core.telegram.org/constructor/starsRevenueStatus) */
   final case class StarsRevenueStatus(
-    withdrawal_enabled: nt.WithdrawalEnabled = nt.WithdrawalEnabled(false),
-    current_balance: tl.StarsAmount,
-    available_balance: tl.StarsAmount,
-    overall_revenue: tl.StarsAmount,
-    next_withdrawal_at: Option[nt.NextWithdrawalAt] = None
+    withdrawalEnabled: nt.WithdrawalEnabled = nt.WithdrawalEnabled(false),
+    currentBalance: tl.StarsAmount,
+    availableBalance: tl.StarsAmount,
+    overallRevenue: tl.StarsAmount,
+    nextWithdrawalAt: Option[nt.NextWithdrawalAt] = None
   ) extends stelegram.tl.core.commerce.payments.withdrawals.StarsRevenueStatus:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-21080943)

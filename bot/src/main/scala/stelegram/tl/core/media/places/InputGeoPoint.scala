@@ -10,13 +10,15 @@ import stelegram.types as nt
 sealed trait InputGeoPoint extends stelegram.tl.core.platform.common.TlObject
 
 object InputGeoPoint:
+
   /** [Telegram TL constructor · inputGeoPointEmpty](https://core.telegram.org/constructor/inputGeoPointEmpty) */
   case object InputGeoPointEmpty extends stelegram.tl.core.media.places.InputGeoPoint:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-457104426)
+
   /** [Telegram TL constructor · inputGeoPoint](https://core.telegram.org/constructor/inputGeoPoint) */
   final case class InputGeoPoint(
     lat: nt.Lat,
     long: nt.Longitude,
-    accuracy_radius: Option[nt.AccuracyRadius] = None
+    accuracyRadius: Option[nt.AccuracyRadius] = None
   ) extends stelegram.tl.core.media.places.InputGeoPoint:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1210199983)

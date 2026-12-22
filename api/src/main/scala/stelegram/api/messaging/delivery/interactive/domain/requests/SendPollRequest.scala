@@ -3,6 +3,8 @@
 package stelegram.api.messaging.delivery.interactive.domain.requests
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.api.BotMethod
 import stelegram.api.messaging.delivery.interactive.domain.responses.SendPollResponse
 import stelegram.bot
@@ -10,46 +12,46 @@ import stelegram.types as nt
 
 /** Parameters for [sendPoll](https://core.telegram.org/bots/api#sendpoll). */
 final case class SendPollRequest(
-  chat_id: nt.ChatId | nt.ChatIdString,
+  chatId: nt.ChatId | nt.ChatIdString,
   question: nt.Question,
   options: Vector[bot.InputPollOption],
-  business_connection_id: Option[nt.BusinessConnectionId] = None,
-  message_thread_id: Option[nt.MessageThreadId] = None,
-  question_parse_mode: Option[nt.ParseMode] = None,
-  question_entities: Vector[bot.MessageEntity] = Vector.empty,
-  is_anonymous: Option[nt.IsAnonymous] = None,
+  businessConnectionId: Option[nt.BusinessConnectionId] = None,
+  messageThreadId: Option[nt.MessageThreadId] = None,
+  questionParseMode: Option[nt.ParseMode] = None,
+  questionEntities: Vector[bot.MessageEntity] = Vector.empty,
+  isAnonymous: Option[nt.IsAnonymous] = None,
   `type`: Option[nt.Type] = None,
-  allows_multiple_answers: Option[nt.AllowsMultipleAnswers] = None,
-  allows_revoting: Option[nt.AllowsRevoting] = None,
-  shuffle_options: Option[nt.ShuffleOptions] = None,
-  allow_adding_options: Option[nt.AllowAddingOptions] = None,
-  hide_results_until_closes: Option[nt.HideResultsUntilCloses] = None,
-  members_only: Option[nt.MembersOnly] = None,
-  country_codes: Vector[nt.CountryCodes] = Vector.empty,
-  correct_option_ids: Option[Vector[nt.CorrectOptionIds]] = None,
+  allowsMultipleAnswers: Option[nt.AllowsMultipleAnswers] = None,
+  allowsRevoting: Option[nt.AllowsRevoting] = None,
+  shuffleOptions: Option[nt.ShuffleOptions] = None,
+  allowAddingOptions: Option[nt.AllowAddingOptions] = None,
+  hideResultsUntilCloses: Option[nt.HideResultsUntilCloses] = None,
+  membersOnly: Option[nt.MembersOnly] = None,
+  countryCodes: Vector[nt.CountryCodes] = Vector.empty,
+  correctOptionIds: Option[Vector[nt.CorrectOptionIds]] = None,
   explanation: Option[nt.Explanation] = None,
-  explanation_parse_mode: Option[nt.ParseMode] = None,
-  explanation_entities: Vector[bot.MessageEntity] = Vector.empty,
-  explanation_media: Option[bot.InputPollMedia] = None,
-  open_period: Option[nt.OpenPeriod] = None,
-  close_date: Option[nt.CloseDate] = None,
-  is_closed: Option[nt.IsClosed] = None,
+  explanationParseMode: Option[nt.ParseMode] = None,
+  explanationEntities: Vector[bot.MessageEntity] = Vector.empty,
+  explanationMedia: Option[bot.InputPollMedia] = None,
+  openPeriod: Option[nt.OpenPeriod] = None,
+  closeDate: Option[nt.CloseDate] = None,
+  isClosed: Option[nt.IsClosed] = None,
   description: Option[nt.Description] = None,
-  description_parse_mode: Option[nt.ParseMode] = None,
-  description_entities: Vector[bot.MessageEntity] = Vector.empty,
+  descriptionParseMode: Option[nt.ParseMode] = None,
+  descriptionEntities: Vector[bot.MessageEntity] = Vector.empty,
   media: Option[bot.InputPollMedia] = None,
-  disable_notification: Option[nt.DisableNotification] = None,
-  protect_content: Option[nt.ProtectContent] = None,
-  allow_paid_broadcast: Option[nt.AllowPaidBroadcast] = None,
-  message_effect_id: Option[nt.EffectId] = None,
-  reply_parameters: Option[bot.ReplyParameters] = None,
-  reply_markup: Option[bot.InlineKeyboardMarkup | bot.ReplyKeyboardMarkup | bot.ReplyKeyboardRemove | bot.ForceReply] = None,
+  disableNotification: Option[nt.DisableNotification] = None,
+  protectContent: Option[nt.ProtectContent] = None,
+  allowPaidBroadcast: Option[nt.AllowPaidBroadcast] = None,
+  messageEffectId: Option[nt.EffectId] = None,
+  replyParameters: Option[bot.ReplyParameters] = None,
+  replyMarkup: Option[bot.InlineKeyboardMarkup | bot.ReplyKeyboardMarkup | bot.ReplyKeyboardRemove | bot.ForceReply] = None,
   attachments: Map[nt.AttachmentName, bot.InputFile] = Map.empty
 )
 
 object SendPollRequest:
-  private given question_entitiesEncoder: Encoder[Vector[bot.MessageEntity]] = stelegram.OptionalVector.encoder
-  private given country_codesEncoder: Encoder[Vector[nt.CountryCodes]] = stelegram.OptionalVector.encoder
-  given encoder: Encoder.AsObject[SendPollRequest] = Encoder.AsObject.derived[SendPollRequest].mapJsonObject(_.remove("attachments"))
+  private given questionEntitiesEncoder: Encoder[Vector[bot.MessageEntity]] = stelegram.OptionalVector.encoder
+  private given countryCodesEncoder: Encoder[Vector[nt.CountryCodes]] = stelegram.OptionalVector.encoder
+  given encoder: Encoder.AsObject[SendPollRequest] = ConfiguredEncoder.derived[SendPollRequest].mapJsonObject(_.remove("attachments"))
   given method: BotMethod[SendPollRequest, SendPollResponse] =
     BotMethod(nt.BotMethodName("sendPoll"), r => r.attachments)

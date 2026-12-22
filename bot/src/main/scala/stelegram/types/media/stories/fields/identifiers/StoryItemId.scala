@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.stories
+package media.stories.fields.identifiers
 
 object StoryItemIdHolder:
   opaque type StoryItemId = Int
@@ -13,5 +13,4 @@ object StoryItemIdHolder:
   extension (v: StoryItemId)
     def value: Int = v
 
-type StoryItemId = StoryItemIdHolder.StoryItemId
-val StoryItemId: StoryItemIdHolder.StoryItemId.type = StoryItemIdHolder.StoryItemId
+export StoryItemIdHolder.StoryItemId

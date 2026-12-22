@@ -5,13 +5,15 @@ package bot
 package messaging.messages.posts
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · SuggestedPostDeclined](https://core.telegram.org/bots/api#suggestedpostdeclined) */
 final case class SuggestedPostDeclined(
-  suggested_post_message: Option[MessageContent] = None,
+  suggestedPostMessage: Option[MessageContent] = None,
   comment: Option[nt.Comment] = None
 )
 
 object SuggestedPostDeclined:
-  given decoder: Decoder[SuggestedPostDeclined] = Decoder.derived
+  given decoder: Decoder[SuggestedPostDeclined] = ConfiguredDecoder.derived

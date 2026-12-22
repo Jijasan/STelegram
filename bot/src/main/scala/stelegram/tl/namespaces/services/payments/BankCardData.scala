@@ -9,9 +9,10 @@ import stelegram.types as nt
 sealed trait BankCardData extends stelegram.tl.core.platform.common.TlObject
 
 object BankCardData:
+
   /** [Telegram TL constructor · payments.bankCardData](https://core.telegram.org/constructor/payments.bankCardData) */
   final case class BankCardData(
     title: nt.Title,
-    open_urls: Vector[tl.BankCardOpenUrl]
+    openUrls: Vector[tl.BankCardOpenUrl]
   ) extends stelegram.tl.namespaces.services.payments.BankCardData:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1042605427)

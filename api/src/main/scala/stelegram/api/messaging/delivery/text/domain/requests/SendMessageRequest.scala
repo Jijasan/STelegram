@@ -3,6 +3,8 @@
 package stelegram.api.messaging.delivery.text.domain.requests
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.api.BotMethod
 import stelegram.api.messaging.delivery.text.domain.responses.SendMessageResponse
 import stelegram.bot
@@ -11,25 +13,25 @@ import stelegram.types as nt
 /** Parameters for [sendMessage](https://core.telegram.org/bots/api#sendmessage). */
 final case class SendMessageRequest(
   text: nt.Text,
-  business_connection_id: Option[nt.BusinessConnectionId] = None,
-  chat_id: Option[nt.ChatId | nt.ChatIdString] = None,
-  message_thread_id: Option[nt.MessageThreadId] = None,
-  direct_messages_topic_id: Option[nt.TopicId] = None,
-  ephemeral_message_parameters: Option[bot.EphemeralMessageParameters] = None,
-  parse_mode: Option[nt.ParseMode] = None,
+  businessConnectionId: Option[nt.BusinessConnectionId] = None,
+  chatId: Option[nt.ChatId | nt.ChatIdString] = None,
+  messageThreadId: Option[nt.MessageThreadId] = None,
+  directMessagesTopicId: Option[nt.TopicId] = None,
+  ephemeralMessageParameters: Option[bot.EphemeralMessageParameters] = None,
+  parseMode: Option[nt.ParseMode] = None,
   entities: Vector[bot.MessageEntity] = Vector.empty,
-  link_preview_options: Option[bot.LinkPreviewOptions] = None,
-  disable_notification: Option[nt.DisableNotification] = None,
-  protect_content: Option[nt.ProtectContent] = None,
-  allow_paid_broadcast: Option[nt.AllowPaidBroadcast] = None,
-  message_effect_id: Option[nt.EffectId] = None,
-  suggested_post_parameters: Option[bot.SuggestedPostParameters] = None,
-  reply_parameters: Option[bot.ReplyParameters] = None,
-  reply_markup: Option[bot.InlineKeyboardMarkup | bot.ReplyKeyboardMarkup | bot.ReplyKeyboardRemove | bot.ForceReply] = None
+  linkPreviewOptions: Option[bot.LinkPreviewOptions] = None,
+  disableNotification: Option[nt.DisableNotification] = None,
+  protectContent: Option[nt.ProtectContent] = None,
+  allowPaidBroadcast: Option[nt.AllowPaidBroadcast] = None,
+  messageEffectId: Option[nt.EffectId] = None,
+  suggestedPostParameters: Option[bot.SuggestedPostParameters] = None,
+  replyParameters: Option[bot.ReplyParameters] = None,
+  replyMarkup: Option[bot.InlineKeyboardMarkup | bot.ReplyKeyboardMarkup | bot.ReplyKeyboardRemove | bot.ForceReply] = None
 )
 
 object SendMessageRequest:
   private given entitiesEncoder: Encoder[Vector[bot.MessageEntity]] = stelegram.OptionalVector.encoder
-  given encoder: Encoder.AsObject[SendMessageRequest] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[SendMessageRequest] = ConfiguredEncoder.derived
   given method: BotMethod[SendMessageRequest, SendMessageResponse] =
     BotMethod(nt.BotMethodName("sendMessage"))

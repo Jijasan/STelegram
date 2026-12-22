@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.content.tasks
+package messaging.content.tasks.fields.flags
 
 object OthersCanAppendHolder:
   opaque type OthersCanAppend = Boolean
@@ -13,5 +13,4 @@ object OthersCanAppendHolder:
   extension (v: OthersCanAppend)
     def value: Boolean = v
 
-type OthersCanAppend = OthersCanAppendHolder.OthersCanAppend
-val OthersCanAppend: OthersCanAppendHolder.OthersCanAppend.type = OthersCanAppendHolder.OthersCanAppend
+export OthersCanAppendHolder.OthersCanAppend

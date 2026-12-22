@@ -5,14 +5,16 @@ package bot
 package messaging.messages.posts
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · SuggestedPostInfo](https://core.telegram.org/bots/api#suggestedpostinfo) */
 final case class SuggestedPostInfo(
   state: nt.State,
   price: Option[SuggestedPostPrice] = None,
-  send_date: Option[nt.SendDate] = None
+  sendDate: Option[nt.SendDate] = None
 )
 
 object SuggestedPostInfo:
-  given decoder: Decoder[SuggestedPostInfo] = Decoder.derived
+  given decoder: Decoder[SuggestedPostInfo] = ConfiguredDecoder.derived

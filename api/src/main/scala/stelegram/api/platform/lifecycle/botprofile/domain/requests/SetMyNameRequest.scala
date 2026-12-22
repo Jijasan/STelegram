@@ -3,6 +3,8 @@
 package stelegram.api.platform.lifecycle.botprofile.domain.requests
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.api.BotMethod
 import stelegram.api.platform.lifecycle.botprofile.domain.responses.SetMyNameResponse
 import stelegram.types as nt
@@ -10,10 +12,10 @@ import stelegram.types as nt
 /** Parameters for [setMyName](https://core.telegram.org/bots/api#setmyname). */
 final case class SetMyNameRequest(
   name: Option[nt.Name] = None,
-  language_code: Option[nt.LanguageCode] = None
+  languageCode: Option[nt.LanguageCode] = None
 )
 
 object SetMyNameRequest:
-  given encoder: Encoder.AsObject[SetMyNameRequest] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[SetMyNameRequest] = ConfiguredEncoder.derived
   given method: BotMethod[SetMyNameRequest, SetMyNameResponse] =
     BotMethod(nt.BotMethodName("setMyName"))

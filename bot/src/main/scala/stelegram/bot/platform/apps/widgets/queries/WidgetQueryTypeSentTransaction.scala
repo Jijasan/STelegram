@@ -5,14 +5,16 @@ package bot
 package platform.apps.widgets.queries
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · WidgetQueryTypeSentTransaction](https://core.telegram.org/bots/api#widgetquerytypesenttransaction) */
 final case class WidgetQueryTypeSentTransaction(
   `type`: "sent_transaction" = "sent_transaction",
   wallet: WidgetQueryWallet,
-  msg_hash: nt.MsgHash
+  msgHash: nt.MsgHash
 )
 
 object WidgetQueryTypeSentTransaction:
-  given decoder: Decoder[WidgetQueryTypeSentTransaction] = Decoder.derived
+  given decoder: Decoder[WidgetQueryTypeSentTransaction] = ConfiguredDecoder.derived

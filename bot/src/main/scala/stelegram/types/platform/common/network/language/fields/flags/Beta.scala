@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package platform.common.network.language
+package platform.common.network.language.fields.flags
 
 object BetaHolder:
   opaque type Beta = Boolean
@@ -13,5 +13,4 @@ object BetaHolder:
   extension (v: Beta)
     def value: Boolean = v
 
-type Beta = BetaHolder.Beta
-val Beta: BetaHolder.Beta.type = BetaHolder.Beta
+export BetaHolder.Beta

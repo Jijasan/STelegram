@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package commerce.payments.stars.subscriptions
+package commerce.payments.stars.subscriptions.fields.labels
 
 object BotUrlHolder:
   opaque type BotUrl = String
@@ -13,5 +13,4 @@ object BotUrlHolder:
   extension (v: BotUrl)
     def value: String = v
 
-type BotUrl = BotUrlHolder.BotUrl
-val BotUrl: BotUrlHolder.BotUrl.type = BotUrlHolder.BotUrl
+export BotUrlHolder.BotUrl

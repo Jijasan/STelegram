@@ -9,18 +9,20 @@ import stelegram.types as nt
 sealed trait ChatlistInvite extends stelegram.tl.core.platform.common.TlObject
 
 object ChatlistInvite:
+
   /** [Telegram TL constructor · chatlists.chatlistInviteAlready](https://core.telegram.org/constructor/chatlists.chatlistInviteAlready) */
   final case class ChatlistInviteAlready(
-    filter_id: nt.FilterId,
-    missing_peers: Vector[tl.Peer],
-    already_peers: Vector[tl.Peer],
+    filterId: nt.FilterId,
+    missingPeers: Vector[tl.Peer],
+    alreadyPeers: Vector[tl.Peer],
     chats: Vector[tl.Chat],
     users: Vector[tl.User]
   ) extends stelegram.tl.namespaces.conversations.chatlists.ChatlistInvite:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-91752871)
+
   /** [Telegram TL constructor · chatlists.chatlistInvite](https://core.telegram.org/constructor/chatlists.chatlistInvite) */
   final case class ChatlistInvite(
-    title_noanimate: nt.TitleNoanimate = nt.TitleNoanimate(false),
+    titleNoanimate: nt.TitleNoanimate = nt.TitleNoanimate(false),
     title: tl.TextWithEntities,
     emoticon: Option[nt.Emoticon] = None,
     peers: Vector[tl.Peer],

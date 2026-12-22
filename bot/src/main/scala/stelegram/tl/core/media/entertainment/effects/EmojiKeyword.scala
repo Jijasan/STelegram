@@ -10,12 +10,14 @@ import stelegram.types as nt
 sealed trait EmojiKeyword extends stelegram.tl.core.platform.common.TlObject
 
 object EmojiKeyword:
+
   /** [Telegram TL constructor · emojiKeyword](https://core.telegram.org/constructor/emojiKeyword) */
   final case class EmojiKeyword(
     keyword: nt.Keyword,
     emoticons: Vector[nt.Emoticons]
   ) extends stelegram.tl.core.media.entertainment.effects.EmojiKeyword:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-709641735)
+
   /** [Telegram TL constructor · emojiKeywordDeleted](https://core.telegram.org/constructor/emojiKeywordDeleted) */
   final case class EmojiKeywordDeleted(
     keyword: nt.Keyword,

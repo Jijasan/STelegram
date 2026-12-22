@@ -17,5 +17,4 @@ object SignDataHolder:
   extension (v: SignData)
     def value: String = v
 
-type SignData = SignDataHolder.SignData
-val SignData: SignDataHolder.SignData.type = SignDataHolder.SignData
+export SignDataHolder.SignData

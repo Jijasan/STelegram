@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.assets.files.web
+package media.assets.files.web.fields.labels
 
 object AuthorHolder:
   opaque type Author = String
@@ -13,5 +13,4 @@ object AuthorHolder:
   extension (v: Author)
     def value: String = v
 
-type Author = AuthorHolder.Author
-val Author: AuthorHolder.Author.type = AuthorHolder.Author
+export AuthorHolder.Author

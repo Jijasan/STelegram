@@ -5,6 +5,8 @@ package bot
 package media.inputs
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import io.circe.syntax.*
 import stelegram.types as nt
 
@@ -14,16 +16,16 @@ final case class InputMediaAudio(
   media: nt.Media,
   thumbnail: Option[nt.Thumbnail] = None,
   caption: Option[nt.Caption] = None,
-  parse_mode: Option[nt.ParseMode] = None,
-  caption_entities: Vector[MessageEntity] = Vector.empty,
+  parseMode: Option[nt.ParseMode] = None,
+  captionEntities: Vector[MessageEntity] = Vector.empty,
   duration: Option[nt.Duration] = None,
   performer: Option[nt.Performer] = None,
   title: Option[nt.Title] = None
 )
 
 object InputMediaAudio:
-  private given caption_entitiesEncoder: Encoder[Vector[MessageEntity]] = stelegram.OptionalVector.encoder
-  given encoder: Encoder.AsObject[InputMediaAudio] = Encoder.AsObject.derived
+  private given captionEntitiesEncoder: Encoder[Vector[MessageEntity]] = stelegram.OptionalVector.encoder
+  given encoder: Encoder.AsObject[InputMediaAudio] = ConfiguredEncoder.derived
 
   given mediaEncoder: Encoder[InputMediaAudio | InputMediaDocument | InputMediaLivePhoto | InputMediaPhoto | InputMediaVideo] = Encoder.instance {
     case item: InputMediaAudio => item.asJson

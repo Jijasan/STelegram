@@ -13,5 +13,4 @@ object NoWebpageHolder:
   extension (v: NoWebpage)
     def value: Boolean = v
 
-type NoWebpage = NoWebpageHolder.NoWebpage
-val NoWebpage: NoWebpageHolder.NoWebpage.type = NoWebpageHolder.NoWebpage
+export NoWebpageHolder.NoWebpage

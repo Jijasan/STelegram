@@ -5,25 +5,27 @@ package bot
 package media.assets.recordings.video
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · Video](https://core.telegram.org/bots/api#video) */
 final case class Video(
-  file_id: nt.FileId,
-  file_unique_id: nt.FileUniqueId,
+  fileId: nt.FileId,
+  fileUniqueId: nt.FileUniqueId,
   width: nt.Width,
   height: nt.Height,
   duration: nt.Duration,
   thumbnail: Option[PhotoSize] = None,
   cover: Vector[PhotoSize] = Vector.empty,
-  start_timestamp: Option[nt.StartTimestamp] = None,
+  startTimestamp: Option[nt.StartTimestamp] = None,
   qualities: Vector[VideoQuality] = Vector.empty,
-  file_name: Option[nt.FileName] = None,
-  mime_type: Option[nt.MimeType] = None,
-  file_size: Option[nt.FileSize] = None
+  fileName: Option[nt.FileName] = None,
+  mimeType: Option[nt.MimeType] = None,
+  fileSize: Option[nt.FileSize] = None
 )
 
 object Video:
   private given coverDecoder: Decoder[Vector[PhotoSize]] = stelegram.OptionalVector.decoder
   private given qualitiesDecoder: Decoder[Vector[VideoQuality]] = stelegram.OptionalVector.decoder
-  given decoder: Decoder[Video] = Decoder.derived
+  given decoder: Decoder[Video] = ConfiguredDecoder.derived

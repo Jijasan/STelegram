@@ -5,6 +5,8 @@ package bot
 package chats.appearance.backgrounds.fills
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · BackgroundFillFreeformGradient](https://core.telegram.org/bots/api#backgroundfillfreeformgradient) */
@@ -14,4 +16,4 @@ final case class BackgroundFillFreeformGradient(
 )
 
 object BackgroundFillFreeformGradient:
-  given decoder: Decoder[BackgroundFillFreeformGradient] = Decoder.derived
+  given decoder: Decoder[BackgroundFillFreeformGradient] = ConfiguredDecoder.derived

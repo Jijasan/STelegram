@@ -10,10 +10,11 @@ import stelegram.types as nt
 sealed trait InputSingleMedia extends stelegram.tl.core.platform.common.TlObject
 
 object InputSingleMedia:
+
   /** [Telegram TL constructor · inputSingleMedia](https://core.telegram.org/constructor/inputSingleMedia) */
   final case class InputSingleMedia(
     media: tl.InputMedia,
-    random_id: nt.RandomId,
+    randomId: nt.RandomId,
     message: nt.Message,
     entities: Option[Vector[tl.MessageEntity]] = None
   ) extends stelegram.tl.core.media.inputs.InputSingleMedia:

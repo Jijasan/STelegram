@@ -5,17 +5,19 @@ package bot
 package chats.groups.community.shared
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · SharedUser](https://core.telegram.org/bots/api#shareduser) */
 final case class SharedUser(
-  user_id: nt.UserId,
-  first_name: Option[nt.FirstName] = None,
-  last_name: Option[nt.LastName] = None,
+  userId: nt.UserId,
+  firstName: Option[nt.FirstName] = None,
+  lastName: Option[nt.LastName] = None,
   username: Option[nt.Username] = None,
   photo: Vector[PhotoSize] = Vector.empty
 )
 
 object SharedUser:
   private given photoDecoder: Decoder[Vector[PhotoSize]] = stelegram.OptionalVector.decoder
-  given decoder: Decoder[SharedUser] = Decoder.derived
+  given decoder: Decoder[SharedUser] = ConfiguredDecoder.derived

@@ -13,5 +13,4 @@ object OwnerIdHolder:
   extension (v: OwnerId)
     def value: Long = v
 
-type OwnerId = OwnerIdHolder.OwnerId
-val OwnerId: OwnerIdHolder.OwnerId.type = OwnerIdHolder.OwnerId
+export OwnerIdHolder.OwnerId

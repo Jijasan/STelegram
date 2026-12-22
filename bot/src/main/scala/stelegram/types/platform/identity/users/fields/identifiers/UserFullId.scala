@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package platform.identity.users
+package platform.identity.users.fields.identifiers
 
 object UserFullIdHolder:
   opaque type UserFullId = Long
@@ -13,5 +13,4 @@ object UserFullIdHolder:
   extension (v: UserFullId)
     def value: Long = v
 
-type UserFullId = UserFullIdHolder.UserFullId
-val UserFullId: UserFullIdHolder.UserFullId.type = UserFullIdHolder.UserFullId
+export UserFullIdHolder.UserFullId

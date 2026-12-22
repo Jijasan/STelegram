@@ -10,14 +10,16 @@ import stelegram.types as nt
 sealed trait MessageExtendedMedia extends stelegram.tl.core.platform.common.TlObject
 
 object MessageExtendedMedia:
+
   /** [Telegram TL constructor · messageExtendedMediaPreview](https://core.telegram.org/constructor/messageExtendedMediaPreview) */
   final case class MessageExtendedMediaPreview(
     w: Option[nt.W] = None,
     h: Option[nt.H] = None,
     thumb: Option[tl.PhotoSize] = None,
-    video_duration: Option[nt.VideoDurationInt] = None
+    videoDuration: Option[nt.VideoDurationInt] = None
   ) extends stelegram.tl.core.media.assets.paid.MessageExtendedMedia:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1386050360)
+
   /** [Telegram TL constructor · messageExtendedMedia](https://core.telegram.org/constructor/messageExtendedMedia) */
   final case class MessageExtendedMedia(
     media: tl.MessageMedia

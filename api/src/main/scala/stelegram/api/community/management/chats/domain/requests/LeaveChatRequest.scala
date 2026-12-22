@@ -3,16 +3,18 @@
 package stelegram.api.community.management.chats.domain.requests
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.api.BotMethod
 import stelegram.api.community.management.chats.domain.responses.LeaveChatResponse
 import stelegram.types as nt
 
 /** Parameters for [leaveChat](https://core.telegram.org/bots/api#leavechat). */
 final case class LeaveChatRequest(
-  chat_id: nt.ChatId | nt.ChatIdString
+  chatId: nt.ChatId | nt.ChatIdString
 )
 
 object LeaveChatRequest:
-  given encoder: Encoder.AsObject[LeaveChatRequest] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[LeaveChatRequest] = ConfiguredEncoder.derived
   given method: BotMethod[LeaveChatRequest, LeaveChatResponse] =
     BotMethod(nt.BotMethodName("leaveChat"))

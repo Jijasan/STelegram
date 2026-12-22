@@ -30,7 +30,7 @@ object BotApi:
   private final class TemporaryFailure(message: String, val retryAfter: Option[FiniteDuration] = None)
     extends RuntimeException(message)
 
-  def http[F[_]: {Async as F, Console as console}](client: Client[F], token: Token): BotApi[F] = new BotApi[F]:
+  def http[F[_]: {Async as async, Console as console}](client: Client[F], token: Token): BotApi[F] = new BotApi[F]:
     private val base = uri"https://api.telegram.org" / s"bot${token.value}"
 
     def call[Q, A](input: Q)(using endpoint: BotMethod[Q, A]): F[A] =
@@ -40,7 +40,7 @@ object BotApi:
       val body = input.asJson.deepDropNullValues
       val files = endpoint.files(input)
       val prepared =
-        if files.isEmpty then F.pure(request.withEntity(body))
+        if files.isEmpty then async.pure(request.withEntity(body))
         else body.asObject
           .liftTo[F](new IllegalArgumentException(s"Expected object parameters for $method"))
           .flatMap(multipart(request, _, files))
@@ -51,15 +51,17 @@ object BotApi:
             .use { response =>
               response.attemptAs[Json].getOrElse(Json.Null).tupleLeft(response.status)
             }
+
             // Transport failures can include the token-bearing URI.
             .adaptError { case _ => new TemporaryFailure(s"Telegram $method request failed") }
             .flatMap { (status, json) => decode[A](method, status, json) }
         }.recoverWith {
+
           // A lost response to a mutation may still mean it succeeded.
           case error: TemporaryFailure if method == "getUpdates" || error.retryAfter.isDefined =>
             val wait = error.retryAfter.getOrElse(delay)
             console.errorln(s"${error.getMessage}. Retrying in $wait") >>
-              F.sleep(wait) >> attempt((delay * 2).min(30.seconds))
+              async.sleep(wait) >> attempt((delay * 2).min(30.seconds))
         }
 
       attempt(1.second)
@@ -73,7 +75,7 @@ object BotApi:
         params.contains(key.value) || !key.value.matches("[A-Za-z0-9_-]+") ||
           file.filename.value.exists(c => c.isControl || c == '"')
       }
-      if invalid then F.raiseError(new IllegalArgumentException("Invalid attachment name or filename"))
+      if invalid then async.raiseError(new IllegalArgumentException("Invalid attachment name or filename"))
       else
         val fields = params.toVector.map { (key, value) =>
           Part.formData[F](key, value.asString.getOrElse(value.noSpaces))
@@ -91,7 +93,7 @@ object BotApi:
         json.as[A]
           .leftMap(_ => new RuntimeException(s"Invalid Telegram $method result"))
           .liftTo[F]
-      else F.raiseError {
+      else async.raiseError {
         val code = cursor.get[Int]("error_code").getOrElse(status.code)
         val message = s"Telegram $method failed ($code)"
         if code == 429 then

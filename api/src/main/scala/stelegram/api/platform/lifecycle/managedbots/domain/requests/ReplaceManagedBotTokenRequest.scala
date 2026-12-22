@@ -3,16 +3,18 @@
 package stelegram.api.platform.lifecycle.managedbots.domain.requests
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.api.BotMethod
 import stelegram.api.platform.lifecycle.managedbots.domain.responses.ReplaceManagedBotTokenResponse
 import stelegram.types as nt
 
 /** Parameters for [replaceManagedBotToken](https://core.telegram.org/bots/api#replacemanagedbottoken). */
 final case class ReplaceManagedBotTokenRequest(
-  user_id: nt.UserId
+  userId: nt.UserId
 )
 
 object ReplaceManagedBotTokenRequest:
-  given encoder: Encoder.AsObject[ReplaceManagedBotTokenRequest] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[ReplaceManagedBotTokenRequest] = ConfiguredEncoder.derived
   given method: BotMethod[ReplaceManagedBotTokenRequest, ReplaceManagedBotTokenResponse] =
     BotMethod(nt.BotMethodName("replaceManagedBotToken"))

@@ -5,17 +5,19 @@ package bot
 package media.assets.recordings.video
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · VideoNote](https://core.telegram.org/bots/api#videonote) */
 final case class VideoNote(
-  file_id: nt.FileId,
-  file_unique_id: nt.FileUniqueId,
+  fileId: nt.FileId,
+  fileUniqueId: nt.FileUniqueId,
   length: nt.Length,
   duration: nt.Duration,
   thumbnail: Option[PhotoSize] = None,
-  file_size: Option[nt.FileSize] = None
+  fileSize: Option[nt.FileSize] = None
 )
 
 object VideoNote:
-  given decoder: Decoder[VideoNote] = Decoder.derived
+  given decoder: Decoder[VideoNote] = ConfiguredDecoder.derived

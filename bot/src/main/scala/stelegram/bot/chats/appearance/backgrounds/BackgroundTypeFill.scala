@@ -5,16 +5,18 @@ package bot
 package chats.appearance.backgrounds
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · BackgroundTypeFill](https://core.telegram.org/bots/api#backgroundtypefill) */
 final case class BackgroundTypeFill(
   `type`: "fill" = "fill",
   fill: BackgroundFill,
-  dark_theme_dimming: nt.DarkThemeDimming
+  darkThemeDimming: nt.DarkThemeDimming
 )
 
 object BackgroundTypeFill:
   export BackgroundType.{decoder as backgroundTypeDecoder}
 
-  given decoder: Decoder[BackgroundTypeFill] = Decoder.derived
+  given decoder: Decoder[BackgroundTypeFill] = ConfiguredDecoder.derived

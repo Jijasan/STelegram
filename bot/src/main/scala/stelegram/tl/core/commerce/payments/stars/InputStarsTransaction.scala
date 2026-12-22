@@ -10,6 +10,7 @@ import stelegram.types as nt
 sealed trait InputStarsTransaction extends stelegram.tl.core.platform.common.TlObject
 
 object InputStarsTransaction:
+
   /** [Telegram TL constructor · inputStarsTransaction](https://core.telegram.org/constructor/inputStarsTransaction) */
   final case class InputStarsTransaction(
     refund: nt.Refund = nt.Refund(false),

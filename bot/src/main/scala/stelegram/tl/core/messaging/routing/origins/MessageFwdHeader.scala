@@ -10,20 +10,21 @@ import stelegram.types as nt
 sealed trait MessageFwdHeader extends stelegram.tl.core.platform.common.TlObject
 
 object MessageFwdHeader:
+
   /** [Telegram TL constructor · messageFwdHeader](https://core.telegram.org/constructor/messageFwdHeader) */
   final case class MessageFwdHeader(
     imported: nt.Imported = nt.Imported(false),
-    saved_out: nt.SavedOut = nt.SavedOut(false),
-    from_id: Option[tl.Peer] = None,
-    from_name: Option[nt.FromName] = None,
+    savedOut: nt.SavedOut = nt.SavedOut(false),
+    fromId: Option[tl.Peer] = None,
+    fromName: Option[nt.FromName] = None,
     date: nt.DateInt,
-    channel_post: Option[nt.ChannelPost] = None,
-    post_author: Option[nt.PostAuthor] = None,
-    saved_from_peer: Option[tl.Peer] = None,
-    saved_from_msg_id: Option[nt.SavedFromMsgId] = None,
-    saved_from_id: Option[tl.Peer] = None,
-    saved_from_name: Option[nt.SavedFromName] = None,
-    saved_date: Option[nt.SavedDate] = None,
-    psa_type: Option[nt.PsaType] = None
+    channelPost: Option[nt.ChannelPost] = None,
+    postAuthor: Option[nt.PostAuthor] = None,
+    savedFromPeer: Option[tl.Peer] = None,
+    savedFromMsgId: Option[nt.SavedFromMsgId] = None,
+    savedFromId: Option[tl.Peer] = None,
+    savedFromName: Option[nt.SavedFromName] = None,
+    savedDate: Option[nt.SavedDate] = None,
+    psaType: Option[nt.PsaType] = None
   ) extends stelegram.tl.core.messaging.routing.origins.MessageFwdHeader:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1313731771)

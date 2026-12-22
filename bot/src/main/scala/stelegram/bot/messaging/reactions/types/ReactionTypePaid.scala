@@ -5,6 +5,9 @@ package bot
 package messaging.reactions.types
 
 import io.circe.{Decoder, Encoder}
+import io.circe.derivation.ConfiguredDecoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 
 /** [Telegram Bot API · ReactionTypePaid](https://core.telegram.org/bots/api#reactiontypepaid) */
 final case class ReactionTypePaid(
@@ -12,5 +15,5 @@ final case class ReactionTypePaid(
 )
 
 object ReactionTypePaid:
-  given encoder: Encoder.AsObject[ReactionTypePaid] = Encoder.AsObject.derived
-  given decoder: Decoder[ReactionTypePaid] = Decoder.derived
+  given encoder: Encoder.AsObject[ReactionTypePaid] = ConfiguredEncoder.derived
+  given decoder: Decoder[ReactionTypePaid] = ConfiguredDecoder.derived

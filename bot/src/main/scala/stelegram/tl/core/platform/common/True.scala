@@ -10,6 +10,7 @@ import stelegram.types as nt
 sealed trait True extends stelegram.tl.core.platform.common.TlObject
 
 object True:
+
   /** [Telegram TL constructor · true](https://core.telegram.org/constructor/true) */
   case object True extends stelegram.tl.core.platform.common.True:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1072550713)

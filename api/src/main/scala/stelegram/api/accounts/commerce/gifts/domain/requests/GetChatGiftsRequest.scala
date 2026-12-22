@@ -3,26 +3,28 @@
 package stelegram.api.accounts.commerce.gifts.domain.requests
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.api.BotMethod
 import stelegram.api.accounts.commerce.gifts.domain.responses.GetChatGiftsResponse
 import stelegram.types as nt
 
 /** Parameters for [getChatGifts](https://core.telegram.org/bots/api#getchatgifts). */
 final case class GetChatGiftsRequest(
-  chat_id: nt.ChatId | nt.ChatIdString,
-  exclude_unsaved: Option[nt.ExcludeUnsaved] = None,
-  exclude_saved: Option[nt.ExcludeSaved] = None,
-  exclude_unlimited: Option[nt.ExcludeUnlimited] = None,
-  exclude_limited_upgradable: Option[nt.ExcludeLimitedUpgradable] = None,
-  exclude_limited_non_upgradable: Option[nt.ExcludeLimitedNonUpgradable] = None,
-  exclude_from_blockchain: Option[nt.ExcludeFromBlockchain] = None,
-  exclude_unique: Option[nt.ExcludeUnique] = None,
-  sort_by_price: Option[nt.SortByPrice] = None,
+  chatId: nt.ChatId | nt.ChatIdString,
+  excludeUnsaved: Option[nt.ExcludeUnsaved] = None,
+  excludeSaved: Option[nt.ExcludeSaved] = None,
+  excludeUnlimited: Option[nt.ExcludeUnlimited] = None,
+  excludeLimitedUpgradable: Option[nt.ExcludeLimitedUpgradable] = None,
+  excludeLimitedNonUpgradable: Option[nt.ExcludeLimitedNonUpgradable] = None,
+  excludeFromBlockchain: Option[nt.ExcludeFromBlockchain] = None,
+  excludeUnique: Option[nt.ExcludeUnique] = None,
+  sortByPrice: Option[nt.SortByPrice] = None,
   offset: Option[nt.OffsetString] = None,
   limit: Option[nt.Limit] = None
 )
 
 object GetChatGiftsRequest:
-  given encoder: Encoder.AsObject[GetChatGiftsRequest] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[GetChatGiftsRequest] = ConfiguredEncoder.derived
   given method: BotMethod[GetChatGiftsRequest, GetChatGiftsResponse] =
     BotMethod(nt.BotMethodName("getChatGifts"))

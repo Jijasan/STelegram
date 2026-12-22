@@ -10,6 +10,6 @@ import stelegram.types as nt
 final case class PassportElementErrorReverseSide(
   source: "reverse_side" = "reverse_side",
   `type`: nt.Type,
-  file_hash: nt.FileHash,
+  fileHash: nt.FileHash,
   message: nt.Message
 )

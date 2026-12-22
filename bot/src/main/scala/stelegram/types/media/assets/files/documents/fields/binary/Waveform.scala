@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.assets.files.documents
+package media.assets.files.documents.fields.binary
 
 object WaveformHolder:
   opaque type Waveform = Vector[Byte]
@@ -13,5 +13,4 @@ object WaveformHolder:
   extension (v: Waveform)
     def value: Vector[Byte] = v
 
-type Waveform = WaveformHolder.Waveform
-val Waveform: WaveformHolder.Waveform.type = WaveformHolder.Waveform
+export WaveformHolder.Waveform

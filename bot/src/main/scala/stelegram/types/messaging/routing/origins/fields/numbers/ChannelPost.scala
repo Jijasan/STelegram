@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.routing.origins
+package messaging.routing.origins.fields.numbers
 
 object ChannelPostHolder:
   opaque type ChannelPost = Int
@@ -13,5 +13,4 @@ object ChannelPostHolder:
   extension (v: ChannelPost)
     def value: Int = v
 
-type ChannelPost = ChannelPostHolder.ChannelPost
-val ChannelPost: ChannelPostHolder.ChannelPost.type = ChannelPostHolder.ChannelPost
+export ChannelPostHolder.ChannelPost

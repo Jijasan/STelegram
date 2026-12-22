@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package platform.apps
+package platform.apps.fields.numbers
 
 object TimeHolder:
   opaque type Time = Double
@@ -13,5 +13,4 @@ object TimeHolder:
   extension (v: Time)
     def value: Double = v
 
-type Time = TimeHolder.Time
-val Time: TimeHolder.Time.type = TimeHolder.Time
+export TimeHolder.Time

@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package platform.identity.security.credentials
+package platform.identity.security.credentials.fields.flags
 
 object NativeNamesHolder:
   opaque type NativeNames = Boolean
@@ -13,5 +13,4 @@ object NativeNamesHolder:
   extension (v: NativeNames)
     def value: Boolean = v
 
-type NativeNames = NativeNamesHolder.NativeNames
-val NativeNames: NativeNamesHolder.NativeNames.type = NativeNamesHolder.NativeNames
+export NativeNamesHolder.NativeNames

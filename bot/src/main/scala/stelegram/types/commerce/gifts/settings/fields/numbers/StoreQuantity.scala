@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package commerce.gifts.settings
+package commerce.gifts.settings.fields.numbers
 
 object StoreQuantityHolder:
   opaque type StoreQuantity = Int
@@ -13,5 +13,4 @@ object StoreQuantityHolder:
   extension (v: StoreQuantity)
     def value: Int = v
 
-type StoreQuantity = StoreQuantityHolder.StoreQuantity
-val StoreQuantity: StoreQuantityHolder.StoreQuantity.type = StoreQuantityHolder.StoreQuantity
+export StoreQuantityHolder.StoreQuantity

@@ -5,24 +5,26 @@ package bot
 package messaging.routing.replies
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · ReplyParameters](https://core.telegram.org/bots/api#replyparameters) */
 final case class ReplyParameters(
-  message_id: Option[nt.MessageId] = None,
-  chat_id: Option[nt.ChatId | nt.ChatIdString] = None,
-  ephemeral_message_id: Option[nt.EphemeralMessageId] = None,
-  allow_sending_without_reply: Option[nt.AllowSendingWithoutReply] = None,
+  messageId: Option[nt.MessageId] = None,
+  chatId: Option[nt.ChatId | nt.ChatIdString] = None,
+  ephemeralMessageId: Option[nt.EphemeralMessageId] = None,
+  allowSendingWithoutReply: Option[nt.AllowSendingWithoutReply] = None,
   quote: Option[nt.Quote] = None,
-  quote_parse_mode: Option[nt.QuoteParseMode] = None,
-  quote_entities: Vector[MessageEntity] = Vector.empty,
-  quote_rich_texts: Vector[RichText] = Vector.empty,
-  quote_position: Option[nt.QuotePosition] = None,
-  checklist_task_id: Option[nt.ChecklistTaskId] = None,
-  poll_option_id: Option[nt.PollOptionId] = None
+  quoteParseMode: Option[nt.QuoteParseMode] = None,
+  quoteEntities: Vector[MessageEntity] = Vector.empty,
+  quoteRichTexts: Vector[RichText] = Vector.empty,
+  quotePosition: Option[nt.QuotePosition] = None,
+  checklistTaskId: Option[nt.ChecklistTaskId] = None,
+  pollOptionId: Option[nt.PollOptionId] = None
 )
 
 object ReplyParameters:
-  private given quote_entitiesEncoder: Encoder[Vector[MessageEntity]] = stelegram.OptionalVector.encoder
-  private given quote_rich_textsEncoder: Encoder[Vector[RichText]] = stelegram.OptionalVector.encoder
-  given encoder: Encoder.AsObject[ReplyParameters] = Encoder.AsObject.derived
+  private given quoteEntitiesEncoder: Encoder[Vector[MessageEntity]] = stelegram.OptionalVector.encoder
+  private given quoteRichTextsEncoder: Encoder[Vector[RichText]] = stelegram.OptionalVector.encoder
+  given encoder: Encoder.AsObject[ReplyParameters] = ConfiguredEncoder.derived

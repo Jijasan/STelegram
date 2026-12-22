@@ -8,6 +8,6 @@ import stelegram.types as nt
 
 /** [Telegram Mini Apps · DeviceOrientationStartParams](https://core.telegram.org/bots/webapps#deviceorientationstartparams) */
 final case class DeviceOrientationStartParams(
-  refresh_rate: Option[nt.RefreshRate] = None,
-  need_absolute: Option[nt.NeedAbsolute] = None
+  refreshRate: Option[nt.RefreshRate] = None,
+  needAbsolute: Option[nt.NeedAbsolute] = None
 )

@@ -13,5 +13,4 @@ object HasSettingsHolder:
   extension (v: HasSettings)
     def value: Boolean = v
 
-type HasSettings = HasSettingsHolder.HasSettings
-val HasSettings: HasSettingsHolder.HasSettings.type = HasSettingsHolder.HasSettings
+export HasSettingsHolder.HasSettings

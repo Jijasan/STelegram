@@ -3,6 +3,8 @@
 package stelegram.api.community.access.verification.domain.requests
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.api.BotMethod
 import stelegram.api.community.access.verification.domain.responses.VerifyChatResponse
 import stelegram.bot
@@ -10,14 +12,14 @@ import stelegram.types as nt
 
 /** Parameters for [verifyChat](https://core.telegram.org/bots/api#verifychat). */
 final case class VerifyChatRequest(
-  chat_id: nt.ChatId | nt.ChatIdString,
-  custom_description: Option[nt.CustomDescription] = None,
-  custom_description_parse_mode: Option[nt.ParseMode] = None,
-  custom_description_entities: Vector[bot.MessageEntity] = Vector.empty
+  chatId: nt.ChatId | nt.ChatIdString,
+  customDescription: Option[nt.CustomDescription] = None,
+  customDescriptionParseMode: Option[nt.ParseMode] = None,
+  customDescriptionEntities: Vector[bot.MessageEntity] = Vector.empty
 )
 
 object VerifyChatRequest:
-  private given custom_description_entitiesEncoder: Encoder[Vector[bot.MessageEntity]] = stelegram.OptionalVector.encoder
-  given encoder: Encoder.AsObject[VerifyChatRequest] = Encoder.AsObject.derived
+  private given customDescriptionEntitiesEncoder: Encoder[Vector[bot.MessageEntity]] = stelegram.OptionalVector.encoder
+  given encoder: Encoder.AsObject[VerifyChatRequest] = ConfiguredEncoder.derived
   given method: BotMethod[VerifyChatRequest, VerifyChatResponse] =
     BotMethod(nt.BotMethodName("verifyChat"))

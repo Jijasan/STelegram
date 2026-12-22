@@ -5,15 +5,17 @@ package bot
 package media.assets.photos.profiles
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · ChatPhoto](https://core.telegram.org/bots/api#chatphoto) */
 final case class ChatPhoto(
-  small_file_id: nt.SmallFileId,
-  small_file_unique_id: nt.SmallFileUniqueId,
-  big_file_id: nt.BigFileId,
-  big_file_unique_id: nt.BigFileUniqueId
+  smallFileId: nt.SmallFileId,
+  smallFileUniqueId: nt.SmallFileUniqueId,
+  bigFileId: nt.BigFileId,
+  bigFileUniqueId: nt.BigFileUniqueId
 )
 
 object ChatPhoto:
-  given decoder: Decoder[ChatPhoto] = Decoder.derived
+  given decoder: Decoder[ChatPhoto] = ConfiguredDecoder.derived

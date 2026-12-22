@@ -10,12 +10,13 @@ import stelegram.types as nt
 sealed trait MessagePeerReaction extends stelegram.tl.core.platform.common.TlObject
 
 object MessagePeerReaction:
+
   /** [Telegram TL constructor · messagePeerReaction](https://core.telegram.org/constructor/messagePeerReaction) */
   final case class MessagePeerReaction(
     big: nt.Big = nt.Big(false),
     unread: nt.Unread = nt.Unread(false),
     my: nt.My = nt.My(false),
-    peer_id: tl.Peer,
+    peerId: tl.Peer,
     date: nt.DateInt,
     reaction: tl.Reaction
   ) extends stelegram.tl.core.messaging.reactions.messages.MessagePeerReaction:

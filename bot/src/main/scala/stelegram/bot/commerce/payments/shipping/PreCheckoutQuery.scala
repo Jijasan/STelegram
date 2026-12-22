@@ -5,6 +5,8 @@ package bot
 package commerce.payments.shipping
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · PreCheckoutQuery](https://core.telegram.org/bots/api#precheckoutquery) */
@@ -12,11 +14,11 @@ final case class PreCheckoutQuery(
   id: nt.PreCheckoutQueryId,
   from: User,
   currency: nt.Currency,
-  total_amount: nt.TotalAmount,
-  invoice_payload: nt.InvoicePayload,
-  shipping_option_id: Option[nt.ShippingOptionId] = None,
-  order_info: Option[OrderInfo] = None
+  totalAmount: nt.TotalAmount,
+  invoicePayload: nt.InvoicePayload,
+  shippingOptionId: Option[nt.ShippingOptionId] = None,
+  orderInfo: Option[OrderInfo] = None
 )
 
 object PreCheckoutQuery:
-  given decoder: Decoder[PreCheckoutQuery] = Decoder.derived
+  given decoder: Decoder[PreCheckoutQuery] = ConfiguredDecoder.derived

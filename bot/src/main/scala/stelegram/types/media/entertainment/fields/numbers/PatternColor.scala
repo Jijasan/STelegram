@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.entertainment
+package media.entertainment.fields.numbers
 
 object PatternColorHolder:
   opaque type PatternColor = Int
@@ -13,5 +13,4 @@ object PatternColorHolder:
   extension (v: PatternColor)
     def value: Int = v
 
-type PatternColor = PatternColorHolder.PatternColor
-val PatternColor: PatternColorHolder.PatternColor.type = PatternColorHolder.PatternColor
+export PatternColorHolder.PatternColor

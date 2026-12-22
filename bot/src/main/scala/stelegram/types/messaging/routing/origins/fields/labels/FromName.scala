@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.routing.origins
+package messaging.routing.origins.fields.labels
 
 object FromNameHolder:
   opaque type FromName = String
@@ -13,5 +13,4 @@ object FromNameHolder:
   extension (v: FromName)
     def value: String = v
 
-type FromName = FromNameHolder.FromName
-val FromName: FromNameHolder.FromName.type = FromNameHolder.FromName
+export FromNameHolder.FromName

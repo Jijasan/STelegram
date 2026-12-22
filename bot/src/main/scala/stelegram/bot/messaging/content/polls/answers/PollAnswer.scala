@@ -5,16 +5,18 @@ package bot
 package messaging.content.polls.answers
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · PollAnswer](https://core.telegram.org/bots/api#pollanswer) */
 final case class PollAnswer(
-  poll_id: nt.PollId,
-  voter_chat: Option[Chat] = None,
+  pollId: nt.PollId,
+  voterChat: Option[Chat] = None,
   user: Option[User] = None,
-  option_ids: Vector[nt.OptionIds],
-  option_persistent_ids: Vector[nt.OptionPersistentIds]
+  optionIds: Vector[nt.OptionIds],
+  optionPersistentIds: Vector[nt.OptionPersistentIds]
 )
 
 object PollAnswer:
-  given decoder: Decoder[PollAnswer] = Decoder.derived
+  given decoder: Decoder[PollAnswer] = ConfiguredDecoder.derived

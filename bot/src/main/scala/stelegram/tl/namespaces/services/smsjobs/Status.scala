@@ -9,15 +9,16 @@ import stelegram.types as nt
 sealed trait Status extends stelegram.tl.core.platform.common.TlObject
 
 object Status:
+
   /** [Telegram TL constructor · smsjobs.status](https://core.telegram.org/constructor/smsjobs.status) */
   final case class Status(
-    allow_international: nt.AllowInternational = nt.AllowInternational(false),
-    recent_sent: nt.RecentSent,
-    recent_since: nt.RecentSince,
-    recent_remains: nt.RecentRemains,
-    total_sent: nt.TotalSent,
-    total_since: nt.TotalSince,
-    last_gift_slug: Option[nt.LastGiftSlug] = None,
-    terms_url: nt.TermsUrl
+    allowInternational: nt.AllowInternational = nt.AllowInternational(false),
+    recentSent: nt.RecentSent,
+    recentSince: nt.RecentSince,
+    recentRemains: nt.RecentRemains,
+    totalSent: nt.TotalSent,
+    totalSince: nt.TotalSince,
+    lastGiftSlug: Option[nt.LastGiftSlug] = None,
+    termsUrl: nt.TermsUrl
   ) extends stelegram.tl.namespaces.services.smsjobs.Status:
     val constructorId: nt.ConstructorId = nt.ConstructorId(720277905)

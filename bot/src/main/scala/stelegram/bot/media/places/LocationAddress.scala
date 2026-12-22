@@ -5,15 +5,17 @@ package bot
 package media.places
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · LocationAddress](https://core.telegram.org/bots/api#locationaddress) */
 final case class LocationAddress(
-  country_code: nt.CountryCode,
+  countryCode: nt.CountryCode,
   state: Option[nt.State] = None,
   city: Option[nt.City] = None,
   street: Option[nt.Street] = None
 )
 
 object LocationAddress:
-  given encoder: Encoder.AsObject[LocationAddress] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[LocationAddress] = ConfiguredEncoder.derived

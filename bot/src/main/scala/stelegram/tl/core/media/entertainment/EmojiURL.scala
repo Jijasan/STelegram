@@ -10,6 +10,7 @@ import stelegram.types as nt
 sealed trait EmojiURL extends stelegram.tl.core.platform.common.TlObject
 
 object EmojiURL:
+
   /** [Telegram TL constructor · emojiURL](https://core.telegram.org/constructor/emojiURL) */
   final case class EmojiURL(
     url: nt.Url

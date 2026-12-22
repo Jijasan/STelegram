@@ -10,6 +10,7 @@ import stelegram.types as nt
 sealed trait SavedReactionTag extends stelegram.tl.core.platform.common.TlObject
 
 object SavedReactionTag:
+
   /** [Telegram TL constructor · savedReactionTag](https://core.telegram.org/constructor/savedReactionTag) */
   final case class SavedReactionTag(
     reaction: tl.Reaction,

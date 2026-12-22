@@ -8,19 +8,19 @@ import stelegram.types as nt
 
 /** [Telegram Mini Apps · ThemeParams](https://core.telegram.org/bots/webapps#themeparams) */
 final case class ThemeParams(
-  bg_color: Option[nt.BgColor] = None,
-  text_color: Option[nt.TextColorString] = None,
-  hint_color: Option[nt.HintColor] = None,
-  link_color: Option[nt.LinkColor] = None,
-  button_color: Option[nt.ButtonColor] = None,
-  button_text_color: Option[nt.ButtonTextColor] = None,
-  secondary_bg_color: Option[nt.SecondaryBgColor] = None,
-  header_bg_color: Option[nt.HeaderBgColor] = None,
-  bottom_bar_bg_color: Option[nt.BottomBarBgColor] = None,
-  accent_text_color: Option[nt.AccentTextColor] = None,
-  section_bg_color: Option[nt.SectionBgColor] = None,
-  section_header_text_color: Option[nt.SectionHeaderTextColor] = None,
-  section_separator_color: Option[nt.SectionSeparatorColor] = None,
-  subtitle_text_color: Option[nt.SubtitleTextColor] = None,
-  destructive_text_color: Option[nt.DestructiveTextColor] = None
+  bgColor: Option[nt.BgColor] = None,
+  textColor: Option[nt.TextColorString] = None,
+  hintColor: Option[nt.HintColor] = None,
+  linkColor: Option[nt.LinkColor] = None,
+  buttonColor: Option[nt.ButtonColor] = None,
+  buttonTextColor: Option[nt.ButtonTextColor] = None,
+  secondaryBgColor: Option[nt.SecondaryBgColor] = None,
+  headerBgColor: Option[nt.HeaderBgColor] = None,
+  bottomBarBgColor: Option[nt.BottomBarBgColor] = None,
+  accentTextColor: Option[nt.AccentTextColor] = None,
+  sectionBgColor: Option[nt.SectionBgColor] = None,
+  sectionHeaderTextColor: Option[nt.SectionHeaderTextColor] = None,
+  sectionSeparatorColor: Option[nt.SectionSeparatorColor] = None,
+  subtitleTextColor: Option[nt.SubtitleTextColor] = None,
+  destructiveTextColor: Option[nt.DestructiveTextColor] = None
 )

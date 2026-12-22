@@ -13,5 +13,4 @@ object MyHolder:
   extension (v: My)
     def value: Boolean = v
 
-type My = MyHolder.My
-val My: MyHolder.My.type = MyHolder.My
+export MyHolder.My

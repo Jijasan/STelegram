@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.entertainment.games
+package media.entertainment.games.fields.identifiers
 
 object InputGameIdHolder:
   opaque type InputGameId = Long
@@ -13,5 +13,4 @@ object InputGameIdHolder:
   extension (v: InputGameId)
     def value: Long = v
 
-type InputGameId = InputGameIdHolder.InputGameId
-val InputGameId: InputGameIdHolder.InputGameId.type = InputGameIdHolder.InputGameId
+export InputGameIdHolder.InputGameId

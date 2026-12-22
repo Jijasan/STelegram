@@ -18,7 +18,7 @@ export function updates(fields) {
   const update = [
     '/** A [Telegram update](https://core.telegram.org/bots/api#update) with at most one known event. */',
     'final case class Update(',
-    '  update_id: nt.UpdateId,',
+    '  updateId: nt.UpdateId,',
     '  event: Option[UpdateEvent] = None',
     ')', '',
     'object Update:',
@@ -34,7 +34,7 @@ export function updates(fields) {
       ? '  case ' + variant + '(message: bot.MessageContent) extends UpdateEvent with UpdateEvent.WithMessage'
       : '  case ' + variant + '(value: bot.' + payload + ')'),
     '',
-    'object UpdateEvent:',
+    'object UpdateEvent:', '',
     '  /** Events whose top-level payload is a message, including edits and channel posts. */',
     '  sealed trait WithMessage:',
     '    def message: bot.MessageContent', '',
@@ -55,13 +55,12 @@ export function updates(fields) {
   const handlers = [
     'package stelegram.polling', '',
     'import stelegram.bot',
-    'import stelegram.bot.UpdateEvent',
     'import stelegram.polling.routing.EventSelector', '',
-    'private[polling] trait EventHandlers:',
+    'private[polling] trait EventHandlers:', '',
     ...events.flatMap(({ key, payload, suffix, variant }) => [
       '  /** Select the ' + key + ' event. */',
       '  val on' + suffix + ': EventSelector[bot.' + payload + '] =',
-      '    EventSelector { case UpdateEvent.' + variant + '(value) => value }', ''
+      '    EventSelector { case bot.UpdateEvent.' + variant + '(value) => value }', ''
     ])
   ]
   return { update, event, handlers }

@@ -5,6 +5,8 @@ package bot
 package messaging.content.inline.results.files
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · InlineQueryResultDocument](https://core.telegram.org/bots/api#inlinequeryresultdocument) */
@@ -13,18 +15,18 @@ final case class InlineQueryResultDocument(
   id: nt.InlineQueryResultDocumentId,
   title: nt.Title,
   caption: Option[nt.Caption] = None,
-  parse_mode: Option[nt.ParseMode] = None,
-  caption_entities: Vector[MessageEntity] = Vector.empty,
-  document_url: nt.DocumentUrl,
-  mime_type: nt.MimeType,
+  parseMode: Option[nt.ParseMode] = None,
+  captionEntities: Vector[MessageEntity] = Vector.empty,
+  documentUrl: nt.DocumentUrl,
+  mimeType: nt.MimeType,
   description: Option[nt.Description] = None,
-  reply_markup: Option[InlineKeyboardMarkup] = None,
-  input_message_content: Option[InputMessageContent] = None,
-  thumbnail_url: Option[nt.ThumbnailUrl] = None,
-  thumbnail_width: Option[nt.ThumbnailWidth] = None,
-  thumbnail_height: Option[nt.ThumbnailHeight] = None
+  replyMarkup: Option[InlineKeyboardMarkup] = None,
+  inputMessageContent: Option[InputMessageContent] = None,
+  thumbnailUrl: Option[nt.ThumbnailUrl] = None,
+  thumbnailWidth: Option[nt.ThumbnailWidth] = None,
+  thumbnailHeight: Option[nt.ThumbnailHeight] = None
 )
 
 object InlineQueryResultDocument:
-  private given caption_entitiesEncoder: Encoder[Vector[MessageEntity]] = stelegram.OptionalVector.encoder
-  given encoder: Encoder.AsObject[InlineQueryResultDocument] = Encoder.AsObject.derived
+  private given captionEntitiesEncoder: Encoder[Vector[MessageEntity]] = stelegram.OptionalVector.encoder
+  given encoder: Encoder.AsObject[InlineQueryResultDocument] = ConfiguredEncoder.derived

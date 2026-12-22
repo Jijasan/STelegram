@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package chats.groups.peers
+package chats.groups.peers.fields.labels
 
 object RegistrationMonthHolder:
   opaque type RegistrationMonth = String
@@ -13,5 +13,4 @@ object RegistrationMonthHolder:
   extension (v: RegistrationMonth)
     def value: String = v
 
-type RegistrationMonth = RegistrationMonthHolder.RegistrationMonth
-val RegistrationMonth: RegistrationMonthHolder.RegistrationMonth.type = RegistrationMonthHolder.RegistrationMonth
+export RegistrationMonthHolder.RegistrationMonth

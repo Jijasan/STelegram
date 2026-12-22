@@ -5,5 +5,4 @@ package bot
 package messaging.messages
 
 /** Compatibility alias for [[MessageContent]]. */
-type Message = MessageContent
-val Message: MessageContent.type = MessageContent
+export stelegram.bot.messaging.messages.{MessageContent as Message}

@@ -10,22 +10,26 @@ import stelegram.types as nt
 sealed trait InputMessage extends stelegram.tl.core.platform.common.TlObject
 
 object InputMessage:
+
   /** [Telegram TL constructor · inputMessageID](https://core.telegram.org/constructor/inputMessageID) */
   final case class InputMessageID(
     id: nt.InputMessageId
   ) extends stelegram.tl.core.messaging.messages.composition.InputMessage:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1502174430)
+
   /** [Telegram TL constructor · inputMessageReplyTo](https://core.telegram.org/constructor/inputMessageReplyTo) */
   final case class InputMessageReplyTo(
     id: nt.InputMessageId
   ) extends stelegram.tl.core.messaging.messages.composition.InputMessage:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1160215659)
+
   /** [Telegram TL constructor · inputMessagePinned](https://core.telegram.org/constructor/inputMessagePinned) */
   case object InputMessagePinned extends stelegram.tl.core.messaging.messages.composition.InputMessage:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-2037963464)
+
   /** [Telegram TL constructor · inputMessageCallbackQuery](https://core.telegram.org/constructor/inputMessageCallbackQuery) */
   final case class InputMessageCallbackQuery(
     id: nt.InputMessageId,
-    query_id: nt.QueryIdLong
+    queryId: nt.QueryIdLong
   ) extends stelegram.tl.core.messaging.messages.composition.InputMessage:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1392895362)

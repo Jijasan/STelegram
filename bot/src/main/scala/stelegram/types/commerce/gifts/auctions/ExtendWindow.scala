@@ -13,5 +13,4 @@ object ExtendWindowHolder:
   extension (v: ExtendWindow)
     def value: Int = v
 
-type ExtendWindow = ExtendWindowHolder.ExtendWindow
-val ExtendWindow: ExtendWindowHolder.ExtendWindow.type = ExtendWindowHolder.ExtendWindow
+export ExtendWindowHolder.ExtendWindow

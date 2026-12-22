@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.content.rich.pages
+package messaging.content.rich.pages.fields.identifiers
 
 object AudioIdHolder:
   opaque type AudioId = Long
@@ -13,5 +13,4 @@ object AudioIdHolder:
   extension (v: AudioId)
     def value: Long = v
 
-type AudioId = AudioIdHolder.AudioId
-val AudioId: AudioIdHolder.AudioId.type = AudioIdHolder.AudioId
+export AudioIdHolder.AudioId

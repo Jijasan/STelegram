@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package platform.identity.users
+package platform.identity.users.fields.identifiers
 
 import io.circe.{Decoder, Encoder}
 
@@ -18,5 +18,4 @@ object UserIdHolder:
   extension (v: UserId)
     def value: Long = v
 
-type UserId = UserIdHolder.UserId
-val UserId: UserIdHolder.UserId.type = UserIdHolder.UserId
+export UserIdHolder.UserId

@@ -5,6 +5,8 @@ package bot
 package media.inputs.visual
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · InputMediaPhoto](https://core.telegram.org/bots/api#inputmediaphoto) */
@@ -12,12 +14,12 @@ final case class InputMediaPhoto(
   `type`: "photo" = "photo",
   media: nt.Media,
   caption: Option[nt.Caption] = None,
-  parse_mode: Option[nt.ParseMode] = None,
-  caption_entities: Vector[MessageEntity] = Vector.empty,
-  show_caption_above_media: Option[nt.ShowCaptionAboveMedia] = None,
-  has_spoiler: Option[nt.HasSpoiler] = None
+  parseMode: Option[nt.ParseMode] = None,
+  captionEntities: Vector[MessageEntity] = Vector.empty,
+  showCaptionAboveMedia: Option[nt.ShowCaptionAboveMedia] = None,
+  hasSpoiler: Option[nt.HasSpoiler] = None
 )
 
 object InputMediaPhoto:
-  private given caption_entitiesEncoder: Encoder[Vector[MessageEntity]] = stelegram.OptionalVector.encoder
-  given encoder: Encoder.AsObject[InputMediaPhoto] = Encoder.AsObject.derived
+  private given captionEntitiesEncoder: Encoder[Vector[MessageEntity]] = stelegram.OptionalVector.encoder
+  given encoder: Encoder.AsObject[InputMediaPhoto] = ConfiguredEncoder.derived

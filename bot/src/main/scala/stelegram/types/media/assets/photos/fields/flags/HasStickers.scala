@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.assets.photos
+package media.assets.photos.fields.flags
 
 object HasStickersHolder:
   opaque type HasStickers = Boolean
@@ -13,5 +13,4 @@ object HasStickersHolder:
   extension (v: HasStickers)
     def value: Boolean = v
 
-type HasStickers = HasStickersHolder.HasStickers
-val HasStickers: HasStickersHolder.HasStickers.type = HasStickersHolder.HasStickers
+export HasStickersHolder.HasStickers

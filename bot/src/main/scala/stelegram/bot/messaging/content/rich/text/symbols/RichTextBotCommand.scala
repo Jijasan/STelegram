@@ -5,15 +5,18 @@ package bot
 package messaging.content.rich.text.symbols
 
 import io.circe.{Decoder, Encoder}
+import io.circe.derivation.ConfiguredDecoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · RichTextBotCommand](https://core.telegram.org/bots/api#richtextbotcommand) */
 final case class RichTextBotCommand(
   `type`: "bot_command" = "bot_command",
   text: RichText,
-  bot_command: nt.BotCommand
+  botCommand: nt.BotCommand
 )
 
 object RichTextBotCommand:
-  given encoder: Encoder.AsObject[RichTextBotCommand] = Encoder.AsObject.derived
-  given decoder: Decoder[RichTextBotCommand] = Decoder.derived
+  given encoder: Encoder.AsObject[RichTextBotCommand] = ConfiguredEncoder.derived
+  given decoder: Decoder[RichTextBotCommand] = ConfiguredDecoder.derived

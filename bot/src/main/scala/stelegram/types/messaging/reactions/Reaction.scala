@@ -13,5 +13,4 @@ object ReactionHolder:
   extension (v: Reaction)
     def value: String = v
 
-type Reaction = ReactionHolder.Reaction
-val Reaction: ReactionHolder.Reaction.type = ReactionHolder.Reaction
+export ReactionHolder.Reaction

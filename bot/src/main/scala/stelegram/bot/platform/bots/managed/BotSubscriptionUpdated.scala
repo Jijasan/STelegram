@@ -5,14 +5,16 @@ package bot
 package platform.bots.managed
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · BotSubscriptionUpdated](https://core.telegram.org/bots/api#botsubscriptionupdated) */
 final case class BotSubscriptionUpdated(
   user: User,
-  invoice_payload: nt.InvoicePayload,
+  invoicePayload: nt.InvoicePayload,
   state: nt.State
 )
 
 object BotSubscriptionUpdated:
-  given decoder: Decoder[BotSubscriptionUpdated] = Decoder.derived
+  given decoder: Decoder[BotSubscriptionUpdated] = ConfiguredDecoder.derived

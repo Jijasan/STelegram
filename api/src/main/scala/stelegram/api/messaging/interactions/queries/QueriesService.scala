@@ -7,8 +7,10 @@ import stelegram.api.messaging.interactions.queries.domain.requests.*
 import stelegram.api.messaging.interactions.queries.domain.responses.*
 
 trait QueriesService[F[_]]:
+
   /** [Telegram Bot API · answerCallbackQuery](https://core.telegram.org/bots/api#answercallbackquery) */
   def answerCallbackQuery(request: AnswerCallbackQueryRequest): F[AnswerCallbackQueryResponse]
+
   /** [Telegram Bot API · answerGuestQuery](https://core.telegram.org/bots/api#answerguestquery) */
   def answerGuestQuery(request: AnswerGuestQueryRequest): F[AnswerGuestQueryResponse]
 

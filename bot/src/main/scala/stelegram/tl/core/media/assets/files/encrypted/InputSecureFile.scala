@@ -10,18 +10,20 @@ import stelegram.types as nt
 sealed trait InputSecureFile extends stelegram.tl.core.platform.common.TlObject
 
 object InputSecureFile:
+
   /** [Telegram TL constructor · inputSecureFileUploaded](https://core.telegram.org/constructor/inputSecureFileUploaded) */
   final case class InputSecureFileUploaded(
     id: nt.InputSecureFileId,
     parts: nt.Parts,
-    md5_checksum: nt.Md5Checksum,
-    file_hash: nt.FileHashBytes,
+    md5Checksum: nt.Md5Checksum,
+    fileHash: nt.FileHashBytes,
     secret: nt.SecretBytes
   ) extends stelegram.tl.core.media.assets.files.encrypted.InputSecureFile:
     val constructorId: nt.ConstructorId = nt.ConstructorId(859091184)
+
   /** [Telegram TL constructor · inputSecureFile](https://core.telegram.org/constructor/inputSecureFile) */
   final case class InputSecureFile(
     id: nt.InputSecureFileId,
-    access_hash: nt.AccessHash
+    accessHash: nt.AccessHash
   ) extends stelegram.tl.core.media.assets.files.encrypted.InputSecureFile:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1399317950)

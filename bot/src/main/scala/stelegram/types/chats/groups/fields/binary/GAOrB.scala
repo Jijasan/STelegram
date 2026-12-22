@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package chats.groups
+package chats.groups.fields.binary
 
 object GAOrBHolder:
   opaque type GAOrB = Vector[Byte]
@@ -13,5 +13,4 @@ object GAOrBHolder:
   extension (v: GAOrB)
     def value: Vector[Byte] = v
 
-type GAOrB = GAOrBHolder.GAOrB
-val GAOrB: GAOrBHolder.GAOrB.type = GAOrBHolder.GAOrB
+export GAOrBHolder.GAOrB

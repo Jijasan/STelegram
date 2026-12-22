@@ -10,25 +10,29 @@ import stelegram.types as nt
 sealed trait InputPaymentCredentials extends stelegram.tl.core.platform.common.TlObject
 
 object InputPaymentCredentials:
+
   /** [Telegram TL constructor · inputPaymentCredentialsSaved](https://core.telegram.org/constructor/inputPaymentCredentialsSaved) */
   final case class InputPaymentCredentialsSaved(
     id: nt.InputPaymentCredentialsId,
-    tmp_password: nt.TmpPassword
+    tmpPassword: nt.TmpPassword
   ) extends stelegram.tl.core.commerce.payments.credentials.InputPaymentCredentials:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1056001329)
+
   /** [Telegram TL constructor · inputPaymentCredentials](https://core.telegram.org/constructor/inputPaymentCredentials) */
   final case class InputPaymentCredentials(
     save: nt.Save = nt.Save(false),
     data: tl.DataJSON
   ) extends stelegram.tl.core.commerce.payments.credentials.InputPaymentCredentials:
     val constructorId: nt.ConstructorId = nt.ConstructorId(873977640)
+
   /** [Telegram TL constructor · inputPaymentCredentialsApplePay](https://core.telegram.org/constructor/inputPaymentCredentialsApplePay) */
   final case class InputPaymentCredentialsApplePay(
-    payment_data: tl.DataJSON
+    paymentData: tl.DataJSON
   ) extends stelegram.tl.core.commerce.payments.credentials.InputPaymentCredentials:
     val constructorId: nt.ConstructorId = nt.ConstructorId(178373535)
+
   /** [Telegram TL constructor · inputPaymentCredentialsGooglePay](https://core.telegram.org/constructor/inputPaymentCredentialsGooglePay) */
   final case class InputPaymentCredentialsGooglePay(
-    payment_token: tl.DataJSON
+    paymentToken: tl.DataJSON
   ) extends stelegram.tl.core.commerce.payments.credentials.InputPaymentCredentials:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1966921727)

@@ -10,15 +10,18 @@ import stelegram.types as nt
 sealed trait BusinessAwayMessageSchedule extends stelegram.tl.core.platform.common.TlObject
 
 object BusinessAwayMessageSchedule:
+
   /** [Telegram TL constructor · businessAwayMessageScheduleAlways](https://core.telegram.org/constructor/businessAwayMessageScheduleAlways) */
   case object BusinessAwayMessageScheduleAlways extends stelegram.tl.core.commerce.business.messages.BusinessAwayMessageSchedule:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-910564679)
+
   /** [Telegram TL constructor · businessAwayMessageScheduleOutsideWorkHours](https://core.telegram.org/constructor/businessAwayMessageScheduleOutsideWorkHours) */
   case object BusinessAwayMessageScheduleOutsideWorkHours extends stelegram.tl.core.commerce.business.messages.BusinessAwayMessageSchedule:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1007487743)
+
   /** [Telegram TL constructor · businessAwayMessageScheduleCustom](https://core.telegram.org/constructor/businessAwayMessageScheduleCustom) */
   final case class BusinessAwayMessageScheduleCustom(
-    start_date: nt.StartDateInt,
-    end_date: nt.EndDate
+    startDate: nt.StartDateInt,
+    endDate: nt.EndDate
   ) extends stelegram.tl.core.commerce.business.messages.BusinessAwayMessageSchedule:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-867328308)

@@ -9,6 +9,7 @@ import stelegram.types as nt
 sealed trait Takeout extends stelegram.tl.core.platform.common.TlObject
 
 object Takeout:
+
   /** [Telegram TL constructor · account.takeout](https://core.telegram.org/constructor/account.takeout) */
   final case class Takeout(
     id: nt.AccountTakeoutId

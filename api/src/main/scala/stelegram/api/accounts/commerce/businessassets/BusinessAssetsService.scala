@@ -7,18 +7,25 @@ import stelegram.api.accounts.commerce.businessassets.domain.requests.*
 import stelegram.api.accounts.commerce.businessassets.domain.responses.*
 
 trait BusinessAssetsService[F[_]]:
+
   /** [Telegram Bot API · getBusinessAccountStarBalance](https://core.telegram.org/bots/api#getbusinessaccountstarbalance) */
   def getBusinessAccountStarBalance(request: GetBusinessAccountStarBalanceRequest): F[GetBusinessAccountStarBalanceResponse]
+
   /** [Telegram Bot API · transferBusinessAccountStars](https://core.telegram.org/bots/api#transferbusinessaccountstars) */
   def transferBusinessAccountStars(request: TransferBusinessAccountStarsRequest): F[TransferBusinessAccountStarsResponse]
+
   /** [Telegram Bot API · getBusinessAccountGifts](https://core.telegram.org/bots/api#getbusinessaccountgifts) */
   def getBusinessAccountGifts(request: GetBusinessAccountGiftsRequest): F[GetBusinessAccountGiftsResponse]
+
   /** [Telegram Bot API · convertGiftToStars](https://core.telegram.org/bots/api#convertgifttostars) */
   def convertGiftToStars(request: ConvertGiftToStarsRequest): F[ConvertGiftToStarsResponse]
+
   /** [Telegram Bot API · upgradeGift](https://core.telegram.org/bots/api#upgradegift) */
   def upgradeGift(request: UpgradeGiftRequest): F[UpgradeGiftResponse]
+
   /** [Telegram Bot API · transferGift](https://core.telegram.org/bots/api#transfergift) */
   def transferGift(request: TransferGiftRequest): F[TransferGiftResponse]
+
   /** [Telegram Bot API · deleteBusinessAccountGift](https://core.telegram.org/bots/api#deletebusinessaccountgift) */
   def deleteBusinessAccountGift(request: DeleteBusinessAccountGiftRequest): F[DeleteBusinessAccountGiftResponse]
 

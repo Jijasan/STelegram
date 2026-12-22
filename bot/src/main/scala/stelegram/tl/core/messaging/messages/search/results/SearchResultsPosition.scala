@@ -10,9 +10,10 @@ import stelegram.types as nt
 sealed trait SearchResultsPosition extends stelegram.tl.core.platform.common.TlObject
 
 object SearchResultsPosition:
+
   /** [Telegram TL constructor · searchResultPosition](https://core.telegram.org/constructor/searchResultPosition) */
   final case class SearchResultPosition(
-    msg_id: nt.MsgId,
+    msgId: nt.MsgId,
     date: nt.DateInt,
     offset: nt.OffsetInt
   ) extends stelegram.tl.core.messaging.messages.search.results.SearchResultsPosition:

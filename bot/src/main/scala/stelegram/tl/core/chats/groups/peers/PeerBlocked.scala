@@ -10,9 +10,10 @@ import stelegram.types as nt
 sealed trait PeerBlocked extends stelegram.tl.core.platform.common.TlObject
 
 object PeerBlocked:
+
   /** [Telegram TL constructor · peerBlocked](https://core.telegram.org/constructor/peerBlocked) */
   final case class PeerBlocked(
-    peer_id: tl.Peer,
+    peerId: tl.Peer,
     date: nt.DateInt
   ) extends stelegram.tl.core.chats.groups.peers.PeerBlocked:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-386039788)

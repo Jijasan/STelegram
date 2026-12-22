@@ -5,6 +5,9 @@ package bot
 package messaging.reactions.types
 
 import io.circe.{Decoder, Encoder}
+import io.circe.derivation.ConfiguredDecoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · ReactionTypeEmoji](https://core.telegram.org/bots/api#reactiontypeemoji) */
@@ -17,5 +20,5 @@ object ReactionTypeEmoji:
   export ReactionType.{encoder as reactionTypeEncoder}
   export ReactionType.{decoder as reactionTypeDecoder}
 
-  given encoder: Encoder.AsObject[ReactionTypeEmoji] = Encoder.AsObject.derived
-  given decoder: Decoder[ReactionTypeEmoji] = Decoder.derived
+  given encoder: Encoder.AsObject[ReactionTypeEmoji] = ConfiguredEncoder.derived
+  given decoder: Decoder[ReactionTypeEmoji] = ConfiguredDecoder.derived

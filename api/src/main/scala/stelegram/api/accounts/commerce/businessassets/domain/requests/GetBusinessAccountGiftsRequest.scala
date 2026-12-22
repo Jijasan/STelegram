@@ -3,26 +3,28 @@
 package stelegram.api.accounts.commerce.businessassets.domain.requests
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.api.BotMethod
 import stelegram.api.accounts.commerce.businessassets.domain.responses.GetBusinessAccountGiftsResponse
 import stelegram.types as nt
 
 /** Parameters for [getBusinessAccountGifts](https://core.telegram.org/bots/api#getbusinessaccountgifts). */
 final case class GetBusinessAccountGiftsRequest(
-  business_connection_id: nt.BusinessConnectionId,
-  exclude_unsaved: Option[nt.ExcludeUnsaved] = None,
-  exclude_saved: Option[nt.ExcludeSaved] = None,
-  exclude_unlimited: Option[nt.ExcludeUnlimited] = None,
-  exclude_limited_upgradable: Option[nt.ExcludeLimitedUpgradable] = None,
-  exclude_limited_non_upgradable: Option[nt.ExcludeLimitedNonUpgradable] = None,
-  exclude_unique: Option[nt.ExcludeUnique] = None,
-  exclude_from_blockchain: Option[nt.ExcludeFromBlockchain] = None,
-  sort_by_price: Option[nt.SortByPrice] = None,
+  businessConnectionId: nt.BusinessConnectionId,
+  excludeUnsaved: Option[nt.ExcludeUnsaved] = None,
+  excludeSaved: Option[nt.ExcludeSaved] = None,
+  excludeUnlimited: Option[nt.ExcludeUnlimited] = None,
+  excludeLimitedUpgradable: Option[nt.ExcludeLimitedUpgradable] = None,
+  excludeLimitedNonUpgradable: Option[nt.ExcludeLimitedNonUpgradable] = None,
+  excludeUnique: Option[nt.ExcludeUnique] = None,
+  excludeFromBlockchain: Option[nt.ExcludeFromBlockchain] = None,
+  sortByPrice: Option[nt.SortByPrice] = None,
   offset: Option[nt.OffsetString] = None,
   limit: Option[nt.Limit] = None
 )
 
 object GetBusinessAccountGiftsRequest:
-  given encoder: Encoder.AsObject[GetBusinessAccountGiftsRequest] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[GetBusinessAccountGiftsRequest] = ConfiguredEncoder.derived
   given method: BotMethod[GetBusinessAccountGiftsRequest, GetBusinessAccountGiftsResponse] =
     BotMethod(nt.BotMethodName("getBusinessAccountGifts"))

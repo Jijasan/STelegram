@@ -10,6 +10,7 @@ import stelegram.types as nt
 sealed trait PeerLocated extends stelegram.tl.core.platform.common.TlObject
 
 object PeerLocated:
+
   /** [Telegram TL constructor · peerLocated](https://core.telegram.org/constructor/peerLocated) */
   final case class PeerLocated(
     peer: tl.Peer,
@@ -17,6 +18,7 @@ object PeerLocated:
     distance: nt.DistanceInt
   ) extends stelegram.tl.core.chats.groups.peers.PeerLocated:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-901375139)
+
   /** [Telegram TL constructor · peerSelfLocated](https://core.telegram.org/constructor/peerSelfLocated) */
   final case class PeerSelfLocated(
     expires: nt.Expires

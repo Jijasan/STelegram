@@ -3,6 +3,8 @@
 package stelegram.api.platform.integrations.webapps.domain.requests
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.api.BotMethod
 import stelegram.api.platform.integrations.webapps.domain.responses.SavePreparedKeyboardButtonResponse
 import stelegram.bot
@@ -10,11 +12,11 @@ import stelegram.types as nt
 
 /** Parameters for [savePreparedKeyboardButton](https://core.telegram.org/bots/api#savepreparedkeyboardbutton). */
 final case class SavePreparedKeyboardButtonRequest(
-  user_id: nt.UserId,
+  userId: nt.UserId,
   button: bot.KeyboardButton
 )
 
 object SavePreparedKeyboardButtonRequest:
-  given encoder: Encoder.AsObject[SavePreparedKeyboardButtonRequest] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[SavePreparedKeyboardButtonRequest] = ConfiguredEncoder.derived
   given method: BotMethod[SavePreparedKeyboardButtonRequest, SavePreparedKeyboardButtonResponse] =
     BotMethod(nt.BotMethodName("savePreparedKeyboardButton"))

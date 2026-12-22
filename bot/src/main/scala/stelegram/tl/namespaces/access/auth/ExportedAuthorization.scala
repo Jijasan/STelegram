@@ -9,6 +9,7 @@ import stelegram.types as nt
 sealed trait ExportedAuthorization extends stelegram.tl.core.platform.common.TlObject
 
 object ExportedAuthorization:
+
   /** [Telegram TL constructor · auth.exportedAuthorization](https://core.telegram.org/constructor/auth.exportedAuthorization) */
   final case class ExportedAuthorization(
     id: nt.AuthExportedAuthorizationId,

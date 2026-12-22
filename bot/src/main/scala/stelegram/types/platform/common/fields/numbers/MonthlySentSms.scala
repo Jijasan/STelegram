@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package platform.common
+package platform.common.fields.numbers
 
 object MonthlySentSmsHolder:
   opaque type MonthlySentSms = Int
@@ -13,5 +13,4 @@ object MonthlySentSmsHolder:
   extension (v: MonthlySentSms)
     def value: Int = v
 
-type MonthlySentSms = MonthlySentSmsHolder.MonthlySentSms
-val MonthlySentSms: MonthlySentSmsHolder.MonthlySentSms.type = MonthlySentSmsHolder.MonthlySentSms
+export MonthlySentSmsHolder.MonthlySentSms

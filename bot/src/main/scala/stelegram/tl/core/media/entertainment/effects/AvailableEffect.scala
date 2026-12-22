@@ -10,13 +10,14 @@ import stelegram.types as nt
 sealed trait AvailableEffect extends stelegram.tl.core.platform.common.TlObject
 
 object AvailableEffect:
+
   /** [Telegram TL constructor · availableEffect](https://core.telegram.org/constructor/availableEffect) */
   final case class AvailableEffect(
-    premium_required: nt.PremiumRequired = nt.PremiumRequired(false),
+    premiumRequired: nt.PremiumRequired = nt.PremiumRequired(false),
     id: nt.AvailableEffectId,
     emoticon: nt.Emoticon,
-    static_icon_id: Option[nt.StaticIconId] = None,
-    effect_sticker_id: nt.EffectStickerId,
-    effect_animation_id: Option[nt.EffectAnimationId] = None
+    staticIconId: Option[nt.StaticIconId] = None,
+    effectStickerId: nt.EffectStickerId,
+    effectAnimationId: Option[nt.EffectAnimationId] = None
   ) extends stelegram.tl.core.media.entertainment.effects.AvailableEffect:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1815879042)

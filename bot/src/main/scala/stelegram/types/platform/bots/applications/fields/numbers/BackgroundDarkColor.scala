@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package platform.bots.applications
+package platform.bots.applications.fields.numbers
 
 object BackgroundDarkColorHolder:
   opaque type BackgroundDarkColor = Int
@@ -13,5 +13,4 @@ object BackgroundDarkColorHolder:
   extension (v: BackgroundDarkColor)
     def value: Int = v
 
-type BackgroundDarkColor = BackgroundDarkColorHolder.BackgroundDarkColor
-val BackgroundDarkColor: BackgroundDarkColorHolder.BackgroundDarkColor.type = BackgroundDarkColorHolder.BackgroundDarkColor
+export BackgroundDarkColorHolder.BackgroundDarkColor

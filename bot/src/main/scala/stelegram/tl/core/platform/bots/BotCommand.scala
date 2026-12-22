@@ -10,6 +10,7 @@ import stelegram.types as nt
 sealed trait BotCommand extends stelegram.tl.core.platform.common.TlObject
 
 object BotCommand:
+
   /** [Telegram TL constructor · botCommand](https://core.telegram.org/constructor/botCommand) */
   final case class BotCommand(
     command: nt.Command,

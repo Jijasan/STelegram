@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package commerce.payments
+package commerce.payments.fields.numbers
 
 object SubscriptionPeriodIntHolder:
   opaque type SubscriptionPeriodInt = Int
@@ -13,5 +13,4 @@ object SubscriptionPeriodIntHolder:
   extension (v: SubscriptionPeriodInt)
     def value: Int = v
 
-type SubscriptionPeriodInt = SubscriptionPeriodIntHolder.SubscriptionPeriodInt
-val SubscriptionPeriodInt: SubscriptionPeriodIntHolder.SubscriptionPeriodInt.type = SubscriptionPeriodIntHolder.SubscriptionPeriodInt
+export SubscriptionPeriodIntHolder.SubscriptionPeriodInt

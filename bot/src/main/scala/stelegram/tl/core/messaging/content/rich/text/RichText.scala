@@ -10,85 +10,101 @@ import stelegram.types as nt
 sealed trait RichText extends stelegram.tl.core.platform.common.TlObject
 
 object RichText:
+
   /** [Telegram TL constructor · textEmpty](https://core.telegram.org/constructor/textEmpty) */
   case object TextEmpty extends stelegram.tl.core.messaging.content.rich.text.RichText:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-599948721)
+
   /** [Telegram TL constructor · textPlain](https://core.telegram.org/constructor/textPlain) */
   final case class TextPlain(
     text: nt.Text
   ) extends stelegram.tl.core.messaging.content.rich.text.RichText:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1950782688)
+
   /** [Telegram TL constructor · textBold](https://core.telegram.org/constructor/textBold) */
   final case class TextBold(
     text: tl.RichText
   ) extends stelegram.tl.core.messaging.content.rich.text.RichText:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1730456516)
+
   /** [Telegram TL constructor · textItalic](https://core.telegram.org/constructor/textItalic) */
   final case class TextItalic(
     text: tl.RichText
   ) extends stelegram.tl.core.messaging.content.rich.text.RichText:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-653089380)
+
   /** [Telegram TL constructor · textUnderline](https://core.telegram.org/constructor/textUnderline) */
   final case class TextUnderline(
     text: tl.RichText
   ) extends stelegram.tl.core.messaging.content.rich.text.RichText:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1054465340)
+
   /** [Telegram TL constructor · textStrike](https://core.telegram.org/constructor/textStrike) */
   final case class TextStrike(
     text: tl.RichText
   ) extends stelegram.tl.core.messaging.content.rich.text.RichText:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1678197867)
+
   /** [Telegram TL constructor · textFixed](https://core.telegram.org/constructor/textFixed) */
   final case class TextFixed(
     text: tl.RichText
   ) extends stelegram.tl.core.messaging.content.rich.text.RichText:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1816074681)
+
   /** [Telegram TL constructor · textUrl](https://core.telegram.org/constructor/textUrl) */
   final case class TextUrl(
     text: tl.RichText,
     url: nt.Url,
-    webpage_id: nt.WebPageId
+    webpageId: nt.WebPageId
   ) extends stelegram.tl.core.messaging.content.rich.text.RichText:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1009288385)
+
   /** [Telegram TL constructor · textEmail](https://core.telegram.org/constructor/textEmail) */
   final case class TextEmail(
     text: tl.RichText,
     email: nt.Email
   ) extends stelegram.tl.core.messaging.content.rich.text.RichText:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-564523562)
+
   /** [Telegram TL constructor · textConcat](https://core.telegram.org/constructor/textConcat) */
   final case class TextConcat(
     texts: Vector[tl.RichText]
   ) extends stelegram.tl.core.messaging.content.rich.text.RichText:
     val constructorId: nt.ConstructorId = nt.ConstructorId(2120376535)
+
   /** [Telegram TL constructor · textSubscript](https://core.telegram.org/constructor/textSubscript) */
   final case class TextSubscript(
     text: tl.RichText
   ) extends stelegram.tl.core.messaging.content.rich.text.RichText:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-311786236)
+
   /** [Telegram TL constructor · textSuperscript](https://core.telegram.org/constructor/textSuperscript) */
   final case class TextSuperscript(
     text: tl.RichText
   ) extends stelegram.tl.core.messaging.content.rich.text.RichText:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-939827711)
+
   /** [Telegram TL constructor · textMarked](https://core.telegram.org/constructor/textMarked) */
   final case class TextMarked(
     text: tl.RichText
   ) extends stelegram.tl.core.messaging.content.rich.text.RichText:
     val constructorId: nt.ConstructorId = nt.ConstructorId(55281185)
+
   /** [Telegram TL constructor · textPhone](https://core.telegram.org/constructor/textPhone) */
   final case class TextPhone(
     text: tl.RichText,
     phone: nt.Phone
   ) extends stelegram.tl.core.messaging.content.rich.text.RichText:
     val constructorId: nt.ConstructorId = nt.ConstructorId(483104362)
+
   /** [Telegram TL constructor · textImage](https://core.telegram.org/constructor/textImage) */
   final case class TextImage(
-    document_id: nt.DocumentId,
+    documentId: nt.DocumentId,
     w: nt.W,
     h: nt.H
   ) extends stelegram.tl.core.messaging.content.rich.text.RichText:
     val constructorId: nt.ConstructorId = nt.ConstructorId(136105807)
+
   /** [Telegram TL constructor · textAnchor](https://core.telegram.org/constructor/textAnchor) */
   final case class TextAnchor(
     text: tl.RichText,

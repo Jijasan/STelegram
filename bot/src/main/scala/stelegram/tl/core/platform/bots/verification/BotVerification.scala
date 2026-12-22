@@ -10,9 +10,10 @@ import stelegram.types as nt
 sealed trait BotVerification extends stelegram.tl.core.platform.common.TlObject
 
 object BotVerification:
+
   /** [Telegram TL constructor · botVerification](https://core.telegram.org/constructor/botVerification) */
   final case class BotVerification(
-    bot_id: nt.BotId,
+    botId: nt.BotId,
     icon: nt.Icon,
     description: nt.Description
   ) extends stelegram.tl.core.platform.bots.verification.BotVerification:

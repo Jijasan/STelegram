@@ -3,6 +3,8 @@
 package stelegram.api.messaging.delivery.interactive.domain.requests
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.api.BotMethod
 import stelegram.api.messaging.delivery.interactive.domain.responses.SendChecklistResponse
 import stelegram.bot
@@ -10,17 +12,17 @@ import stelegram.types as nt
 
 /** Parameters for [sendChecklist](https://core.telegram.org/bots/api#sendchecklist). */
 final case class SendChecklistRequest(
-  business_connection_id: nt.BusinessConnectionId,
-  chat_id: nt.ChatId | nt.ChatIdString,
+  businessConnectionId: nt.BusinessConnectionId,
+  chatId: nt.ChatId | nt.ChatIdString,
   checklist: bot.InputChecklist,
-  disable_notification: Option[nt.DisableNotification] = None,
-  protect_content: Option[nt.ProtectContent] = None,
-  message_effect_id: Option[nt.EffectId] = None,
-  reply_parameters: Option[bot.ReplyParameters] = None,
-  reply_markup: Option[bot.InlineKeyboardMarkup] = None
+  disableNotification: Option[nt.DisableNotification] = None,
+  protectContent: Option[nt.ProtectContent] = None,
+  messageEffectId: Option[nt.EffectId] = None,
+  replyParameters: Option[bot.ReplyParameters] = None,
+  replyMarkup: Option[bot.InlineKeyboardMarkup] = None
 )
 
 object SendChecklistRequest:
-  given encoder: Encoder.AsObject[SendChecklistRequest] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[SendChecklistRequest] = ConfiguredEncoder.derived
   given method: BotMethod[SendChecklistRequest, SendChecklistResponse] =
     BotMethod(nt.BotMethodName("sendChecklist"))

@@ -5,13 +5,15 @@ package bot
 package chats.groups.community.shared
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · UsersShared](https://core.telegram.org/bots/api#usersshared) */
 final case class UsersShared(
-  request_id: nt.RequestId,
+  requestId: nt.RequestId,
   users: Vector[SharedUser]
 )
 
 object UsersShared:
-  given decoder: Decoder[UsersShared] = Decoder.derived
+  given decoder: Decoder[UsersShared] = ConfiguredDecoder.derived

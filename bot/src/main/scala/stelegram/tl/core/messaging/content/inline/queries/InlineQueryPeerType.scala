@@ -10,21 +10,27 @@ import stelegram.types as nt
 sealed trait InlineQueryPeerType extends stelegram.tl.core.platform.common.TlObject
 
 object InlineQueryPeerType:
+
   /** [Telegram TL constructor · inlineQueryPeerTypeSameBotPM](https://core.telegram.org/constructor/inlineQueryPeerTypeSameBotPM) */
   case object InlineQueryPeerTypeSameBotPM extends stelegram.tl.core.messaging.content.inline.queries.InlineQueryPeerType:
     val constructorId: nt.ConstructorId = nt.ConstructorId(813821341)
+
   /** [Telegram TL constructor · inlineQueryPeerTypePM](https://core.telegram.org/constructor/inlineQueryPeerTypePM) */
   case object InlineQueryPeerTypePM extends stelegram.tl.core.messaging.content.inline.queries.InlineQueryPeerType:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-2093215828)
+
   /** [Telegram TL constructor · inlineQueryPeerTypeChat](https://core.telegram.org/constructor/inlineQueryPeerTypeChat) */
   case object InlineQueryPeerTypeChat extends stelegram.tl.core.messaging.content.inline.queries.InlineQueryPeerType:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-681130742)
+
   /** [Telegram TL constructor · inlineQueryPeerTypeMegagroup](https://core.telegram.org/constructor/inlineQueryPeerTypeMegagroup) */
   case object InlineQueryPeerTypeMegagroup extends stelegram.tl.core.messaging.content.inline.queries.InlineQueryPeerType:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1589952067)
+
   /** [Telegram TL constructor · inlineQueryPeerTypeBroadcast](https://core.telegram.org/constructor/inlineQueryPeerTypeBroadcast) */
   case object InlineQueryPeerTypeBroadcast extends stelegram.tl.core.messaging.content.inline.queries.InlineQueryPeerType:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1664413338)
+
   /** [Telegram TL constructor · inlineQueryPeerTypeBotPM](https://core.telegram.org/constructor/inlineQueryPeerTypeBotPM) */
   case object InlineQueryPeerTypeBotPM extends stelegram.tl.core.messaging.content.inline.queries.InlineQueryPeerType:
     val constructorId: nt.ConstructorId = nt.ConstructorId(238759180)

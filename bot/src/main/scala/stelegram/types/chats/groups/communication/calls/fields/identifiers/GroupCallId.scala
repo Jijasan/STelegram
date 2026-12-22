@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package chats.groups.calls
+package chats.groups.communication.calls.fields.identifiers
 
 object GroupCallIdHolder:
   opaque type GroupCallId = Long
@@ -13,5 +13,4 @@ object GroupCallIdHolder:
   extension (v: GroupCallId)
     def value: Long = v
 
-type GroupCallId = GroupCallIdHolder.GroupCallId
-val GroupCallId: GroupCallIdHolder.GroupCallId.type = GroupCallIdHolder.GroupCallId
+export GroupCallIdHolder.GroupCallId

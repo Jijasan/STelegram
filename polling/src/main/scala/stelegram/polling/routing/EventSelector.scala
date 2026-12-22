@@ -10,6 +10,7 @@ import stelegram.types.{Command, Username}
 
 /** Select a typed payload from an update before running an action. */
 final class EventSelector[+A] private (private val select: Update => Option[A]):
+
   /** Take the first match, even if the selectors overlap. */
   infix def |[B](other: EventSelector[B]): EventSelector[A | B] =
     new EventSelector(update => select(update).orElse(other.select(update)))
@@ -28,6 +29,7 @@ object EventSelector:
     new EventSelector(_.event.collect(select))
 
   extension (messages: EventSelector[MessageContent])
+
     /** Unknown commands and commands addressed to other bots still count as commands. */
     def noCommand[F[_]: Applicative](run: MessageContent => F[Unit]): UpdateHandler[F] =
       messages.filter(CommandInvocation.parse(_).isEmpty).apply(run)
@@ -42,5 +44,5 @@ object EventSelector:
     def botCommand[F[_]: Monad](name: Command): CommandRoute[BotF[F]] =
       new CommandRoute[BotF[F]](messages.select, name, target => Ask[BotF[F], BotInfo].reader { info =>
         info.username.exists(_.value.equalsIgnoreCase(target.value)) ||
-          info.active_usernames.exists(_.value.equalsIgnoreCase(target.value))
+          info.activeUsernames.exists(_.value.equalsIgnoreCase(target.value))
       })

@@ -3,6 +3,8 @@
 package stelegram.api.platform.lifecycle.commands.domain.requests
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.api.BotMethod
 import stelegram.api.platform.lifecycle.commands.domain.responses.DeleteMyCommandsResponse
 import stelegram.bot
@@ -11,10 +13,10 @@ import stelegram.types as nt
 /** Parameters for [deleteMyCommands](https://core.telegram.org/bots/api#deletemycommands). */
 final case class DeleteMyCommandsRequest(
   scope: Option[bot.BotCommandScope] = None,
-  language_code: Option[nt.LanguageCode] = None
+  languageCode: Option[nt.LanguageCode] = None
 )
 
 object DeleteMyCommandsRequest:
-  given encoder: Encoder.AsObject[DeleteMyCommandsRequest] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[DeleteMyCommandsRequest] = ConfiguredEncoder.derived
   given method: BotMethod[DeleteMyCommandsRequest, DeleteMyCommandsResponse] =
     BotMethod(nt.BotMethodName("deleteMyCommands"))

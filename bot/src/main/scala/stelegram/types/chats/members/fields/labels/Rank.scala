@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package chats.members
+package chats.members.fields.labels
 
 object RankHolder:
   opaque type Rank = String
@@ -13,5 +13,4 @@ object RankHolder:
   extension (v: Rank)
     def value: String = v
 
-type Rank = RankHolder.Rank
-val Rank: RankHolder.Rank.type = RankHolder.Rank
+export RankHolder.Rank

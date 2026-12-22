@@ -5,20 +5,22 @@ package bot
 package media.assets.photos
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · LivePhoto](https://core.telegram.org/bots/api#livephoto) */
 final case class LivePhoto(
   photo: Vector[PhotoSize] = Vector.empty,
-  file_id: nt.FileId,
-  file_unique_id: nt.FileUniqueId,
+  fileId: nt.FileId,
+  fileUniqueId: nt.FileUniqueId,
   width: nt.Width,
   height: nt.Height,
   duration: nt.Duration,
-  mime_type: Option[nt.MimeType] = None,
-  file_size: Option[nt.FileSize] = None
+  mimeType: Option[nt.MimeType] = None,
+  fileSize: Option[nt.FileSize] = None
 )
 
 object LivePhoto:
   private given photoDecoder: Decoder[Vector[PhotoSize]] = stelegram.OptionalVector.decoder
-  given decoder: Decoder[LivePhoto] = Decoder.derived
+  given decoder: Decoder[LivePhoto] = ConfiguredDecoder.derived

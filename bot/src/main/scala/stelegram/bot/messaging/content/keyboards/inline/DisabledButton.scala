@@ -5,10 +5,13 @@ package bot
 package messaging.content.keyboards.inline
 
 import io.circe.{Decoder, Encoder}
+import io.circe.derivation.ConfiguredDecoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 
 /** [Telegram Bot API · DisabledButton](https://core.telegram.org/bots/api#disabledbutton) */
 final case class DisabledButton()
 
 object DisabledButton:
-  given encoder: Encoder.AsObject[DisabledButton] = Encoder.AsObject.derived
-  given decoder: Decoder[DisabledButton] = Decoder.derived
+  given encoder: Encoder.AsObject[DisabledButton] = ConfiguredEncoder.derived
+  given decoder: Decoder[DisabledButton] = ConfiguredDecoder.derived

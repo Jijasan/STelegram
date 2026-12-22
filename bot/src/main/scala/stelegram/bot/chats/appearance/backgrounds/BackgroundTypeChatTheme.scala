@@ -5,13 +5,15 @@ package bot
 package chats.appearance.backgrounds
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · BackgroundTypeChatTheme](https://core.telegram.org/bots/api#backgroundtypechattheme) */
 final case class BackgroundTypeChatTheme(
   `type`: "chat_theme" = "chat_theme",
-  theme_name: nt.ThemeName
+  themeName: nt.ThemeName
 )
 
 object BackgroundTypeChatTheme:
-  given decoder: Decoder[BackgroundTypeChatTheme] = Decoder.derived
+  given decoder: Decoder[BackgroundTypeChatTheme] = ConfiguredDecoder.derived

@@ -5,15 +5,17 @@ package bot
 package chats.appearance.backgrounds.fills
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · BackgroundFillGradient](https://core.telegram.org/bots/api#backgroundfillgradient) */
 final case class BackgroundFillGradient(
   `type`: "gradient" = "gradient",
-  top_color: nt.TopColor,
-  bottom_color: nt.BottomColor,
-  rotation_angle: nt.RotationAngle
+  topColor: nt.TopColor,
+  bottomColor: nt.BottomColor,
+  rotationAngle: nt.RotationAngle
 )
 
 object BackgroundFillGradient:
-  given decoder: Decoder[BackgroundFillGradient] = Decoder.derived
+  given decoder: Decoder[BackgroundFillGradient] = ConfiguredDecoder.derived

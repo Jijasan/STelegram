@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.routing.origins
+package messaging.routing.origins.fields.labels
 
 object PsaTypeHolder:
   opaque type PsaType = String
@@ -13,5 +13,4 @@ object PsaTypeHolder:
   extension (v: PsaType)
     def value: String = v
 
-type PsaType = PsaTypeHolder.PsaType
-val PsaType: PsaTypeHolder.PsaType.type = PsaTypeHolder.PsaType
+export PsaTypeHolder.PsaType

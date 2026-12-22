@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.assets.photos.profiles
+package media.assets.photos.profiles.fields.numbers
 
 import io.circe.Decoder
 
@@ -17,5 +17,4 @@ object TotalCountHolder:
   extension (v: TotalCount)
     def value: Long = v
 
-type TotalCount = TotalCountHolder.TotalCount
-val TotalCount: TotalCountHolder.TotalCount.type = TotalCountHolder.TotalCount
+export TotalCountHolder.TotalCount

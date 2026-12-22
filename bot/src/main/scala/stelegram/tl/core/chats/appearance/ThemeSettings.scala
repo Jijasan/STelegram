@@ -10,13 +10,14 @@ import stelegram.types as nt
 sealed trait ThemeSettings extends stelegram.tl.core.platform.common.TlObject
 
 object ThemeSettings:
+
   /** [Telegram TL constructor · themeSettings](https://core.telegram.org/constructor/themeSettings) */
   final case class ThemeSettings(
-    message_colors_animated: nt.MessageColorsAnimated = nt.MessageColorsAnimated(false),
-    base_theme: tl.BaseTheme,
-    accent_color: nt.AccentColor,
-    outbox_accent_color: Option[nt.OutboxAccentColor] = None,
-    message_colors: Option[Vector[nt.MessageColors]] = None,
+    messageColorsAnimated: nt.MessageColorsAnimated = nt.MessageColorsAnimated(false),
+    baseTheme: tl.BaseTheme,
+    accentColor: nt.AccentColor,
+    outboxAccentColor: Option[nt.OutboxAccentColor] = None,
+    messageColors: Option[Vector[nt.MessageColors]] = None,
     wallpaper: Option[tl.WallPaper] = None
   ) extends stelegram.tl.core.chats.appearance.ThemeSettings:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-94849324)

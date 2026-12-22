@@ -9,11 +9,12 @@ import stelegram.types as nt
 sealed trait BoostsList extends stelegram.tl.core.platform.common.TlObject
 
 object BoostsList:
+
   /** [Telegram TL constructor · premium.boostsList](https://core.telegram.org/constructor/premium.boostsList) */
   final case class BoostsList(
     count: nt.Count,
     boosts: Vector[tl.Boost],
-    next_offset: Option[nt.NextOffset] = None,
+    nextOffset: Option[nt.NextOffset] = None,
     users: Vector[tl.User]
   ) extends stelegram.tl.namespaces.services.premium.BoostsList:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-2030542532)

@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.assets.files.web
+package media.assets.files.web.fields.flags
 
 object SmallHolder:
   opaque type Small = Boolean
@@ -13,5 +13,4 @@ object SmallHolder:
   extension (v: Small)
     def value: Boolean = v
 
-type Small = SmallHolder.Small
-val Small: SmallHolder.Small.type = SmallHolder.Small
+export SmallHolder.Small

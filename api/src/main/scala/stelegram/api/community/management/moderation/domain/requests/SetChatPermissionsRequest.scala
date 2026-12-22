@@ -3,6 +3,8 @@
 package stelegram.api.community.management.moderation.domain.requests
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.api.BotMethod
 import stelegram.api.community.management.moderation.domain.responses.SetChatPermissionsResponse
 import stelegram.bot
@@ -10,12 +12,12 @@ import stelegram.types as nt
 
 /** Parameters for [setChatPermissions](https://core.telegram.org/bots/api#setchatpermissions). */
 final case class SetChatPermissionsRequest(
-  chat_id: nt.ChatId | nt.ChatIdString,
+  chatId: nt.ChatId | nt.ChatIdString,
   permissions: bot.ChatPermissions,
-  use_independent_chat_permissions: Option[nt.UseIndependentChatPermissions] = None
+  useIndependentChatPermissions: Option[nt.UseIndependentChatPermissions] = None
 )
 
 object SetChatPermissionsRequest:
-  given encoder: Encoder.AsObject[SetChatPermissionsRequest] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[SetChatPermissionsRequest] = ConfiguredEncoder.derived
   given method: BotMethod[SetChatPermissionsRequest, SetChatPermissionsResponse] =
     BotMethod(nt.BotMethodName("setChatPermissions"))

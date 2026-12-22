@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.assets.photos.wallpapers
+package media.assets.photos.wallpapers.fields.flags
 
 object BlurHolder:
   opaque type Blur = Boolean
@@ -13,5 +13,4 @@ object BlurHolder:
   extension (v: Blur)
     def value: Boolean = v
 
-type Blur = BlurHolder.Blur
-val Blur: BlurHolder.Blur.type = BlurHolder.Blur
+export BlurHolder.Blur

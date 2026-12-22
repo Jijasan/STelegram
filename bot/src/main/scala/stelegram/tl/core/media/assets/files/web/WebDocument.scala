@@ -10,20 +10,22 @@ import stelegram.types as nt
 sealed trait WebDocument extends stelegram.tl.core.platform.common.TlObject
 
 object WebDocument:
+
   /** [Telegram TL constructor · webDocument](https://core.telegram.org/constructor/webDocument) */
   final case class WebDocument(
     url: nt.Url,
-    access_hash: nt.AccessHash,
+    accessHash: nt.AccessHash,
     size: nt.SizeInt,
-    mime_type: nt.MimeType,
+    mimeType: nt.MimeType,
     attributes: Vector[tl.DocumentAttribute]
   ) extends stelegram.tl.core.media.assets.files.web.WebDocument:
     val constructorId: nt.ConstructorId = nt.ConstructorId(475467473)
+
   /** [Telegram TL constructor · webDocumentNoProxy](https://core.telegram.org/constructor/webDocumentNoProxy) */
   final case class WebDocumentNoProxy(
     url: nt.Url,
     size: nt.SizeInt,
-    mime_type: nt.MimeType,
+    mimeType: nt.MimeType,
     attributes: Vector[tl.DocumentAttribute]
   ) extends stelegram.tl.core.media.assets.files.web.WebDocument:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-104284986)

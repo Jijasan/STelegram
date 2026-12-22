@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package chats.groups.calls
+package chats.groups.communication.calls.fields.identifiers
 
 object StreamDcIdHolder:
   opaque type StreamDcId = Int
@@ -13,5 +13,4 @@ object StreamDcIdHolder:
   extension (v: StreamDcId)
     def value: Int = v
 
-type StreamDcId = StreamDcIdHolder.StreamDcId
-val StreamDcId: StreamDcIdHolder.StreamDcId.type = StreamDcIdHolder.StreamDcId
+export StreamDcIdHolder.StreamDcId

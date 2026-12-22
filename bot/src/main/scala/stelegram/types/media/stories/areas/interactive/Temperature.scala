@@ -17,5 +17,4 @@ object TemperatureHolder:
   extension (v: Temperature)
     def value: Double = v
 
-type Temperature = TemperatureHolder.Temperature
-val Temperature: TemperatureHolder.Temperature.type = TemperatureHolder.Temperature
+export TemperatureHolder.Temperature

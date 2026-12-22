@@ -10,59 +10,68 @@ import stelegram.types as nt
 sealed trait Update extends stelegram.tl.core.platform.common.TlObject
 
 object Update:
+
   /** [Telegram TL constructor · updateNewMessage](https://core.telegram.org/constructor/updateNewMessage) */
   final case class UpdateNewMessage(
     message: tl.Message,
     pts: nt.Pts,
-    pts_count: nt.PtsCount
+    ptsCount: nt.PtsCount
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(522914557)
+
   /** [Telegram TL constructor · updateMessageID](https://core.telegram.org/constructor/updateMessageID) */
   final case class UpdateMessageID(
     id: nt.UpdateIdInt,
-    random_id: nt.RandomId
+    randomId: nt.RandomId
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1318109142)
+
   /** [Telegram TL constructor · updateDeleteMessages](https://core.telegram.org/constructor/updateDeleteMessages) */
   final case class UpdateDeleteMessages(
     messages: Vector[nt.Messages],
     pts: nt.Pts,
-    pts_count: nt.PtsCount
+    ptsCount: nt.PtsCount
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1576161051)
+
   /** [Telegram TL constructor · updateUserTyping](https://core.telegram.org/constructor/updateUserTyping) */
   final case class UpdateUserTyping(
-    user_id: nt.UserId,
-    top_msg_id: Option[nt.TopMsgId] = None,
+    userId: nt.UserId,
+    topMsgId: Option[nt.TopMsgId] = None,
     action: tl.SendMessageAction
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(706199388)
+
   /** [Telegram TL constructor · updateChatUserTyping](https://core.telegram.org/constructor/updateChatUserTyping) */
   final case class UpdateChatUserTyping(
-    chat_id: nt.ChatId,
-    from_id: tl.Peer,
+    chatId: nt.ChatId,
+    fromId: tl.Peer,
     action: tl.SendMessageAction
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-2092401936)
+
   /** [Telegram TL constructor · updateChatParticipants](https://core.telegram.org/constructor/updateChatParticipants) */
   final case class UpdateChatParticipants(
     participants: tl.ChatParticipants
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(125178264)
+
   /** [Telegram TL constructor · updateUserStatus](https://core.telegram.org/constructor/updateUserStatus) */
   final case class UpdateUserStatus(
-    user_id: nt.UserId,
+    userId: nt.UserId,
     status: tl.UserStatus
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-440534818)
+
   /** [Telegram TL constructor · updateUserName](https://core.telegram.org/constructor/updateUserName) */
   final case class UpdateUserName(
-    user_id: nt.UserId,
-    first_name: nt.FirstName,
-    last_name: nt.LastName,
+    userId: nt.UserId,
+    firstName: nt.FirstName,
+    lastName: nt.LastName,
     usernames: Vector[tl.Username]
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1484486364)
+
   /** [Telegram TL constructor · updateNewAuthorization](https://core.telegram.org/constructor/updateNewAuthorization) */
   final case class UpdateNewAuthorization(
     unconfirmed: nt.Unconfirmed = nt.Unconfirmed(false),
@@ -72,169 +81,193 @@ object Update:
     location: Option[nt.Location] = None
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1991136273)
+
   /** [Telegram TL constructor · updateNewEncryptedMessage](https://core.telegram.org/constructor/updateNewEncryptedMessage) */
   final case class UpdateNewEncryptedMessage(
     message: tl.EncryptedMessage,
     qts: nt.Qts
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(314359194)
+
   /** [Telegram TL constructor · updateEncryptedChatTyping](https://core.telegram.org/constructor/updateEncryptedChatTyping) */
   final case class UpdateEncryptedChatTyping(
-    chat_id: nt.ChatIdInt
+    chatId: nt.ChatIdInt
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(386986326)
+
   /** [Telegram TL constructor · updateEncryption](https://core.telegram.org/constructor/updateEncryption) */
   final case class UpdateEncryption(
     chat: tl.EncryptedChat,
     date: nt.DateInt
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1264392051)
+
   /** [Telegram TL constructor · updateEncryptedMessagesRead](https://core.telegram.org/constructor/updateEncryptedMessagesRead) */
   final case class UpdateEncryptedMessagesRead(
-    chat_id: nt.ChatIdInt,
-    max_date: nt.MaxDate,
+    chatId: nt.ChatIdInt,
+    maxDate: nt.MaxDate,
     date: nt.DateInt
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(956179895)
+
   /** [Telegram TL constructor · updateChatParticipantAdd](https://core.telegram.org/constructor/updateChatParticipantAdd) */
   final case class UpdateChatParticipantAdd(
-    chat_id: nt.ChatId,
-    user_id: nt.UserId,
-    inviter_id: nt.InviterId,
+    chatId: nt.ChatId,
+    userId: nt.UserId,
+    inviterId: nt.InviterId,
     date: nt.DateInt,
     version: nt.Version
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1037718609)
+
   /** [Telegram TL constructor · updateChatParticipantDelete](https://core.telegram.org/constructor/updateChatParticipantDelete) */
   final case class UpdateChatParticipantDelete(
-    chat_id: nt.ChatId,
-    user_id: nt.UserId,
+    chatId: nt.ChatId,
+    userId: nt.UserId,
     version: nt.Version
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-483443337)
+
   /** [Telegram TL constructor · updateDcOptions](https://core.telegram.org/constructor/updateDcOptions) */
   final case class UpdateDcOptions(
-    dc_options: Vector[tl.DcOption]
+    dcOptions: Vector[tl.DcOption]
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1906403213)
+
   /** [Telegram TL constructor · updateNotifySettings](https://core.telegram.org/constructor/updateNotifySettings) */
   final case class UpdateNotifySettings(
     peer: tl.NotifyPeer,
-    notify_settings: tl.PeerNotifySettings
+    notifySettings: tl.PeerNotifySettings
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1094555409)
+
   /** [Telegram TL constructor · updateServiceNotification](https://core.telegram.org/constructor/updateServiceNotification) */
   final case class UpdateServiceNotification(
     popup: nt.Popup = nt.Popup(false),
-    invert_media: nt.InvertMedia = nt.InvertMedia(false),
-    inbox_date: Option[nt.InboxDate] = None,
+    invertMedia: nt.InvertMedia = nt.InvertMedia(false),
+    inboxDate: Option[nt.InboxDate] = None,
     `type`: nt.Type,
     message: nt.Message,
     media: tl.MessageMedia,
     entities: Vector[tl.MessageEntity]
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-337352679)
+
   /** [Telegram TL constructor · updatePrivacy](https://core.telegram.org/constructor/updatePrivacy) */
   final case class UpdatePrivacy(
     key: tl.PrivacyKey,
     rules: Vector[tl.PrivacyRule]
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-298113238)
+
   /** [Telegram TL constructor · updateUserPhone](https://core.telegram.org/constructor/updateUserPhone) */
   final case class UpdateUserPhone(
-    user_id: nt.UserId,
+    userId: nt.UserId,
     phone: nt.Phone
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(88680979)
+
   /** [Telegram TL constructor · updateReadHistoryInbox](https://core.telegram.org/constructor/updateReadHistoryInbox) */
   final case class UpdateReadHistoryInbox(
-    folder_id: Option[nt.FolderId] = None,
+    folderId: Option[nt.FolderId] = None,
     peer: tl.Peer,
-    top_msg_id: Option[nt.TopMsgId] = None,
-    max_id: nt.MaxId,
-    still_unread_count: nt.StillUnreadCount,
+    topMsgId: Option[nt.TopMsgId] = None,
+    maxId: nt.MaxId,
+    stillUnreadCount: nt.StillUnreadCount,
     pts: nt.Pts,
-    pts_count: nt.PtsCount
+    ptsCount: nt.PtsCount
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1635468135)
+
   /** [Telegram TL constructor · updateReadHistoryOutbox](https://core.telegram.org/constructor/updateReadHistoryOutbox) */
   final case class UpdateReadHistoryOutbox(
     peer: tl.Peer,
-    max_id: nt.MaxId,
+    maxId: nt.MaxId,
     pts: nt.Pts,
-    pts_count: nt.PtsCount
+    ptsCount: nt.PtsCount
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(791617983)
+
   /** [Telegram TL constructor · updateWebPage](https://core.telegram.org/constructor/updateWebPage) */
   final case class UpdateWebPage(
     webpage: tl.WebPage,
     pts: nt.Pts,
-    pts_count: nt.PtsCount
+    ptsCount: nt.PtsCount
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(2139689491)
+
   /** [Telegram TL constructor · updateReadMessagesContents](https://core.telegram.org/constructor/updateReadMessagesContents) */
   final case class UpdateReadMessagesContents(
     messages: Vector[nt.Messages],
     pts: nt.Pts,
-    pts_count: nt.PtsCount,
+    ptsCount: nt.PtsCount,
     date: Option[nt.DateInt] = None
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-131960447)
+
   /** [Telegram TL constructor · updateChannelTooLong](https://core.telegram.org/constructor/updateChannelTooLong) */
   final case class UpdateChannelTooLong(
-    channel_id: nt.ChannelId,
+    channelId: nt.ChannelId,
     pts: Option[nt.Pts] = None
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(277713951)
+
   /** [Telegram TL constructor · updateChannel](https://core.telegram.org/constructor/updateChannel) */
   final case class UpdateChannel(
-    channel_id: nt.ChannelId
+    channelId: nt.ChannelId
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1666927625)
+
   /** [Telegram TL constructor · updateNewChannelMessage](https://core.telegram.org/constructor/updateNewChannelMessage) */
   final case class UpdateNewChannelMessage(
     message: tl.Message,
     pts: nt.Pts,
-    pts_count: nt.PtsCount
+    ptsCount: nt.PtsCount
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1656358105)
+
   /** [Telegram TL constructor · updateReadChannelInbox](https://core.telegram.org/constructor/updateReadChannelInbox) */
   final case class UpdateReadChannelInbox(
-    folder_id: Option[nt.FolderId] = None,
-    channel_id: nt.ChannelId,
-    max_id: nt.MaxId,
-    still_unread_count: nt.StillUnreadCount,
+    folderId: Option[nt.FolderId] = None,
+    channelId: nt.ChannelId,
+    maxId: nt.MaxId,
+    stillUnreadCount: nt.StillUnreadCount,
     pts: nt.Pts
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1842450928)
+
   /** [Telegram TL constructor · updateDeleteChannelMessages](https://core.telegram.org/constructor/updateDeleteChannelMessages) */
   final case class UpdateDeleteChannelMessages(
-    channel_id: nt.ChannelId,
+    channelId: nt.ChannelId,
     messages: Vector[nt.Messages],
     pts: nt.Pts,
-    pts_count: nt.PtsCount
+    ptsCount: nt.PtsCount
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1020437742)
+
   /** [Telegram TL constructor · updateChannelMessageViews](https://core.telegram.org/constructor/updateChannelMessageViews) */
   final case class UpdateChannelMessageViews(
-    channel_id: nt.ChannelId,
+    channelId: nt.ChannelId,
     id: nt.UpdateIdInt,
     views: nt.Views
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-232346616)
+
   /** [Telegram TL constructor · updateChatParticipantAdmin](https://core.telegram.org/constructor/updateChatParticipantAdmin) */
   final case class UpdateChatParticipantAdmin(
-    chat_id: nt.ChatId,
-    user_id: nt.UserId,
-    is_admin: nt.IsAdmin,
+    chatId: nt.ChatId,
+    userId: nt.UserId,
+    isAdmin: nt.IsAdmin,
     version: nt.Version
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-674602590)
+
   /** [Telegram TL constructor · updateNewStickerSet](https://core.telegram.org/constructor/updateNewStickerSet) */
   final case class UpdateNewStickerSet(
     stickerset: tl.messages.StickerSet
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1753886890)
+
   /** [Telegram TL constructor · updateStickerSetsOrder](https://core.telegram.org/constructor/updateStickerSetsOrder) */
   final case class UpdateStickerSetsOrder(
     masks: nt.Masks = nt.Masks(false),
@@ -242,340 +275,393 @@ object Update:
     order: Vector[nt.Order]
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(196268545)
+
   /** [Telegram TL constructor · updateStickerSets](https://core.telegram.org/constructor/updateStickerSets) */
   final case class UpdateStickerSets(
     masks: nt.Masks = nt.Masks(false),
     emojis: nt.Emojis = nt.Emojis(false)
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(834816008)
+
   /** [Telegram TL constructor · updateSavedGifs](https://core.telegram.org/constructor/updateSavedGifs) */
   case object UpdateSavedGifs extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1821035490)
+
   /** [Telegram TL constructor · updateBotInlineQuery](https://core.telegram.org/constructor/updateBotInlineQuery) */
   final case class UpdateBotInlineQuery(
-    query_id: nt.QueryIdLong,
-    user_id: nt.UserId,
+    queryId: nt.QueryIdLong,
+    userId: nt.UserId,
     query: nt.Query,
     geo: Option[tl.GeoPoint] = None,
-    peer_type: Option[tl.InlineQueryPeerType] = None,
+    peerType: Option[tl.InlineQueryPeerType] = None,
     offset: nt.OffsetString
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1232025500)
+
   /** [Telegram TL constructor · updateBotInlineSend](https://core.telegram.org/constructor/updateBotInlineSend) */
   final case class UpdateBotInlineSend(
-    user_id: nt.UserId,
+    userId: nt.UserId,
     query: nt.Query,
     geo: Option[tl.GeoPoint] = None,
     id: nt.UpdateIdString,
-    msg_id: Option[tl.InputBotInlineMessageID] = None
+    msgId: Option[tl.InputBotInlineMessageID] = None
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(317794823)
+
   /** [Telegram TL constructor · updateEditChannelMessage](https://core.telegram.org/constructor/updateEditChannelMessage) */
   final case class UpdateEditChannelMessage(
     message: tl.Message,
     pts: nt.Pts,
-    pts_count: nt.PtsCount
+    ptsCount: nt.PtsCount
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(457133559)
+
   /** [Telegram TL constructor · updateBotCallbackQuery](https://core.telegram.org/constructor/updateBotCallbackQuery) */
   final case class UpdateBotCallbackQuery(
-    query_id: nt.QueryIdLong,
-    user_id: nt.UserId,
+    queryId: nt.QueryIdLong,
+    userId: nt.UserId,
     peer: tl.Peer,
-    msg_id: nt.MsgId,
-    chat_instance: nt.ChatInstanceLong,
+    msgId: nt.MsgId,
+    chatInstance: nt.ChatInstanceLong,
     data: Option[nt.DataBytes] = None,
-    game_short_name: Option[nt.GameShortName] = None
+    gameShortName: Option[nt.GameShortName] = None
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1177566067)
+
   /** [Telegram TL constructor · updateEditMessage](https://core.telegram.org/constructor/updateEditMessage) */
   final case class UpdateEditMessage(
     message: tl.Message,
     pts: nt.Pts,
-    pts_count: nt.PtsCount
+    ptsCount: nt.PtsCount
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-469536605)
+
   /** [Telegram TL constructor · updateInlineBotCallbackQuery](https://core.telegram.org/constructor/updateInlineBotCallbackQuery) */
   final case class UpdateInlineBotCallbackQuery(
-    query_id: nt.QueryIdLong,
-    user_id: nt.UserId,
-    msg_id: tl.InputBotInlineMessageID,
-    chat_instance: nt.ChatInstanceLong,
+    queryId: nt.QueryIdLong,
+    userId: nt.UserId,
+    msgId: tl.InputBotInlineMessageID,
+    chatInstance: nt.ChatInstanceLong,
     data: Option[nt.DataBytes] = None,
-    game_short_name: Option[nt.GameShortName] = None
+    gameShortName: Option[nt.GameShortName] = None
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1763610706)
+
   /** [Telegram TL constructor · updateReadChannelOutbox](https://core.telegram.org/constructor/updateReadChannelOutbox) */
   final case class UpdateReadChannelOutbox(
-    channel_id: nt.ChannelId,
-    max_id: nt.MaxId
+    channelId: nt.ChannelId,
+    maxId: nt.MaxId
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1218471511)
+
   /** [Telegram TL constructor · updateDraftMessage](https://core.telegram.org/constructor/updateDraftMessage) */
   final case class UpdateDraftMessage(
     peer: tl.Peer,
-    top_msg_id: Option[nt.TopMsgId] = None,
-    saved_peer_id: Option[tl.Peer] = None,
+    topMsgId: Option[nt.TopMsgId] = None,
+    savedPeerId: Option[tl.Peer] = None,
     draft: tl.DraftMessage
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-302247650)
+
   /** [Telegram TL constructor · updateReadFeaturedStickers](https://core.telegram.org/constructor/updateReadFeaturedStickers) */
   case object UpdateReadFeaturedStickers extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1461528386)
+
   /** [Telegram TL constructor · updateRecentStickers](https://core.telegram.org/constructor/updateRecentStickers) */
   case object UpdateRecentStickers extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1706939360)
+
   /** [Telegram TL constructor · updateConfig](https://core.telegram.org/constructor/updateConfig) */
   case object UpdateConfig extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1574314746)
+
   /** [Telegram TL constructor · updatePtsChanged](https://core.telegram.org/constructor/updatePtsChanged) */
   case object UpdatePtsChanged extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(861169551)
+
   /** [Telegram TL constructor · updateChannelWebPage](https://core.telegram.org/constructor/updateChannelWebPage) */
   final case class UpdateChannelWebPage(
-    channel_id: nt.ChannelId,
+    channelId: nt.ChannelId,
     webpage: tl.WebPage,
     pts: nt.Pts,
-    pts_count: nt.PtsCount
+    ptsCount: nt.PtsCount
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(791390623)
+
   /** [Telegram TL constructor · updateDialogPinned](https://core.telegram.org/constructor/updateDialogPinned) */
   final case class UpdateDialogPinned(
     pinned: nt.Pinned = nt.Pinned(false),
-    folder_id: Option[nt.FolderId] = None,
+    folderId: Option[nt.FolderId] = None,
     peer: tl.DialogPeer
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1852826908)
+
   /** [Telegram TL constructor · updatePinnedDialogs](https://core.telegram.org/constructor/updatePinnedDialogs) */
   final case class UpdatePinnedDialogs(
-    folder_id: Option[nt.FolderId] = None,
+    folderId: Option[nt.FolderId] = None,
     order: Option[Vector[tl.DialogPeer]] = None
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-99664734)
+
   /** [Telegram TL constructor · updateBotWebhookJSON](https://core.telegram.org/constructor/updateBotWebhookJSON) */
   final case class UpdateBotWebhookJSON(
     data: tl.DataJSON
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-2095595325)
+
   /** [Telegram TL constructor · updateBotWebhookJSONQuery](https://core.telegram.org/constructor/updateBotWebhookJSONQuery) */
   final case class UpdateBotWebhookJSONQuery(
-    query_id: nt.QueryIdLong,
+    queryId: nt.QueryIdLong,
     data: tl.DataJSON,
     timeout: nt.Timeout
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1684914010)
+
   /** [Telegram TL constructor · updateBotShippingQuery](https://core.telegram.org/constructor/updateBotShippingQuery) */
   final case class UpdateBotShippingQuery(
-    query_id: nt.QueryIdLong,
-    user_id: nt.UserId,
+    queryId: nt.QueryIdLong,
+    userId: nt.UserId,
     payload: nt.PayloadBytes,
-    shipping_address: tl.PostAddress
+    shippingAddress: tl.PostAddress
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1246823043)
+
   /** [Telegram TL constructor · updateBotPrecheckoutQuery](https://core.telegram.org/constructor/updateBotPrecheckoutQuery) */
   final case class UpdateBotPrecheckoutQuery(
-    query_id: nt.QueryIdLong,
-    user_id: nt.UserId,
+    queryId: nt.QueryIdLong,
+    userId: nt.UserId,
     payload: nt.PayloadBytes,
     info: Option[tl.PaymentRequestedInfo] = None,
-    shipping_option_id: Option[nt.ShippingOptionId] = None,
+    shippingOptionId: Option[nt.ShippingOptionId] = None,
     currency: nt.Currency,
-    total_amount: nt.TotalAmount
+    totalAmount: nt.TotalAmount
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1934976362)
+
   /** [Telegram TL constructor · updatePhoneCall](https://core.telegram.org/constructor/updatePhoneCall) */
   final case class UpdatePhoneCall(
-    phone_call: tl.PhoneCall
+    phoneCall: tl.PhoneCall
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1425052898)
+
   /** [Telegram TL constructor · updateLangPackTooLong](https://core.telegram.org/constructor/updateLangPackTooLong) */
   final case class UpdateLangPackTooLong(
-    lang_code: nt.LangCode
+    langCode: nt.LangCode
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1180041828)
+
   /** [Telegram TL constructor · updateLangPack](https://core.telegram.org/constructor/updateLangPack) */
   final case class UpdateLangPack(
     difference: tl.LangPackDifference
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1442983757)
+
   /** [Telegram TL constructor · updateFavedStickers](https://core.telegram.org/constructor/updateFavedStickers) */
   case object UpdateFavedStickers extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-451831443)
+
   /** [Telegram TL constructor · updateChannelReadMessagesContents](https://core.telegram.org/constructor/updateChannelReadMessagesContents) */
   final case class UpdateChannelReadMessagesContents(
-    channel_id: nt.ChannelId,
-    top_msg_id: Option[nt.TopMsgId] = None,
-    saved_peer_id: Option[tl.Peer] = None,
+    channelId: nt.ChannelId,
+    topMsgId: Option[nt.TopMsgId] = None,
+    savedPeerId: Option[tl.Peer] = None,
     messages: Vector[nt.Messages]
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(636691703)
+
   /** [Telegram TL constructor · updateContactsReset](https://core.telegram.org/constructor/updateContactsReset) */
   case object UpdateContactsReset extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1887741886)
+
   /** [Telegram TL constructor · updateChannelAvailableMessages](https://core.telegram.org/constructor/updateChannelAvailableMessages) */
   final case class UpdateChannelAvailableMessages(
-    channel_id: nt.ChannelId,
-    available_min_id: nt.AvailableMinId
+    channelId: nt.ChannelId,
+    availableMinId: nt.AvailableMinId
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1304443240)
+
   /** [Telegram TL constructor · updateDialogUnreadMark](https://core.telegram.org/constructor/updateDialogUnreadMark) */
   final case class UpdateDialogUnreadMark(
     unread: nt.Unread = nt.Unread(false),
     peer: tl.DialogPeer,
-    saved_peer_id: Option[tl.Peer] = None
+    savedPeerId: Option[tl.Peer] = None
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1235684802)
+
   /** [Telegram TL constructor · updateMessagePoll](https://core.telegram.org/constructor/updateMessagePoll) */
   final case class UpdateMessagePoll(
     peer: Option[tl.Peer] = None,
-    msg_id: Option[nt.MsgId] = None,
-    top_msg_id: Option[nt.TopMsgId] = None,
-    poll_id: nt.PollIdLong,
+    msgId: Option[nt.MsgId] = None,
+    topMsgId: Option[nt.TopMsgId] = None,
+    pollId: nt.PollIdLong,
     poll: Option[tl.Poll] = None,
     results: tl.PollResults
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-699641301)
+
   /** [Telegram TL constructor · updateChatDefaultBannedRights](https://core.telegram.org/constructor/updateChatDefaultBannedRights) */
   final case class UpdateChatDefaultBannedRights(
     peer: tl.Peer,
-    default_banned_rights: tl.ChatBannedRights,
+    defaultBannedRights: tl.ChatBannedRights,
     version: nt.Version
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1421875280)
+
   /** [Telegram TL constructor · updateFolderPeers](https://core.telegram.org/constructor/updateFolderPeers) */
   final case class UpdateFolderPeers(
-    folder_peers: Vector[tl.FolderPeer],
+    folderPeers: Vector[tl.FolderPeer],
     pts: nt.Pts,
-    pts_count: nt.PtsCount
+    ptsCount: nt.PtsCount
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(422972864)
+
   /** [Telegram TL constructor · updatePeerSettings](https://core.telegram.org/constructor/updatePeerSettings) */
   final case class UpdatePeerSettings(
     peer: tl.Peer,
     settings: tl.PeerSettings
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1786671974)
+
   /** [Telegram TL constructor · updatePeerLocated](https://core.telegram.org/constructor/updatePeerLocated) */
   final case class UpdatePeerLocated(
     peers: Vector[tl.PeerLocated]
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1263546448)
+
   /** [Telegram TL constructor · updateNewScheduledMessage](https://core.telegram.org/constructor/updateNewScheduledMessage) */
   final case class UpdateNewScheduledMessage(
     message: tl.Message
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(967122427)
+
   /** [Telegram TL constructor · updateDeleteScheduledMessages](https://core.telegram.org/constructor/updateDeleteScheduledMessages) */
   final case class UpdateDeleteScheduledMessages(
     peer: tl.Peer,
     messages: Vector[nt.Messages],
-    sent_messages: Option[Vector[nt.SentMessages]] = None
+    sentMessages: Option[Vector[nt.SentMessages]] = None
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-223929981)
+
   /** [Telegram TL constructor · updateTheme](https://core.telegram.org/constructor/updateTheme) */
   final case class UpdateTheme(
     theme: tl.Theme
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-2112423005)
+
   /** [Telegram TL constructor · updateGeoLiveViewed](https://core.telegram.org/constructor/updateGeoLiveViewed) */
   final case class UpdateGeoLiveViewed(
     peer: tl.Peer,
-    msg_id: nt.MsgId
+    msgId: nt.MsgId
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-2027964103)
+
   /** [Telegram TL constructor · updateLoginToken](https://core.telegram.org/constructor/updateLoginToken) */
   case object UpdateLoginToken extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1448076945)
+
   /** [Telegram TL constructor · updateMessagePollVote](https://core.telegram.org/constructor/updateMessagePollVote) */
   final case class UpdateMessagePollVote(
-    poll_id: nt.PollIdLong,
+    pollId: nt.PollIdLong,
     peer: tl.Peer,
     options: Vector[nt.Options],
     positions: Vector[nt.Positions],
     qts: nt.Qts
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1989799956)
+
   /** [Telegram TL constructor · updateDialogFilter](https://core.telegram.org/constructor/updateDialogFilter) */
   final case class UpdateDialogFilter(
     id: nt.UpdateIdInt,
     filter: Option[tl.DialogFilter] = None
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(654302845)
+
   /** [Telegram TL constructor · updateDialogFilterOrder](https://core.telegram.org/constructor/updateDialogFilterOrder) */
   final case class UpdateDialogFilterOrder(
     order: Vector[nt.OrderInt]
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1512627963)
+
   /** [Telegram TL constructor · updateDialogFilters](https://core.telegram.org/constructor/updateDialogFilters) */
   case object UpdateDialogFilters extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(889491791)
+
   /** [Telegram TL constructor · updatePhoneCallSignalingData](https://core.telegram.org/constructor/updatePhoneCallSignalingData) */
   final case class UpdatePhoneCallSignalingData(
-    phone_call_id: nt.PhoneCallId,
+    phoneCallId: nt.PhoneCallId,
     data: nt.DataBytes
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(643940105)
+
   /** [Telegram TL constructor · updateChannelMessageForwards](https://core.telegram.org/constructor/updateChannelMessageForwards) */
   final case class UpdateChannelMessageForwards(
-    channel_id: nt.ChannelId,
+    channelId: nt.ChannelId,
     id: nt.UpdateIdInt,
     forwards: nt.Forwards
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-761649164)
+
   /** [Telegram TL constructor · updateReadChannelDiscussionInbox](https://core.telegram.org/constructor/updateReadChannelDiscussionInbox) */
   final case class UpdateReadChannelDiscussionInbox(
-    channel_id: nt.ChannelId,
-    top_msg_id: nt.TopMsgId,
-    read_max_id: nt.ReadMaxId,
-    broadcast_id: Option[nt.BroadcastId] = None,
-    broadcast_post: Option[nt.BroadcastPost] = None
+    channelId: nt.ChannelId,
+    topMsgId: nt.TopMsgId,
+    readMaxId: nt.ReadMaxId,
+    broadcastId: Option[nt.BroadcastId] = None,
+    broadcastPost: Option[nt.BroadcastPost] = None
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-693004986)
+
   /** [Telegram TL constructor · updateReadChannelDiscussionOutbox](https://core.telegram.org/constructor/updateReadChannelDiscussionOutbox) */
   final case class UpdateReadChannelDiscussionOutbox(
-    channel_id: nt.ChannelId,
-    top_msg_id: nt.TopMsgId,
-    read_max_id: nt.ReadMaxId
+    channelId: nt.ChannelId,
+    topMsgId: nt.TopMsgId,
+    readMaxId: nt.ReadMaxId
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1767677564)
+
   /** [Telegram TL constructor · updatePeerBlocked](https://core.telegram.org/constructor/updatePeerBlocked) */
   final case class UpdatePeerBlocked(
     blocked: nt.Blocked = nt.Blocked(false),
-    blocked_my_stories_from: nt.BlockedMyStoriesFrom = nt.BlockedMyStoriesFrom(false),
-    peer_id: tl.Peer
+    blockedMyStoriesFrom: nt.BlockedMyStoriesFrom = nt.BlockedMyStoriesFrom(false),
+    peerId: tl.Peer
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-337610926)
+
   /** [Telegram TL constructor · updateChannelUserTyping](https://core.telegram.org/constructor/updateChannelUserTyping) */
   final case class UpdateChannelUserTyping(
-    channel_id: nt.ChannelId,
-    top_msg_id: Option[nt.TopMsgId] = None,
-    from_id: tl.Peer,
+    channelId: nt.ChannelId,
+    topMsgId: Option[nt.TopMsgId] = None,
+    fromId: tl.Peer,
     action: tl.SendMessageAction
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1937192669)
+
   /** [Telegram TL constructor · updatePinnedMessages](https://core.telegram.org/constructor/updatePinnedMessages) */
   final case class UpdatePinnedMessages(
     pinned: nt.Pinned = nt.Pinned(false),
     peer: tl.Peer,
     messages: Vector[nt.Messages],
     pts: nt.Pts,
-    pts_count: nt.PtsCount
+    ptsCount: nt.PtsCount
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-309990731)
+
   /** [Telegram TL constructor · updatePinnedChannelMessages](https://core.telegram.org/constructor/updatePinnedChannelMessages) */
   final case class UpdatePinnedChannelMessages(
     pinned: nt.Pinned = nt.Pinned(false),
-    channel_id: nt.ChannelId,
+    channelId: nt.ChannelId,
     messages: Vector[nt.Messages],
     pts: nt.Pts,
-    pts_count: nt.PtsCount
+    ptsCount: nt.PtsCount
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1538885128)
+
   /** [Telegram TL constructor · updateChat](https://core.telegram.org/constructor/updateChat) */
   final case class UpdateChat(
-    chat_id: nt.ChatId
+    chatId: nt.ChatId
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-124097970)
+
   /** [Telegram TL constructor · updateGroupCallParticipants](https://core.telegram.org/constructor/updateGroupCallParticipants) */
   final case class UpdateGroupCallParticipants(
     call: tl.InputGroupCall,
@@ -583,132 +669,152 @@ object Update:
     version: nt.Version
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-219423922)
+
   /** [Telegram TL constructor · updateGroupCall](https://core.telegram.org/constructor/updateGroupCall) */
   final case class UpdateGroupCall(
-    live_story: nt.LiveStory = nt.LiveStory(false),
+    liveStory: nt.LiveStory = nt.LiveStory(false),
     peer: Option[tl.Peer] = None,
     call: tl.GroupCall
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1658710304)
+
   /** [Telegram TL constructor · updatePeerHistoryTTL](https://core.telegram.org/constructor/updatePeerHistoryTTL) */
   final case class UpdatePeerHistoryTTL(
     peer: tl.Peer,
-    ttl_period: Option[nt.TtlPeriod] = None
+    ttlPeriod: Option[nt.TtlPeriod] = None
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1147422299)
+
   /** [Telegram TL constructor · updateChatParticipant](https://core.telegram.org/constructor/updateChatParticipant) */
   final case class UpdateChatParticipant(
-    chat_id: nt.ChatId,
+    chatId: nt.ChatId,
     date: nt.DateInt,
-    actor_id: nt.ActorId,
-    user_id: nt.UserId,
-    prev_participant: Option[tl.ChatParticipant] = None,
-    new_participant: Option[tl.ChatParticipant] = None,
+    actorId: nt.ActorId,
+    userId: nt.UserId,
+    prevParticipant: Option[tl.ChatParticipant] = None,
+    newParticipant: Option[tl.ChatParticipant] = None,
     invite: Option[tl.ExportedChatInvite] = None,
     qts: nt.Qts
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-796432838)
+
   /** [Telegram TL constructor · updateChannelParticipant](https://core.telegram.org/constructor/updateChannelParticipant) */
   final case class UpdateChannelParticipant(
-    via_chatlist: nt.ViaChatlist = nt.ViaChatlist(false),
-    channel_id: nt.ChannelId,
+    viaChatlist: nt.ViaChatlist = nt.ViaChatlist(false),
+    channelId: nt.ChannelId,
     date: nt.DateInt,
-    actor_id: nt.ActorId,
-    user_id: nt.UserId,
-    prev_participant: Option[tl.ChannelParticipant] = None,
-    new_participant: Option[tl.ChannelParticipant] = None,
+    actorId: nt.ActorId,
+    userId: nt.UserId,
+    prevParticipant: Option[tl.ChannelParticipant] = None,
+    newParticipant: Option[tl.ChannelParticipant] = None,
     invite: Option[tl.ExportedChatInvite] = None,
     qts: nt.Qts
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1738720581)
+
   /** [Telegram TL constructor · updateBotStopped](https://core.telegram.org/constructor/updateBotStopped) */
   final case class UpdateBotStopped(
-    user_id: nt.UserId,
+    userId: nt.UserId,
     date: nt.DateInt,
     stopped: nt.Stopped,
     qts: nt.Qts
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-997782967)
+
   /** [Telegram TL constructor · updateGroupCallConnection](https://core.telegram.org/constructor/updateGroupCallConnection) */
   final case class UpdateGroupCallConnection(
     presentation: nt.Presentation = nt.Presentation(false),
     params: tl.DataJSON
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(192428418)
+
   /** [Telegram TL constructor · updateBotCommands](https://core.telegram.org/constructor/updateBotCommands) */
   final case class UpdateBotCommands(
     peer: tl.Peer,
-    bot_id: nt.BotId,
+    botId: nt.BotId,
     commands: Vector[tl.BotCommand]
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1299263278)
+
   /** [Telegram TL constructor · updatePendingJoinRequests](https://core.telegram.org/constructor/updatePendingJoinRequests) */
   final case class UpdatePendingJoinRequests(
     peer: tl.Peer,
-    requests_pending: nt.RequestsPending,
-    recent_requesters: Vector[nt.RecentRequesters]
+    requestsPending: nt.RequestsPending,
+    recentRequesters: Vector[nt.RecentRequesters]
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1885586395)
+
   /** [Telegram TL constructor · updateBotChatInviteRequester](https://core.telegram.org/constructor/updateBotChatInviteRequester) */
   final case class UpdateBotChatInviteRequester(
     peer: tl.Peer,
     date: nt.DateInt,
-    user_id: nt.UserId,
+    userId: nt.UserId,
     about: nt.About,
     invite: tl.ExportedChatInvite,
     qts: nt.Qts
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(299870598)
+
   /** [Telegram TL constructor · updateMessageReactions](https://core.telegram.org/constructor/updateMessageReactions) */
   final case class UpdateMessageReactions(
     peer: tl.Peer,
-    msg_id: nt.MsgId,
-    top_msg_id: Option[nt.TopMsgId] = None,
-    saved_peer_id: Option[tl.Peer] = None,
+    msgId: nt.MsgId,
+    topMsgId: Option[nt.TopMsgId] = None,
+    savedPeerId: Option[tl.Peer] = None,
     reactions: tl.MessageReactions
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(506035194)
+
   /** [Telegram TL constructor · updateAttachMenuBots](https://core.telegram.org/constructor/updateAttachMenuBots) */
   case object UpdateAttachMenuBots extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(397910539)
+
   /** [Telegram TL constructor · updateWebViewResultSent](https://core.telegram.org/constructor/updateWebViewResultSent) */
   final case class UpdateWebViewResultSent(
-    query_id: nt.QueryIdLong
+    queryId: nt.QueryIdLong
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(361936797)
+
   /** [Telegram TL constructor · updateBotMenuButton](https://core.telegram.org/constructor/updateBotMenuButton) */
   final case class UpdateBotMenuButton(
-    bot_id: nt.BotId,
+    botId: nt.BotId,
     button: tl.BotMenuButton
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(347625491)
+
   /** [Telegram TL constructor · updateSavedRingtones](https://core.telegram.org/constructor/updateSavedRingtones) */
   case object UpdateSavedRingtones extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1960361625)
+
   /** [Telegram TL constructor · updateTranscribedAudio](https://core.telegram.org/constructor/updateTranscribedAudio) */
   final case class UpdateTranscribedAudio(
     pending: nt.Pending = nt.Pending(false),
     peer: tl.Peer,
-    msg_id: nt.MsgId,
-    transcription_id: nt.TranscriptionId,
+    msgId: nt.MsgId,
+    transcriptionId: nt.TranscriptionId,
     text: nt.Text
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(8703322)
+
   /** [Telegram TL constructor · updateReadFeaturedEmojiStickers](https://core.telegram.org/constructor/updateReadFeaturedEmojiStickers) */
   case object UpdateReadFeaturedEmojiStickers extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-78886548)
+
   /** [Telegram TL constructor · updateUserEmojiStatus](https://core.telegram.org/constructor/updateUserEmojiStatus) */
   final case class UpdateUserEmojiStatus(
-    user_id: nt.UserId,
-    emoji_status: tl.EmojiStatus
+    userId: nt.UserId,
+    emojiStatus: tl.EmojiStatus
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(674706841)
+
   /** [Telegram TL constructor · updateRecentEmojiStatuses](https://core.telegram.org/constructor/updateRecentEmojiStatuses) */
   case object UpdateRecentEmojiStatuses extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(821314523)
+
   /** [Telegram TL constructor · updateRecentReactions](https://core.telegram.org/constructor/updateRecentReactions) */
   case object UpdateRecentReactions extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1870160884)
+
   /** [Telegram TL constructor · updateMoveStickerSetToTop](https://core.telegram.org/constructor/updateMoveStickerSetToTop) */
   final case class UpdateMoveStickerSetToTop(
     masks: nt.Masks = nt.Masks(false),
@@ -716,51 +822,60 @@ object Update:
     stickerset: nt.Stickerset
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-2030252155)
+
   /** [Telegram TL constructor · updateMessageExtendedMedia](https://core.telegram.org/constructor/updateMessageExtendedMedia) */
   final case class UpdateMessageExtendedMedia(
     peer: tl.Peer,
-    msg_id: nt.MsgId,
-    extended_media: Vector[tl.MessageExtendedMedia]
+    msgId: nt.MsgId,
+    extendedMedia: Vector[tl.MessageExtendedMedia]
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-710666460)
+
   /** [Telegram TL constructor · updateUser](https://core.telegram.org/constructor/updateUser) */
   final case class UpdateUser(
-    user_id: nt.UserId
+    userId: nt.UserId
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(542282808)
+
   /** [Telegram TL constructor · updateAutoSaveSettings](https://core.telegram.org/constructor/updateAutoSaveSettings) */
   case object UpdateAutoSaveSettings extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-335171433)
+
   /** [Telegram TL constructor · updateStory](https://core.telegram.org/constructor/updateStory) */
   final case class UpdateStory(
     peer: tl.Peer,
     story: tl.StoryItem
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1974712216)
+
   /** [Telegram TL constructor · updateReadStories](https://core.telegram.org/constructor/updateReadStories) */
   final case class UpdateReadStories(
     peer: tl.Peer,
-    max_id: nt.MaxId
+    maxId: nt.MaxId
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-145845461)
+
   /** [Telegram TL constructor · updateStoryID](https://core.telegram.org/constructor/updateStoryID) */
   final case class UpdateStoryID(
     id: nt.UpdateIdInt,
-    random_id: nt.RandomId
+    randomId: nt.RandomId
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(468923833)
+
   /** [Telegram TL constructor · updateStoriesStealthMode](https://core.telegram.org/constructor/updateStoriesStealthMode) */
   final case class UpdateStoriesStealthMode(
-    stealth_mode: tl.StoriesStealthMode
+    stealthMode: tl.StoriesStealthMode
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(738741697)
+
   /** [Telegram TL constructor · updateSentStoryReaction](https://core.telegram.org/constructor/updateSentStoryReaction) */
   final case class UpdateSentStoryReaction(
     peer: tl.Peer,
-    story_id: nt.StoryIdInt,
+    storyId: nt.StoryIdInt,
     reaction: tl.Reaction
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(2103604867)
+
   /** [Telegram TL constructor · updateBotChatBoost](https://core.telegram.org/constructor/updateBotChatBoost) */
   final case class UpdateBotChatBoost(
     peer: tl.Peer,
@@ -768,264 +883,305 @@ object Update:
     qts: nt.Qts
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1873947492)
+
   /** [Telegram TL constructor · updateChannelViewForumAsMessages](https://core.telegram.org/constructor/updateChannelViewForumAsMessages) */
   final case class UpdateChannelViewForumAsMessages(
-    channel_id: nt.ChannelId,
+    channelId: nt.ChannelId,
     enabled: nt.Enabled
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(129403168)
+
   /** [Telegram TL constructor · updatePeerWallpaper](https://core.telegram.org/constructor/updatePeerWallpaper) */
   final case class UpdatePeerWallpaper(
-    wallpaper_overridden: nt.WallpaperOverridden = nt.WallpaperOverridden(false),
+    wallpaperOverridden: nt.WallpaperOverridden = nt.WallpaperOverridden(false),
     peer: tl.Peer,
     wallpaper: Option[tl.WallPaper] = None
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1371598819)
+
   /** [Telegram TL constructor · updateBotMessageReaction](https://core.telegram.org/constructor/updateBotMessageReaction) */
   final case class UpdateBotMessageReaction(
     peer: tl.Peer,
-    msg_id: nt.MsgId,
+    msgId: nt.MsgId,
     date: nt.DateInt,
     actor: tl.Peer,
-    old_reactions: Vector[tl.Reaction],
-    new_reactions: Vector[tl.Reaction],
+    oldReactions: Vector[tl.Reaction],
+    newReactions: Vector[tl.Reaction],
     qts: nt.Qts
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1407069234)
+
   /** [Telegram TL constructor · updateBotMessageReactions](https://core.telegram.org/constructor/updateBotMessageReactions) */
   final case class UpdateBotMessageReactions(
     peer: tl.Peer,
-    msg_id: nt.MsgId,
+    msgId: nt.MsgId,
     date: nt.DateInt,
     reactions: Vector[tl.ReactionCount],
     qts: nt.Qts
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(164329305)
+
   /** [Telegram TL constructor · updateSavedDialogPinned](https://core.telegram.org/constructor/updateSavedDialogPinned) */
   final case class UpdateSavedDialogPinned(
     pinned: nt.Pinned = nt.Pinned(false),
     peer: tl.DialogPeer
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1364222348)
+
   /** [Telegram TL constructor · updatePinnedSavedDialogs](https://core.telegram.org/constructor/updatePinnedSavedDialogs) */
   final case class UpdatePinnedSavedDialogs(
     order: Option[Vector[tl.DialogPeer]] = None
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1751942566)
+
   /** [Telegram TL constructor · updateSavedReactionTags](https://core.telegram.org/constructor/updateSavedReactionTags) */
   case object UpdateSavedReactionTags extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(969307186)
+
   /** [Telegram TL constructor · updateSmsJob](https://core.telegram.org/constructor/updateSmsJob) */
   final case class UpdateSmsJob(
-    job_id: nt.JobId
+    jobId: nt.JobId
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-245208620)
+
   /** [Telegram TL constructor · updateQuickReplies](https://core.telegram.org/constructor/updateQuickReplies) */
   final case class UpdateQuickReplies(
-    quick_replies: Vector[tl.QuickReply]
+    quickReplies: Vector[tl.QuickReply]
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-112784718)
+
   /** [Telegram TL constructor · updateNewQuickReply](https://core.telegram.org/constructor/updateNewQuickReply) */
   final case class UpdateNewQuickReply(
-    quick_reply: tl.QuickReply
+    quickReply: tl.QuickReply
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-180508905)
+
   /** [Telegram TL constructor · updateDeleteQuickReply](https://core.telegram.org/constructor/updateDeleteQuickReply) */
   final case class UpdateDeleteQuickReply(
-    shortcut_id: nt.ShortcutId
+    shortcutId: nt.ShortcutId
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1407644140)
+
   /** [Telegram TL constructor · updateQuickReplyMessage](https://core.telegram.org/constructor/updateQuickReplyMessage) */
   final case class UpdateQuickReplyMessage(
     message: tl.Message
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1040518415)
+
   /** [Telegram TL constructor · updateDeleteQuickReplyMessages](https://core.telegram.org/constructor/updateDeleteQuickReplyMessages) */
   final case class UpdateDeleteQuickReplyMessages(
-    shortcut_id: nt.ShortcutId,
+    shortcutId: nt.ShortcutId,
     messages: Vector[nt.Messages]
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1450174413)
+
   /** [Telegram TL constructor · updateBotBusinessConnect](https://core.telegram.org/constructor/updateBotBusinessConnect) */
   final case class UpdateBotBusinessConnect(
     connection: tl.BotBusinessConnection,
     qts: nt.Qts
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1964652166)
+
   /** [Telegram TL constructor · updateBotNewBusinessMessage](https://core.telegram.org/constructor/updateBotNewBusinessMessage) */
   final case class UpdateBotNewBusinessMessage(
-    connection_id: nt.ConnectionId,
+    connectionId: nt.ConnectionId,
     message: tl.Message,
-    reply_to_message: Option[tl.Message] = None,
+    replyToMessage: Option[tl.Message] = None,
     qts: nt.Qts
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1646578564)
+
   /** [Telegram TL constructor · updateBotEditBusinessMessage](https://core.telegram.org/constructor/updateBotEditBusinessMessage) */
   final case class UpdateBotEditBusinessMessage(
-    connection_id: nt.ConnectionId,
+    connectionId: nt.ConnectionId,
     message: tl.Message,
-    reply_to_message: Option[tl.Message] = None,
+    replyToMessage: Option[tl.Message] = None,
     qts: nt.Qts
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(132077692)
+
   /** [Telegram TL constructor · updateBotDeleteBusinessMessage](https://core.telegram.org/constructor/updateBotDeleteBusinessMessage) */
   final case class UpdateBotDeleteBusinessMessage(
-    connection_id: nt.ConnectionId,
+    connectionId: nt.ConnectionId,
     peer: tl.Peer,
     messages: Vector[nt.Messages],
     qts: nt.Qts
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1607821266)
+
   /** [Telegram TL constructor · updateNewStoryReaction](https://core.telegram.org/constructor/updateNewStoryReaction) */
   final case class UpdateNewStoryReaction(
-    story_id: nt.StoryIdInt,
+    storyId: nt.StoryIdInt,
     peer: tl.Peer,
     reaction: tl.Reaction
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(405070859)
+
   /** [Telegram TL constructor · updateStarsBalance](https://core.telegram.org/constructor/updateStarsBalance) */
   final case class UpdateStarsBalance(
     balance: tl.StarsAmount
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1317053305)
+
   /** [Telegram TL constructor · updateBusinessBotCallbackQuery](https://core.telegram.org/constructor/updateBusinessBotCallbackQuery) */
   final case class UpdateBusinessBotCallbackQuery(
-    query_id: nt.QueryIdLong,
-    user_id: nt.UserId,
-    connection_id: nt.ConnectionId,
+    queryId: nt.QueryIdLong,
+    userId: nt.UserId,
+    connectionId: nt.ConnectionId,
     message: tl.Message,
-    reply_to_message: Option[tl.Message] = None,
-    chat_instance: nt.ChatInstanceLong,
+    replyToMessage: Option[tl.Message] = None,
+    chatInstance: nt.ChatInstanceLong,
     data: Option[nt.DataBytes] = None
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(513998247)
+
   /** [Telegram TL constructor · updateStarsRevenueStatus](https://core.telegram.org/constructor/updateStarsRevenueStatus) */
   final case class UpdateStarsRevenueStatus(
     peer: tl.Peer,
     status: tl.StarsRevenueStatus
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1518030823)
+
   /** [Telegram TL constructor · updateBotPurchasedPaidMedia](https://core.telegram.org/constructor/updateBotPurchasedPaidMedia) */
   final case class UpdateBotPurchasedPaidMedia(
-    user_id: nt.UserId,
+    userId: nt.UserId,
     payload: nt.Payload,
     qts: nt.Qts
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(675009298)
+
   /** [Telegram TL constructor · updatePaidReactionPrivacy](https://core.telegram.org/constructor/updatePaidReactionPrivacy) */
   final case class UpdatePaidReactionPrivacy(
     `private`: tl.PaidReactionPrivacy
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1955438642)
+
   /** [Telegram TL constructor · updateSentPhoneCode](https://core.telegram.org/constructor/updateSentPhoneCode) */
   final case class UpdateSentPhoneCode(
-    sent_code: tl.auth.SentCode
+    sentCode: tl.auth.SentCode
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1347068303)
+
   /** [Telegram TL constructor · updateGroupCallChainBlocks](https://core.telegram.org/constructor/updateGroupCallChainBlocks) */
   final case class UpdateGroupCallChainBlocks(
     call: tl.InputGroupCall,
-    sub_chain_id: nt.SubChainId,
+    subChainId: nt.SubChainId,
     blocks: Vector[nt.Blocks],
-    next_offset: nt.NextOffsetInt
+    nextOffset: nt.NextOffsetInt
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1535694705)
+
   /** [Telegram TL constructor · updateReadMonoForumInbox](https://core.telegram.org/constructor/updateReadMonoForumInbox) */
   final case class UpdateReadMonoForumInbox(
-    channel_id: nt.ChannelId,
-    saved_peer_id: tl.Peer,
-    read_max_id: nt.ReadMaxId
+    channelId: nt.ChannelId,
+    savedPeerId: tl.Peer,
+    readMaxId: nt.ReadMaxId
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(2008081266)
+
   /** [Telegram TL constructor · updateReadMonoForumOutbox](https://core.telegram.org/constructor/updateReadMonoForumOutbox) */
   final case class UpdateReadMonoForumOutbox(
-    channel_id: nt.ChannelId,
-    saved_peer_id: tl.Peer,
-    read_max_id: nt.ReadMaxId
+    channelId: nt.ChannelId,
+    savedPeerId: tl.Peer,
+    readMaxId: nt.ReadMaxId
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1532521610)
+
   /** [Telegram TL constructor · updateMonoForumNoPaidException](https://core.telegram.org/constructor/updateMonoForumNoPaidException) */
   final case class UpdateMonoForumNoPaidException(
     exception: nt.Exception = nt.Exception(false),
-    channel_id: nt.ChannelId,
-    saved_peer_id: tl.Peer
+    channelId: nt.ChannelId,
+    savedPeerId: tl.Peer
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1618924792)
+
   /** [Telegram TL constructor · updateGroupCallMessage](https://core.telegram.org/constructor/updateGroupCallMessage) */
   final case class UpdateGroupCallMessage(
     call: tl.InputGroupCall,
     message: tl.GroupCallMessage
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-667783411)
+
   /** [Telegram TL constructor · updateGroupCallEncryptedMessage](https://core.telegram.org/constructor/updateGroupCallEncryptedMessage) */
   final case class UpdateGroupCallEncryptedMessage(
     call: tl.InputGroupCall,
-    from_id: tl.Peer,
-    encrypted_message: nt.EncryptedMessage
+    fromId: tl.Peer,
+    encryptedMessage: nt.EncryptedMessage
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-917002394)
+
   /** [Telegram TL constructor · updatePinnedForumTopic](https://core.telegram.org/constructor/updatePinnedForumTopic) */
   final case class UpdatePinnedForumTopic(
     pinned: nt.Pinned = nt.Pinned(false),
     peer: tl.Peer,
-    topic_id: nt.TopicIdInt
+    topicId: nt.TopicIdInt
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1748708434)
+
   /** [Telegram TL constructor · updatePinnedForumTopics](https://core.telegram.org/constructor/updatePinnedForumTopics) */
   final case class UpdatePinnedForumTopics(
     peer: tl.Peer,
     order: Option[Vector[nt.OrderInt]] = None
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-554613808)
+
   /** [Telegram TL constructor · updateDeleteGroupCallMessages](https://core.telegram.org/constructor/updateDeleteGroupCallMessages) */
   final case class UpdateDeleteGroupCallMessages(
     call: tl.InputGroupCall,
     messages: Vector[nt.Messages]
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1048963372)
+
   /** [Telegram TL constructor · updateStarGiftAuctionState](https://core.telegram.org/constructor/updateStarGiftAuctionState) */
   final case class UpdateStarGiftAuctionState(
-    gift_id: nt.GiftIdLong,
+    giftId: nt.GiftIdLong,
     state: tl.StarGiftAuctionState
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1222788802)
+
   /** [Telegram TL constructor · updateStarGiftAuctionUserState](https://core.telegram.org/constructor/updateStarGiftAuctionUserState) */
   final case class UpdateStarGiftAuctionUserState(
-    gift_id: nt.GiftIdLong,
-    user_state: tl.StarGiftAuctionUserState
+    giftId: nt.GiftIdLong,
+    userState: tl.StarGiftAuctionUserState
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-598150370)
+
   /** [Telegram TL constructor · updateEmojiGameInfo](https://core.telegram.org/constructor/updateEmojiGameInfo) */
   final case class UpdateEmojiGameInfo(
     info: tl.messages.EmojiGameInfo
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-73640838)
+
   /** [Telegram TL constructor · updateStarGiftCraftFail](https://core.telegram.org/constructor/updateStarGiftCraftFail) */
   case object UpdateStarGiftCraftFail extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1408818108)
+
   /** [Telegram TL constructor · updateChatParticipantRank](https://core.telegram.org/constructor/updateChatParticipantRank) */
   final case class UpdateChatParticipantRank(
-    chat_id: nt.ChatId,
-    user_id: nt.UserId,
+    chatId: nt.ChatId,
+    userId: nt.UserId,
     rank: nt.Rank,
     version: nt.Version
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1115461703)
+
   /** [Telegram TL constructor · updateManagedBot](https://core.telegram.org/constructor/updateManagedBot) */
   final case class UpdateManagedBot(
-    user_id: nt.UserId,
-    bot_id: nt.BotId,
+    userId: nt.UserId,
+    botId: nt.BotId,
     qts: nt.Qts
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1216408986)
+
   /** [Telegram TL constructor · updateBotGuestChatQuery](https://core.telegram.org/constructor/updateBotGuestChatQuery) */
   final case class UpdateBotGuestChatQuery(
-    query_id: nt.QueryIdLong,
+    queryId: nt.QueryIdLong,
     message: tl.Message,
-    reference_messages: Option[Vector[tl.Message]] = None,
+    referenceMessages: Option[Vector[tl.Message]] = None,
     qts: nt.Qts
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-841742019)
+
   /** [Telegram TL constructor · updateAiComposeTones](https://core.telegram.org/constructor/updateAiComposeTones) */
   case object UpdateAiComposeTones extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1945136645)

@@ -10,12 +10,13 @@ import stelegram.types as nt
 sealed trait ReactionsNotifySettings extends stelegram.tl.core.platform.common.TlObject
 
 object ReactionsNotifySettings:
+
   /** [Telegram TL constructor · reactionsNotifySettings](https://core.telegram.org/constructor/reactionsNotifySettings) */
   final case class ReactionsNotifySettings(
-    messages_notify_from: Option[tl.ReactionNotificationsFrom] = None,
-    stories_notify_from: Option[tl.ReactionNotificationsFrom] = None,
-    poll_votes_notify_from: Option[tl.ReactionNotificationsFrom] = None,
+    messagesNotifyFrom: Option[tl.ReactionNotificationsFrom] = None,
+    storiesNotifyFrom: Option[tl.ReactionNotificationsFrom] = None,
+    pollVotesNotifyFrom: Option[tl.ReactionNotificationsFrom] = None,
     sound: tl.NotificationSound,
-    show_previews: nt.ShowPreviews
+    showPreviews: nt.ShowPreviews
   ) extends stelegram.tl.core.messaging.reactions.settings.ReactionsNotifySettings:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1910827608)

@@ -10,11 +10,12 @@ import stelegram.types as nt
 sealed trait Folder extends stelegram.tl.core.platform.common.TlObject
 
 object Folder:
+
   /** [Telegram TL constructor · folder](https://core.telegram.org/constructor/folder) */
   final case class Folder(
-    autofill_new_broadcasts: nt.AutofillNewBroadcasts = nt.AutofillNewBroadcasts(false),
-    autofill_public_groups: nt.AutofillPublicGroups = nt.AutofillPublicGroups(false),
-    autofill_new_correspondents: nt.AutofillNewCorrespondents = nt.AutofillNewCorrespondents(false),
+    autofillNewBroadcasts: nt.AutofillNewBroadcasts = nt.AutofillNewBroadcasts(false),
+    autofillPublicGroups: nt.AutofillPublicGroups = nt.AutofillPublicGroups(false),
+    autofillNewCorrespondents: nt.AutofillNewCorrespondents = nt.AutofillNewCorrespondents(false),
     id: nt.FolderId,
     title: nt.Title,
     photo: Option[tl.ChatPhoto] = None

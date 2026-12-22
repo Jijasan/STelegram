@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.content.inline.queries
+package messaging.content.inline.queries.fields.labels
 
 import io.circe.{Decoder, Encoder}
 
@@ -18,5 +18,4 @@ object OffsetStringHolder:
   extension (v: OffsetString)
     def value: String = v
 
-type OffsetString = OffsetStringHolder.OffsetString
-val OffsetString: OffsetStringHolder.OffsetString.type = OffsetStringHolder.OffsetString
+export OffsetStringHolder.OffsetString

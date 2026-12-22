@@ -17,5 +17,4 @@ object DarkThemeDimmingHolder:
   extension (v: DarkThemeDimming)
     def value: Long = v
 
-type DarkThemeDimming = DarkThemeDimmingHolder.DarkThemeDimming
-val DarkThemeDimming: DarkThemeDimmingHolder.DarkThemeDimming.type = DarkThemeDimmingHolder.DarkThemeDimming
+export DarkThemeDimmingHolder.DarkThemeDimming

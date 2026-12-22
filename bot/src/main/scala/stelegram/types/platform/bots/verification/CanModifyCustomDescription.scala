@@ -13,5 +13,4 @@ object CanModifyCustomDescriptionHolder:
   extension (v: CanModifyCustomDescription)
     def value: Boolean = v
 
-type CanModifyCustomDescription = CanModifyCustomDescriptionHolder.CanModifyCustomDescription
-val CanModifyCustomDescription: CanModifyCustomDescriptionHolder.CanModifyCustomDescription.type = CanModifyCustomDescriptionHolder.CanModifyCustomDescription
+export CanModifyCustomDescriptionHolder.CanModifyCustomDescription

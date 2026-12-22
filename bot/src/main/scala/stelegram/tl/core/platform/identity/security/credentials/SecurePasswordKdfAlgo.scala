@@ -10,14 +10,17 @@ import stelegram.types as nt
 sealed trait SecurePasswordKdfAlgo extends stelegram.tl.core.platform.common.TlObject
 
 object SecurePasswordKdfAlgo:
+
   /** [Telegram TL constructor · securePasswordKdfAlgoUnknown](https://core.telegram.org/constructor/securePasswordKdfAlgoUnknown) */
   case object SecurePasswordKdfAlgoUnknown extends stelegram.tl.core.platform.identity.security.credentials.SecurePasswordKdfAlgo:
     val constructorId: nt.ConstructorId = nt.ConstructorId(4883767)
+
   /** [Telegram TL constructor · securePasswordKdfAlgoPBKDF2HMACSHA512iter100000](https://core.telegram.org/constructor/securePasswordKdfAlgoPBKDF2HMACSHA512iter100000) */
   final case class SecurePasswordKdfAlgoPBKDF2HMACSHA512iter100000(
     salt: nt.Salt
   ) extends stelegram.tl.core.platform.identity.security.credentials.SecurePasswordKdfAlgo:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1141711456)
+
   /** [Telegram TL constructor · securePasswordKdfAlgoSHA512](https://core.telegram.org/constructor/securePasswordKdfAlgoSHA512) */
   final case class SecurePasswordKdfAlgoSHA512(
     salt: nt.Salt

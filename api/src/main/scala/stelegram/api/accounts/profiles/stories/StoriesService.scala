@@ -7,12 +7,16 @@ import stelegram.api.accounts.profiles.stories.domain.requests.*
 import stelegram.api.accounts.profiles.stories.domain.responses.*
 
 trait StoriesService[F[_]]:
+
   /** [Telegram Bot API · postStory](https://core.telegram.org/bots/api#poststory) */
   def postStory(request: PostStoryRequest): F[PostStoryResponse]
+
   /** [Telegram Bot API · repostStory](https://core.telegram.org/bots/api#repoststory) */
   def repostStory(request: RepostStoryRequest): F[RepostStoryResponse]
+
   /** [Telegram Bot API · editStory](https://core.telegram.org/bots/api#editstory) */
   def editStory(request: EditStoryRequest): F[EditStoryResponse]
+
   /** [Telegram Bot API · deleteStory](https://core.telegram.org/bots/api#deletestory) */
   def deleteStory(request: DeleteStoryRequest): F[DeleteStoryResponse]
 

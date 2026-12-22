@@ -17,5 +17,4 @@ object InputRichMessageMediaIdHolder:
   extension (v: InputRichMessageMediaId)
     def value: String = v
 
-type InputRichMessageMediaId = InputRichMessageMediaIdHolder.InputRichMessageMediaId
-val InputRichMessageMediaId: InputRichMessageMediaIdHolder.InputRichMessageMediaId.type = InputRichMessageMediaIdHolder.InputRichMessageMediaId
+export InputRichMessageMediaIdHolder.InputRichMessageMediaId

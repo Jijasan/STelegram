@@ -5,18 +5,20 @@ package bot
 package chats.members.invitations
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · ChatJoinRequest](https://core.telegram.org/bots/api#chatjoinrequest) */
 final case class ChatJoinRequest(
   chat: Chat,
   from: User,
-  user_chat_id: nt.UserChatId,
+  userChatId: nt.UserChatId,
   date: nt.Date,
   bio: Option[nt.Bio] = None,
-  invite_link: Option[ChatInviteLink] = None,
-  query_id: Option[nt.QueryId] = None
+  inviteLink: Option[ChatInviteLink] = None,
+  queryId: Option[nt.QueryId] = None
 )
 
 object ChatJoinRequest:
-  given decoder: Decoder[ChatJoinRequest] = Decoder.derived
+  given decoder: Decoder[ChatJoinRequest] = ConfiguredDecoder.derived

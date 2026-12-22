@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.assets.stickers
+package media.assets.stickers.fields.flags
 
 import io.circe.Decoder
 
@@ -17,5 +17,4 @@ object IsAnimatedHolder:
   extension (v: IsAnimated)
     def value: Boolean = v
 
-type IsAnimated = IsAnimatedHolder.IsAnimated
-val IsAnimated: IsAnimatedHolder.IsAnimated.type = IsAnimatedHolder.IsAnimated
+export IsAnimatedHolder.IsAnimated

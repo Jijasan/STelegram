@@ -5,15 +5,17 @@ package bot
 package media.entertainment.games
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · InlineQueryResultGame](https://core.telegram.org/bots/api#inlinequeryresultgame) */
 final case class InlineQueryResultGame(
   `type`: "game" = "game",
   id: nt.InlineQueryResultGameId,
-  game_short_name: nt.GameShortName,
-  reply_markup: Option[InlineKeyboardMarkup] = None
+  gameShortName: nt.GameShortName,
+  replyMarkup: Option[InlineKeyboardMarkup] = None
 )
 
 object InlineQueryResultGame:
-  given encoder: Encoder.AsObject[InlineQueryResultGame] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[InlineQueryResultGame] = ConfiguredEncoder.derived

@@ -10,12 +10,14 @@ import stelegram.types as nt
 sealed trait WebPage extends stelegram.tl.core.platform.common.TlObject
 
 object WebPage:
+
   /** [Telegram TL constructor · webPageEmpty](https://core.telegram.org/constructor/webPageEmpty) */
   final case class WebPageEmpty(
     id: nt.WebPageId,
     url: Option[nt.Url] = None
   ) extends stelegram.tl.core.media.assets.files.web.WebPage:
     val constructorId: nt.ConstructorId = nt.ConstructorId(555358088)
+
   /** [Telegram TL constructor · webPagePending](https://core.telegram.org/constructor/webPagePending) */
   final case class WebPagePending(
     id: nt.WebPageId,
@@ -23,32 +25,34 @@ object WebPage:
     date: nt.DateInt
   ) extends stelegram.tl.core.media.assets.files.web.WebPage:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1328464313)
+
   /** [Telegram TL constructor · webPage](https://core.telegram.org/constructor/webPage) */
   final case class WebPage(
-    has_large_media: nt.HasLargeMedia = nt.HasLargeMedia(false),
-    video_cover_photo: nt.VideoCoverPhoto = nt.VideoCoverPhoto(false),
+    hasLargeMedia: nt.HasLargeMedia = nt.HasLargeMedia(false),
+    videoCoverPhoto: nt.VideoCoverPhoto = nt.VideoCoverPhoto(false),
     id: nt.WebPageId,
     url: nt.Url,
-    display_url: nt.DisplayUrl,
+    displayUrl: nt.DisplayUrl,
     hash: nt.HashInt,
     `type`: Option[nt.Type] = None,
-    site_name: Option[nt.SiteName] = None,
+    siteName: Option[nt.SiteName] = None,
     title: Option[nt.Title] = None,
     description: Option[nt.Description] = None,
     photo: Option[tl.Photo] = None,
-    embed_url: Option[nt.EmbedUrl] = None,
-    embed_type: Option[nt.EmbedType] = None,
-    embed_width: Option[nt.EmbedWidth] = None,
-    embed_height: Option[nt.EmbedHeight] = None,
+    embedUrl: Option[nt.EmbedUrl] = None,
+    embedType: Option[nt.EmbedType] = None,
+    embedWidth: Option[nt.EmbedWidth] = None,
+    embedHeight: Option[nt.EmbedHeight] = None,
     duration: Option[nt.DurationInt] = None,
     author: Option[nt.Author] = None,
     document: Option[tl.Document] = None,
-    cached_page: Option[tl.Page] = None,
+    cachedPage: Option[tl.Page] = None,
     attributes: Option[Vector[tl.WebPageAttribute]] = None
   ) extends stelegram.tl.core.media.assets.files.web.WebPage:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-392411726)
+
   /** [Telegram TL constructor · webPageNotModified](https://core.telegram.org/constructor/webPageNotModified) */
   final case class WebPageNotModified(
-    cached_page_views: Option[nt.CachedPageViews] = None
+    cachedPageViews: Option[nt.CachedPageViews] = None
   ) extends stelegram.tl.core.media.assets.files.web.WebPage:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1930545681)

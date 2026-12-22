@@ -5,6 +5,8 @@ package bot
 package messaging.messages.entities
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · Link](https://core.telegram.org/bots/api#link) */
@@ -13,4 +15,4 @@ final case class Link(
 )
 
 object Link:
-  given decoder: Decoder[Link] = Decoder.derived
+  given decoder: Decoder[Link] = ConfiguredDecoder.derived

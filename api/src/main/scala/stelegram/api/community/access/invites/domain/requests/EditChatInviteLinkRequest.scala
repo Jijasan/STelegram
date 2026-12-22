@@ -3,21 +3,23 @@
 package stelegram.api.community.access.invites.domain.requests
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.api.BotMethod
 import stelegram.api.community.access.invites.domain.responses.EditChatInviteLinkResponse
 import stelegram.types as nt
 
 /** Parameters for [editChatInviteLink](https://core.telegram.org/bots/api#editchatinvitelink). */
 final case class EditChatInviteLinkRequest(
-  chat_id: nt.ChatId | nt.ChatIdString,
-  invite_link: nt.InviteLink,
+  chatId: nt.ChatId | nt.ChatIdString,
+  inviteLink: nt.InviteLink,
   name: Option[nt.Name] = None,
-  expire_date: Option[nt.ExpireDate] = None,
-  member_limit: Option[nt.MemberLimit] = None,
-  creates_join_request: Option[nt.CreatesJoinRequest] = None
+  expireDate: Option[nt.ExpireDate] = None,
+  memberLimit: Option[nt.MemberLimit] = None,
+  createsJoinRequest: Option[nt.CreatesJoinRequest] = None
 )
 
 object EditChatInviteLinkRequest:
-  given encoder: Encoder.AsObject[EditChatInviteLinkRequest] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[EditChatInviteLinkRequest] = ConfiguredEncoder.derived
   given method: BotMethod[EditChatInviteLinkRequest, EditChatInviteLinkResponse] =
     BotMethod(nt.BotMethodName("editChatInviteLink"))

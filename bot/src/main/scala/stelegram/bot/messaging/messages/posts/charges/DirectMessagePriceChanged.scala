@@ -5,13 +5,15 @@ package bot
 package messaging.messages.posts.charges
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · DirectMessagePriceChanged](https://core.telegram.org/bots/api#directmessagepricechanged) */
 final case class DirectMessagePriceChanged(
-  are_direct_messages_enabled: nt.AreDirectMessagesEnabled,
-  direct_message_star_count: Option[nt.DirectMessageStarCount] = None
+  areDirectMessagesEnabled: nt.AreDirectMessagesEnabled,
+  directMessageStarCount: Option[nt.DirectMessageStarCount] = None
 )
 
 object DirectMessagePriceChanged:
-  given decoder: Decoder[DirectMessagePriceChanged] = Decoder.derived
+  given decoder: Decoder[DirectMessagePriceChanged] = ConfiguredDecoder.derived

@@ -9,12 +9,12 @@ import stelegram.types as nt
 /** [Telegram Bot API · WebhookInfo](https://core.telegram.org/bots/api#webhookinfo) */
 final case class WebhookInfo(
   url: nt.Url,
-  has_custom_certificate: nt.HasCustomCertificate,
-  pending_update_count: nt.PendingUpdateCount,
-  ip_address: Option[nt.IpAddress] = None,
-  last_error_date: Option[nt.LastErrorDate] = None,
-  last_error_message: Option[nt.LastErrorMessage] = None,
-  last_synchronization_error_date: Option[nt.LastSynchronizationErrorDate] = None,
-  max_connections: Option[nt.MaxConnections] = None,
-  allowed_updates: Option[Vector[nt.AllowedUpdates]] = None
+  hasCustomCertificate: nt.HasCustomCertificate,
+  pendingUpdateCount: nt.PendingUpdateCount,
+  ipAddress: Option[nt.IpAddress] = None,
+  lastErrorDate: Option[nt.LastErrorDate] = None,
+  lastErrorMessage: Option[nt.LastErrorMessage] = None,
+  lastSynchronizationErrorDate: Option[nt.LastSynchronizationErrorDate] = None,
+  maxConnections: Option[nt.MaxConnections] = None,
+  allowedUpdates: Option[Vector[nt.AllowedUpdates]] = None
 )

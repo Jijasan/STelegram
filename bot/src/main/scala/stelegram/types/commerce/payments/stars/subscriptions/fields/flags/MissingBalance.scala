@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package commerce.payments.stars.subscriptions
+package commerce.payments.stars.subscriptions.fields.flags
 
 object MissingBalanceHolder:
   opaque type MissingBalance = Boolean
@@ -13,5 +13,4 @@ object MissingBalanceHolder:
   extension (v: MissingBalance)
     def value: Boolean = v
 
-type MissingBalance = MissingBalanceHolder.MissingBalance
-val MissingBalance: MissingBalanceHolder.MissingBalance.type = MissingBalanceHolder.MissingBalance
+export MissingBalanceHolder.MissingBalance

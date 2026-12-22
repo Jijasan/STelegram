@@ -10,6 +10,7 @@ import stelegram.types as nt
 sealed trait AuctionBidLevel extends stelegram.tl.core.platform.common.TlObject
 
 object AuctionBidLevel:
+
   /** [Telegram TL constructor · auctionBidLevel](https://core.telegram.org/constructor/auctionBidLevel) */
   final case class AuctionBidLevel(
     pos: nt.Pos,

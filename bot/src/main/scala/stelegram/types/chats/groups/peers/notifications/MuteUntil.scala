@@ -13,5 +13,4 @@ object MuteUntilHolder:
   extension (v: MuteUntil)
     def value: Int = v
 
-type MuteUntil = MuteUntilHolder.MuteUntil
-val MuteUntil: MuteUntilHolder.MuteUntil.type = MuteUntilHolder.MuteUntil
+export MuteUntilHolder.MuteUntil

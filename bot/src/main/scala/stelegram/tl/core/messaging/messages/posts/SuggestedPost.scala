@@ -10,11 +10,12 @@ import stelegram.types as nt
 sealed trait SuggestedPost extends stelegram.tl.core.platform.common.TlObject
 
 object SuggestedPost:
+
   /** [Telegram TL constructor · suggestedPost](https://core.telegram.org/constructor/suggestedPost) */
   final case class SuggestedPost(
     accepted: nt.Accepted = nt.Accepted(false),
     rejected: nt.Rejected = nt.Rejected(false),
     price: Option[tl.StarsAmount] = None,
-    schedule_date: Option[nt.ScheduleDate] = None
+    scheduleDate: Option[nt.ScheduleDate] = None
   ) extends stelegram.tl.core.messaging.messages.posts.SuggestedPost:
     val constructorId: nt.ConstructorId = nt.ConstructorId(244201445)

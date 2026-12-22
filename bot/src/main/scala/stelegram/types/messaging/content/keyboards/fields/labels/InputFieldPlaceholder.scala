@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.content.keyboards
+package messaging.content.keyboards.fields.labels
 
 import io.circe.Encoder
 
@@ -17,5 +17,4 @@ object InputFieldPlaceholderHolder:
   extension (v: InputFieldPlaceholder)
     def value: String = v
 
-type InputFieldPlaceholder = InputFieldPlaceholderHolder.InputFieldPlaceholder
-val InputFieldPlaceholder: InputFieldPlaceholderHolder.InputFieldPlaceholder.type = InputFieldPlaceholderHolder.InputFieldPlaceholder
+export InputFieldPlaceholderHolder.InputFieldPlaceholder

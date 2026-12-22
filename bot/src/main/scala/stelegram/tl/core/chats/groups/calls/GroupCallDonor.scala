@@ -10,11 +10,12 @@ import stelegram.types as nt
 sealed trait GroupCallDonor extends stelegram.tl.core.platform.common.TlObject
 
 object GroupCallDonor:
+
   /** [Telegram TL constructor · groupCallDonor](https://core.telegram.org/constructor/groupCallDonor) */
   final case class GroupCallDonor(
     top: nt.Top = nt.Top(false),
     my: nt.My = nt.My(false),
-    peer_id: Option[tl.Peer] = None,
+    peerId: Option[tl.Peer] = None,
     stars: nt.Stars
   ) extends stelegram.tl.core.chats.groups.calls.GroupCallDonor:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-297595771)

@@ -5,20 +5,23 @@ package bot
 package platform.identity.users
 
 import io.circe.{Decoder, Encoder}
+import io.circe.derivation.ConfiguredDecoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · User](https://core.telegram.org/bots/api#user) */
 final case class User(
   id: nt.UserId,
-  is_bot: nt.IsBot,
-  first_name: nt.FirstName,
-  last_name: Option[nt.LastName] = None,
+  isBot: nt.IsBot,
+  firstName: nt.FirstName,
+  lastName: Option[nt.LastName] = None,
   username: Option[nt.Username] = None,
-  language_code: Option[nt.LanguageCode] = None,
-  is_premium: Option[true] = None,
-  added_to_attachment_menu: Option[true] = None
+  languageCode: Option[nt.LanguageCode] = None,
+  isPremium: Option[true] = None,
+  addedToAttachmentMenu: Option[true] = None
 )
 
 object User:
-  given encoder: Encoder.AsObject[User] = Encoder.AsObject.derived
-  given decoder: Decoder[User] = Decoder.derived
+  given encoder: Encoder.AsObject[User] = ConfiguredEncoder.derived
+  given decoder: Decoder[User] = ConfiguredDecoder.derived

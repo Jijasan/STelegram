@@ -10,8 +10,9 @@ import stelegram.types as nt
 sealed trait InputChatlist extends stelegram.tl.core.platform.common.TlObject
 
 object InputChatlist:
+
   /** [Telegram TL constructor · inputChatlistDialogFilter](https://core.telegram.org/constructor/inputChatlistDialogFilter) */
   final case class InputChatlistDialogFilter(
-    filter_id: nt.FilterId
+    filterId: nt.FilterId
   ) extends stelegram.tl.core.chats.members.invitations.lists.InputChatlist:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-203367885)

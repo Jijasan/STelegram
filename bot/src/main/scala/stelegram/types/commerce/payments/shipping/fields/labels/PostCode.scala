@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package commerce.payments.shipping
+package commerce.payments.shipping.fields.labels
 
 import io.circe.Decoder
 
@@ -17,5 +17,4 @@ object PostCodeHolder:
   extension (v: PostCode)
     def value: String = v
 
-type PostCode = PostCodeHolder.PostCode
-val PostCode: PostCodeHolder.PostCode.type = PostCodeHolder.PostCode
+export PostCodeHolder.PostCode

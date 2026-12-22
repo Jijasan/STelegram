@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package platform.updates
+package platform.updates.fields.binary
 
 object EncryptedMessageHolder:
   opaque type EncryptedMessage = Vector[Byte]
@@ -13,5 +13,4 @@ object EncryptedMessageHolder:
   extension (v: EncryptedMessage)
     def value: Vector[Byte] = v
 
-type EncryptedMessage = EncryptedMessageHolder.EncryptedMessage
-val EncryptedMessage: EncryptedMessageHolder.EncryptedMessage.type = EncryptedMessageHolder.EncryptedMessage
+export EncryptedMessageHolder.EncryptedMessage

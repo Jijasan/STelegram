@@ -3,20 +3,22 @@
 package stelegram.api.messaging.interactions.queries.domain.requests
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.api.BotMethod
 import stelegram.api.messaging.interactions.queries.domain.responses.AnswerCallbackQueryResponse
 import stelegram.types as nt
 
 /** Parameters for [answerCallbackQuery](https://core.telegram.org/bots/api#answercallbackquery). */
 final case class AnswerCallbackQueryRequest(
-  callback_query_id: nt.CallbackQueryId,
+  callbackQueryId: nt.CallbackQueryId,
   text: Option[nt.Text] = None,
-  show_alert: Option[nt.ShowAlert] = None,
+  showAlert: Option[nt.ShowAlert] = None,
   url: Option[nt.Url] = None,
-  cache_time: Option[nt.CacheTime] = None
+  cacheTime: Option[nt.CacheTime] = None
 )
 
 object AnswerCallbackQueryRequest:
-  given encoder: Encoder.AsObject[AnswerCallbackQueryRequest] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[AnswerCallbackQueryRequest] = ConfiguredEncoder.derived
   given method: BotMethod[AnswerCallbackQueryRequest, AnswerCallbackQueryResponse] =
     BotMethod(nt.BotMethodName("answerCallbackQuery"))

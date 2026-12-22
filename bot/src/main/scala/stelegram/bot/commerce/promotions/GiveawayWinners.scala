@@ -5,23 +5,25 @@ package bot
 package commerce.promotions
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · GiveawayWinners](https://core.telegram.org/bots/api#giveawaywinners) */
 final case class GiveawayWinners(
   chat: Chat,
-  giveaway_message_id: nt.GiveawayMessageId,
-  winners_selection_date: nt.WinnersSelectionDate,
-  winner_count: nt.WinnerCount,
+  giveawayMessageId: nt.GiveawayMessageId,
+  winnersSelectionDate: nt.WinnersSelectionDate,
+  winnerCount: nt.WinnerCount,
   winners: Vector[User],
-  additional_chat_count: Option[nt.AdditionalChatCount] = None,
-  prize_star_count: Option[nt.PrizeStarCount] = None,
-  premium_subscription_month_count: Option[nt.PremiumSubscriptionMonthCount] = None,
-  unclaimed_prize_count: Option[nt.UnclaimedPrizeCount] = None,
-  only_new_members: Option[true] = None,
-  was_refunded: Option[true] = None,
-  prize_description: Option[nt.PrizeDescription] = None
+  additionalChatCount: Option[nt.AdditionalChatCount] = None,
+  prizeStarCount: Option[nt.PrizeStarCount] = None,
+  premiumSubscriptionMonthCount: Option[nt.PremiumSubscriptionMonthCount] = None,
+  unclaimedPrizeCount: Option[nt.UnclaimedPrizeCount] = None,
+  onlyNewMembers: Option[true] = None,
+  wasRefunded: Option[true] = None,
+  prizeDescription: Option[nt.PrizeDescription] = None
 )
 
 object GiveawayWinners:
-  given decoder: Decoder[GiveawayWinners] = Decoder.derived
+  given decoder: Decoder[GiveawayWinners] = ConfiguredDecoder.derived

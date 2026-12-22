@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.assets.photos.wallpapers
+package media.assets.photos.wallpapers.fields.flags
 
 object DarkHolder:
   opaque type Dark = Boolean
@@ -13,5 +13,4 @@ object DarkHolder:
   extension (v: Dark)
     def value: Boolean = v
 
-type Dark = DarkHolder.Dark
-val Dark: DarkHolder.Dark.type = DarkHolder.Dark
+export DarkHolder.Dark

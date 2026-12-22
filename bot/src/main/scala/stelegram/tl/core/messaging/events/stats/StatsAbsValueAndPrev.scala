@@ -10,6 +10,7 @@ import stelegram.types as nt
 sealed trait StatsAbsValueAndPrev extends stelegram.tl.core.platform.common.TlObject
 
 object StatsAbsValueAndPrev:
+
   /** [Telegram TL constructor · statsAbsValueAndPrev](https://core.telegram.org/constructor/statsAbsValueAndPrev) */
   final case class StatsAbsValueAndPrev(
     current: nt.CurrentDouble,

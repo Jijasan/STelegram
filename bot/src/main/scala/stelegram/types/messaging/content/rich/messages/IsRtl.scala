@@ -18,5 +18,4 @@ object IsRtlHolder:
   extension (v: IsRtl)
     def value: Boolean = v
 
-type IsRtl = IsRtlHolder.IsRtl
-val IsRtl: IsRtlHolder.IsRtl.type = IsRtlHolder.IsRtl
+export IsRtlHolder.IsRtl

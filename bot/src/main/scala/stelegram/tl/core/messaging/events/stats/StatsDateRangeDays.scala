@@ -10,9 +10,10 @@ import stelegram.types as nt
 sealed trait StatsDateRangeDays extends stelegram.tl.core.platform.common.TlObject
 
 object StatsDateRangeDays:
+
   /** [Telegram TL constructor · statsDateRangeDays](https://core.telegram.org/constructor/statsDateRangeDays) */
   final case class StatsDateRangeDays(
-    min_date: nt.MinDate,
-    max_date: nt.MaxDate
+    minDate: nt.MinDate,
+    maxDate: nt.MaxDate
   ) extends stelegram.tl.core.messaging.events.stats.StatsDateRangeDays:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1237848657)

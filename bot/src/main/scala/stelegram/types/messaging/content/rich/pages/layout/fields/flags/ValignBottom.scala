@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.content.rich.pages.layout
+package messaging.content.rich.pages.layout.fields.flags
 
 object ValignBottomHolder:
   opaque type ValignBottom = Boolean
@@ -13,5 +13,4 @@ object ValignBottomHolder:
   extension (v: ValignBottom)
     def value: Boolean = v
 
-type ValignBottom = ValignBottomHolder.ValignBottom
-val ValignBottom: ValignBottomHolder.ValignBottom.type = ValignBottomHolder.ValignBottom
+export ValignBottomHolder.ValignBottom

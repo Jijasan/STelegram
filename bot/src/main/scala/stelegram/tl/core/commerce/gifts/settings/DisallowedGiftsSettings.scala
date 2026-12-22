@@ -10,12 +10,13 @@ import stelegram.types as nt
 sealed trait DisallowedGiftsSettings extends stelegram.tl.core.platform.common.TlObject
 
 object DisallowedGiftsSettings:
+
   /** [Telegram TL constructor · disallowedGiftsSettings](https://core.telegram.org/constructor/disallowedGiftsSettings) */
   final case class DisallowedGiftsSettings(
-    disallow_unlimited_stargifts: nt.DisallowUnlimitedStargifts = nt.DisallowUnlimitedStargifts(false),
-    disallow_limited_stargifts: nt.DisallowLimitedStargifts = nt.DisallowLimitedStargifts(false),
-    disallow_unique_stargifts: nt.DisallowUniqueStargifts = nt.DisallowUniqueStargifts(false),
-    disallow_premium_gifts: nt.DisallowPremiumGifts = nt.DisallowPremiumGifts(false),
-    disallow_stargifts_from_channels: nt.DisallowStargiftsFromChannels = nt.DisallowStargiftsFromChannels(false)
+    disallowUnlimitedStargifts: nt.DisallowUnlimitedStargifts = nt.DisallowUnlimitedStargifts(false),
+    disallowLimitedStargifts: nt.DisallowLimitedStargifts = nt.DisallowLimitedStargifts(false),
+    disallowUniqueStargifts: nt.DisallowUniqueStargifts = nt.DisallowUniqueStargifts(false),
+    disallowPremiumGifts: nt.DisallowPremiumGifts = nt.DisallowPremiumGifts(false),
+    disallowStargiftsFromChannels: nt.DisallowStargiftsFromChannels = nt.DisallowStargiftsFromChannels(false)
   ) extends stelegram.tl.core.commerce.gifts.settings.DisallowedGiftsSettings:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1911715524)

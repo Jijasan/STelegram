@@ -3,6 +3,8 @@
 package stelegram.api.accounts.commerce.business.domain.requests
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.api.BotMethod
 import stelegram.api.accounts.commerce.business.domain.responses.SetBusinessAccountGiftSettingsResponse
 import stelegram.bot
@@ -10,12 +12,12 @@ import stelegram.types as nt
 
 /** Parameters for [setBusinessAccountGiftSettings](https://core.telegram.org/bots/api#setbusinessaccountgiftsettings). */
 final case class SetBusinessAccountGiftSettingsRequest(
-  business_connection_id: nt.BusinessConnectionId,
-  show_gift_button: nt.ShowGiftButton,
-  accepted_gift_types: bot.AcceptedGiftTypes
+  businessConnectionId: nt.BusinessConnectionId,
+  showGiftButton: nt.ShowGiftButton,
+  acceptedGiftTypes: bot.AcceptedGiftTypes
 )
 
 object SetBusinessAccountGiftSettingsRequest:
-  given encoder: Encoder.AsObject[SetBusinessAccountGiftSettingsRequest] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[SetBusinessAccountGiftSettingsRequest] = ConfiguredEncoder.derived
   given method: BotMethod[SetBusinessAccountGiftSettingsRequest, SetBusinessAccountGiftSettingsResponse] =
     BotMethod(nt.BotMethodName("setBusinessAccountGiftSettings"))

@@ -5,6 +5,8 @@ package bot
 package commerce.gifts
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 
 /** [Telegram Bot API · Gifts](https://core.telegram.org/bots/api#gifts) */
 final case class Gifts(
@@ -12,4 +14,4 @@ final case class Gifts(
 )
 
 object Gifts:
-  given decoder: Decoder[Gifts] = Decoder.derived
+  given decoder: Decoder[Gifts] = ConfiguredDecoder.derived

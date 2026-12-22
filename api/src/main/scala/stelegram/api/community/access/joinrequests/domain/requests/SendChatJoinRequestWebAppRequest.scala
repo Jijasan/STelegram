@@ -3,17 +3,19 @@
 package stelegram.api.community.access.joinrequests.domain.requests
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.api.BotMethod
 import stelegram.api.community.access.joinrequests.domain.responses.SendChatJoinRequestWebAppResponse
 import stelegram.types as nt
 
 /** Parameters for [sendChatJoinRequestWebApp](https://core.telegram.org/bots/api#sendchatjoinrequestwebapp). */
 final case class SendChatJoinRequestWebAppRequest(
-  chat_join_request_query_id: nt.ChatJoinRequestQueryId,
-  web_app_url: nt.Url
+  chatJoinRequestQueryId: nt.ChatJoinRequestQueryId,
+  webAppUrl: nt.Url
 )
 
 object SendChatJoinRequestWebAppRequest:
-  given encoder: Encoder.AsObject[SendChatJoinRequestWebAppRequest] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[SendChatJoinRequestWebAppRequest] = ConfiguredEncoder.derived
   given method: BotMethod[SendChatJoinRequestWebAppRequest, SendChatJoinRequestWebAppResponse] =
     BotMethod(nt.BotMethodName("sendChatJoinRequestWebApp"))

@@ -10,13 +10,14 @@ import stelegram.types as nt
 sealed trait MessageReactions extends stelegram.tl.core.platform.common.TlObject
 
 object MessageReactions:
+
   /** [Telegram TL constructor · messageReactions](https://core.telegram.org/constructor/messageReactions) */
   final case class MessageReactions(
     min: nt.Min = nt.Min(false),
-    can_see_list: nt.CanSeeList = nt.CanSeeList(false),
-    reactions_as_tags: nt.ReactionsAsTags = nt.ReactionsAsTags(false),
+    canSeeList: nt.CanSeeList = nt.CanSeeList(false),
+    reactionsAsTags: nt.ReactionsAsTags = nt.ReactionsAsTags(false),
     results: Vector[tl.ReactionCount],
-    recent_reactions: Option[Vector[tl.MessagePeerReaction]] = None,
-    top_reactors: Option[Vector[tl.MessageReactor]] = None
+    recentReactions: Option[Vector[tl.MessagePeerReaction]] = None,
+    topReactors: Option[Vector[tl.MessageReactor]] = None
   ) extends stelegram.tl.core.messaging.reactions.messages.MessageReactions:
     val constructorId: nt.ConstructorId = nt.ConstructorId(171155211)

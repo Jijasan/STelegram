@@ -5,6 +5,7 @@ lazy val root = rootProject
   .settings(
     name := "STelegram",
     publish / skip := true,
+
     // Generate a single searchable Scala 3 site from every module's compiled API.
     Compile / doc / aggregate := false,
     Compile / doc / target := baseDirectory.value / "target" / "scaladoc",

@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.events.calls
+package messaging.events.calls.fields.binary
 
 object GBHolder:
   opaque type GB = Vector[Byte]
@@ -13,5 +13,4 @@ object GBHolder:
   extension (v: GB)
     def value: Vector[Byte] = v
 
-type GB = GBHolder.GB
-val GB: GBHolder.GB.type = GBHolder.GB
+export GBHolder.GB

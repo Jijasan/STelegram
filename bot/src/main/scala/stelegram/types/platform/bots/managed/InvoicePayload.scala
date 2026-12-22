@@ -17,5 +17,4 @@ object InvoicePayloadHolder:
   extension (v: InvoicePayload)
     def value: String = v
 
-type InvoicePayload = InvoicePayloadHolder.InvoicePayload
-val InvoicePayload: InvoicePayloadHolder.InvoicePayload.type = InvoicePayloadHolder.InvoicePayload
+export InvoicePayloadHolder.InvoicePayload

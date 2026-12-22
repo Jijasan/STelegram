@@ -9,13 +9,13 @@ import stelegram.types as nt
 /** [Telegram Bot API · TransactionPartnerUser](https://core.telegram.org/bots/api#transactionpartneruser) */
 final case class TransactionPartnerUser(
   `type`: "user" = "user",
-  transaction_type: nt.TransactionType,
+  transactionType: nt.TransactionType,
   user: User,
   affiliate: Option[AffiliateInfo] = None,
-  invoice_payload: Option[nt.InvoicePayload] = None,
-  subscription_period: Option[nt.SubscriptionPeriod] = None,
-  paid_media: Vector[PaidMedia] = Vector.empty,
-  paid_media_payload: Option[nt.PaidMediaPayload] = None,
+  invoicePayload: Option[nt.InvoicePayload] = None,
+  subscriptionPeriod: Option[nt.SubscriptionPeriod] = None,
+  paidMedia: Vector[PaidMedia] = Vector.empty,
+  paidMediaPayload: Option[nt.PaidMediaPayload] = None,
   gift: Option[Gift] = None,
-  premium_subscription_duration: Option[nt.PremiumSubscriptionDuration] = None
+  premiumSubscriptionDuration: Option[nt.PremiumSubscriptionDuration] = None
 )

@@ -10,13 +10,15 @@ import stelegram.types as nt
 sealed trait InputCheckPasswordSRP extends stelegram.tl.core.platform.common.TlObject
 
 object InputCheckPasswordSRP:
+
   /** [Telegram TL constructor · inputCheckPasswordEmpty](https://core.telegram.org/constructor/inputCheckPasswordEmpty) */
   case object InputCheckPasswordEmpty extends stelegram.tl.core.platform.identity.security.InputCheckPasswordSRP:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1736378792)
+
   /** [Telegram TL constructor · inputCheckPasswordSRP](https://core.telegram.org/constructor/inputCheckPasswordSRP) */
   final case class InputCheckPasswordSRP(
-    srp_id: nt.SrpId,
-    A: nt.A,
-    M1: nt.M1
+    srpId: nt.SrpId,
+    a: nt.A,
+    m1: nt.M1
   ) extends stelegram.tl.core.platform.identity.security.InputCheckPasswordSRP:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-763367294)

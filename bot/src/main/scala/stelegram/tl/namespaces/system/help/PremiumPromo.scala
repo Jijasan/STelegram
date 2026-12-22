@@ -9,13 +9,14 @@ import stelegram.types as nt
 sealed trait PremiumPromo extends stelegram.tl.core.platform.common.TlObject
 
 object PremiumPromo:
+
   /** [Telegram TL constructor · help.premiumPromo](https://core.telegram.org/constructor/help.premiumPromo) */
   final case class PremiumPromo(
-    status_text: nt.StatusText,
-    status_entities: Vector[tl.MessageEntity],
-    video_sections: Vector[nt.VideoSections],
+    statusText: nt.StatusText,
+    statusEntities: Vector[tl.MessageEntity],
+    videoSections: Vector[nt.VideoSections],
     videos: Vector[tl.Document],
-    period_options: Vector[tl.PremiumSubscriptionOption],
+    periodOptions: Vector[tl.PremiumSubscriptionOption],
     users: Vector[tl.User]
   ) extends stelegram.tl.namespaces.system.help.PremiumPromo:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1395946908)

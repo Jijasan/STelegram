@@ -10,10 +10,11 @@ import stelegram.types as nt
 sealed trait EmojiKeywordsDifference extends stelegram.tl.core.platform.common.TlObject
 
 object EmojiKeywordsDifference:
+
   /** [Telegram TL constructor · emojiKeywordsDifference](https://core.telegram.org/constructor/emojiKeywordsDifference) */
   final case class EmojiKeywordsDifference(
-    lang_code: nt.LangCode,
-    from_version: nt.FromVersion,
+    langCode: nt.LangCode,
+    fromVersion: nt.FromVersion,
     version: nt.Version,
     keywords: Vector[tl.EmojiKeyword]
   ) extends stelegram.tl.core.media.entertainment.effects.EmojiKeywordsDifference:

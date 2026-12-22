@@ -5,6 +5,9 @@ package bot
 package messaging.content.rich.text.styles
 
 import io.circe.{Decoder, Encoder}
+import io.circe.derivation.ConfiguredDecoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 
 /** [Telegram Bot API · RichTextBold](https://core.telegram.org/bots/api#richtextbold) */
 final case class RichTextBold(
@@ -13,5 +16,5 @@ final case class RichTextBold(
 )
 
 object RichTextBold:
-  given encoder: Encoder.AsObject[RichTextBold] = Encoder.AsObject.derived
-  given decoder: Decoder[RichTextBold] = Decoder.derived
+  given encoder: Encoder.AsObject[RichTextBold] = ConfiguredEncoder.derived
+  given decoder: Decoder[RichTextBold] = ConfiguredDecoder.derived

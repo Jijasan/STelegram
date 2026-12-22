@@ -10,6 +10,7 @@ import stelegram.types as nt
 sealed trait ExportedChatlistInvite extends stelegram.tl.core.platform.common.TlObject
 
 object ExportedChatlistInvite:
+
   /** [Telegram TL constructor · exportedChatlistInvite](https://core.telegram.org/constructor/exportedChatlistInvite) */
   final case class ExportedChatlistInvite(
     title: nt.Title,

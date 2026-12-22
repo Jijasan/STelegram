@@ -10,12 +10,13 @@ import stelegram.types as nt
 sealed trait SearchPostsFlood extends stelegram.tl.core.platform.common.TlObject
 
 object SearchPostsFlood:
+
   /** [Telegram TL constructor · searchPostsFlood](https://core.telegram.org/constructor/searchPostsFlood) */
   final case class SearchPostsFlood(
-    query_is_free: nt.QueryIsFree = nt.QueryIsFree(false),
-    total_daily: nt.TotalDaily,
+    queryIsFree: nt.QueryIsFree = nt.QueryIsFree(false),
+    totalDaily: nt.TotalDaily,
     remains: nt.Remains,
-    wait_till: Option[nt.WaitTill] = None,
-    stars_amount: nt.StarsAmount
+    waitTill: Option[nt.WaitTill] = None,
+    starsAmount: nt.StarsAmount
   ) extends stelegram.tl.core.messaging.messages.search.results.SearchPostsFlood:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1040931690)

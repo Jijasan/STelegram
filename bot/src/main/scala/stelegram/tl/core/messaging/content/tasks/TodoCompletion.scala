@@ -10,10 +10,11 @@ import stelegram.types as nt
 sealed trait TodoCompletion extends stelegram.tl.core.platform.common.TlObject
 
 object TodoCompletion:
+
   /** [Telegram TL constructor · todoCompletion](https://core.telegram.org/constructor/todoCompletion) */
   final case class TodoCompletion(
     id: nt.TodoCompletionId,
-    completed_by: tl.Peer,
+    completedBy: tl.Peer,
     date: nt.DateInt
   ) extends stelegram.tl.core.messaging.content.tasks.TodoCompletion:
     val constructorId: nt.ConstructorId = nt.ConstructorId(572241380)

@@ -3,16 +3,18 @@
 package stelegram.api.platform.lifecycle.botprofile.domain.requests
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.api.BotMethod
 import stelegram.api.platform.lifecycle.botprofile.domain.responses.GetMyNameResponse
 import stelegram.types as nt
 
 /** Parameters for [getMyName](https://core.telegram.org/bots/api#getmyname). */
 final case class GetMyNameRequest(
-  language_code: Option[nt.LanguageCode] = None
+  languageCode: Option[nt.LanguageCode] = None
 )
 
 object GetMyNameRequest:
-  given encoder: Encoder.AsObject[GetMyNameRequest] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[GetMyNameRequest] = ConfiguredEncoder.derived
   given method: BotMethod[GetMyNameRequest, GetMyNameResponse] =
     BotMethod(nt.BotMethodName("getMyName"))

@@ -10,19 +10,22 @@ import stelegram.types as nt
 sealed trait InputChannel extends stelegram.tl.core.platform.common.TlObject
 
 object InputChannel:
+
   /** [Telegram TL constructor · inputChannelEmpty](https://core.telegram.org/constructor/inputChannelEmpty) */
   case object InputChannelEmpty extends stelegram.tl.core.chats.groups.channels.InputChannel:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-292807034)
+
   /** [Telegram TL constructor · inputChannel](https://core.telegram.org/constructor/inputChannel) */
   final case class InputChannel(
-    channel_id: nt.ChannelId,
-    access_hash: nt.AccessHash
+    channelId: nt.ChannelId,
+    accessHash: nt.AccessHash
   ) extends stelegram.tl.core.chats.groups.channels.InputChannel:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-212145112)
+
   /** [Telegram TL constructor · inputChannelFromMessage](https://core.telegram.org/constructor/inputChannelFromMessage) */
   final case class InputChannelFromMessage(
     peer: tl.InputPeer,
-    msg_id: nt.MsgId,
-    channel_id: nt.ChannelId
+    msgId: nt.MsgId,
+    channelId: nt.ChannelId
   ) extends stelegram.tl.core.chats.groups.channels.InputChannel:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1536380829)

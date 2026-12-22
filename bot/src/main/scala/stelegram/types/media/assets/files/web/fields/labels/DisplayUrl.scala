@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.assets.files.web
+package media.assets.files.web.fields.labels
 
 object DisplayUrlHolder:
   opaque type DisplayUrl = String
@@ -13,5 +13,4 @@ object DisplayUrlHolder:
   extension (v: DisplayUrl)
     def value: String = v
 
-type DisplayUrl = DisplayUrlHolder.DisplayUrl
-val DisplayUrl: DisplayUrlHolder.DisplayUrl.type = DisplayUrlHolder.DisplayUrl
+export DisplayUrlHolder.DisplayUrl

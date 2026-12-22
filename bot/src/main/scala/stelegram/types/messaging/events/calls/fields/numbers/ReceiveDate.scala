@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.events.calls
+package messaging.events.calls.fields.numbers
 
 object ReceiveDateHolder:
   opaque type ReceiveDate = Int
@@ -13,5 +13,4 @@ object ReceiveDateHolder:
   extension (v: ReceiveDate)
     def value: Int = v
 
-type ReceiveDate = ReceiveDateHolder.ReceiveDate
-val ReceiveDate: ReceiveDateHolder.ReceiveDate.type = ReceiveDateHolder.ReceiveDate
+export ReceiveDateHolder.ReceiveDate

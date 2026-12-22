@@ -5,6 +5,8 @@ package bot
 package messaging.content.rich.input
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · InputRichBlockAnchor](https://core.telegram.org/bots/api#inputrichblockanchor) */
@@ -14,4 +16,4 @@ final case class InputRichBlockAnchor(
 )
 
 object InputRichBlockAnchor:
-  given encoder: Encoder.AsObject[InputRichBlockAnchor] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[InputRichBlockAnchor] = ConfiguredEncoder.derived

@@ -3,16 +3,18 @@
 package stelegram.api.platform.integrations.files.domain.requests
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.api.BotMethod
 import stelegram.api.platform.integrations.files.domain.responses.GetFileResponse
 import stelegram.types as nt
 
 /** Parameters for [getFile](https://core.telegram.org/bots/api#getfile). */
 final case class GetFileRequest(
-  file_id: nt.FileId
+  fileId: nt.FileId
 )
 
 object GetFileRequest:
-  given encoder: Encoder.AsObject[GetFileRequest] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[GetFileRequest] = ConfiguredEncoder.derived
   given method: BotMethod[GetFileRequest, GetFileResponse] =
     BotMethod(nt.BotMethodName("getFile"))

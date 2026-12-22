@@ -13,5 +13,4 @@ object RetryContactsHolder:
   extension (v: RetryContacts)
     def value: Long = v
 
-type RetryContacts = RetryContactsHolder.RetryContacts
-val RetryContacts: RetryContactsHolder.RetryContacts.type = RetryContactsHolder.RetryContacts
+export RetryContactsHolder.RetryContacts

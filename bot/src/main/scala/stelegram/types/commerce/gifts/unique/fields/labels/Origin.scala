@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package commerce.gifts.unique
+package commerce.gifts.unique.fields.labels
 
 import io.circe.Decoder
 
@@ -17,5 +17,4 @@ object OriginHolder:
   extension (v: Origin)
     def value: String = v
 
-type Origin = OriginHolder.Origin
-val Origin: OriginHolder.Origin.type = OriginHolder.Origin
+export OriginHolder.Origin

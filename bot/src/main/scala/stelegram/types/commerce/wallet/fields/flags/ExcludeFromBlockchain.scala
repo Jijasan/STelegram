@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package commerce.wallet
+package commerce.wallet.fields.flags
 
 import io.circe.Encoder
 
@@ -17,5 +17,4 @@ object ExcludeFromBlockchainHolder:
   extension (v: ExcludeFromBlockchain)
     def value: Boolean = v
 
-type ExcludeFromBlockchain = ExcludeFromBlockchainHolder.ExcludeFromBlockchain
-val ExcludeFromBlockchain: ExcludeFromBlockchainHolder.ExcludeFromBlockchain.type = ExcludeFromBlockchainHolder.ExcludeFromBlockchain
+export ExcludeFromBlockchainHolder.ExcludeFromBlockchain

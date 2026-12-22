@@ -10,10 +10,11 @@ import stelegram.types as nt
 sealed trait SecureSecretSettings extends stelegram.tl.core.platform.common.TlObject
 
 object SecureSecretSettings:
+
   /** [Telegram TL constructor · secureSecretSettings](https://core.telegram.org/constructor/secureSecretSettings) */
   final case class SecureSecretSettings(
-    secure_algo: tl.SecurePasswordKdfAlgo,
-    secure_secret: nt.SecureSecret,
-    secure_secret_id: nt.SecureSecretId
+    secureAlgo: tl.SecurePasswordKdfAlgo,
+    secureSecret: nt.SecureSecret,
+    secureSecretId: nt.SecureSecretId
   ) extends stelegram.tl.core.platform.identity.security.credentials.SecureSecretSettings:
     val constructorId: nt.ConstructorId = nt.ConstructorId(354925740)

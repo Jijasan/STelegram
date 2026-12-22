@@ -10,6 +10,6 @@ import stelegram.types as nt
 final case class PassportElementErrorUnspecified(
   source: "unspecified" = "unspecified",
   `type`: nt.Type,
-  element_hash: nt.ElementHash,
+  elementHash: nt.ElementHash,
   message: nt.Message
 )

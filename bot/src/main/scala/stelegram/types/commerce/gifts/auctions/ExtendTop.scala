@@ -13,5 +13,4 @@ object ExtendTopHolder:
   extension (v: ExtendTop)
     def value: Int = v
 
-type ExtendTop = ExtendTopHolder.ExtendTop
-val ExtendTop: ExtendTopHolder.ExtendTop.type = ExtendTopHolder.ExtendTop
+export ExtendTopHolder.ExtendTop

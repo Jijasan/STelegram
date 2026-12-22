@@ -10,6 +10,7 @@ import stelegram.types as nt
 sealed trait AccountDaysTTL extends stelegram.tl.core.platform.common.TlObject
 
 object AccountDaysTTL:
+
   /** [Telegram TL constructor · accountDaysTTL](https://core.telegram.org/constructor/accountDaysTTL) */
   final case class AccountDaysTTL(
     days: nt.Days

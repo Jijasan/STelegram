@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.assets.stickers
+package media.assets.stickers.fields.labels
 
 import io.circe.Decoder
 
@@ -17,5 +17,4 @@ object SetNameHolder:
   extension (v: SetName)
     def value: String = v
 
-type SetName = SetNameHolder.SetName
-val SetName: SetNameHolder.SetName.type = SetNameHolder.SetName
+export SetNameHolder.SetName

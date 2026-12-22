@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.content.inline.results.files
+package messaging.content.inline.results.files.fields.identifiers
 
 import io.circe.Encoder
 
@@ -17,5 +17,4 @@ object InlineQueryResultAudioIdHolder:
   extension (v: InlineQueryResultAudioId)
     def value: String = v
 
-type InlineQueryResultAudioId = InlineQueryResultAudioIdHolder.InlineQueryResultAudioId
-val InlineQueryResultAudioId: InlineQueryResultAudioIdHolder.InlineQueryResultAudioId.type = InlineQueryResultAudioIdHolder.InlineQueryResultAudioId
+export InlineQueryResultAudioIdHolder.InlineQueryResultAudioId

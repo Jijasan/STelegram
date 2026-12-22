@@ -10,6 +10,7 @@ import stelegram.types as nt
 sealed trait ExportedStoryLink extends stelegram.tl.core.platform.common.TlObject
 
 object ExportedStoryLink:
+
   /** [Telegram TL constructor · exportedStoryLink](https://core.telegram.org/constructor/exportedStoryLink) */
   final case class ExportedStoryLink(
     link: nt.Link

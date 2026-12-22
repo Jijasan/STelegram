@@ -17,5 +17,4 @@ object SuggestedUsernameHolder:
   extension (v: SuggestedUsername)
     def value: String = v
 
-type SuggestedUsername = SuggestedUsernameHolder.SuggestedUsername
-val SuggestedUsername: SuggestedUsernameHolder.SuggestedUsername.type = SuggestedUsernameHolder.SuggestedUsername
+export SuggestedUsernameHolder.SuggestedUsername

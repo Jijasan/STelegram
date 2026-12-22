@@ -17,5 +17,4 @@ object InlineQueryResultArticleIdHolder:
   extension (v: InlineQueryResultArticleId)
     def value: String = v
 
-type InlineQueryResultArticleId = InlineQueryResultArticleIdHolder.InlineQueryResultArticleId
-val InlineQueryResultArticleId: InlineQueryResultArticleIdHolder.InlineQueryResultArticleId.type = InlineQueryResultArticleIdHolder.InlineQueryResultArticleId
+export InlineQueryResultArticleIdHolder.InlineQueryResultArticleId

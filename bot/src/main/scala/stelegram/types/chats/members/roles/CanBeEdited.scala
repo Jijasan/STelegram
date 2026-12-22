@@ -17,5 +17,4 @@ object CanBeEditedHolder:
   extension (v: CanBeEdited)
     def value: Boolean = v
 
-type CanBeEdited = CanBeEditedHolder.CanBeEdited
-val CanBeEdited: CanBeEditedHolder.CanBeEdited.type = CanBeEditedHolder.CanBeEdited
+export CanBeEditedHolder.CanBeEdited

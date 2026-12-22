@@ -5,18 +5,20 @@ package bot
 package messaging.reactions
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · MessageReactionUpdated](https://core.telegram.org/bots/api#messagereactionupdated) */
 final case class MessageReactionUpdated(
   chat: Chat,
-  message_id: nt.MessageId,
+  messageId: nt.MessageId,
   user: Option[User] = None,
-  actor_chat: Option[Chat] = None,
+  actorChat: Option[Chat] = None,
   date: nt.Date,
-  old_reaction: Vector[ReactionType],
-  new_reaction: Vector[ReactionType]
+  oldReaction: Vector[ReactionType],
+  newReaction: Vector[ReactionType]
 )
 
 object MessageReactionUpdated:
-  given decoder: Decoder[MessageReactionUpdated] = Decoder.derived
+  given decoder: Decoder[MessageReactionUpdated] = ConfiguredDecoder.derived

@@ -10,9 +10,10 @@ import stelegram.types as nt
 sealed trait MessageRange extends stelegram.tl.core.platform.common.TlObject
 
 object MessageRange:
+
   /** [Telegram TL constructor · messageRange](https://core.telegram.org/constructor/messageRange) */
   final case class MessageRange(
-    min_id: nt.MinId,
-    max_id: nt.MaxId
+    minId: nt.MinId,
+    maxId: nt.MaxId
   ) extends stelegram.tl.core.messaging.messages.MessageRange:
     val constructorId: nt.ConstructorId = nt.ConstructorId(182649427)

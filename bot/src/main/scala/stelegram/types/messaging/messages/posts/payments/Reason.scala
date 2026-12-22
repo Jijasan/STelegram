@@ -17,5 +17,4 @@ object ReasonHolder:
   extension (v: Reason)
     def value: String = v
 
-type Reason = ReasonHolder.Reason
-val Reason: ReasonHolder.Reason.type = ReasonHolder.Reason
+export ReasonHolder.Reason

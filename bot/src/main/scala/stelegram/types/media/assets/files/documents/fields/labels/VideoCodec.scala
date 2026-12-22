@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.assets.files.documents
+package media.assets.files.documents.fields.labels
 
 object VideoCodecHolder:
   opaque type VideoCodec = String
@@ -13,5 +13,4 @@ object VideoCodecHolder:
   extension (v: VideoCodec)
     def value: String = v
 
-type VideoCodec = VideoCodecHolder.VideoCodec
-val VideoCodec: VideoCodecHolder.VideoCodec.type = VideoCodecHolder.VideoCodec
+export VideoCodecHolder.VideoCodec

@@ -10,6 +10,7 @@ import stelegram.types as nt
 sealed trait BankCardOpenUrl extends stelegram.tl.core.platform.common.TlObject
 
 object BankCardOpenUrl:
+
   /** [Telegram TL constructor · bankCardOpenUrl](https://core.telegram.org/constructor/bankCardOpenUrl) */
   final case class BankCardOpenUrl(
     url: nt.Url,

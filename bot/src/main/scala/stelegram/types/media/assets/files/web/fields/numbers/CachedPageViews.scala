@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.assets.files.web
+package media.assets.files.web.fields.numbers
 
 object CachedPageViewsHolder:
   opaque type CachedPageViews = Int
@@ -13,5 +13,4 @@ object CachedPageViewsHolder:
   extension (v: CachedPageViews)
     def value: Int = v
 
-type CachedPageViews = CachedPageViewsHolder.CachedPageViews
-val CachedPageViews: CachedPageViewsHolder.CachedPageViews.type = CachedPageViewsHolder.CachedPageViews
+export CachedPageViewsHolder.CachedPageViews

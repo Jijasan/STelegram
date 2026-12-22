@@ -13,5 +13,4 @@ object ExcludeUsersHolder:
   extension (v: ExcludeUsers)
     def value: Long = v
 
-type ExcludeUsers = ExcludeUsersHolder.ExcludeUsers
-val ExcludeUsers: ExcludeUsersHolder.ExcludeUsers.type = ExcludeUsersHolder.ExcludeUsers
+export ExcludeUsersHolder.ExcludeUsers

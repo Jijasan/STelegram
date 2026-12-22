@@ -10,29 +10,34 @@ import stelegram.types as nt
 sealed trait RecentMeUrl extends stelegram.tl.core.platform.common.TlObject
 
 object RecentMeUrl:
+
   /** [Telegram TL constructor · recentMeUrlUnknown](https://core.telegram.org/constructor/recentMeUrlUnknown) */
   final case class RecentMeUrlUnknown(
     url: nt.Url
   ) extends stelegram.tl.core.messaging.messages.search.RecentMeUrl:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1189204285)
+
   /** [Telegram TL constructor · recentMeUrlUser](https://core.telegram.org/constructor/recentMeUrlUser) */
   final case class RecentMeUrlUser(
     url: nt.Url,
-    user_id: nt.UserId
+    userId: nt.UserId
   ) extends stelegram.tl.core.messaging.messages.search.RecentMeUrl:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1188296222)
+
   /** [Telegram TL constructor · recentMeUrlChat](https://core.telegram.org/constructor/recentMeUrlChat) */
   final case class RecentMeUrlChat(
     url: nt.Url,
-    chat_id: nt.ChatId
+    chatId: nt.ChatId
   ) extends stelegram.tl.core.messaging.messages.search.RecentMeUrl:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1294306862)
+
   /** [Telegram TL constructor · recentMeUrlChatInvite](https://core.telegram.org/constructor/recentMeUrlChatInvite) */
   final case class RecentMeUrlChatInvite(
     url: nt.Url,
-    chat_invite: tl.ChatInvite
+    chatInvite: tl.ChatInvite
   ) extends stelegram.tl.core.messaging.messages.search.RecentMeUrl:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-347535331)
+
   /** [Telegram TL constructor · recentMeUrlStickerSet](https://core.telegram.org/constructor/recentMeUrlStickerSet) */
   final case class RecentMeUrlStickerSet(
     url: nt.Url,

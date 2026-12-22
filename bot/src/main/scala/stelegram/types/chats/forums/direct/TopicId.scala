@@ -18,5 +18,4 @@ object TopicIdHolder:
   extension (v: TopicId)
     def value: Long = v
 
-type TopicId = TopicIdHolder.TopicId
-val TopicId: TopicIdHolder.TopicId.type = TopicIdHolder.TopicId
+export TopicIdHolder.TopicId

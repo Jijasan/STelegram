@@ -10,10 +10,11 @@ import stelegram.types as nt
 sealed trait SecureData extends stelegram.tl.core.platform.common.TlObject
 
 object SecureData:
+
   /** [Telegram TL constructor · secureData](https://core.telegram.org/constructor/secureData) */
   final case class SecureData(
     data: nt.DataBytes,
-    data_hash: nt.DataHashBytes,
+    dataHash: nt.DataHashBytes,
     secret: nt.SecretBytes
   ) extends stelegram.tl.core.platform.identity.passport.SecureData:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1964327229)

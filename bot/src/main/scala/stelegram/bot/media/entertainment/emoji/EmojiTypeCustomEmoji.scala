@@ -5,13 +5,15 @@ package bot
 package media.entertainment.emoji
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · EmojiTypeCustomEmoji](https://core.telegram.org/bots/api#emojitypecustomemoji) */
 final case class EmojiTypeCustomEmoji(
   `type`: "custom_emoji" = "custom_emoji",
-  custom_emoji_id: nt.CustomEmojiId
+  customEmojiId: nt.CustomEmojiId
 )
 
 object EmojiTypeCustomEmoji:
-  given decoder: Decoder[EmojiTypeCustomEmoji] = Decoder.derived
+  given decoder: Decoder[EmojiTypeCustomEmoji] = ConfiguredDecoder.derived

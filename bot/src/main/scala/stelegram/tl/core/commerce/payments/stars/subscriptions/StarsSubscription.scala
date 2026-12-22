@@ -10,19 +10,20 @@ import stelegram.types as nt
 sealed trait StarsSubscription extends stelegram.tl.core.platform.common.TlObject
 
 object StarsSubscription:
+
   /** [Telegram TL constructor · starsSubscription](https://core.telegram.org/constructor/starsSubscription) */
   final case class StarsSubscription(
     canceled: nt.Canceled = nt.Canceled(false),
-    can_refulfill: nt.CanRefulfill = nt.CanRefulfill(false),
-    missing_balance: nt.MissingBalance = nt.MissingBalance(false),
-    bot_canceled: nt.BotCanceled = nt.BotCanceled(false),
+    canRefulfill: nt.CanRefulfill = nt.CanRefulfill(false),
+    missingBalance: nt.MissingBalance = nt.MissingBalance(false),
+    botCanceled: nt.BotCanceled = nt.BotCanceled(false),
     id: nt.StarsSubscriptionId,
     peer: tl.Peer,
-    until_date: nt.UntilDateInt,
+    untilDate: nt.UntilDateInt,
     pricing: tl.StarsSubscriptionPricing,
-    chat_invite_hash: Option[nt.ChatInviteHash] = None,
+    chatInviteHash: Option[nt.ChatInviteHash] = None,
     title: Option[nt.Title] = None,
     photo: Option[tl.WebDocument] = None,
-    invoice_slug: Option[nt.InvoiceSlug] = None
+    invoiceSlug: Option[nt.InvoiceSlug] = None
   ) extends stelegram.tl.core.commerce.payments.stars.subscriptions.StarsSubscription:
     val constructorId: nt.ConstructorId = nt.ConstructorId(779004698)

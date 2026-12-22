@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.inputs
+package media.inputs.fields.binary
 
 object ClientSeedHolder:
   opaque type ClientSeed = Vector[Byte]
@@ -13,5 +13,4 @@ object ClientSeedHolder:
   extension (v: ClientSeed)
     def value: Vector[Byte] = v
 
-type ClientSeed = ClientSeedHolder.ClientSeed
-val ClientSeed: ClientSeedHolder.ClientSeed.type = ClientSeedHolder.ClientSeed
+export ClientSeedHolder.ClientSeed

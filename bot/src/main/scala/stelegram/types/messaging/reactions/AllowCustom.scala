@@ -13,5 +13,4 @@ object AllowCustomHolder:
   extension (v: AllowCustom)
     def value: Boolean = v
 
-type AllowCustom = AllowCustomHolder.AllowCustom
-val AllowCustom: AllowCustomHolder.AllowCustom.type = AllowCustomHolder.AllowCustom
+export AllowCustomHolder.AllowCustom

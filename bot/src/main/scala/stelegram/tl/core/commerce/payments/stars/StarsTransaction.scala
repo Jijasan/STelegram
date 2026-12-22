@@ -10,6 +10,7 @@ import stelegram.types as nt
 sealed trait StarsTransaction extends stelegram.tl.core.platform.common.TlObject
 
 object StarsTransaction:
+
   /** [Telegram TL constructor · starsTransaction](https://core.telegram.org/constructor/starsTransaction) */
   final case class StarsTransaction(
     refund: nt.Refund = nt.Refund(false),
@@ -17,14 +18,14 @@ object StarsTransaction:
     failed: nt.Failed = nt.Failed(false),
     gift: nt.Gift = nt.Gift(false),
     reaction: nt.ReactionBoolean = nt.ReactionBoolean(false),
-    stargift_upgrade: nt.StargiftUpgrade = nt.StargiftUpgrade(false),
-    business_transfer: nt.BusinessTransfer = nt.BusinessTransfer(false),
-    stargift_resale: nt.StargiftResale = nt.StargiftResale(false),
-    posts_search: nt.PostsSearch = nt.PostsSearch(false),
-    stargift_prepaid_upgrade: nt.StargiftPrepaidUpgrade = nt.StargiftPrepaidUpgrade(false),
-    stargift_drop_original_details: nt.StargiftDropOriginalDetails = nt.StargiftDropOriginalDetails(false),
-    phonegroup_message: nt.PhonegroupMessage = nt.PhonegroupMessage(false),
-    stargift_auction_bid: nt.StargiftAuctionBid = nt.StargiftAuctionBid(false),
+    stargiftUpgrade: nt.StargiftUpgrade = nt.StargiftUpgrade(false),
+    businessTransfer: nt.BusinessTransfer = nt.BusinessTransfer(false),
+    stargiftResale: nt.StargiftResale = nt.StargiftResale(false),
+    postsSearch: nt.PostsSearch = nt.PostsSearch(false),
+    stargiftPrepaidUpgrade: nt.StargiftPrepaidUpgrade = nt.StargiftPrepaidUpgrade(false),
+    stargiftDropOriginalDetails: nt.StargiftDropOriginalDetails = nt.StargiftDropOriginalDetails(false),
+    phonegroupMessage: nt.PhonegroupMessage = nt.PhonegroupMessage(false),
+    stargiftAuctionBid: nt.StargiftAuctionBid = nt.StargiftAuctionBid(false),
     offer: nt.Offer = nt.Offer(false),
     id: nt.StarsTransactionId,
     amount: tl.StarsAmount,
@@ -33,21 +34,21 @@ object StarsTransaction:
     title: Option[nt.Title] = None,
     description: Option[nt.Description] = None,
     photo: Option[tl.WebDocument] = None,
-    transaction_date: Option[nt.TransactionDate] = None,
-    transaction_url: Option[nt.TransactionUrl] = None,
-    bot_payload: Option[nt.BotPayload] = None,
-    msg_id: Option[nt.MsgId] = None,
-    extended_media: Option[Vector[tl.MessageMedia]] = None,
-    subscription_period: Option[nt.SubscriptionPeriodInt] = None,
-    giveaway_post_id: Option[nt.GiveawayPostId] = None,
+    transactionDate: Option[nt.TransactionDate] = None,
+    transactionUrl: Option[nt.TransactionUrl] = None,
+    botPayload: Option[nt.BotPayload] = None,
+    msgId: Option[nt.MsgId] = None,
+    extendedMedia: Option[Vector[tl.MessageMedia]] = None,
+    subscriptionPeriod: Option[nt.SubscriptionPeriodInt] = None,
+    giveawayPostId: Option[nt.GiveawayPostId] = None,
     stargift: Option[tl.StarGift] = None,
-    floodskip_number: Option[nt.FloodskipNumber] = None,
-    starref_commission_permille: Option[nt.StarrefCommissionPermille] = None,
-    starref_peer: Option[tl.Peer] = None,
-    starref_amount: Option[tl.StarsAmount] = None,
-    paid_messages: Option[nt.PaidMessages] = None,
-    premium_gift_months: Option[nt.PremiumGiftMonths] = None,
-    ads_proceeds_from_date: Option[nt.AdsProceedsFromDate] = None,
-    ads_proceeds_to_date: Option[nt.AdsProceedsToDate] = None
+    floodskipNumber: Option[nt.FloodskipNumber] = None,
+    starrefCommissionPermille: Option[nt.StarrefCommissionPermille] = None,
+    starrefPeer: Option[tl.Peer] = None,
+    starrefAmount: Option[tl.StarsAmount] = None,
+    paidMessages: Option[nt.PaidMessages] = None,
+    premiumGiftMonths: Option[nt.PremiumGiftMonths] = None,
+    adsProceedsFromDate: Option[nt.AdsProceedsFromDate] = None,
+    adsProceedsToDate: Option[nt.AdsProceedsToDate] = None
   ) extends stelegram.tl.core.commerce.payments.stars.StarsTransaction:
     val constructorId: nt.ConstructorId = nt.ConstructorId(325426864)

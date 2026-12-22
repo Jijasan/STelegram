@@ -10,13 +10,15 @@ import stelegram.types as nt
 sealed trait InputQuickReplyShortcut extends stelegram.tl.core.platform.common.TlObject
 
 object InputQuickReplyShortcut:
+
   /** [Telegram TL constructor · inputQuickReplyShortcut](https://core.telegram.org/constructor/inputQuickReplyShortcut) */
   final case class InputQuickReplyShortcut(
     shortcut: nt.Shortcut
   ) extends stelegram.tl.core.messaging.routing.replies.InputQuickReplyShortcut:
     val constructorId: nt.ConstructorId = nt.ConstructorId(609840449)
+
   /** [Telegram TL constructor · inputQuickReplyShortcutId](https://core.telegram.org/constructor/inputQuickReplyShortcutId) */
   final case class InputQuickReplyShortcutId(
-    shortcut_id: nt.ShortcutId
+    shortcutId: nt.ShortcutId
   ) extends stelegram.tl.core.messaging.routing.replies.InputQuickReplyShortcut:
     val constructorId: nt.ConstructorId = nt.ConstructorId(18418929)

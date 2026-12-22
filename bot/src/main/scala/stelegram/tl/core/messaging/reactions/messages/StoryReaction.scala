@@ -10,21 +10,24 @@ import stelegram.types as nt
 sealed trait StoryReaction extends stelegram.tl.core.platform.common.TlObject
 
 object StoryReaction:
+
   /** [Telegram TL constructor · storyReaction](https://core.telegram.org/constructor/storyReaction) */
   final case class StoryReaction(
-    peer_id: tl.Peer,
+    peerId: tl.Peer,
     date: nt.DateInt,
     reaction: tl.Reaction
   ) extends stelegram.tl.core.messaging.reactions.messages.StoryReaction:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1620104917)
+
   /** [Telegram TL constructor · storyReactionPublicForward](https://core.telegram.org/constructor/storyReactionPublicForward) */
   final case class StoryReactionPublicForward(
     message: tl.Message
   ) extends stelegram.tl.core.messaging.reactions.messages.StoryReaction:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1146411453)
+
   /** [Telegram TL constructor · storyReactionPublicRepost](https://core.telegram.org/constructor/storyReactionPublicRepost) */
   final case class StoryReactionPublicRepost(
-    peer_id: tl.Peer,
+    peerId: tl.Peer,
     story: tl.StoryItem
   ) extends stelegram.tl.core.messaging.reactions.messages.StoryReaction:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-808644845)

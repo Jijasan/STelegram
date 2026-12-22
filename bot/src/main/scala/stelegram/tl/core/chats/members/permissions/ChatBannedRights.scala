@@ -10,30 +10,31 @@ import stelegram.types as nt
 sealed trait ChatBannedRights extends stelegram.tl.core.platform.common.TlObject
 
 object ChatBannedRights:
+
   /** [Telegram TL constructor · chatBannedRights](https://core.telegram.org/constructor/chatBannedRights) */
   final case class ChatBannedRights(
-    view_messages: nt.ViewMessages = nt.ViewMessages(false),
-    send_messages: nt.SendMessages = nt.SendMessages(false),
-    send_media: nt.SendMedia = nt.SendMedia(false),
-    send_stickers: nt.SendStickers = nt.SendStickers(false),
-    send_gifs: nt.SendGifs = nt.SendGifs(false),
-    send_games: nt.SendGames = nt.SendGames(false),
-    send_inline: nt.SendInline = nt.SendInline(false),
-    embed_links: nt.EmbedLinks = nt.EmbedLinks(false),
-    send_polls: nt.SendPolls = nt.SendPolls(false),
-    change_info: nt.ChangeInfo = nt.ChangeInfo(false),
-    invite_users: nt.InviteUsers = nt.InviteUsers(false),
-    pin_messages: nt.PinMessages = nt.PinMessages(false),
-    manage_topics: nt.ManageTopics = nt.ManageTopics(false),
-    send_photos: nt.SendPhotos = nt.SendPhotos(false),
-    send_videos: nt.SendVideos = nt.SendVideos(false),
-    send_roundvideos: nt.SendRoundvideos = nt.SendRoundvideos(false),
-    send_audios: nt.SendAudios = nt.SendAudios(false),
-    send_voices: nt.SendVoices = nt.SendVoices(false),
-    send_docs: nt.SendDocs = nt.SendDocs(false),
-    send_plain: nt.SendPlain = nt.SendPlain(false),
-    edit_rank: nt.EditRank = nt.EditRank(false),
-    send_reactions: nt.SendReactions = nt.SendReactions(false),
-    until_date: nt.UntilDateInt
+    viewMessages: nt.ViewMessages = nt.ViewMessages(false),
+    sendMessages: nt.SendMessages = nt.SendMessages(false),
+    sendMedia: nt.SendMedia = nt.SendMedia(false),
+    sendStickers: nt.SendStickers = nt.SendStickers(false),
+    sendGifs: nt.SendGifs = nt.SendGifs(false),
+    sendGames: nt.SendGames = nt.SendGames(false),
+    sendInline: nt.SendInline = nt.SendInline(false),
+    embedLinks: nt.EmbedLinks = nt.EmbedLinks(false),
+    sendPolls: nt.SendPolls = nt.SendPolls(false),
+    changeInfo: nt.ChangeInfo = nt.ChangeInfo(false),
+    inviteUsers: nt.InviteUsers = nt.InviteUsers(false),
+    pinMessages: nt.PinMessages = nt.PinMessages(false),
+    manageTopics: nt.ManageTopics = nt.ManageTopics(false),
+    sendPhotos: nt.SendPhotos = nt.SendPhotos(false),
+    sendVideos: nt.SendVideos = nt.SendVideos(false),
+    sendRoundvideos: nt.SendRoundvideos = nt.SendRoundvideos(false),
+    sendAudios: nt.SendAudios = nt.SendAudios(false),
+    sendVoices: nt.SendVoices = nt.SendVoices(false),
+    sendDocs: nt.SendDocs = nt.SendDocs(false),
+    sendPlain: nt.SendPlain = nt.SendPlain(false),
+    editRank: nt.EditRank = nt.EditRank(false),
+    sendReactions: nt.SendReactions = nt.SendReactions(false),
+    untilDate: nt.UntilDateInt
   ) extends stelegram.tl.core.chats.members.permissions.ChatBannedRights:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1626209256)

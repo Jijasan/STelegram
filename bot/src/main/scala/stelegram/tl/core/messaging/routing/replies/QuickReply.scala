@@ -10,11 +10,12 @@ import stelegram.types as nt
 sealed trait QuickReply extends stelegram.tl.core.platform.common.TlObject
 
 object QuickReply:
+
   /** [Telegram TL constructor · quickReply](https://core.telegram.org/constructor/quickReply) */
   final case class QuickReply(
-    shortcut_id: nt.ShortcutId,
+    shortcutId: nt.ShortcutId,
     shortcut: nt.Shortcut,
-    top_message: nt.TopMessage,
+    topMessage: nt.TopMessage,
     count: nt.Count
   ) extends stelegram.tl.core.messaging.routing.replies.QuickReply:
     val constructorId: nt.ConstructorId = nt.ConstructorId(110563371)

@@ -3,6 +3,8 @@
 package stelegram.api.messaging.delivery.media.domain.requests
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.api.BotMethod
 import stelegram.api.messaging.delivery.media.domain.responses.SendPaidMediaResponse
 import stelegram.bot
@@ -10,28 +12,28 @@ import stelegram.types as nt
 
 /** Parameters for [sendPaidMedia](https://core.telegram.org/bots/api#sendpaidmedia). */
 final case class SendPaidMediaRequest(
-  chat_id: nt.ChatId | nt.ChatIdString,
-  star_count: nt.StarCount,
+  chatId: nt.ChatId | nt.ChatIdString,
+  starCount: nt.StarCount,
   media: Vector[bot.InputPaidMedia],
-  business_connection_id: Option[nt.BusinessConnectionId] = None,
-  message_thread_id: Option[nt.MessageThreadId] = None,
-  direct_messages_topic_id: Option[nt.TopicId] = None,
+  businessConnectionId: Option[nt.BusinessConnectionId] = None,
+  messageThreadId: Option[nt.MessageThreadId] = None,
+  directMessagesTopicId: Option[nt.TopicId] = None,
   payload: Option[nt.Payload] = None,
   caption: Option[nt.Caption] = None,
-  parse_mode: Option[nt.ParseMode] = None,
-  caption_entities: Vector[bot.MessageEntity] = Vector.empty,
-  show_caption_above_media: Option[nt.ShowCaptionAboveMedia] = None,
-  disable_notification: Option[nt.DisableNotification] = None,
-  protect_content: Option[nt.ProtectContent] = None,
-  allow_paid_broadcast: Option[nt.AllowPaidBroadcast] = None,
-  suggested_post_parameters: Option[bot.SuggestedPostParameters] = None,
-  reply_parameters: Option[bot.ReplyParameters] = None,
-  reply_markup: Option[bot.InlineKeyboardMarkup | bot.ReplyKeyboardMarkup | bot.ReplyKeyboardRemove | bot.ForceReply] = None,
+  parseMode: Option[nt.ParseMode] = None,
+  captionEntities: Vector[bot.MessageEntity] = Vector.empty,
+  showCaptionAboveMedia: Option[nt.ShowCaptionAboveMedia] = None,
+  disableNotification: Option[nt.DisableNotification] = None,
+  protectContent: Option[nt.ProtectContent] = None,
+  allowPaidBroadcast: Option[nt.AllowPaidBroadcast] = None,
+  suggestedPostParameters: Option[bot.SuggestedPostParameters] = None,
+  replyParameters: Option[bot.ReplyParameters] = None,
+  replyMarkup: Option[bot.InlineKeyboardMarkup | bot.ReplyKeyboardMarkup | bot.ReplyKeyboardRemove | bot.ForceReply] = None,
   attachments: Map[nt.AttachmentName, bot.InputFile] = Map.empty
 )
 
 object SendPaidMediaRequest:
-  private given caption_entitiesEncoder: Encoder[Vector[bot.MessageEntity]] = stelegram.OptionalVector.encoder
-  given encoder: Encoder.AsObject[SendPaidMediaRequest] = Encoder.AsObject.derived[SendPaidMediaRequest].mapJsonObject(_.remove("attachments"))
+  private given captionEntitiesEncoder: Encoder[Vector[bot.MessageEntity]] = stelegram.OptionalVector.encoder
+  given encoder: Encoder.AsObject[SendPaidMediaRequest] = ConfiguredEncoder.derived[SendPaidMediaRequest].mapJsonObject(_.remove("attachments"))
   given method: BotMethod[SendPaidMediaRequest, SendPaidMediaResponse] =
     BotMethod(nt.BotMethodName("sendPaidMedia"), r => r.attachments)

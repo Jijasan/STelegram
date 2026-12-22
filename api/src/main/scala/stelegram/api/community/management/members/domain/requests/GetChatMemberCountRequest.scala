@@ -3,16 +3,18 @@
 package stelegram.api.community.management.members.domain.requests
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.api.BotMethod
 import stelegram.api.community.management.members.domain.responses.GetChatMemberCountResponse
 import stelegram.types as nt
 
 /** Parameters for [getChatMemberCount](https://core.telegram.org/bots/api#getchatmembercount). */
 final case class GetChatMemberCountRequest(
-  chat_id: nt.ChatId | nt.ChatIdString
+  chatId: nt.ChatId | nt.ChatIdString
 )
 
 object GetChatMemberCountRequest:
-  given encoder: Encoder.AsObject[GetChatMemberCountRequest] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[GetChatMemberCountRequest] = ConfiguredEncoder.derived
   given method: BotMethod[GetChatMemberCountRequest, GetChatMemberCountResponse] =
     BotMethod(nt.BotMethodName("getChatMemberCount"))

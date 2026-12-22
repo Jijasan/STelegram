@@ -5,13 +5,15 @@ package bot
 package platform.apps
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · WebAppData](https://core.telegram.org/bots/api#webappdata) */
 final case class WebAppData(
   data: nt.Data,
-  button_text: nt.ButtonText
+  buttonText: nt.ButtonText
 )
 
 object WebAppData:
-  given decoder: Decoder[WebAppData] = Decoder.derived
+  given decoder: Decoder[WebAppData] = ConfiguredDecoder.derived

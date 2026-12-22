@@ -3,6 +3,8 @@
 package stelegram.api.messaging.delivery.media.domain.requests
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.api.BotMethod
 import stelegram.api.messaging.delivery.media.domain.responses.SendDocumentResponse
 import stelegram.bot
@@ -11,28 +13,28 @@ import stelegram.types as nt
 /** Parameters for [sendDocument](https://core.telegram.org/bots/api#senddocument). */
 final case class SendDocumentRequest(
   document: bot.InputFile | nt.Media,
-  business_connection_id: Option[nt.BusinessConnectionId] = None,
-  chat_id: Option[nt.ChatId | nt.ChatIdString] = None,
-  message_thread_id: Option[nt.MessageThreadId] = None,
-  direct_messages_topic_id: Option[nt.TopicId] = None,
-  ephemeral_message_parameters: Option[bot.EphemeralMessageParameters] = None,
+  businessConnectionId: Option[nt.BusinessConnectionId] = None,
+  chatId: Option[nt.ChatId | nt.ChatIdString] = None,
+  messageThreadId: Option[nt.MessageThreadId] = None,
+  directMessagesTopicId: Option[nt.TopicId] = None,
+  ephemeralMessageParameters: Option[bot.EphemeralMessageParameters] = None,
   thumbnail: Option[bot.InputFile | nt.Media] = None,
   caption: Option[nt.Caption] = None,
-  parse_mode: Option[nt.ParseMode] = None,
-  caption_entities: Vector[bot.MessageEntity] = Vector.empty,
-  disable_content_type_detection: Option[nt.DisableContentTypeDetection] = None,
-  disable_notification: Option[nt.DisableNotification] = None,
-  protect_content: Option[nt.ProtectContent] = None,
-  allow_paid_broadcast: Option[nt.AllowPaidBroadcast] = None,
-  message_effect_id: Option[nt.EffectId] = None,
-  suggested_post_parameters: Option[bot.SuggestedPostParameters] = None,
-  reply_parameters: Option[bot.ReplyParameters] = None,
-  reply_markup: Option[bot.InlineKeyboardMarkup | bot.ReplyKeyboardMarkup | bot.ReplyKeyboardRemove | bot.ForceReply] = None
+  parseMode: Option[nt.ParseMode] = None,
+  captionEntities: Vector[bot.MessageEntity] = Vector.empty,
+  disableContentTypeDetection: Option[nt.DisableContentTypeDetection] = None,
+  disableNotification: Option[nt.DisableNotification] = None,
+  protectContent: Option[nt.ProtectContent] = None,
+  allowPaidBroadcast: Option[nt.AllowPaidBroadcast] = None,
+  messageEffectId: Option[nt.EffectId] = None,
+  suggestedPostParameters: Option[bot.SuggestedPostParameters] = None,
+  replyParameters: Option[bot.ReplyParameters] = None,
+  replyMarkup: Option[bot.InlineKeyboardMarkup | bot.ReplyKeyboardMarkup | bot.ReplyKeyboardRemove | bot.ForceReply] = None
 )
 
 object SendDocumentRequest:
-  private given caption_entitiesEncoder: Encoder[Vector[bot.MessageEntity]] = stelegram.OptionalVector.encoder
-  given encoder: Encoder.AsObject[SendDocumentRequest] = Encoder.AsObject.derived
+  private given captionEntitiesEncoder: Encoder[Vector[bot.MessageEntity]] = stelegram.OptionalVector.encoder
+  given encoder: Encoder.AsObject[SendDocumentRequest] = ConfiguredEncoder.derived
   given method: BotMethod[SendDocumentRequest, SendDocumentResponse] =
     BotMethod(nt.BotMethodName("sendDocument"), r => BotMethod.uploads(
       nt.AttachmentName("document") -> Some(r.document),

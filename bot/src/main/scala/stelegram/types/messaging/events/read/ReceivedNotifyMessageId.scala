@@ -13,5 +13,4 @@ object ReceivedNotifyMessageIdHolder:
   extension (v: ReceivedNotifyMessageId)
     def value: Int = v
 
-type ReceivedNotifyMessageId = ReceivedNotifyMessageIdHolder.ReceivedNotifyMessageId
-val ReceivedNotifyMessageId: ReceivedNotifyMessageIdHolder.ReceivedNotifyMessageId.type = ReceivedNotifyMessageIdHolder.ReceivedNotifyMessageId
+export ReceivedNotifyMessageIdHolder.ReceivedNotifyMessageId

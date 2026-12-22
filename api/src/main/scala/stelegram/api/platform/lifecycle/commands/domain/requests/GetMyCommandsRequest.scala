@@ -3,6 +3,8 @@
 package stelegram.api.platform.lifecycle.commands.domain.requests
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.api.BotMethod
 import stelegram.api.platform.lifecycle.commands.domain.responses.GetMyCommandsResponse
 import stelegram.bot
@@ -11,10 +13,10 @@ import stelegram.types as nt
 /** Parameters for [getMyCommands](https://core.telegram.org/bots/api#getmycommands). */
 final case class GetMyCommandsRequest(
   scope: Option[bot.BotCommandScope] = None,
-  language_code: Option[nt.LanguageCode] = None
+  languageCode: Option[nt.LanguageCode] = None
 )
 
 object GetMyCommandsRequest:
-  given encoder: Encoder.AsObject[GetMyCommandsRequest] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[GetMyCommandsRequest] = ConfiguredEncoder.derived
   given method: BotMethod[GetMyCommandsRequest, GetMyCommandsResponse] =
     BotMethod(nt.BotMethodName("getMyCommands"))

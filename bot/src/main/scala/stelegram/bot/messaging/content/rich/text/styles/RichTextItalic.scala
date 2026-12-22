@@ -5,6 +5,9 @@ package bot
 package messaging.content.rich.text.styles
 
 import io.circe.{Decoder, Encoder}
+import io.circe.derivation.ConfiguredDecoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 
 /** [Telegram Bot API · RichTextItalic](https://core.telegram.org/bots/api#richtextitalic) */
 final case class RichTextItalic(
@@ -13,5 +16,5 @@ final case class RichTextItalic(
 )
 
 object RichTextItalic:
-  given encoder: Encoder.AsObject[RichTextItalic] = Encoder.AsObject.derived
-  given decoder: Decoder[RichTextItalic] = Decoder.derived
+  given encoder: Encoder.AsObject[RichTextItalic] = ConfiguredEncoder.derived
+  given decoder: Decoder[RichTextItalic] = ConfiguredDecoder.derived

@@ -10,13 +10,15 @@ import stelegram.types as nt
 sealed trait InputDocument extends stelegram.tl.core.platform.common.TlObject
 
 object InputDocument:
+
   /** [Telegram TL constructor · inputDocumentEmpty](https://core.telegram.org/constructor/inputDocumentEmpty) */
   case object InputDocumentEmpty extends stelegram.tl.core.media.assets.files.documents.InputDocument:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1928391342)
+
   /** [Telegram TL constructor · inputDocument](https://core.telegram.org/constructor/inputDocument) */
   final case class InputDocument(
     id: nt.InputDocumentId,
-    access_hash: nt.AccessHash,
-    file_reference: nt.FileReference
+    accessHash: nt.AccessHash,
+    fileReference: nt.FileReference
   ) extends stelegram.tl.core.media.assets.files.documents.InputDocument:
     val constructorId: nt.ConstructorId = nt.ConstructorId(448771445)

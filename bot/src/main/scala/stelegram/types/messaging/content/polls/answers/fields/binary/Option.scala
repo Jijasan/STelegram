@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.content.polls.answers
+package messaging.content.polls.answers.fields.binary
 
 object OptionHolder:
   opaque type Option = Vector[Byte]
@@ -13,5 +13,4 @@ object OptionHolder:
   extension (v: Option)
     def value: Vector[Byte] = v
 
-type Option = OptionHolder.Option
-val Option: OptionHolder.Option.type = OptionHolder.Option
+export OptionHolder.Option

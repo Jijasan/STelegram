@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package commerce.wallet
+package commerce.wallet.fields.identifiers
 
 import io.circe.Decoder
 
@@ -17,5 +17,4 @@ object TransactionIdHolder:
   extension (v: TransactionId)
     def value: String = v
 
-type TransactionId = TransactionIdHolder.TransactionId
-val TransactionId: TransactionIdHolder.TransactionId.type = TransactionIdHolder.TransactionId
+export TransactionIdHolder.TransactionId

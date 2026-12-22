@@ -5,17 +5,19 @@ package bot
 package messaging.content.inline.inputs.places
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · InputLocationMessageContent](https://core.telegram.org/bots/api#inputlocationmessagecontent) */
 final case class InputLocationMessageContent(
   latitude: nt.Latitude,
   longitude: nt.Longitude,
-  horizontal_accuracy: Option[nt.HorizontalAccuracy] = None,
-  live_period: Option[nt.LivePeriod] = None,
+  horizontalAccuracy: Option[nt.HorizontalAccuracy] = None,
+  livePeriod: Option[nt.LivePeriod] = None,
   heading: Option[nt.Heading] = None,
-  proximity_alert_radius: Option[nt.ProximityAlertRadius] = None
+  proximityAlertRadius: Option[nt.ProximityAlertRadius] = None
 )
 
 object InputLocationMessageContent:
-  given encoder: Encoder.AsObject[InputLocationMessageContent] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[InputLocationMessageContent] = ConfiguredEncoder.derived

@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package chats.members
+package chats.members.fields.labels
 
 object QHolder:
   opaque type Q = String
@@ -13,5 +13,4 @@ object QHolder:
   extension (v: Q)
     def value: String = v
 
-type Q = QHolder.Q
-val Q: QHolder.Q.type = QHolder.Q
+export QHolder.Q

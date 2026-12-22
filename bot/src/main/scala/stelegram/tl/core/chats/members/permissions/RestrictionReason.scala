@@ -10,6 +10,7 @@ import stelegram.types as nt
 sealed trait RestrictionReason extends stelegram.tl.core.platform.common.TlObject
 
 object RestrictionReason:
+
   /** [Telegram TL constructor · restrictionReason](https://core.telegram.org/constructor/restrictionReason) */
   final case class RestrictionReason(
     platform: nt.Platform,

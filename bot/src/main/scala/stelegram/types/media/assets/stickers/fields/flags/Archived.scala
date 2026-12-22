@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.assets.stickers
+package media.assets.stickers.fields.flags
 
 object ArchivedHolder:
   opaque type Archived = Boolean
@@ -13,5 +13,4 @@ object ArchivedHolder:
   extension (v: Archived)
     def value: Boolean = v
 
-type Archived = ArchivedHolder.Archived
-val Archived: ArchivedHolder.Archived.type = ArchivedHolder.Archived
+export ArchivedHolder.Archived

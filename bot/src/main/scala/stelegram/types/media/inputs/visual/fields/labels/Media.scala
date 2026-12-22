@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.inputs.visual
+package media.inputs.visual.fields.labels
 
 import io.circe.Encoder
 
@@ -17,5 +17,4 @@ object MediaHolder:
   extension (v: Media)
     def value: String = v
 
-type Media = MediaHolder.Media
-val Media: MediaHolder.Media.type = MediaHolder.Media
+export MediaHolder.Media

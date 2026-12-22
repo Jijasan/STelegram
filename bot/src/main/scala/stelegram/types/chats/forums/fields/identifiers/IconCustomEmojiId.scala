@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package chats.forums
+package chats.forums.fields.identifiers
 
 import io.circe.{Decoder, Encoder}
 
@@ -18,5 +18,4 @@ object IconCustomEmojiIdHolder:
   extension (v: IconCustomEmojiId)
     def value: String = v
 
-type IconCustomEmojiId = IconCustomEmojiIdHolder.IconCustomEmojiId
-val IconCustomEmojiId: IconCustomEmojiIdHolder.IconCustomEmojiId.type = IconCustomEmojiIdHolder.IconCustomEmojiId
+export IconCustomEmojiIdHolder.IconCustomEmojiId

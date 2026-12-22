@@ -1,6 +1,6 @@
 package stelegram.polling
 
-import cats.{Applicative, FlatMap, Functor, Monad, Monoid}
+import cats.*
 import cats.data.OptionT
 import cats.syntax.all.*
 import stelegram.bot.{MessageContent, Update, UpdateEvent}
@@ -9,6 +9,7 @@ import stelegram.types.{Command, Username}
 
 /** The first handler to accept the update wins. Failures in F propagate. */
 trait UpdateHandler[F[_]]:
+
   /** None declines the update. Some(()) accepts it, including successful no-ops. */
   def run(update: Update): OptionT[F, Unit]
 
@@ -29,6 +30,7 @@ trait UpdateHandler[F[_]]:
     map((update, action) => action.orElse(next.run(update)))
 
 object UpdateHandler extends EventHandlers:
+
   /** Match a command on a new ordinary message. */
   def command[F[_]: Monad](name: Command, username: Option[Username] = None): CommandRoute[F] =
     onMessage.command[F](name, username)

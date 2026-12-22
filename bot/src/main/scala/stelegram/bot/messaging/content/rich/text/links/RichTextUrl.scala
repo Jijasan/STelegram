@@ -5,6 +5,9 @@ package bot
 package messaging.content.rich.text.links
 
 import io.circe.{Decoder, Encoder}
+import io.circe.derivation.ConfiguredDecoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · RichTextUrl](https://core.telegram.org/bots/api#richtexturl) */
@@ -15,5 +18,5 @@ final case class RichTextUrl(
 )
 
 object RichTextUrl:
-  given encoder: Encoder.AsObject[RichTextUrl] = Encoder.AsObject.derived
-  given decoder: Decoder[RichTextUrl] = Decoder.derived
+  given encoder: Encoder.AsObject[RichTextUrl] = ConfiguredEncoder.derived
+  given decoder: Decoder[RichTextUrl] = ConfiguredDecoder.derived

@@ -10,6 +10,6 @@ import stelegram.types as nt
 final case class PassportElementErrorTranslationFile(
   source: "translation_file" = "translation_file",
   `type`: nt.Type,
-  file_hash: nt.FileHash,
+  fileHash: nt.FileHash,
   message: nt.Message
 )

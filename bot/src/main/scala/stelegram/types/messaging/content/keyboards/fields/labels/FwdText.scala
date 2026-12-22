@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.content.keyboards
+package messaging.content.keyboards.fields.labels
 
 object FwdTextHolder:
   opaque type FwdText = String
@@ -13,5 +13,4 @@ object FwdTextHolder:
   extension (v: FwdText)
     def value: String = v
 
-type FwdText = FwdTextHolder.FwdText
-val FwdText: FwdTextHolder.FwdText.type = FwdTextHolder.FwdText
+export FwdTextHolder.FwdText

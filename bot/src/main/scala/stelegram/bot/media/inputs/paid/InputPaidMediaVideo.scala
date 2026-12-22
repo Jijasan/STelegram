@@ -5,6 +5,8 @@ package bot
 package media.inputs.paid
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · InputPaidMediaVideo](https://core.telegram.org/bots/api#inputpaidmediavideo) */
@@ -13,12 +15,12 @@ final case class InputPaidMediaVideo(
   media: nt.Media,
   thumbnail: Option[nt.Thumbnail] = None,
   cover: Option[nt.Cover] = None,
-  start_timestamp: Option[nt.StartTimestamp] = None,
+  startTimestamp: Option[nt.StartTimestamp] = None,
   width: Option[nt.Width] = None,
   height: Option[nt.Height] = None,
   duration: Option[nt.Duration] = None,
-  supports_streaming: Option[nt.SupportsStreaming] = None
+  supportsStreaming: Option[nt.SupportsStreaming] = None
 )
 
 object InputPaidMediaVideo:
-  given encoder: Encoder.AsObject[InputPaidMediaVideo] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[InputPaidMediaVideo] = ConfiguredEncoder.derived

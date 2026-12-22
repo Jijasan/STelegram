@@ -18,5 +18,4 @@ object SendDateHolder:
   extension (v: SendDate)
     def value: Long = v
 
-type SendDate = SendDateHolder.SendDate
-val SendDate: SendDateHolder.SendDate.type = SendDateHolder.SendDate
+export SendDateHolder.SendDate

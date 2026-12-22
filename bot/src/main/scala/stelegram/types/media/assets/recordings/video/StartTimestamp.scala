@@ -18,5 +18,4 @@ object StartTimestampHolder:
   extension (v: StartTimestamp)
     def value: Long = v
 
-type StartTimestamp = StartTimestampHolder.StartTimestamp
-val StartTimestamp: StartTimestampHolder.StartTimestamp.type = StartTimestampHolder.StartTimestamp
+export StartTimestampHolder.StartTimestamp

@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.content.rich.pages.layout
+package messaging.content.rich.pages.layout.fields.numbers
 
 object RowspanIntHolder:
   opaque type RowspanInt = Int
@@ -13,5 +13,4 @@ object RowspanIntHolder:
   extension (v: RowspanInt)
     def value: Int = v
 
-type RowspanInt = RowspanIntHolder.RowspanInt
-val RowspanInt: RowspanIntHolder.RowspanInt.type = RowspanIntHolder.RowspanInt
+export RowspanIntHolder.RowspanInt

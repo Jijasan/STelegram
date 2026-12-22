@@ -10,9 +10,11 @@ import stelegram.types as nt
 sealed trait PasswordKdfAlgo extends stelegram.tl.core.platform.common.TlObject
 
 object PasswordKdfAlgo:
+
   /** [Telegram TL constructor · passwordKdfAlgoUnknown](https://core.telegram.org/constructor/passwordKdfAlgoUnknown) */
   case object PasswordKdfAlgoUnknown extends stelegram.tl.core.platform.identity.security.PasswordKdfAlgo:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-732254058)
+
   /** [Telegram TL constructor · passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow](https://core.telegram.org/constructor/passwordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow) */
   final case class PasswordKdfAlgoSHA256SHA256PBKDF2HMACSHA512iter100000SHA256ModPow(
     salt1: nt.Salt1,

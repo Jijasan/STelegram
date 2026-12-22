@@ -5,20 +5,22 @@ package bot
 package media.assets.recordings.video
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · Animation](https://core.telegram.org/bots/api#animation) */
 final case class Animation(
-  file_id: nt.FileId,
-  file_unique_id: nt.FileUniqueId,
+  fileId: nt.FileId,
+  fileUniqueId: nt.FileUniqueId,
   width: nt.Width,
   height: nt.Height,
   duration: nt.Duration,
   thumbnail: Option[PhotoSize] = None,
-  file_name: Option[nt.FileName] = None,
-  mime_type: Option[nt.MimeType] = None,
-  file_size: Option[nt.FileSize] = None
+  fileName: Option[nt.FileName] = None,
+  mimeType: Option[nt.MimeType] = None,
+  fileSize: Option[nt.FileSize] = None
 )
 
 object Animation:
-  given decoder: Decoder[Animation] = Decoder.derived
+  given decoder: Decoder[Animation] = ConfiguredDecoder.derived

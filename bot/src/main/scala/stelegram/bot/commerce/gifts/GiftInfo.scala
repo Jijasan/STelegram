@@ -5,22 +5,24 @@ package bot
 package commerce.gifts
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · GiftInfo](https://core.telegram.org/bots/api#giftinfo) */
 final case class GiftInfo(
   gift: Gift,
-  owned_gift_id: Option[nt.OwnedGiftId] = None,
-  convert_star_count: Option[nt.ConvertStarCount] = None,
-  prepaid_upgrade_star_count: Option[nt.PrepaidUpgradeStarCount] = None,
-  is_upgrade_separate: Option[true] = None,
-  can_be_upgraded: Option[true] = None,
+  ownedGiftId: Option[nt.OwnedGiftId] = None,
+  convertStarCount: Option[nt.ConvertStarCount] = None,
+  prepaidUpgradeStarCount: Option[nt.PrepaidUpgradeStarCount] = None,
+  isUpgradeSeparate: Option[true] = None,
+  canBeUpgraded: Option[true] = None,
   text: Option[nt.Text] = None,
   entities: Vector[MessageEntity] = Vector.empty,
-  is_private: Option[true] = None,
-  unique_gift_number: Option[nt.UniqueGiftNumber] = None
+  isPrivate: Option[true] = None,
+  uniqueGiftNumber: Option[nt.UniqueGiftNumber] = None
 )
 
 object GiftInfo:
   private given entitiesDecoder: Decoder[Vector[MessageEntity]] = stelegram.OptionalVector.decoder
-  given decoder: Decoder[GiftInfo] = Decoder.derived
+  given decoder: Decoder[GiftInfo] = ConfiguredDecoder.derived

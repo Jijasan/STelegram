@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package commerce.payments
+package commerce.payments.fields.labels
 
 object NativeProviderHolder:
   opaque type NativeProvider = String
@@ -13,5 +13,4 @@ object NativeProviderHolder:
   extension (v: NativeProvider)
     def value: String = v
 
-type NativeProvider = NativeProviderHolder.NativeProvider
-val NativeProvider: NativeProviderHolder.NativeProvider.type = NativeProviderHolder.NativeProvider
+export NativeProviderHolder.NativeProvider

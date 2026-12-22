@@ -10,9 +10,11 @@ import stelegram.types as nt
 sealed trait ReactionNotificationsFrom extends stelegram.tl.core.platform.common.TlObject
 
 object ReactionNotificationsFrom:
+
   /** [Telegram TL constructor · reactionNotificationsFromContacts](https://core.telegram.org/constructor/reactionNotificationsFromContacts) */
   case object ReactionNotificationsFromContacts extends stelegram.tl.core.messaging.reactions.settings.ReactionNotificationsFrom:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1161583078)
+
   /** [Telegram TL constructor · reactionNotificationsFromAll](https://core.telegram.org/constructor/reactionNotificationsFromAll) */
   case object ReactionNotificationsFromAll extends stelegram.tl.core.messaging.reactions.settings.ReactionNotificationsFrom:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1268654752)

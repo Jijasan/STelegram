@@ -9,6 +9,7 @@ import stelegram.types as nt
 sealed trait File extends stelegram.tl.core.platform.common.TlObject
 
 object File:
+
   /** [Telegram TL constructor · upload.file](https://core.telegram.org/constructor/upload.file) */
   final case class File(
     `type`: tl.storage.FileType,
@@ -16,12 +17,13 @@ object File:
     bytes: nt.Bytes
   ) extends stelegram.tl.namespaces.assets.upload.File:
     val constructorId: nt.ConstructorId = nt.ConstructorId(157948117)
+
   /** [Telegram TL constructor · upload.fileCdnRedirect](https://core.telegram.org/constructor/upload.fileCdnRedirect) */
   final case class FileCdnRedirect(
-    dc_id: nt.DcId,
-    file_token: nt.FileToken,
-    encryption_key: nt.EncryptionKey,
-    encryption_iv: nt.EncryptionIv,
-    file_hashes: Vector[tl.FileHash]
+    dcId: nt.DcId,
+    fileToken: nt.FileToken,
+    encryptionKey: nt.EncryptionKey,
+    encryptionIv: nt.EncryptionIv,
+    fileHashes: Vector[tl.FileHash]
   ) extends stelegram.tl.namespaces.assets.upload.File:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-242427324)

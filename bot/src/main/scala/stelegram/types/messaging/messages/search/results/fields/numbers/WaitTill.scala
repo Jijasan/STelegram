@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.messages.search.results
+package messaging.messages.search.results.fields.numbers
 
 object WaitTillHolder:
   opaque type WaitTill = Int
@@ -13,5 +13,4 @@ object WaitTillHolder:
   extension (v: WaitTill)
     def value: Int = v
 
-type WaitTill = WaitTillHolder.WaitTill
-val WaitTill: WaitTillHolder.WaitTill.type = WaitTillHolder.WaitTill
+export WaitTillHolder.WaitTill

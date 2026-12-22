@@ -9,12 +9,13 @@ import stelegram.types as nt
 sealed trait State extends stelegram.tl.core.platform.common.TlObject
 
 object State:
+
   /** [Telegram TL constructor · updates.state](https://core.telegram.org/constructor/updates.state) */
   final case class State(
     pts: nt.Pts,
     qts: nt.Qts,
     date: nt.DateInt,
     seq: nt.Seq,
-    unread_count: nt.UnreadCount
+    unreadCount: nt.UnreadCount
   ) extends stelegram.tl.namespaces.conversations.updates.State:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1519637954)

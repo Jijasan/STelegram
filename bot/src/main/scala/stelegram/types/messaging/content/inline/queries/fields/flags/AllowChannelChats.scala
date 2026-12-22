@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.content.inline.queries
+package messaging.content.inline.queries.fields.flags
 
 import io.circe.{Decoder, Encoder}
 
@@ -18,5 +18,4 @@ object AllowChannelChatsHolder:
   extension (v: AllowChannelChats)
     def value: Boolean = v
 
-type AllowChannelChats = AllowChannelChatsHolder.AllowChannelChats
-val AllowChannelChats: AllowChannelChatsHolder.AllowChannelChats.type = AllowChannelChatsHolder.AllowChannelChats
+export AllowChannelChatsHolder.AllowChannelChats

@@ -5,21 +5,23 @@ package bot
 package messaging.content.keyboards
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · KeyboardButton](https://core.telegram.org/bots/api#keyboardbutton) */
 final case class KeyboardButton(
   text: nt.Text,
-  icon_custom_emoji_id: Option[nt.IconCustomEmojiId] = None,
+  iconCustomEmojiId: Option[nt.IconCustomEmojiId] = None,
   style: Option[nt.Style] = None,
-  request_users: Option[KeyboardButtonRequestUsers] = None,
-  request_chat: Option[KeyboardButtonRequestChat] = None,
-  request_managed_bot: Option[KeyboardButtonRequestManagedBot] = None,
-  request_contact: Option[nt.RequestContact] = None,
-  request_location: Option[nt.RequestLocation] = None,
-  request_poll: Option[KeyboardButtonPollType] = None,
-  web_app: Option[WebAppInfo] = None
+  requestUsers: Option[KeyboardButtonRequestUsers] = None,
+  requestChat: Option[KeyboardButtonRequestChat] = None,
+  requestManagedBot: Option[KeyboardButtonRequestManagedBot] = None,
+  requestContact: Option[nt.RequestContact] = None,
+  requestLocation: Option[nt.RequestLocation] = None,
+  requestPoll: Option[KeyboardButtonPollType] = None,
+  webApp: Option[WebAppInfo] = None
 )
 
 object KeyboardButton:
-  given encoder: Encoder.AsObject[KeyboardButton] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[KeyboardButton] = ConfiguredEncoder.derived

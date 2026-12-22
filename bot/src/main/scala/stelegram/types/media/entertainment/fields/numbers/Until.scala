@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.entertainment
+package media.entertainment.fields.numbers
 
 object UntilHolder:
   opaque type Until = Int
@@ -13,5 +13,4 @@ object UntilHolder:
   extension (v: Until)
     def value: Int = v
 
-type Until = UntilHolder.Until
-val Until: UntilHolder.Until.type = UntilHolder.Until
+export UntilHolder.Until

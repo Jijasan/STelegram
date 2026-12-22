@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package commerce.gifts.auctions.states
+package commerce.gifts.auctions.states.fields.flags
 
 object ReturnedHolder:
   opaque type Returned = Boolean
@@ -13,5 +13,4 @@ object ReturnedHolder:
   extension (v: Returned)
     def value: Boolean = v
 
-type Returned = ReturnedHolder.Returned
-val Returned: ReturnedHolder.Returned.type = ReturnedHolder.Returned
+export ReturnedHolder.Returned

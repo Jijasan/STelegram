@@ -10,20 +10,25 @@ import stelegram.types as nt
 sealed trait StarGiftAttributeRarity extends stelegram.tl.core.platform.common.TlObject
 
 object StarGiftAttributeRarity:
+
   /** [Telegram TL constructor · starGiftAttributeRarity](https://core.telegram.org/constructor/starGiftAttributeRarity) */
   final case class StarGiftAttributeRarity(
     permille: nt.Permille
   ) extends stelegram.tl.core.commerce.gifts.unique.StarGiftAttributeRarity:
     val constructorId: nt.ConstructorId = nt.ConstructorId(910391095)
+
   /** [Telegram TL constructor · starGiftAttributeRarityUncommon](https://core.telegram.org/constructor/starGiftAttributeRarityUncommon) */
   case object StarGiftAttributeRarityUncommon extends stelegram.tl.core.commerce.gifts.unique.StarGiftAttributeRarity:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-607231095)
+
   /** [Telegram TL constructor · starGiftAttributeRarityRare](https://core.telegram.org/constructor/starGiftAttributeRarityRare) */
   case object StarGiftAttributeRarityRare extends stelegram.tl.core.commerce.gifts.unique.StarGiftAttributeRarity:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-259174037)
+
   /** [Telegram TL constructor · starGiftAttributeRarityEpic](https://core.telegram.org/constructor/starGiftAttributeRarityEpic) */
   case object StarGiftAttributeRarityEpic extends stelegram.tl.core.commerce.gifts.unique.StarGiftAttributeRarity:
     val constructorId: nt.ConstructorId = nt.ConstructorId(2029777832)
+
   /** [Telegram TL constructor · starGiftAttributeRarityLegendary](https://core.telegram.org/constructor/starGiftAttributeRarityLegendary) */
   case object StarGiftAttributeRarityLegendary extends stelegram.tl.core.commerce.gifts.unique.StarGiftAttributeRarity:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-822614104)

@@ -13,5 +13,4 @@ object ExpiresHolder:
   extension (v: Expires)
     def value: Int = v
 
-type Expires = ExpiresHolder.Expires
-val Expires: ExpiresHolder.Expires.type = ExpiresHolder.Expires
+export ExpiresHolder.Expires

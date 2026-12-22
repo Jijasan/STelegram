@@ -18,5 +18,4 @@ object BotCommandHolder:
   extension (v: BotCommand)
     def value: String = v
 
-type BotCommand = BotCommandHolder.BotCommand
-val BotCommand: BotCommandHolder.BotCommand.type = BotCommandHolder.BotCommand
+export BotCommandHolder.BotCommand

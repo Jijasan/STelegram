@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.messages.entities
+package messaging.messages.entities.fields.identifiers
 
 import io.circe.{Decoder, Encoder}
 
@@ -18,5 +18,4 @@ object CustomEmojiIdHolder:
   extension (v: CustomEmojiId)
     def value: String = v
 
-type CustomEmojiId = CustomEmojiIdHolder.CustomEmojiId
-val CustomEmojiId: CustomEmojiIdHolder.CustomEmojiId.type = CustomEmojiIdHolder.CustomEmojiId
+export CustomEmojiIdHolder.CustomEmojiId

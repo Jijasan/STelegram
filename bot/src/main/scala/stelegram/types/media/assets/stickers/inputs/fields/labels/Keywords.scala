@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.assets.stickers.inputs
+package media.assets.stickers.inputs.fields.labels
 
 object KeywordsHolder:
   opaque type Keywords = String
@@ -13,5 +13,4 @@ object KeywordsHolder:
   extension (v: Keywords)
     def value: String = v
 
-type Keywords = KeywordsHolder.Keywords
-val Keywords: KeywordsHolder.Keywords.type = KeywordsHolder.Keywords
+export KeywordsHolder.Keywords

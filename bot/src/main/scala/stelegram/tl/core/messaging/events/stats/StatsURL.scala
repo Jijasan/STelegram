@@ -10,6 +10,7 @@ import stelegram.types as nt
 sealed trait StatsURL extends stelegram.tl.core.platform.common.TlObject
 
 object StatsURL:
+
   /** [Telegram TL constructor · statsURL](https://core.telegram.org/constructor/statsURL) */
   final case class StatsURL(
     url: nt.Url

@@ -5,21 +5,23 @@ package bot
 package commerce.payments
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · SuccessfulPayment](https://core.telegram.org/bots/api#successfulpayment) */
 final case class SuccessfulPayment(
   currency: nt.Currency,
-  total_amount: nt.TotalAmount,
-  invoice_payload: nt.InvoicePayload,
-  subscription_expiration_date: Option[nt.SubscriptionExpirationDate] = None,
-  is_recurring: Option[true] = None,
-  is_first_recurring: Option[true] = None,
-  shipping_option_id: Option[nt.ShippingOptionId] = None,
-  order_info: Option[OrderInfo] = None,
-  telegram_payment_charge_id: nt.TelegramPaymentChargeId,
-  provider_payment_charge_id: nt.ProviderPaymentChargeId
+  totalAmount: nt.TotalAmount,
+  invoicePayload: nt.InvoicePayload,
+  subscriptionExpirationDate: Option[nt.SubscriptionExpirationDate] = None,
+  isRecurring: Option[true] = None,
+  isFirstRecurring: Option[true] = None,
+  shippingOptionId: Option[nt.ShippingOptionId] = None,
+  orderInfo: Option[OrderInfo] = None,
+  telegramPaymentChargeId: nt.TelegramPaymentChargeId,
+  providerPaymentChargeId: nt.ProviderPaymentChargeId
 )
 
 object SuccessfulPayment:
-  given decoder: Decoder[SuccessfulPayment] = Decoder.derived
+  given decoder: Decoder[SuccessfulPayment] = ConfiguredDecoder.derived

@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package chats.groups.peers.inputs
+package chats.groups.peers.inputs.fields.flags
 
 object PremiumRequiredHolder:
   opaque type PremiumRequired = Boolean
@@ -13,5 +13,4 @@ object PremiumRequiredHolder:
   extension (v: PremiumRequired)
     def value: Boolean = v
 
-type PremiumRequired = PremiumRequiredHolder.PremiumRequired
-val PremiumRequired: PremiumRequiredHolder.PremiumRequired.type = PremiumRequiredHolder.PremiumRequired
+export PremiumRequiredHolder.PremiumRequired

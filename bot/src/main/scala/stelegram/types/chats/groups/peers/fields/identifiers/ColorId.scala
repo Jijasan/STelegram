@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package chats.groups.peers
+package chats.groups.peers.fields.identifiers
 
 object ColorIdHolder:
   opaque type ColorId = Int
@@ -13,5 +13,4 @@ object ColorIdHolder:
   extension (v: ColorId)
     def value: Int = v
 
-type ColorId = ColorIdHolder.ColorId
-val ColorId: ColorIdHolder.ColorId.type = ColorIdHolder.ColorId
+export ColorIdHolder.ColorId

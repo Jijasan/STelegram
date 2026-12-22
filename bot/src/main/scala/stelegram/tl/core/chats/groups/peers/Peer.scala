@@ -10,18 +10,21 @@ import stelegram.types as nt
 sealed trait Peer extends stelegram.tl.core.platform.common.TlObject
 
 object Peer:
+
   /** [Telegram TL constructor · peerUser](https://core.telegram.org/constructor/peerUser) */
   final case class PeerUser(
-    user_id: nt.UserId
+    userId: nt.UserId
   ) extends stelegram.tl.core.chats.groups.peers.Peer:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1498486562)
+
   /** [Telegram TL constructor · peerChat](https://core.telegram.org/constructor/peerChat) */
   final case class PeerChat(
-    chat_id: nt.ChatId
+    chatId: nt.ChatId
   ) extends stelegram.tl.core.chats.groups.peers.Peer:
     val constructorId: nt.ConstructorId = nt.ConstructorId(918946202)
+
   /** [Telegram TL constructor · peerChannel](https://core.telegram.org/constructor/peerChannel) */
   final case class PeerChannel(
-    channel_id: nt.ChannelId
+    channelId: nt.ChannelId
   ) extends stelegram.tl.core.chats.groups.peers.Peer:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1566230754)

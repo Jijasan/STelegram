@@ -10,18 +10,19 @@ import stelegram.types as nt
 sealed trait Theme extends stelegram.tl.core.platform.common.TlObject
 
 object Theme:
+
   /** [Telegram TL constructor · theme](https://core.telegram.org/constructor/theme) */
   final case class Theme(
     creator: nt.Creator = nt.Creator(false),
     default: nt.Default = nt.Default(false),
-    for_chat: nt.ForChat = nt.ForChat(false),
+    forChat: nt.ForChat = nt.ForChat(false),
     id: nt.ThemeId,
-    access_hash: nt.AccessHash,
+    accessHash: nt.AccessHash,
     slug: nt.Slug,
     title: nt.Title,
     document: Option[tl.Document] = None,
     settings: Option[Vector[tl.ThemeSettings]] = None,
     emoticon: Option[nt.Emoticon] = None,
-    installs_count: Option[nt.InstallsCount] = None
+    installsCount: Option[nt.InstallsCount] = None
   ) extends stelegram.tl.core.chats.appearance.Theme:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1609668650)

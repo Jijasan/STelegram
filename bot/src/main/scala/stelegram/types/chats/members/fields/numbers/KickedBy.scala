@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package chats.members
+package chats.members.fields.numbers
 
 object KickedByHolder:
   opaque type KickedBy = Long
@@ -13,5 +13,4 @@ object KickedByHolder:
   extension (v: KickedBy)
     def value: Long = v
 
-type KickedBy = KickedByHolder.KickedBy
-val KickedBy: KickedByHolder.KickedBy.type = KickedByHolder.KickedBy
+export KickedByHolder.KickedBy

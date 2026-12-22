@@ -10,11 +10,12 @@ import stelegram.types as nt
 sealed trait SavedContact extends stelegram.tl.core.platform.common.TlObject
 
 object SavedContact:
+
   /** [Telegram TL constructor · savedPhoneContact](https://core.telegram.org/constructor/savedPhoneContact) */
   final case class SavedPhoneContact(
     phone: nt.Phone,
-    first_name: nt.FirstName,
-    last_name: nt.LastName,
+    firstName: nt.FirstName,
+    lastName: nt.LastName,
     date: nt.DateInt
   ) extends stelegram.tl.core.platform.identity.users.contacts.imports.SavedContact:
     val constructorId: nt.ConstructorId = nt.ConstructorId(289586518)

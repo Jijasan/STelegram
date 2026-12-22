@@ -13,5 +13,4 @@ object DataHashHolder:
   extension (v: DataHash)
     def value: String = v
 
-type DataHash = DataHashHolder.DataHash
-val DataHash: DataHashHolder.DataHash.type = DataHashHolder.DataHash
+export DataHashHolder.DataHash

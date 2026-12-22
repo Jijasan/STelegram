@@ -13,5 +13,4 @@ object CollectionIdHolder:
   extension (v: CollectionId)
     def value: Int = v
 
-type CollectionId = CollectionIdHolder.CollectionId
-val CollectionId: CollectionIdHolder.CollectionId.type = CollectionIdHolder.CollectionId
+export CollectionIdHolder.CollectionId

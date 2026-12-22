@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.assets.files.web
+package media.assets.files.web.fields.labels
 
 object SiteNameHolder:
   opaque type SiteName = String
@@ -13,5 +13,4 @@ object SiteNameHolder:
   extension (v: SiteName)
     def value: String = v
 
-type SiteName = SiteNameHolder.SiteName
-val SiteName: SiteNameHolder.SiteName.type = SiteNameHolder.SiteName
+export SiteNameHolder.SiteName

@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.content.keyboards
+package messaging.content.keyboards.fields.identifiers
 
 import io.circe.Decoder
 
@@ -17,5 +17,4 @@ object PreparedKeyboardButtonIdHolder:
   extension (v: PreparedKeyboardButtonId)
     def value: String = v
 
-type PreparedKeyboardButtonId = PreparedKeyboardButtonIdHolder.PreparedKeyboardButtonId
-val PreparedKeyboardButtonId: PreparedKeyboardButtonIdHolder.PreparedKeyboardButtonId.type = PreparedKeyboardButtonIdHolder.PreparedKeyboardButtonId
+export PreparedKeyboardButtonIdHolder.PreparedKeyboardButtonId

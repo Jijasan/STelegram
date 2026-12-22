@@ -13,5 +13,4 @@ object AvgCharsHolder:
   extension (v: AvgChars)
     def value: Int = v
 
-type AvgChars = AvgCharsHolder.AvgChars
-val AvgChars: AvgCharsHolder.AvgChars.type = AvgCharsHolder.AvgChars
+export AvgCharsHolder.AvgChars

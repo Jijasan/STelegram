@@ -13,5 +13,4 @@ object StoriesMutedHolder:
   extension (v: StoriesMuted)
     def value: Boolean = v
 
-type StoriesMuted = StoriesMutedHolder.StoriesMuted
-val StoriesMuted: StoriesMutedHolder.StoriesMuted.type = StoriesMutedHolder.StoriesMuted
+export StoriesMutedHolder.StoriesMuted

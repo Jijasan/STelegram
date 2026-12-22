@@ -10,27 +10,29 @@ import stelegram.types as nt
 sealed trait MessageReplyHeader extends stelegram.tl.core.platform.common.TlObject
 
 object MessageReplyHeader:
+
   /** [Telegram TL constructor · messageReplyHeader](https://core.telegram.org/constructor/messageReplyHeader) */
   final case class MessageReplyHeader(
-    reply_to_scheduled: nt.ReplyToScheduled = nt.ReplyToScheduled(false),
-    forum_topic: nt.ForumTopic = nt.ForumTopic(false),
+    replyToScheduled: nt.ReplyToScheduled = nt.ReplyToScheduled(false),
+    forumTopic: nt.ForumTopic = nt.ForumTopic(false),
     quote: nt.QuoteBoolean = nt.QuoteBoolean(false),
-    reply_to_ephemeral: nt.ReplyToEphemeral = nt.ReplyToEphemeral(false),
-    reply_to_msg_id: Option[nt.ReplyToMsgId] = None,
-    reply_to_peer_id: Option[tl.Peer] = None,
-    reply_from: Option[tl.MessageFwdHeader] = None,
-    reply_media: Option[tl.MessageMedia] = None,
-    reply_to_top_id: Option[nt.ReplyToTopId] = None,
-    quote_text: Option[nt.QuoteText] = None,
-    quote_entities: Option[Vector[tl.MessageEntity]] = None,
-    quote_offset: Option[nt.QuoteOffset] = None,
-    todo_item_id: Option[nt.TodoItemId] = None,
-    poll_option: Option[nt.PollOption] = None
+    replyToEphemeral: nt.ReplyToEphemeral = nt.ReplyToEphemeral(false),
+    replyToMsgId: Option[nt.ReplyToMsgId] = None,
+    replyToPeerId: Option[tl.Peer] = None,
+    replyFrom: Option[tl.MessageFwdHeader] = None,
+    replyMedia: Option[tl.MessageMedia] = None,
+    replyToTopId: Option[nt.ReplyToTopId] = None,
+    quoteText: Option[nt.QuoteText] = None,
+    quoteEntities: Option[Vector[tl.MessageEntity]] = None,
+    quoteOffset: Option[nt.QuoteOffset] = None,
+    todoItemId: Option[nt.TodoItemId] = None,
+    pollOption: Option[nt.PollOption] = None
   ) extends stelegram.tl.core.messaging.routing.replies.MessageReplyHeader:
     val constructorId: nt.ConstructorId = nt.ConstructorId(462937446)
+
   /** [Telegram TL constructor · messageReplyStoryHeader](https://core.telegram.org/constructor/messageReplyStoryHeader) */
   final case class MessageReplyStoryHeader(
     peer: tl.Peer,
-    story_id: nt.StoryIdInt
+    storyId: nt.StoryIdInt
   ) extends stelegram.tl.core.messaging.routing.replies.MessageReplyHeader:
     val constructorId: nt.ConstructorId = nt.ConstructorId(240843065)

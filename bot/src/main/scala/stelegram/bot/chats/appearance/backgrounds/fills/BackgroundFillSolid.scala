@@ -5,6 +5,8 @@ package bot
 package chats.appearance.backgrounds.fills
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · BackgroundFillSolid](https://core.telegram.org/bots/api#backgroundfillsolid) */
@@ -16,4 +18,4 @@ final case class BackgroundFillSolid(
 object BackgroundFillSolid:
   export BackgroundFill.{decoder as backgroundFillDecoder}
 
-  given decoder: Decoder[BackgroundFillSolid] = Decoder.derived
+  given decoder: Decoder[BackgroundFillSolid] = ConfiguredDecoder.derived

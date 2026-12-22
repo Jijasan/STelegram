@@ -10,18 +10,23 @@ import stelegram.types as nt
 sealed trait BaseTheme extends stelegram.tl.core.platform.common.TlObject
 
 object BaseTheme:
+
   /** [Telegram TL constructor · baseThemeClassic](https://core.telegram.org/constructor/baseThemeClassic) */
   case object BaseThemeClassic extends stelegram.tl.core.chats.appearance.BaseTheme:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1012849566)
+
   /** [Telegram TL constructor · baseThemeDay](https://core.telegram.org/constructor/baseThemeDay) */
   case object BaseThemeDay extends stelegram.tl.core.chats.appearance.BaseTheme:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-69724536)
+
   /** [Telegram TL constructor · baseThemeNight](https://core.telegram.org/constructor/baseThemeNight) */
   case object BaseThemeNight extends stelegram.tl.core.chats.appearance.BaseTheme:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1212997976)
+
   /** [Telegram TL constructor · baseThemeTinted](https://core.telegram.org/constructor/baseThemeTinted) */
   case object BaseThemeTinted extends stelegram.tl.core.chats.appearance.BaseTheme:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1834973166)
+
   /** [Telegram TL constructor · baseThemeArctic](https://core.telegram.org/constructor/baseThemeArctic) */
   case object BaseThemeArctic extends stelegram.tl.core.chats.appearance.BaseTheme:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1527845466)

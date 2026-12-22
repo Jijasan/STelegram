@@ -5,24 +5,26 @@ package bot
 package commerce.business
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 
 /** [Telegram Bot API · BusinessBotRights](https://core.telegram.org/bots/api#businessbotrights) */
 final case class BusinessBotRights(
-  can_reply: Option[true] = None,
-  can_read_messages: Option[true] = None,
-  can_delete_sent_messages: Option[true] = None,
-  can_delete_all_messages: Option[true] = None,
-  can_edit_name: Option[true] = None,
-  can_edit_bio: Option[true] = None,
-  can_edit_profile_photo: Option[true] = None,
-  can_edit_username: Option[true] = None,
-  can_change_gift_settings: Option[true] = None,
-  can_view_gifts_and_stars: Option[true] = None,
-  can_convert_gifts_to_stars: Option[true] = None,
-  can_transfer_and_upgrade_gifts: Option[true] = None,
-  can_transfer_stars: Option[true] = None,
-  can_manage_stories: Option[true] = None
+  canReply: Option[true] = None,
+  canReadMessages: Option[true] = None,
+  canDeleteSentMessages: Option[true] = None,
+  canDeleteAllMessages: Option[true] = None,
+  canEditName: Option[true] = None,
+  canEditBio: Option[true] = None,
+  canEditProfilePhoto: Option[true] = None,
+  canEditUsername: Option[true] = None,
+  canChangeGiftSettings: Option[true] = None,
+  canViewGiftsAndStars: Option[true] = None,
+  canConvertGiftsToStars: Option[true] = None,
+  canTransferAndUpgradeGifts: Option[true] = None,
+  canTransferStars: Option[true] = None,
+  canManageStories: Option[true] = None
 )
 
 object BusinessBotRights:
-  given decoder: Decoder[BusinessBotRights] = Decoder.derived
+  given decoder: Decoder[BusinessBotRights] = ConfiguredDecoder.derived

@@ -9,6 +9,7 @@ import stelegram.types as nt
 sealed trait Blocked extends stelegram.tl.core.platform.common.TlObject
 
 object Blocked:
+
   /** [Telegram TL constructor · contacts.blocked](https://core.telegram.org/constructor/contacts.blocked) */
   final case class Blocked(
     blocked: Vector[tl.PeerBlocked],
@@ -16,6 +17,7 @@ object Blocked:
     users: Vector[tl.User]
   ) extends stelegram.tl.namespaces.access.contacts.Blocked:
     val constructorId: nt.ConstructorId = nt.ConstructorId(182326673)
+
   /** [Telegram TL constructor · contacts.blockedSlice](https://core.telegram.org/constructor/contacts.blockedSlice) */
   final case class BlockedSlice(
     count: nt.Count,

@@ -3,19 +3,21 @@
 package stelegram.api.accounts.commerce.businessassets.domain.requests
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.api.BotMethod
 import stelegram.api.accounts.commerce.businessassets.domain.responses.TransferGiftResponse
 import stelegram.types as nt
 
 /** Parameters for [transferGift](https://core.telegram.org/bots/api#transfergift). */
 final case class TransferGiftRequest(
-  business_connection_id: nt.BusinessConnectionId,
-  owned_gift_id: nt.OwnedGiftId,
-  new_owner_chat_id: nt.ChatId,
-  star_count: Option[nt.StarCount] = None
+  businessConnectionId: nt.BusinessConnectionId,
+  ownedGiftId: nt.OwnedGiftId,
+  newOwnerChatId: nt.ChatId,
+  starCount: Option[nt.StarCount] = None
 )
 
 object TransferGiftRequest:
-  given encoder: Encoder.AsObject[TransferGiftRequest] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[TransferGiftRequest] = ConfiguredEncoder.derived
   given method: BotMethod[TransferGiftRequest, TransferGiftResponse] =
     BotMethod(nt.BotMethodName("transferGift"))

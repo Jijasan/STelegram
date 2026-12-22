@@ -10,19 +10,22 @@ import stelegram.types as nt
 sealed trait InputGroupCall extends stelegram.tl.core.platform.common.TlObject
 
 object InputGroupCall:
+
   /** [Telegram TL constructor · inputGroupCall](https://core.telegram.org/constructor/inputGroupCall) */
   final case class InputGroupCall(
     id: nt.InputGroupCallId,
-    access_hash: nt.AccessHash
+    accessHash: nt.AccessHash
   ) extends stelegram.tl.core.chats.groups.calls.InputGroupCall:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-659913713)
+
   /** [Telegram TL constructor · inputGroupCallSlug](https://core.telegram.org/constructor/inputGroupCallSlug) */
   final case class InputGroupCallSlug(
     slug: nt.Slug
   ) extends stelegram.tl.core.chats.groups.calls.InputGroupCall:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-33127873)
+
   /** [Telegram TL constructor · inputGroupCallInviteMessage](https://core.telegram.org/constructor/inputGroupCallInviteMessage) */
   final case class InputGroupCallInviteMessage(
-    msg_id: nt.MsgId
+    msgId: nt.MsgId
   ) extends stelegram.tl.core.chats.groups.calls.InputGroupCall:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1945083841)

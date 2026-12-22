@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.content.keyboards.inline
+package messaging.content.keyboards.inline.fields.labels
 
 import io.circe.{Decoder, Encoder}
 
@@ -18,5 +18,4 @@ object ForwardTextHolder:
   extension (v: ForwardText)
     def value: String = v
 
-type ForwardText = ForwardTextHolder.ForwardText
-val ForwardText: ForwardTextHolder.ForwardText.type = ForwardTextHolder.ForwardText
+export ForwardTextHolder.ForwardText

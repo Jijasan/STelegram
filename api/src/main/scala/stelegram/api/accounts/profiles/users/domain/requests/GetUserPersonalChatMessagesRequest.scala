@@ -3,17 +3,19 @@
 package stelegram.api.accounts.profiles.users.domain.requests
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.api.BotMethod
 import stelegram.api.accounts.profiles.users.domain.responses.GetUserPersonalChatMessagesResponse
 import stelegram.types as nt
 
 /** Parameters for [getUserPersonalChatMessages](https://core.telegram.org/bots/api#getuserpersonalchatmessages). */
 final case class GetUserPersonalChatMessagesRequest(
-  user_id: nt.UserId,
+  userId: nt.UserId,
   limit: nt.Limit
 )
 
 object GetUserPersonalChatMessagesRequest:
-  given encoder: Encoder.AsObject[GetUserPersonalChatMessagesRequest] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[GetUserPersonalChatMessagesRequest] = ConfiguredEncoder.derived
   given method: BotMethod[GetUserPersonalChatMessagesRequest, GetUserPersonalChatMessagesResponse] =
     BotMethod(nt.BotMethodName("getUserPersonalChatMessages"))

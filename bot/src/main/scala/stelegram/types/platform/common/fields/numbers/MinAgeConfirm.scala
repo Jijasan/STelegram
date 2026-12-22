@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package platform.common
+package platform.common.fields.numbers
 
 object MinAgeConfirmHolder:
   opaque type MinAgeConfirm = Int
@@ -13,5 +13,4 @@ object MinAgeConfirmHolder:
   extension (v: MinAgeConfirm)
     def value: Int = v
 
-type MinAgeConfirm = MinAgeConfirmHolder.MinAgeConfirm
-val MinAgeConfirm: MinAgeConfirmHolder.MinAgeConfirm.type = MinAgeConfirmHolder.MinAgeConfirm
+export MinAgeConfirmHolder.MinAgeConfirm

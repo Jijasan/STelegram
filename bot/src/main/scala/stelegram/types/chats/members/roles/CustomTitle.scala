@@ -18,5 +18,4 @@ object CustomTitleHolder:
   extension (v: CustomTitle)
     def value: String = v
 
-type CustomTitle = CustomTitleHolder.CustomTitle
-val CustomTitle: CustomTitleHolder.CustomTitle.type = CustomTitleHolder.CustomTitle
+export CustomTitleHolder.CustomTitle

@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package commerce.promotions
+package commerce.promotions.fields.identifiers
 
 object AdminDisallowedChatIdHolder:
   opaque type AdminDisallowedChatId = Long
@@ -13,5 +13,4 @@ object AdminDisallowedChatIdHolder:
   extension (v: AdminDisallowedChatId)
     def value: Long = v
 
-type AdminDisallowedChatId = AdminDisallowedChatIdHolder.AdminDisallowedChatId
-val AdminDisallowedChatId: AdminDisallowedChatIdHolder.AdminDisallowedChatId.type = AdminDisallowedChatIdHolder.AdminDisallowedChatId
+export AdminDisallowedChatIdHolder.AdminDisallowedChatId

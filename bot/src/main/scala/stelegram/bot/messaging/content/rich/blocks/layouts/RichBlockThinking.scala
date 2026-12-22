@@ -5,6 +5,8 @@ package bot
 package messaging.content.rich.blocks.layouts
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 
 /** [Telegram Bot API · RichBlockThinking](https://core.telegram.org/bots/api#richblockthinking) */
 final case class RichBlockThinking(
@@ -13,4 +15,4 @@ final case class RichBlockThinking(
 )
 
 object RichBlockThinking:
-  given decoder: Decoder[RichBlockThinking] = Decoder.derived
+  given decoder: Decoder[RichBlockThinking] = ConfiguredDecoder.derived

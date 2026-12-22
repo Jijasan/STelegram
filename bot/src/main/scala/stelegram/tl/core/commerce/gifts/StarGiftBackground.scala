@@ -10,10 +10,11 @@ import stelegram.types as nt
 sealed trait StarGiftBackground extends stelegram.tl.core.platform.common.TlObject
 
 object StarGiftBackground:
+
   /** [Telegram TL constructor · starGiftBackground](https://core.telegram.org/constructor/starGiftBackground) */
   final case class StarGiftBackground(
-    center_color: nt.CenterColorInt,
-    edge_color: nt.EdgeColorInt,
-    text_color: nt.TextColorInt
+    centerColor: nt.CenterColorInt,
+    edgeColor: nt.EdgeColorInt,
+    textColor: nt.TextColorInt
   ) extends stelegram.tl.core.commerce.gifts.StarGiftBackground:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1342872680)

@@ -17,5 +17,4 @@ object StartParameterHolder:
   extension (v: StartParameter)
     def value: String = v
 
-type StartParameter = StartParameterHolder.StartParameter
-val StartParameter: StartParameterHolder.StartParameter.type = StartParameterHolder.StartParameter
+export StartParameterHolder.StartParameter

@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.events.calls
+package messaging.events.calls.fields.binary
 
 object GAHashHolder:
   opaque type GAHash = Vector[Byte]
@@ -13,5 +13,4 @@ object GAHashHolder:
   extension (v: GAHash)
     def value: Vector[Byte] = v
 
-type GAHash = GAHashHolder.GAHash
-val GAHash: GAHashHolder.GAHash.type = GAHashHolder.GAHash
+export GAHashHolder.GAHash

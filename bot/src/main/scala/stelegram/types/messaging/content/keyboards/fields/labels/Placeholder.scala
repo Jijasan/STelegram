@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.content.keyboards
+package messaging.content.keyboards.fields.labels
 
 object PlaceholderHolder:
   opaque type Placeholder = String
@@ -13,5 +13,4 @@ object PlaceholderHolder:
   extension (v: Placeholder)
     def value: String = v
 
-type Placeholder = PlaceholderHolder.Placeholder
-val Placeholder: PlaceholderHolder.Placeholder.type = PlaceholderHolder.Placeholder
+export PlaceholderHolder.Placeholder

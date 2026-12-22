@@ -18,5 +18,4 @@ object VcardHolder:
   extension (v: Vcard)
     def value: String = v
 
-type Vcard = VcardHolder.Vcard
-val Vcard: VcardHolder.Vcard.type = VcardHolder.Vcard
+export VcardHolder.Vcard

@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package chats.groups.calls.participants
+package chats.groups.communication.calls.participants.fields.labels
 
 object SemanticsHolder:
   opaque type Semantics = String
@@ -13,5 +13,4 @@ object SemanticsHolder:
   extension (v: Semantics)
     def value: String = v
 
-type Semantics = SemanticsHolder.Semantics
-val Semantics: SemanticsHolder.Semantics.type = SemanticsHolder.Semantics
+export SemanticsHolder.Semantics

@@ -10,10 +10,11 @@ import stelegram.types as nt
 sealed trait BusinessWorkHours extends stelegram.tl.core.platform.common.TlObject
 
 object BusinessWorkHours:
+
   /** [Telegram TL constructor · businessWorkHours](https://core.telegram.org/constructor/businessWorkHours) */
   final case class BusinessWorkHours(
-    open_now: nt.OpenNow = nt.OpenNow(false),
-    timezone_id: nt.TimezoneId,
-    weekly_open: Vector[tl.BusinessWeeklyOpen]
+    openNow: nt.OpenNow = nt.OpenNow(false),
+    timezoneId: nt.TimezoneId,
+    weeklyOpen: Vector[tl.BusinessWeeklyOpen]
   ) extends stelegram.tl.core.commerce.business.hours.BusinessWorkHours:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1936543592)

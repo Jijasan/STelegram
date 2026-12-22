@@ -18,5 +18,4 @@ object ZoomHolder:
   extension (v: Zoom)
     def value: Long = v
 
-type Zoom = ZoomHolder.Zoom
-val Zoom: ZoomHolder.Zoom.type = ZoomHolder.Zoom
+export ZoomHolder.Zoom

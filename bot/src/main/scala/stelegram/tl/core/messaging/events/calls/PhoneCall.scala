@@ -10,69 +10,75 @@ import stelegram.types as nt
 sealed trait PhoneCall extends stelegram.tl.core.platform.common.TlObject
 
 object PhoneCall:
+
   /** [Telegram TL constructor · phoneCallEmpty](https://core.telegram.org/constructor/phoneCallEmpty) */
   final case class PhoneCallEmpty(
     id: nt.PhoneCallId
   ) extends stelegram.tl.core.messaging.events.calls.PhoneCall:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1399245077)
+
   /** [Telegram TL constructor · phoneCallWaiting](https://core.telegram.org/constructor/phoneCallWaiting) */
   final case class PhoneCallWaiting(
     video: nt.VideoBoolean = nt.VideoBoolean(false),
     id: nt.PhoneCallId,
-    access_hash: nt.AccessHash,
+    accessHash: nt.AccessHash,
     date: nt.DateInt,
-    admin_id: nt.AdminId,
-    participant_id: nt.ParticipantId,
+    adminId: nt.AdminId,
+    participantId: nt.ParticipantId,
     protocol: tl.PhoneCallProtocol,
-    receive_date: Option[nt.ReceiveDate] = None
+    receiveDate: Option[nt.ReceiveDate] = None
   ) extends stelegram.tl.core.messaging.events.calls.PhoneCall:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-987599081)
+
   /** [Telegram TL constructor · phoneCallRequested](https://core.telegram.org/constructor/phoneCallRequested) */
   final case class PhoneCallRequested(
     video: nt.VideoBoolean = nt.VideoBoolean(false),
     id: nt.PhoneCallId,
-    access_hash: nt.AccessHash,
+    accessHash: nt.AccessHash,
     date: nt.DateInt,
-    admin_id: nt.AdminId,
-    participant_id: nt.ParticipantId,
-    g_a_hash: nt.GAHash,
+    adminId: nt.AdminId,
+    participantId: nt.ParticipantId,
+    gAHash: nt.GAHash,
     protocol: tl.PhoneCallProtocol
   ) extends stelegram.tl.core.messaging.events.calls.PhoneCall:
     val constructorId: nt.ConstructorId = nt.ConstructorId(347139340)
+
   /** [Telegram TL constructor · phoneCallAccepted](https://core.telegram.org/constructor/phoneCallAccepted) */
   final case class PhoneCallAccepted(
     video: nt.VideoBoolean = nt.VideoBoolean(false),
     id: nt.PhoneCallId,
-    access_hash: nt.AccessHash,
+    accessHash: nt.AccessHash,
     date: nt.DateInt,
-    admin_id: nt.AdminId,
-    participant_id: nt.ParticipantId,
-    g_b: nt.GB,
+    adminId: nt.AdminId,
+    participantId: nt.ParticipantId,
+    gB: nt.GB,
     protocol: tl.PhoneCallProtocol
   ) extends stelegram.tl.core.messaging.events.calls.PhoneCall:
     val constructorId: nt.ConstructorId = nt.ConstructorId(912311057)
+
   /** [Telegram TL constructor · phoneCall](https://core.telegram.org/constructor/phoneCall) */
   final case class PhoneCall(
-    p2p_allowed: nt.P2pAllowed = nt.P2pAllowed(false),
+    p2pAllowed: nt.P2pAllowed = nt.P2pAllowed(false),
     video: nt.VideoBoolean = nt.VideoBoolean(false),
-    conference_supported: nt.ConferenceSupported = nt.ConferenceSupported(false),
+    conferenceSupported: nt.ConferenceSupported = nt.ConferenceSupported(false),
     id: nt.PhoneCallId,
-    access_hash: nt.AccessHash,
+    accessHash: nt.AccessHash,
     date: nt.DateInt,
-    admin_id: nt.AdminId,
-    participant_id: nt.ParticipantId,
-    g_a_or_b: nt.GAOrB,
-    key_fingerprint: nt.KeyFingerprint,
+    adminId: nt.AdminId,
+    participantId: nt.ParticipantId,
+    gAOrB: nt.GAOrB,
+    keyFingerprint: nt.KeyFingerprint,
     protocol: tl.PhoneCallProtocol,
     connections: Vector[tl.PhoneConnection],
-    start_date: nt.StartDateInt,
-    custom_parameters: Option[tl.DataJSON] = None
+    startDate: nt.StartDateInt,
+    customParameters: Option[tl.DataJSON] = None
   ) extends stelegram.tl.core.messaging.events.calls.PhoneCall:
     val constructorId: nt.ConstructorId = nt.ConstructorId(810769141)
+
   /** [Telegram TL constructor · phoneCallDiscarded](https://core.telegram.org/constructor/phoneCallDiscarded) */
   final case class PhoneCallDiscarded(
-    need_rating: nt.NeedRating = nt.NeedRating(false),
-    need_debug: nt.NeedDebug = nt.NeedDebug(false),
+    needRating: nt.NeedRating = nt.NeedRating(false),
+    needDebug: nt.NeedDebug = nt.NeedDebug(false),
     video: nt.VideoBoolean = nt.VideoBoolean(false),
     id: nt.PhoneCallId,
     reason: Option[tl.PhoneCallDiscardReason] = None,

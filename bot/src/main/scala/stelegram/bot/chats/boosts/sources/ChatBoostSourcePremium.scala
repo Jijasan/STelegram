@@ -5,6 +5,8 @@ package bot
 package chats.boosts.sources
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 
 /** [Telegram Bot API · ChatBoostSourcePremium](https://core.telegram.org/bots/api#chatboostsourcepremium) */
 final case class ChatBoostSourcePremium(
@@ -15,4 +17,4 @@ final case class ChatBoostSourcePremium(
 object ChatBoostSourcePremium:
   export ChatBoostSource.{decoder as chatBoostSourceDecoder}
 
-  given decoder: Decoder[ChatBoostSourcePremium] = Decoder.derived
+  given decoder: Decoder[ChatBoostSourcePremium] = ConfiguredDecoder.derived

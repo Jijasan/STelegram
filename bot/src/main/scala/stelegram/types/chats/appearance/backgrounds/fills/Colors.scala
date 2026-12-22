@@ -17,5 +17,4 @@ object ColorsHolder:
   extension (v: Colors)
     def value: Long = v
 
-type Colors = ColorsHolder.Colors
-val Colors: ColorsHolder.Colors.type = ColorsHolder.Colors
+export ColorsHolder.Colors

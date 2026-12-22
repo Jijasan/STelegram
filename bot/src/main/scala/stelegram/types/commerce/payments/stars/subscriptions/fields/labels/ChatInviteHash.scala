@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package commerce.payments.stars.subscriptions
+package commerce.payments.stars.subscriptions.fields.labels
 
 object ChatInviteHashHolder:
   opaque type ChatInviteHash = String
@@ -13,5 +13,4 @@ object ChatInviteHashHolder:
   extension (v: ChatInviteHash)
     def value: String = v
 
-type ChatInviteHash = ChatInviteHashHolder.ChatInviteHash
-val ChatInviteHash: ChatInviteHashHolder.ChatInviteHash.type = ChatInviteHashHolder.ChatInviteHash
+export ChatInviteHashHolder.ChatInviteHash

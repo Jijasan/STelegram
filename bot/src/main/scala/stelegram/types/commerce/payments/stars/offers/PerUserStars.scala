@@ -13,5 +13,4 @@ object PerUserStarsHolder:
   extension (v: PerUserStars)
     def value: Long = v
 
-type PerUserStars = PerUserStarsHolder.PerUserStars
-val PerUserStars: PerUserStarsHolder.PerUserStars.type = PerUserStarsHolder.PerUserStars
+export PerUserStarsHolder.PerUserStars

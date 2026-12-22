@@ -10,10 +10,11 @@ import stelegram.types as nt
 sealed trait StarGiftActiveAuctionState extends stelegram.tl.core.platform.common.TlObject
 
 object StarGiftActiveAuctionState:
+
   /** [Telegram TL constructor · starGiftActiveAuctionState](https://core.telegram.org/constructor/starGiftActiveAuctionState) */
   final case class StarGiftActiveAuctionState(
     gift: tl.StarGift,
     state: tl.StarGiftAuctionState,
-    user_state: tl.StarGiftAuctionUserState
+    userState: tl.StarGiftAuctionUserState
   ) extends stelegram.tl.core.commerce.gifts.auctions.states.StarGiftActiveAuctionState:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-753154979)

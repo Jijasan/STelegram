@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package platform.apps
+package platform.apps.fields.labels
 
 import io.circe.Decoder
 
@@ -17,5 +17,4 @@ object ButtonTextHolder:
   extension (v: ButtonText)
     def value: String = v
 
-type ButtonText = ButtonTextHolder.ButtonText
-val ButtonText: ButtonTextHolder.ButtonText.type = ButtonTextHolder.ButtonText
+export ButtonTextHolder.ButtonText

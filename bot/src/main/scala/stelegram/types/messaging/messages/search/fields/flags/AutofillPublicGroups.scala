@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.messages.search
+package messaging.messages.search.fields.flags
 
 object AutofillPublicGroupsHolder:
   opaque type AutofillPublicGroups = Boolean
@@ -13,5 +13,4 @@ object AutofillPublicGroupsHolder:
   extension (v: AutofillPublicGroups)
     def value: Boolean = v
 
-type AutofillPublicGroups = AutofillPublicGroupsHolder.AutofillPublicGroups
-val AutofillPublicGroups: AutofillPublicGroupsHolder.AutofillPublicGroups.type = AutofillPublicGroupsHolder.AutofillPublicGroups
+export AutofillPublicGroupsHolder.AutofillPublicGroups

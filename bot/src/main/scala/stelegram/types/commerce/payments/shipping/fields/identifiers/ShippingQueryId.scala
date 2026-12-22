@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package commerce.payments.shipping
+package commerce.payments.shipping.fields.identifiers
 
 import io.circe.Decoder
 
@@ -17,5 +17,4 @@ object ShippingQueryIdHolder:
   extension (v: ShippingQueryId)
     def value: String = v
 
-type ShippingQueryId = ShippingQueryIdHolder.ShippingQueryId
-val ShippingQueryId: ShippingQueryIdHolder.ShippingQueryId.type = ShippingQueryIdHolder.ShippingQueryId
+export ShippingQueryIdHolder.ShippingQueryId

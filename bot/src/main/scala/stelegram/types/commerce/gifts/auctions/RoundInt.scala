@@ -13,5 +13,4 @@ object RoundIntHolder:
   extension (v: RoundInt)
     def value: Int = v
 
-type RoundInt = RoundIntHolder.RoundInt
-val RoundInt: RoundIntHolder.RoundInt.type = RoundIntHolder.RoundInt
+export RoundIntHolder.RoundInt

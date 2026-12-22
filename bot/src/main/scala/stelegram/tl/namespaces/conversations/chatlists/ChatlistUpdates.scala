@@ -9,9 +9,10 @@ import stelegram.types as nt
 sealed trait ChatlistUpdates extends stelegram.tl.core.platform.common.TlObject
 
 object ChatlistUpdates:
+
   /** [Telegram TL constructor · chatlists.chatlistUpdates](https://core.telegram.org/constructor/chatlists.chatlistUpdates) */
   final case class ChatlistUpdates(
-    missing_peers: Vector[tl.Peer],
+    missingPeers: Vector[tl.Peer],
     chats: Vector[tl.Chat],
     users: Vector[tl.User]
   ) extends stelegram.tl.namespaces.conversations.chatlists.ChatlistUpdates:

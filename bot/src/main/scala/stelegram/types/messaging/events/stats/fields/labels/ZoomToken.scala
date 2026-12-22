@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.events.stats
+package messaging.events.stats.fields.labels
 
 object ZoomTokenHolder:
   opaque type ZoomToken = String
@@ -13,5 +13,4 @@ object ZoomTokenHolder:
   extension (v: ZoomToken)
     def value: String = v
 
-type ZoomToken = ZoomTokenHolder.ZoomToken
-val ZoomToken: ZoomTokenHolder.ZoomToken.type = ZoomTokenHolder.ZoomToken
+export ZoomTokenHolder.ZoomToken

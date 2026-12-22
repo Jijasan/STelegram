@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.messages.search.results
+package messaging.messages.search.results.fields.identifiers
 
 object MinMsgIdHolder:
   opaque type MinMsgId = Int
@@ -13,5 +13,4 @@ object MinMsgIdHolder:
   extension (v: MinMsgId)
     def value: Int = v
 
-type MinMsgId = MinMsgIdHolder.MinMsgId
-val MinMsgId: MinMsgIdHolder.MinMsgId.type = MinMsgIdHolder.MinMsgId
+export MinMsgIdHolder.MinMsgId

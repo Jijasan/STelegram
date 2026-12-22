@@ -10,18 +10,21 @@ import stelegram.types as nt
 sealed trait StickerSetCovered extends stelegram.tl.core.platform.common.TlObject
 
 object StickerSetCovered:
+
   /** [Telegram TL constructor · stickerSetCovered](https://core.telegram.org/constructor/stickerSetCovered) */
   final case class StickerSetCovered(
     set: tl.StickerSet,
     cover: tl.Document
   ) extends stelegram.tl.core.media.assets.stickers.StickerSetCovered:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1678812626)
+
   /** [Telegram TL constructor · stickerSetMultiCovered](https://core.telegram.org/constructor/stickerSetMultiCovered) */
   final case class StickerSetMultiCovered(
     set: tl.StickerSet,
     covers: Vector[tl.Document]
   ) extends stelegram.tl.core.media.assets.stickers.StickerSetCovered:
     val constructorId: nt.ConstructorId = nt.ConstructorId(872932635)
+
   /** [Telegram TL constructor · stickerSetFullCovered](https://core.telegram.org/constructor/stickerSetFullCovered) */
   final case class StickerSetFullCovered(
     set: tl.StickerSet,
@@ -30,6 +33,7 @@ object StickerSetCovered:
     documents: Vector[tl.Document]
   ) extends stelegram.tl.core.media.assets.stickers.StickerSetCovered:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1087454222)
+
   /** [Telegram TL constructor · stickerSetNoCovered](https://core.telegram.org/constructor/stickerSetNoCovered) */
   final case class StickerSetNoCovered(
     set: tl.StickerSet

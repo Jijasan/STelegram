@@ -17,5 +17,4 @@ object NextOffsetHolder:
   extension (v: NextOffset)
     def value: String = v
 
-type NextOffset = NextOffsetHolder.NextOffset
-val NextOffset: NextOffsetHolder.NextOffset.type = NextOffsetHolder.NextOffset
+export NextOffsetHolder.NextOffset

@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.inputs.visual
+package media.inputs.visual.fields.flags
 
 import io.circe.Encoder
 
@@ -17,5 +17,4 @@ object SupportsStreamingHolder:
   extension (v: SupportsStreaming)
     def value: Boolean = v
 
-type SupportsStreaming = SupportsStreamingHolder.SupportsStreaming
-val SupportsStreaming: SupportsStreamingHolder.SupportsStreaming.type = SupportsStreamingHolder.SupportsStreaming
+export SupportsStreamingHolder.SupportsStreaming

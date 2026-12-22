@@ -10,9 +10,10 @@ import stelegram.types as nt
 sealed trait PopularContact extends stelegram.tl.core.platform.common.TlObject
 
 object PopularContact:
+
   /** [Telegram TL constructor · popularContact](https://core.telegram.org/constructor/popularContact) */
   final case class PopularContact(
-    client_id: nt.ClientId,
+    clientId: nt.ClientId,
     importers: nt.Importers
   ) extends stelegram.tl.core.platform.identity.users.contacts.imports.PopularContact:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1558266229)

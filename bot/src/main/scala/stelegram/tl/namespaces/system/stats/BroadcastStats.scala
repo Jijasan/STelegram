@@ -9,29 +9,30 @@ import stelegram.types as nt
 sealed trait BroadcastStats extends stelegram.tl.core.platform.common.TlObject
 
 object BroadcastStats:
+
   /** [Telegram TL constructor · stats.broadcastStats](https://core.telegram.org/constructor/stats.broadcastStats) */
   final case class BroadcastStats(
     period: tl.StatsDateRangeDays,
     followers: tl.StatsAbsValueAndPrev,
-    views_per_post: tl.StatsAbsValueAndPrev,
-    shares_per_post: tl.StatsAbsValueAndPrev,
-    reactions_per_post: tl.StatsAbsValueAndPrev,
-    views_per_story: tl.StatsAbsValueAndPrev,
-    shares_per_story: tl.StatsAbsValueAndPrev,
-    reactions_per_story: tl.StatsAbsValueAndPrev,
-    enabled_notifications: tl.StatsPercentValue,
-    growth_graph: tl.StatsGraph,
-    followers_graph: tl.StatsGraph,
-    mute_graph: tl.StatsGraph,
-    top_hours_graph: tl.StatsGraph,
-    interactions_graph: tl.StatsGraph,
-    iv_interactions_graph: tl.StatsGraph,
-    views_by_source_graph: tl.StatsGraph,
-    new_followers_by_source_graph: tl.StatsGraph,
-    languages_graph: tl.StatsGraph,
-    reactions_by_emotion_graph: tl.StatsGraph,
-    story_interactions_graph: tl.StatsGraph,
-    story_reactions_by_emotion_graph: tl.StatsGraph,
-    recent_posts_interactions: Vector[tl.PostInteractionCounters]
+    viewsPerPost: tl.StatsAbsValueAndPrev,
+    sharesPerPost: tl.StatsAbsValueAndPrev,
+    reactionsPerPost: tl.StatsAbsValueAndPrev,
+    viewsPerStory: tl.StatsAbsValueAndPrev,
+    sharesPerStory: tl.StatsAbsValueAndPrev,
+    reactionsPerStory: tl.StatsAbsValueAndPrev,
+    enabledNotifications: tl.StatsPercentValue,
+    growthGraph: tl.StatsGraph,
+    followersGraph: tl.StatsGraph,
+    muteGraph: tl.StatsGraph,
+    topHoursGraph: tl.StatsGraph,
+    interactionsGraph: tl.StatsGraph,
+    ivInteractionsGraph: tl.StatsGraph,
+    viewsBySourceGraph: tl.StatsGraph,
+    newFollowersBySourceGraph: tl.StatsGraph,
+    languagesGraph: tl.StatsGraph,
+    reactionsByEmotionGraph: tl.StatsGraph,
+    storyInteractionsGraph: tl.StatsGraph,
+    storyReactionsByEmotionGraph: tl.StatsGraph,
+    recentPostsInteractions: Vector[tl.PostInteractionCounters]
   ) extends stelegram.tl.namespaces.system.stats.BroadcastStats:
     val constructorId: nt.ConstructorId = nt.ConstructorId(963421692)

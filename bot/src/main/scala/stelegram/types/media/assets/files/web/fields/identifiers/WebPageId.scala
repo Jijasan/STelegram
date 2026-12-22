@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.assets.files.web
+package media.assets.files.web.fields.identifiers
 
 object WebPageIdHolder:
   opaque type WebPageId = Long
@@ -13,5 +13,4 @@ object WebPageIdHolder:
   extension (v: WebPageId)
     def value: Long = v
 
-type WebPageId = WebPageIdHolder.WebPageId
-val WebPageId: WebPageIdHolder.WebPageId.type = WebPageIdHolder.WebPageId
+export WebPageIdHolder.WebPageId

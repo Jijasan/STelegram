@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package chats.members.invitations
+package chats.members.invitations.fields.identifiers
 
 import io.circe.Encoder
 
@@ -17,5 +17,4 @@ object ChatJoinRequestQueryIdHolder:
   extension (v: ChatJoinRequestQueryId)
     def value: String = v
 
-type ChatJoinRequestQueryId = ChatJoinRequestQueryIdHolder.ChatJoinRequestQueryId
-val ChatJoinRequestQueryId: ChatJoinRequestQueryIdHolder.ChatJoinRequestQueryId.type = ChatJoinRequestQueryIdHolder.ChatJoinRequestQueryId
+export ChatJoinRequestQueryIdHolder.ChatJoinRequestQueryId

@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package platform.identity.security.authorization
+package platform.identity.security.authorization.fields.identifiers
 
 object ApiIdHolder:
   opaque type ApiId = Int
@@ -13,5 +13,4 @@ object ApiIdHolder:
   extension (v: ApiId)
     def value: Int = v
 
-type ApiId = ApiIdHolder.ApiId
-val ApiId: ApiIdHolder.ApiId.type = ApiIdHolder.ApiId
+export ApiIdHolder.ApiId

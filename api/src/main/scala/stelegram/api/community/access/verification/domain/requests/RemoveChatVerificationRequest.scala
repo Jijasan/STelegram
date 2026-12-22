@@ -3,16 +3,18 @@
 package stelegram.api.community.access.verification.domain.requests
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.api.BotMethod
 import stelegram.api.community.access.verification.domain.responses.RemoveChatVerificationResponse
 import stelegram.types as nt
 
 /** Parameters for [removeChatVerification](https://core.telegram.org/bots/api#removechatverification). */
 final case class RemoveChatVerificationRequest(
-  chat_id: nt.ChatId | nt.ChatIdString
+  chatId: nt.ChatId | nt.ChatIdString
 )
 
 object RemoveChatVerificationRequest:
-  given encoder: Encoder.AsObject[RemoveChatVerificationRequest] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[RemoveChatVerificationRequest] = ConfiguredEncoder.derived
   given method: BotMethod[RemoveChatVerificationRequest, RemoveChatVerificationResponse] =
     BotMethod(nt.BotMethodName("removeChatVerification"))

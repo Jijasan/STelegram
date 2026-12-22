@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package commerce.payments.credentials
+package commerce.payments.credentials.fields.identifiers
 
 object InputPaymentCredentialsIdHolder:
   opaque type InputPaymentCredentialsId = String
@@ -13,5 +13,4 @@ object InputPaymentCredentialsIdHolder:
   extension (v: InputPaymentCredentialsId)
     def value: String = v
 
-type InputPaymentCredentialsId = InputPaymentCredentialsIdHolder.InputPaymentCredentialsId
-val InputPaymentCredentialsId: InputPaymentCredentialsIdHolder.InputPaymentCredentialsId.type = InputPaymentCredentialsIdHolder.InputPaymentCredentialsId
+export InputPaymentCredentialsIdHolder.InputPaymentCredentialsId

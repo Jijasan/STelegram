@@ -13,5 +13,4 @@ object ShowPreviewsHolder:
   extension (v: ShowPreviews)
     def value: Boolean = v
 
-type ShowPreviews = ShowPreviewsHolder.ShowPreviews
-val ShowPreviews: ShowPreviewsHolder.ShowPreviews.type = ShowPreviewsHolder.ShowPreviews
+export ShowPreviewsHolder.ShowPreviews

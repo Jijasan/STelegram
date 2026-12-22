@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package platform.common.network.language
+package platform.common.network.language.fields.flags
 
 object RtlHolder:
   opaque type Rtl = Boolean
@@ -13,5 +13,4 @@ object RtlHolder:
   extension (v: Rtl)
     def value: Boolean = v
 
-type Rtl = RtlHolder.Rtl
-val Rtl: RtlHolder.Rtl.type = RtlHolder.Rtl
+export RtlHolder.Rtl

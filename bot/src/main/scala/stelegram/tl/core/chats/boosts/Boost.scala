@@ -10,17 +10,18 @@ import stelegram.types as nt
 sealed trait Boost extends stelegram.tl.core.platform.common.TlObject
 
 object Boost:
+
   /** [Telegram TL constructor · boost](https://core.telegram.org/constructor/boost) */
   final case class Boost(
     gift: nt.Gift = nt.Gift(false),
     giveaway: nt.Giveaway = nt.Giveaway(false),
     unclaimed: nt.Unclaimed = nt.Unclaimed(false),
     id: nt.BoostId,
-    user_id: Option[nt.UserId] = None,
-    giveaway_msg_id: Option[nt.GiveawayMsgId] = None,
+    userId: Option[nt.UserId] = None,
+    giveawayMsgId: Option[nt.GiveawayMsgId] = None,
     date: nt.DateInt,
     expires: nt.Expires,
-    used_gift_slug: Option[nt.UsedGiftSlug] = None,
+    usedGiftSlug: Option[nt.UsedGiftSlug] = None,
     multiplier: Option[nt.Multiplier] = None,
     stars: Option[nt.Stars] = None
   ) extends stelegram.tl.core.chats.boosts.Boost:

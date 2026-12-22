@@ -18,5 +18,4 @@ object AlignHolder:
   extension (v: Align)
     def value: String = v
 
-type Align = AlignHolder.Align
-val Align: AlignHolder.Align.type = AlignHolder.Align
+export AlignHolder.Align

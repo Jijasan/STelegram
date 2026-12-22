@@ -3,17 +3,19 @@
 package stelegram.api.community.management.chats.domain.requests
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.api.BotMethod
 import stelegram.api.community.management.chats.domain.responses.SetChatStickerSetResponse
 import stelegram.types as nt
 
 /** Parameters for [setChatStickerSet](https://core.telegram.org/bots/api#setchatstickerset). */
 final case class SetChatStickerSetRequest(
-  chat_id: nt.ChatId | nt.ChatIdString,
-  sticker_set_name: nt.StickerSetName
+  chatId: nt.ChatId | nt.ChatIdString,
+  stickerSetName: nt.StickerSetName
 )
 
 object SetChatStickerSetRequest:
-  given encoder: Encoder.AsObject[SetChatStickerSetRequest] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[SetChatStickerSetRequest] = ConfiguredEncoder.derived
   given method: BotMethod[SetChatStickerSetRequest, SetChatStickerSetResponse] =
     BotMethod(nt.BotMethodName("setChatStickerSet"))

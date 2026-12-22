@@ -5,6 +5,8 @@ package bot
 package messaging.content.polls.media
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 
 /** [Telegram Bot API · PollMedia](https://core.telegram.org/bots/api#pollmedia) */
 final case class PollMedia(
@@ -12,7 +14,7 @@ final case class PollMedia(
   audio: Option[Audio] = None,
   document: Option[Document] = None,
   link: Option[Link] = None,
-  live_photo: Option[LivePhoto] = None,
+  livePhoto: Option[LivePhoto] = None,
   location: Option[Location] = None,
   photo: Vector[PhotoSize] = Vector.empty,
   sticker: Option[Sticker] = None,
@@ -22,4 +24,4 @@ final case class PollMedia(
 
 object PollMedia:
   private given photoDecoder: Decoder[Vector[PhotoSize]] = stelegram.OptionalVector.decoder
-  given decoder: Decoder[PollMedia] = Decoder.derived
+  given decoder: Decoder[PollMedia] = ConfiguredDecoder.derived

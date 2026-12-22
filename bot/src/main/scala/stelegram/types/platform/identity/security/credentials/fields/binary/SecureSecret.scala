@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package platform.identity.security.credentials
+package platform.identity.security.credentials.fields.binary
 
 object SecureSecretHolder:
   opaque type SecureSecret = Vector[Byte]
@@ -13,5 +13,4 @@ object SecureSecretHolder:
   extension (v: SecureSecret)
     def value: Vector[Byte] = v
 
-type SecureSecret = SecureSecretHolder.SecureSecret
-val SecureSecret: SecureSecretHolder.SecureSecret.type = SecureSecretHolder.SecureSecret
+export SecureSecretHolder.SecureSecret

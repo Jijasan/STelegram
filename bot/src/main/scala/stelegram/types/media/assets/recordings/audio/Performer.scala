@@ -18,5 +18,4 @@ object PerformerHolder:
   extension (v: Performer)
     def value: String = v
 
-type Performer = PerformerHolder.Performer
-val Performer: PerformerHolder.Performer.type = PerformerHolder.Performer
+export PerformerHolder.Performer

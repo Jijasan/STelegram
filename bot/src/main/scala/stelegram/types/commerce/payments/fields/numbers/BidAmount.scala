@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package commerce.payments
+package commerce.payments.fields.numbers
 
 object BidAmountHolder:
   opaque type BidAmount = Long
@@ -13,5 +13,4 @@ object BidAmountHolder:
   extension (v: BidAmount)
     def value: Long = v
 
-type BidAmount = BidAmountHolder.BidAmount
-val BidAmount: BidAmountHolder.BidAmount.type = BidAmountHolder.BidAmount
+export BidAmountHolder.BidAmount

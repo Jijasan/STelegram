@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.assets.files
+package media.assets.files.fields.labels
 
 object Md5ChecksumHolder:
   opaque type Md5Checksum = String
@@ -13,5 +13,4 @@ object Md5ChecksumHolder:
   extension (v: Md5Checksum)
     def value: String = v
 
-type Md5Checksum = Md5ChecksumHolder.Md5Checksum
-val Md5Checksum: Md5ChecksumHolder.Md5Checksum.type = Md5ChecksumHolder.Md5Checksum
+export Md5ChecksumHolder.Md5Checksum

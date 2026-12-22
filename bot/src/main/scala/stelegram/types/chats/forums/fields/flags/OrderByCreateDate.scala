@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package chats.forums
+package chats.forums.fields.flags
 
 object OrderByCreateDateHolder:
   opaque type OrderByCreateDate = Boolean
@@ -13,5 +13,4 @@ object OrderByCreateDateHolder:
   extension (v: OrderByCreateDate)
     def value: Boolean = v
 
-type OrderByCreateDate = OrderByCreateDateHolder.OrderByCreateDate
-val OrderByCreateDate: OrderByCreateDateHolder.OrderByCreateDate.type = OrderByCreateDateHolder.OrderByCreateDate
+export OrderByCreateDateHolder.OrderByCreateDate

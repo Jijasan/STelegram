@@ -17,5 +17,4 @@ object ThumbnailUrlHolder:
   extension (v: ThumbnailUrl)
     def value: String = v
 
-type ThumbnailUrl = ThumbnailUrlHolder.ThumbnailUrl
-val ThumbnailUrl: ThumbnailUrlHolder.ThumbnailUrl.type = ThumbnailUrlHolder.ThumbnailUrl
+export ThumbnailUrlHolder.ThumbnailUrl

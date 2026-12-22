@@ -17,5 +17,4 @@ object OpeningMinuteHolder:
   extension (v: OpeningMinute)
     def value: Long = v
 
-type OpeningMinute = OpeningMinuteHolder.OpeningMinute
-val OpeningMinute: OpeningMinuteHolder.OpeningMinute.type = OpeningMinuteHolder.OpeningMinute
+export OpeningMinuteHolder.OpeningMinute

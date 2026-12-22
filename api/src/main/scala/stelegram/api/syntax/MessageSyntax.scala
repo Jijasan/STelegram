@@ -1,6 +1,6 @@
 package stelegram.api.syntax
 
-import cats.syntax.apply.*
+import stelegram.{bot, types as nt}
 import io.scalaland.chimney.dsl.*
 import stelegram.api.messaging.interactions.chatactions.ChatActionsService
 import stelegram.api.messaging.interactions.chatactions.domain.requests.SetMessageReactionRequest
@@ -14,11 +14,9 @@ import stelegram.api.messaging.interactions.pinnedmessages.domain.responses.{Pin
 import stelegram.api.messaging.delivery.text.TextService
 import stelegram.api.messaging.delivery.text.domain.requests.SendMessageRequest
 import stelegram.api.messaging.delivery.text.domain.responses.SendMessageResponse
-import stelegram.bot.{EphemeralMessageParameters, MessageContent, ReactionTypeCustomEmoji, ReactionTypeEmoji, ReplyParameters}
-import stelegram.types.{ChatId, ChatIdString, Emoji, ReceiverUserId, Text}
 
-extension (message: MessageContent)
-  def reply[F[_]: TextService](text: Text): F[SendMessageResponse] =
+extension (message: bot.MessageContent)
+  def reply[F[_]: TextService](text: nt.Text): F[SendMessageResponse] =
     message.reply(SendMessageRequest(text))
 
   def reply[F[_]: TextService](text: FormattedText): F[SendMessageResponse] =
@@ -26,34 +24,40 @@ extension (message: MessageContent)
 
   /** Keep formatting and quote options, taking the destination and reply target from this message. */
   def reply[F[_]: TextService](request: SendMessageRequest): F[SendMessageResponse] =
-    val target = request.reply_parameters.getOrElse(ReplyParameters()).copy(
-      chat_id = None,
-      message_id = Option.when(message.ephemeral_message_id.isEmpty)(message.message_id),
-      ephemeral_message_id = message.ephemeral_message_id
-    )
-    val ephemeral = message.ephemeral_message_id.map { _ =>
-      val recipient = message.from.filterNot(_.is_bot.value).orElse(message.receiver_user)
-      EphemeralMessageParameters(receiver_user_id = recipient.map(user => ReceiverUserId(user.id.value)))
-    }
+    import bot.MessageContent.{Identity, Topic}
+
+    val reply = request.replyParameters.getOrElse(bot.ReplyParameters())
+    val (target, ephemeral) = message.identity match
+      case Identity.Regular(id) =>
+        (reply.copy(chatId = None, messageId = Some(id), ephemeralMessageId = None), request.ephemeralMessageParameters)
+      case Identity.Ephemeral(id, receiver) =>
+        val recipient = message.from.filterNot(_.isBot.value).orElse(receiver)
+        val params = bot.EphemeralMessageParameters(receiverUserId = recipient.map(user => nt.ReceiverUserId(user.id.value)))
+        (reply.copy(chatId = None, messageId = None, ephemeralMessageId = Some(id)), Some(params))
+    val (threadId, directId) = message.topic match
+      case Topic.Forum(id) => (Some(id), None)
+      case Topic.Direct(topic) => (None, Some(topic.topicId))
+      case _ => (None, None)
     TextService[F].sendMessage(request.copy(
-      chat_id = Some(message.chat.id),
-      business_connection_id = message.business_connection_id,
-      message_thread_id = message.is_topic_message *> message.message_thread_id,
-      direct_messages_topic_id = message.direct_messages_topic.map(_.topic_id),
-      ephemeral_message_parameters = ephemeral.orElse(request.ephemeral_message_parameters),
-      reply_parameters = Some(target)
+      chatId = Some(message.chat.id),
+      businessConnectionId = message.businessConnectionId,
+      messageThreadId = threadId,
+      directMessagesTopicId = directId,
+      ephemeralMessageParameters = ephemeral,
+      replyParameters = Some(target)
     ))
 
-  def forwardTo[F[_]: ForwardingService](chat: ChatId | ChatIdString): F[ForwardMessageResponse] =
-    ForwardingService[F].forwardMessage(ForwardMessageRequest(chat, message.chat.id, message.message_id))
+  def forwardTo[F[_]: ForwardingService](chat: nt.ChatId | nt.ChatIdString): F[ForwardMessageResponse] =
+    ForwardingService[F].forwardMessage(ForwardMessageRequest(chat, message.chat.id, message.messageId))
 
-  def copyTo[F[_]: ForwardingService](chat: ChatId | ChatIdString): F[CopyMessageResponse] =
-    ForwardingService[F].copyMessage(CopyMessageRequest(chat, message.chat.id, message.message_id))
+  def copyTo[F[_]: ForwardingService](chat: nt.ChatId | nt.ChatIdString): F[CopyMessageResponse] =
+    ForwardingService[F].copyMessage(CopyMessageRequest(chat, message.chat.id, message.messageId))
 
   def pin[F[_]: PinnedMessagesService]: F[PinChatMessageResponse] =
     PinnedMessagesService[F].pinChatMessage(
       message.into[PinChatMessageRequest]
-        .withFieldComputed(_.chat_id, _.chat.id)
+        .enableMethodAccessors
+        .withFieldComputed(_.chatId, _.chat.id)
         .enableDefaultValues
         .transform
     )
@@ -61,15 +65,16 @@ extension (message: MessageContent)
   def unpin[F[_]: PinnedMessagesService]: F[UnpinChatMessageResponse] =
     PinnedMessagesService[F].unpinChatMessage(
       message.into[UnpinChatMessageRequest]
-        .withFieldComputed(_.chat_id, _.chat.id)
+        .enableMethodAccessors
+        .withFieldComputed(_.chatId, _.chat.id)
         .transform
     )
 
-  def react[F[_]: ChatActionsService](emoji: Emoji): F[SetMessageReactionResponse] =
-    message.react(ReactionTypeEmoji(emoji = emoji))
+  def react[F[_]: ChatActionsService](emoji: nt.Emoji): F[SetMessageReactionResponse] =
+    message.react(bot.ReactionTypeEmoji(emoji = emoji))
 
-  def react[F[_]: ChatActionsService](reaction: ReactionTypeEmoji | ReactionTypeCustomEmoji): F[SetMessageReactionResponse] =
-    ChatActionsService[F].setMessageReaction(SetMessageReactionRequest(message.chat.id, message.message_id, Vector(reaction)))
+  def react[F[_]: ChatActionsService](reaction: bot.ReactionTypeEmoji | bot.ReactionTypeCustomEmoji): F[SetMessageReactionResponse] =
+    ChatActionsService[F].setMessageReaction(SetMessageReactionRequest(message.chat.id, message.messageId, Vector(reaction)))
 
   def clearReaction[F[_]: ChatActionsService]: F[SetMessageReactionResponse] =
-    ChatActionsService[F].setMessageReaction(SetMessageReactionRequest(message.chat.id, message.message_id, Vector.empty))
+    ChatActionsService[F].setMessageReaction(SetMessageReactionRequest(message.chat.id, message.messageId, Vector.empty))

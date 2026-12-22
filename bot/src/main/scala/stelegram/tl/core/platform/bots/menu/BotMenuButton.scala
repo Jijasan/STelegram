@@ -10,12 +10,15 @@ import stelegram.types as nt
 sealed trait BotMenuButton extends stelegram.tl.core.platform.common.TlObject
 
 object BotMenuButton:
+
   /** [Telegram TL constructor · botMenuButtonDefault](https://core.telegram.org/constructor/botMenuButtonDefault) */
   case object BotMenuButtonDefault extends stelegram.tl.core.platform.bots.menu.BotMenuButton:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1966318984)
+
   /** [Telegram TL constructor · botMenuButtonCommands](https://core.telegram.org/constructor/botMenuButtonCommands) */
   case object BotMenuButtonCommands extends stelegram.tl.core.platform.bots.menu.BotMenuButton:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1113113093)
+
   /** [Telegram TL constructor · botMenuButton](https://core.telegram.org/constructor/botMenuButton) */
   final case class BotMenuButton(
     text: nt.Text,

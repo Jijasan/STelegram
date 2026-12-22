@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.messages.search
+package messaging.messages.search.fields.flags
 
 object AutofillNewCorrespondentsHolder:
   opaque type AutofillNewCorrespondents = Boolean
@@ -13,5 +13,4 @@ object AutofillNewCorrespondentsHolder:
   extension (v: AutofillNewCorrespondents)
     def value: Boolean = v
 
-type AutofillNewCorrespondents = AutofillNewCorrespondentsHolder.AutofillNewCorrespondents
-val AutofillNewCorrespondents: AutofillNewCorrespondentsHolder.AutofillNewCorrespondents.type = AutofillNewCorrespondentsHolder.AutofillNewCorrespondents
+export AutofillNewCorrespondentsHolder.AutofillNewCorrespondents

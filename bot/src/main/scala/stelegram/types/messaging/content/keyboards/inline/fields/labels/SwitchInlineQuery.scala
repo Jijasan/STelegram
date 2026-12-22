@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.content.keyboards.inline
+package messaging.content.keyboards.inline.fields.labels
 
 import io.circe.{Decoder, Encoder}
 
@@ -18,5 +18,4 @@ object SwitchInlineQueryHolder:
   extension (v: SwitchInlineQuery)
     def value: String = v
 
-type SwitchInlineQuery = SwitchInlineQueryHolder.SwitchInlineQuery
-val SwitchInlineQuery: SwitchInlineQueryHolder.SwitchInlineQuery.type = SwitchInlineQueryHolder.SwitchInlineQuery
+export SwitchInlineQueryHolder.SwitchInlineQuery

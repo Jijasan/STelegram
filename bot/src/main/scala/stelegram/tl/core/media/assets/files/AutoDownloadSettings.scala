@@ -10,18 +10,19 @@ import stelegram.types as nt
 sealed trait AutoDownloadSettings extends stelegram.tl.core.platform.common.TlObject
 
 object AutoDownloadSettings:
+
   /** [Telegram TL constructor · autoDownloadSettings](https://core.telegram.org/constructor/autoDownloadSettings) */
   final case class AutoDownloadSettings(
     disabled: nt.Disabled = nt.Disabled(false),
-    video_preload_large: nt.VideoPreloadLarge = nt.VideoPreloadLarge(false),
-    audio_preload_next: nt.AudioPreloadNext = nt.AudioPreloadNext(false),
-    phonecalls_less_data: nt.PhonecallsLessData = nt.PhonecallsLessData(false),
-    stories_preload: nt.StoriesPreload = nt.StoriesPreload(false),
-    photo_size_max: nt.PhotoSizeMax,
-    video_size_max: nt.VideoSizeMax,
-    file_size_max: nt.FileSizeMax,
-    video_upload_maxbitrate: nt.VideoUploadMaxbitrate,
-    small_queue_active_operations_max: nt.SmallQueueActiveOperationsMax,
-    large_queue_active_operations_max: nt.LargeQueueActiveOperationsMax
+    videoPreloadLarge: nt.VideoPreloadLarge = nt.VideoPreloadLarge(false),
+    audioPreloadNext: nt.AudioPreloadNext = nt.AudioPreloadNext(false),
+    phonecallsLessData: nt.PhonecallsLessData = nt.PhonecallsLessData(false),
+    storiesPreload: nt.StoriesPreload = nt.StoriesPreload(false),
+    photoSizeMax: nt.PhotoSizeMax,
+    videoSizeMax: nt.VideoSizeMax,
+    fileSizeMax: nt.FileSizeMax,
+    videoUploadMaxbitrate: nt.VideoUploadMaxbitrate,
+    smallQueueActiveOperationsMax: nt.SmallQueueActiveOperationsMax,
+    largeQueueActiveOperationsMax: nt.LargeQueueActiveOperationsMax
   ) extends stelegram.tl.core.media.assets.files.AutoDownloadSettings:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1163561432)

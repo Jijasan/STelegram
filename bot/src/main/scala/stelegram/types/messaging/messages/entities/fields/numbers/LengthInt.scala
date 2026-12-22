@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.messages.entities
+package messaging.messages.entities.fields.numbers
 
 object LengthIntHolder:
   opaque type LengthInt = Int
@@ -13,5 +13,4 @@ object LengthIntHolder:
   extension (v: LengthInt)
     def value: Int = v
 
-type LengthInt = LengthIntHolder.LengthInt
-val LengthInt: LengthIntHolder.LengthInt.type = LengthIntHolder.LengthInt
+export LengthIntHolder.LengthInt

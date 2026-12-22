@@ -5,6 +5,8 @@ package bot
 package media.inputs.visual
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · InputMediaVideo](https://core.telegram.org/bots/api#inputmediavideo) */
@@ -13,18 +15,18 @@ final case class InputMediaVideo(
   media: nt.Media,
   thumbnail: Option[nt.Thumbnail] = None,
   cover: Option[nt.Cover] = None,
-  start_timestamp: Option[nt.StartTimestamp] = None,
+  startTimestamp: Option[nt.StartTimestamp] = None,
   caption: Option[nt.Caption] = None,
-  parse_mode: Option[nt.ParseMode] = None,
-  caption_entities: Vector[MessageEntity] = Vector.empty,
-  show_caption_above_media: Option[nt.ShowCaptionAboveMedia] = None,
+  parseMode: Option[nt.ParseMode] = None,
+  captionEntities: Vector[MessageEntity] = Vector.empty,
+  showCaptionAboveMedia: Option[nt.ShowCaptionAboveMedia] = None,
   width: Option[nt.Width] = None,
   height: Option[nt.Height] = None,
   duration: Option[nt.Duration] = None,
-  supports_streaming: Option[nt.SupportsStreaming] = None,
-  has_spoiler: Option[nt.HasSpoiler] = None
+  supportsStreaming: Option[nt.SupportsStreaming] = None,
+  hasSpoiler: Option[nt.HasSpoiler] = None
 )
 
 object InputMediaVideo:
-  private given caption_entitiesEncoder: Encoder[Vector[MessageEntity]] = stelegram.OptionalVector.encoder
-  given encoder: Encoder.AsObject[InputMediaVideo] = Encoder.AsObject.derived
+  private given captionEntitiesEncoder: Encoder[Vector[MessageEntity]] = stelegram.OptionalVector.encoder
+  given encoder: Encoder.AsObject[InputMediaVideo] = ConfiguredEncoder.derived

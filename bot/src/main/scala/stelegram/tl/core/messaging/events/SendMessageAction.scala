@@ -10,81 +10,100 @@ import stelegram.types as nt
 sealed trait SendMessageAction extends stelegram.tl.core.platform.common.TlObject
 
 object SendMessageAction:
+
   /** [Telegram TL constructor · sendMessageTypingAction](https://core.telegram.org/constructor/sendMessageTypingAction) */
   case object SendMessageTypingAction extends stelegram.tl.core.messaging.events.SendMessageAction:
     val constructorId: nt.ConstructorId = nt.ConstructorId(381645902)
+
   /** [Telegram TL constructor · sendMessageCancelAction](https://core.telegram.org/constructor/sendMessageCancelAction) */
   case object SendMessageCancelAction extends stelegram.tl.core.messaging.events.SendMessageAction:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-44119819)
+
   /** [Telegram TL constructor · sendMessageRecordVideoAction](https://core.telegram.org/constructor/sendMessageRecordVideoAction) */
   case object SendMessageRecordVideoAction extends stelegram.tl.core.messaging.events.SendMessageAction:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1584933265)
+
   /** [Telegram TL constructor · sendMessageUploadVideoAction](https://core.telegram.org/constructor/sendMessageUploadVideoAction) */
   final case class SendMessageUploadVideoAction(
     progress: nt.Progress
   ) extends stelegram.tl.core.messaging.events.SendMessageAction:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-378127636)
+
   /** [Telegram TL constructor · sendMessageRecordAudioAction](https://core.telegram.org/constructor/sendMessageRecordAudioAction) */
   case object SendMessageRecordAudioAction extends stelegram.tl.core.messaging.events.SendMessageAction:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-718310409)
+
   /** [Telegram TL constructor · sendMessageUploadAudioAction](https://core.telegram.org/constructor/sendMessageUploadAudioAction) */
   final case class SendMessageUploadAudioAction(
     progress: nt.Progress
   ) extends stelegram.tl.core.messaging.events.SendMessageAction:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-212740181)
+
   /** [Telegram TL constructor · sendMessageUploadPhotoAction](https://core.telegram.org/constructor/sendMessageUploadPhotoAction) */
   final case class SendMessageUploadPhotoAction(
     progress: nt.Progress
   ) extends stelegram.tl.core.messaging.events.SendMessageAction:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-774682074)
+
   /** [Telegram TL constructor · sendMessageUploadDocumentAction](https://core.telegram.org/constructor/sendMessageUploadDocumentAction) */
   final case class SendMessageUploadDocumentAction(
     progress: nt.Progress
   ) extends stelegram.tl.core.messaging.events.SendMessageAction:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1441998364)
+
   /** [Telegram TL constructor · sendMessageGeoLocationAction](https://core.telegram.org/constructor/sendMessageGeoLocationAction) */
   case object SendMessageGeoLocationAction extends stelegram.tl.core.messaging.events.SendMessageAction:
     val constructorId: nt.ConstructorId = nt.ConstructorId(393186209)
+
   /** [Telegram TL constructor · sendMessageChooseContactAction](https://core.telegram.org/constructor/sendMessageChooseContactAction) */
   case object SendMessageChooseContactAction extends stelegram.tl.core.messaging.events.SendMessageAction:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1653390447)
+
   /** [Telegram TL constructor · sendMessageGamePlayAction](https://core.telegram.org/constructor/sendMessageGamePlayAction) */
   case object SendMessageGamePlayAction extends stelegram.tl.core.messaging.events.SendMessageAction:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-580219064)
+
   /** [Telegram TL constructor · sendMessageRecordRoundAction](https://core.telegram.org/constructor/sendMessageRecordRoundAction) */
   case object SendMessageRecordRoundAction extends stelegram.tl.core.messaging.events.SendMessageAction:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1997373508)
+
   /** [Telegram TL constructor · sendMessageUploadRoundAction](https://core.telegram.org/constructor/sendMessageUploadRoundAction) */
   final case class SendMessageUploadRoundAction(
     progress: nt.Progress
   ) extends stelegram.tl.core.messaging.events.SendMessageAction:
     val constructorId: nt.ConstructorId = nt.ConstructorId(608050278)
+
   /** [Telegram TL constructor · speakingInGroupCallAction](https://core.telegram.org/constructor/speakingInGroupCallAction) */
   case object SpeakingInGroupCallAction extends stelegram.tl.core.messaging.events.SendMessageAction:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-651419003)
+
   /** [Telegram TL constructor · sendMessageHistoryImportAction](https://core.telegram.org/constructor/sendMessageHistoryImportAction) */
   final case class SendMessageHistoryImportAction(
     progress: nt.Progress
   ) extends stelegram.tl.core.messaging.events.SendMessageAction:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-606432698)
+
   /** [Telegram TL constructor · sendMessageChooseStickerAction](https://core.telegram.org/constructor/sendMessageChooseStickerAction) */
   case object SendMessageChooseStickerAction extends stelegram.tl.core.messaging.events.SendMessageAction:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1336228175)
+
   /** [Telegram TL constructor · sendMessageEmojiInteraction](https://core.telegram.org/constructor/sendMessageEmojiInteraction) */
   final case class SendMessageEmojiInteraction(
     emoticon: nt.Emoticon,
-    msg_id: nt.MsgId,
+    msgId: nt.MsgId,
     interaction: tl.DataJSON
   ) extends stelegram.tl.core.messaging.events.SendMessageAction:
     val constructorId: nt.ConstructorId = nt.ConstructorId(630664139)
+
   /** [Telegram TL constructor · sendMessageEmojiInteractionSeen](https://core.telegram.org/constructor/sendMessageEmojiInteractionSeen) */
   final case class SendMessageEmojiInteractionSeen(
     emoticon: nt.Emoticon
   ) extends stelegram.tl.core.messaging.events.SendMessageAction:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1234857938)
+
   /** [Telegram TL constructor · sendMessageTextDraftAction](https://core.telegram.org/constructor/sendMessageTextDraftAction) */
   final case class SendMessageTextDraftAction(
-    random_id: nt.RandomId,
+    randomId: nt.RandomId,
     text: tl.TextWithEntities
   ) extends stelegram.tl.core.messaging.events.SendMessageAction:
     val constructorId: nt.ConstructorId = nt.ConstructorId(929929052)

@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package commerce.gifts
+package commerce.gifts.fields.identifiers
 
 object ToIdHolder:
   opaque type ToId = Long
@@ -13,5 +13,4 @@ object ToIdHolder:
   extension (v: ToId)
     def value: Long = v
 
-type ToId = ToIdHolder.ToId
-val ToId: ToIdHolder.ToId.type = ToIdHolder.ToId
+export ToIdHolder.ToId

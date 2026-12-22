@@ -18,5 +18,4 @@ object StateHolder:
   extension (v: State)
     def value: String = v
 
-type State = StateHolder.State
-val State: StateHolder.State.type = StateHolder.State
+export StateHolder.State

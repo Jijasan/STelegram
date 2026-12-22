@@ -78,10 +78,15 @@ active usernames. `command` accepts an optional fixed username.
 
 ### Message content
 
-Handlers, updates and API results use `MessageContent`. Its `content` field
+Handlers, updates and API results use `MessageContent`. Construct a source with
+`MessageContent.Identity.Regular(id)` or `MessageContent.Identity.Ephemeral(id, receiver)`.
+Use `message.topic`, `message.replyTarget`, `message.guestCaller`, `message.business`
+and `message.forward` to match the [message context](docs/models.md#message-context).
+
+The `content` field
 holds the `MessageContent.Data` enum. Replace old named arguments such as
 `text = Some(text), entities = spans` with `content = MessageContent.Text(text, spans)`.
-Read `.text`, `.entities`, `.caption` and `.caption_entities` directly or match on
+Read `.text`, `.entities`, `.caption` and `.captionEntities` directly or match on
 the [content enum](docs/models.md#content-combinations).
 
 ```scala
@@ -114,7 +119,7 @@ To migrate a plain `Update => F[Unit]` callback, wrap it in
 
 ## Handle updates by event
 
-`Update` carries an `update_id` and an `event: Option[UpdateEvent]`.
+`Update` carries an `updateId` and an `event: Option[UpdateEvent]`.
 Each event kind has an `EventSelector[A]` such as `onMessage`, `onEditedMessage`
 or `onCallbackQuery`. The callback receives the payload directly. Use `filter`
 to check payloads, `map` to extract values and `|` to take the first match.
@@ -135,7 +140,7 @@ def posts(save: MessageContent => IO[Unit]): UpdateHandler[IO] =
 
 def queryAuthors(save: User => IO[Unit]): UpdateHandler[IO] =
   val authors = UpdateHandler.onCallbackQuery.map(_.from) | UpdateHandler.onInlineQuery.map(_.from)
-  authors.filter(user => !user.is_bot.value)[IO](save)
+  authors.filter(user => !user.isBot.value)[IO](save)
 
 def anyMessage(save: MessageContent => IO[Unit]): UpdateHandler[IO] =
   UpdateHandler.on[IO] {
@@ -205,6 +210,7 @@ Other styles include `italic`, `underline`, `strikethrough`, `spoiler`, `code`,
 ## Use a service
 
 Each method takes a request case class and returns its response in `F`.
+Scala fields use lowerCamelCase. Circe maps them to Telegram’s snake_case JSON keys.
 All 29 services have summoners. A `given BotApi[F]` supplies their live
 implementations. You can also provide individual services directly, e.g. in tests.
 
@@ -217,8 +223,8 @@ import stelegram.types.{ChatId, DisableNotification, Text}
 def greet[F[_]: TextService](chat: ChatId): F[SendMessageResponse] =
   TextService[F].sendMessage(SendMessageRequest(
     text = Text("Hello!"),
-    chat_id = Some(chat),
-    disable_notification = Some(DisableNotification(true))
+    chatId = Some(chat),
+    disableNotification = Some(DisableNotification(true))
   ))
 ```
 

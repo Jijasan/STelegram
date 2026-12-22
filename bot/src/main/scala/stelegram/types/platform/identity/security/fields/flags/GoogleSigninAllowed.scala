@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package platform.identity.security
+package platform.identity.security.fields.flags
 
 object GoogleSigninAllowedHolder:
   opaque type GoogleSigninAllowed = Boolean
@@ -13,5 +13,4 @@ object GoogleSigninAllowedHolder:
   extension (v: GoogleSigninAllowed)
     def value: Boolean = v
 
-type GoogleSigninAllowed = GoogleSigninAllowedHolder.GoogleSigninAllowed
-val GoogleSigninAllowed: GoogleSigninAllowedHolder.GoogleSigninAllowed.type = GoogleSigninAllowedHolder.GoogleSigninAllowed
+export GoogleSigninAllowedHolder.GoogleSigninAllowed

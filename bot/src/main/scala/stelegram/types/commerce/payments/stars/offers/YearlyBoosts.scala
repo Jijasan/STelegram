@@ -13,5 +13,4 @@ object YearlyBoostsHolder:
   extension (v: YearlyBoosts)
     def value: Int = v
 
-type YearlyBoosts = YearlyBoostsHolder.YearlyBoosts
-val YearlyBoosts: YearlyBoostsHolder.YearlyBoosts.type = YearlyBoostsHolder.YearlyBoosts
+export YearlyBoostsHolder.YearlyBoosts

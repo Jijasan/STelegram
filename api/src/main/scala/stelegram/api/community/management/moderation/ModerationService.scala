@@ -7,22 +7,31 @@ import stelegram.api.community.management.moderation.domain.requests.*
 import stelegram.api.community.management.moderation.domain.responses.*
 
 trait ModerationService[F[_]]:
+
   /** [Telegram Bot API · banChatMember](https://core.telegram.org/bots/api#banchatmember) */
   def banChatMember(request: BanChatMemberRequest): F[BanChatMemberResponse]
+
   /** [Telegram Bot API · unbanChatMember](https://core.telegram.org/bots/api#unbanchatmember) */
   def unbanChatMember(request: UnbanChatMemberRequest): F[UnbanChatMemberResponse]
+
   /** [Telegram Bot API · restrictChatMember](https://core.telegram.org/bots/api#restrictchatmember) */
   def restrictChatMember(request: RestrictChatMemberRequest): F[RestrictChatMemberResponse]
+
   /** [Telegram Bot API · promoteChatMember](https://core.telegram.org/bots/api#promotechatmember) */
   def promoteChatMember(request: PromoteChatMemberRequest): F[PromoteChatMemberResponse]
+
   /** [Telegram Bot API · setChatAdministratorCustomTitle](https://core.telegram.org/bots/api#setchatadministratorcustomtitle) */
   def setChatAdministratorCustomTitle(request: SetChatAdministratorCustomTitleRequest): F[SetChatAdministratorCustomTitleResponse]
+
   /** [Telegram Bot API · setChatMemberTag](https://core.telegram.org/bots/api#setchatmembertag) */
   def setChatMemberTag(request: SetChatMemberTagRequest): F[SetChatMemberTagResponse]
+
   /** [Telegram Bot API · banChatSenderChat](https://core.telegram.org/bots/api#banchatsenderchat) */
   def banChatSenderChat(request: BanChatSenderChatRequest): F[BanChatSenderChatResponse]
+
   /** [Telegram Bot API · unbanChatSenderChat](https://core.telegram.org/bots/api#unbanchatsenderchat) */
   def unbanChatSenderChat(request: UnbanChatSenderChatRequest): F[UnbanChatSenderChatResponse]
+
   /** [Telegram Bot API · setChatPermissions](https://core.telegram.org/bots/api#setchatpermissions) */
   def setChatPermissions(request: SetChatPermissionsRequest): F[SetChatPermissionsResponse]
 

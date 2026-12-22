@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package platform.common.network.servers
+package platform.common.network.servers.fields.numbers
 
 object NearestDcHolder:
   opaque type NearestDc = Int
@@ -13,5 +13,4 @@ object NearestDcHolder:
   extension (v: NearestDc)
     def value: Int = v
 
-type NearestDc = NearestDcHolder.NearestDc
-val NearestDc: NearestDcHolder.NearestDc.type = NearestDcHolder.NearestDc
+export NearestDcHolder.NearestDc

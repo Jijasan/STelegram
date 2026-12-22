@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.messages.composition
+package messaging.messages.composition.fields.identifiers
 
 object ViewIdHolder:
   opaque type ViewId = Long
@@ -13,5 +13,4 @@ object ViewIdHolder:
   extension (v: ViewId)
     def value: Long = v
 
-type ViewId = ViewIdHolder.ViewId
-val ViewId: ViewIdHolder.ViewId.type = ViewIdHolder.ViewId
+export ViewIdHolder.ViewId

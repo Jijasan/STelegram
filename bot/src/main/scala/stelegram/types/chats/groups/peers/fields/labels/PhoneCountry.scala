@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package chats.groups.peers
+package chats.groups.peers.fields.labels
 
 object PhoneCountryHolder:
   opaque type PhoneCountry = String
@@ -13,5 +13,4 @@ object PhoneCountryHolder:
   extension (v: PhoneCountry)
     def value: String = v
 
-type PhoneCountry = PhoneCountryHolder.PhoneCountry
-val PhoneCountry: PhoneCountryHolder.PhoneCountry.type = PhoneCountryHolder.PhoneCountry
+export PhoneCountryHolder.PhoneCountry

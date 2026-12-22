@@ -10,9 +10,10 @@ import stelegram.types as nt
 sealed trait ReactionCount extends stelegram.tl.core.platform.common.TlObject
 
 object ReactionCount:
+
   /** [Telegram TL constructor · reactionCount](https://core.telegram.org/constructor/reactionCount) */
   final case class ReactionCount(
-    chosen_order: Option[nt.ChosenOrder] = None,
+    chosenOrder: Option[nt.ChosenOrder] = None,
     reaction: tl.Reaction,
     count: nt.Count
   ) extends stelegram.tl.core.messaging.reactions.ReactionCount:

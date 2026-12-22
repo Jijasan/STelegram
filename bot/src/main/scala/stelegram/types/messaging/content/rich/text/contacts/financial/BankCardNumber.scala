@@ -18,5 +18,4 @@ object BankCardNumberHolder:
   extension (v: BankCardNumber)
     def value: String = v
 
-type BankCardNumber = BankCardNumberHolder.BankCardNumber
-val BankCardNumber: BankCardNumberHolder.BankCardNumber.type = BankCardNumberHolder.BankCardNumber
+export BankCardNumberHolder.BankCardNumber

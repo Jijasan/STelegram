@@ -5,15 +5,17 @@ package bot
 package platform.identity.passport
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · PassportFile](https://core.telegram.org/bots/api#passportfile) */
 final case class PassportFile(
-  file_id: nt.FileId,
-  file_unique_id: nt.FileUniqueId,
-  file_size: nt.FileSize,
-  file_date: nt.FileDate
+  fileId: nt.FileId,
+  fileUniqueId: nt.FileUniqueId,
+  fileSize: nt.FileSize,
+  fileDate: nt.FileDate
 )
 
 object PassportFile:
-  given decoder: Decoder[PassportFile] = Decoder.derived
+  given decoder: Decoder[PassportFile] = ConfiguredDecoder.derived

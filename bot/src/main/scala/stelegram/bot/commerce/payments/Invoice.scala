@@ -5,16 +5,18 @@ package bot
 package commerce.payments
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · Invoice](https://core.telegram.org/bots/api#invoice) */
 final case class Invoice(
   title: nt.Title,
   description: nt.Description,
-  start_parameter: nt.StartParameter,
+  startParameter: nt.StartParameter,
   currency: nt.Currency,
-  total_amount: nt.TotalAmount
+  totalAmount: nt.TotalAmount
 )
 
 object Invoice:
-  given decoder: Decoder[Invoice] = Decoder.derived
+  given decoder: Decoder[Invoice] = ConfiguredDecoder.derived

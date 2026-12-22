@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.content.polls
+package messaging.content.polls.fields.labels
 
 import io.circe.{Decoder, Encoder}
 
@@ -18,5 +18,4 @@ object ExplanationHolder:
   extension (v: Explanation)
     def value: String = v
 
-type Explanation = ExplanationHolder.Explanation
-val Explanation: ExplanationHolder.Explanation.type = ExplanationHolder.Explanation
+export ExplanationHolder.Explanation

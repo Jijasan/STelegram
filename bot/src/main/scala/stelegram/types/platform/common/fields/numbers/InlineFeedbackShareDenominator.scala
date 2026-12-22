@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package platform.common
+package platform.common.fields.numbers
 
 import io.circe.Encoder
 
@@ -17,5 +17,4 @@ object InlineFeedbackShareDenominatorHolder:
   extension (v: InlineFeedbackShareDenominator)
     def value: Long = v
 
-type InlineFeedbackShareDenominator = InlineFeedbackShareDenominatorHolder.InlineFeedbackShareDenominator
-val InlineFeedbackShareDenominator: InlineFeedbackShareDenominatorHolder.InlineFeedbackShareDenominator.type = InlineFeedbackShareDenominatorHolder.InlineFeedbackShareDenominator
+export InlineFeedbackShareDenominatorHolder.InlineFeedbackShareDenominator

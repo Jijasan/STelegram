@@ -5,18 +5,21 @@ package bot
 package media.places
 
 import io.circe.{Decoder, Encoder}
+import io.circe.derivation.ConfiguredDecoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · Location](https://core.telegram.org/bots/api#location) */
 final case class Location(
   latitude: nt.Latitude,
   longitude: nt.Longitude,
-  horizontal_accuracy: Option[nt.HorizontalAccuracy] = None,
-  live_period: Option[nt.LivePeriod] = None,
+  horizontalAccuracy: Option[nt.HorizontalAccuracy] = None,
+  livePeriod: Option[nt.LivePeriod] = None,
   heading: Option[nt.Heading] = None,
-  proximity_alert_radius: Option[nt.ProximityAlertRadius] = None
+  proximityAlertRadius: Option[nt.ProximityAlertRadius] = None
 )
 
 object Location:
-  given encoder: Encoder.AsObject[Location] = Encoder.AsObject.derived
-  given decoder: Decoder[Location] = Decoder.derived
+  given encoder: Encoder.AsObject[Location] = ConfiguredEncoder.derived
+  given decoder: Decoder[Location] = ConfiguredDecoder.derived

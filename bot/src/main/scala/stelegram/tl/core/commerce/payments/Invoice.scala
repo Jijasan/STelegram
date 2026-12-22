@@ -10,22 +10,23 @@ import stelegram.types as nt
 sealed trait Invoice extends stelegram.tl.core.platform.common.TlObject
 
 object Invoice:
+
   /** [Telegram TL constructor · invoice](https://core.telegram.org/constructor/invoice) */
   final case class Invoice(
     test: nt.Test = nt.Test(false),
-    name_requested: nt.NameRequested = nt.NameRequested(false),
-    phone_requested: nt.PhoneRequested = nt.PhoneRequested(false),
-    email_requested: nt.EmailRequested = nt.EmailRequested(false),
-    shipping_address_requested: nt.ShippingAddressRequested = nt.ShippingAddressRequested(false),
+    nameRequested: nt.NameRequested = nt.NameRequested(false),
+    phoneRequested: nt.PhoneRequested = nt.PhoneRequested(false),
+    emailRequested: nt.EmailRequested = nt.EmailRequested(false),
+    shippingAddressRequested: nt.ShippingAddressRequested = nt.ShippingAddressRequested(false),
     flexible: nt.Flexible = nt.Flexible(false),
-    phone_to_provider: nt.PhoneToProvider = nt.PhoneToProvider(false),
-    email_to_provider: nt.EmailToProvider = nt.EmailToProvider(false),
+    phoneToProvider: nt.PhoneToProvider = nt.PhoneToProvider(false),
+    emailToProvider: nt.EmailToProvider = nt.EmailToProvider(false),
     recurring: nt.Recurring = nt.Recurring(false),
     currency: nt.Currency,
     prices: Vector[tl.LabeledPrice],
-    max_tip_amount: Option[nt.MaxTipAmount] = None,
-    suggested_tip_amounts: Option[Vector[nt.SuggestedTipAmounts]] = None,
-    terms_url: Option[nt.TermsUrl] = None,
-    subscription_period: Option[nt.SubscriptionPeriodInt] = None
+    maxTipAmount: Option[nt.MaxTipAmount] = None,
+    suggestedTipAmounts: Option[Vector[nt.SuggestedTipAmounts]] = None,
+    termsUrl: Option[nt.TermsUrl] = None,
+    subscriptionPeriod: Option[nt.SubscriptionPeriodInt] = None
   ) extends stelegram.tl.core.commerce.payments.Invoice:
     val constructorId: nt.ConstructorId = nt.ConstructorId(77522308)

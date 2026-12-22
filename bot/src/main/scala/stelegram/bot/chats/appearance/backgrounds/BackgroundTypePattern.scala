@@ -5,6 +5,8 @@ package bot
 package chats.appearance.backgrounds
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · BackgroundTypePattern](https://core.telegram.org/bots/api#backgroundtypepattern) */
@@ -13,9 +15,9 @@ final case class BackgroundTypePattern(
   document: Document,
   fill: BackgroundFill,
   intensity: nt.Intensity,
-  is_inverted: Option[true] = None,
-  is_moving: Option[true] = None
+  isInverted: Option[true] = None,
+  isMoving: Option[true] = None
 )
 
 object BackgroundTypePattern:
-  given decoder: Decoder[BackgroundTypePattern] = Decoder.derived
+  given decoder: Decoder[BackgroundTypePattern] = ConfiguredDecoder.derived

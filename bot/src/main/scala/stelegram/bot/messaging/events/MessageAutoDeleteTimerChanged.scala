@@ -5,12 +5,14 @@ package bot
 package messaging.events
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · MessageAutoDeleteTimerChanged](https://core.telegram.org/bots/api#messageautodeletetimerchanged) */
 final case class MessageAutoDeleteTimerChanged(
-  message_auto_delete_time: nt.MessageAutoDeleteTime
+  messageAutoDeleteTime: nt.MessageAutoDeleteTime
 )
 
 object MessageAutoDeleteTimerChanged:
-  given decoder: Decoder[MessageAutoDeleteTimerChanged] = Decoder.derived
+  given decoder: Decoder[MessageAutoDeleteTimerChanged] = ConfiguredDecoder.derived

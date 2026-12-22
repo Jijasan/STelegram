@@ -3,6 +3,8 @@
 package stelegram.api.community.access.defaultrights.domain.requests
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.api.BotMethod
 import stelegram.api.community.access.defaultrights.domain.responses.SetMyDefaultAdministratorRightsResponse
 import stelegram.bot
@@ -11,10 +13,10 @@ import stelegram.types as nt
 /** Parameters for [setMyDefaultAdministratorRights](https://core.telegram.org/bots/api#setmydefaultadministratorrights). */
 final case class SetMyDefaultAdministratorRightsRequest(
   rights: Option[bot.ChatAdministratorRights] = None,
-  for_channels: Option[nt.ForChannels] = None
+  forChannels: Option[nt.ForChannels] = None
 )
 
 object SetMyDefaultAdministratorRightsRequest:
-  given encoder: Encoder.AsObject[SetMyDefaultAdministratorRightsRequest] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[SetMyDefaultAdministratorRightsRequest] = ConfiguredEncoder.derived
   given method: BotMethod[SetMyDefaultAdministratorRightsRequest, SetMyDefaultAdministratorRightsResponse] =
     BotMethod(nt.BotMethodName("setMyDefaultAdministratorRights"))

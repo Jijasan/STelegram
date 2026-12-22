@@ -5,34 +5,36 @@ package bot
 package messaging.content.polls
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · Poll](https://core.telegram.org/bots/api#poll) */
 final case class Poll(
   id: nt.PollId,
   question: nt.Question,
-  question_entities: Vector[MessageEntity] = Vector.empty,
+  questionEntities: Vector[MessageEntity] = Vector.empty,
   options: Vector[PollOption],
-  total_voter_count: nt.TotalVoterCount,
-  is_closed: nt.IsClosed,
-  is_anonymous: nt.IsAnonymous,
+  totalVoterCount: nt.TotalVoterCount,
+  isClosed: nt.IsClosed,
+  isAnonymous: nt.IsAnonymous,
   `type`: nt.Type,
-  allows_multiple_answers: nt.AllowsMultipleAnswers,
-  allows_revoting: nt.AllowsRevoting,
-  members_only: nt.MembersOnly,
-  country_codes: Vector[nt.CountryCodes] = Vector.empty,
-  correct_option_ids: Option[Vector[nt.CorrectOptionIds]] = None,
+  allowsMultipleAnswers: nt.AllowsMultipleAnswers,
+  allowsRevoting: nt.AllowsRevoting,
+  membersOnly: nt.MembersOnly,
+  countryCodes: Vector[nt.CountryCodes] = Vector.empty,
+  correctOptionIds: Option[Vector[nt.CorrectOptionIds]] = None,
   explanation: Option[nt.Explanation] = None,
-  explanation_entities: Vector[MessageEntity] = Vector.empty,
-  explanation_media: Option[PollMedia] = None,
-  open_period: Option[nt.OpenPeriod] = None,
-  close_date: Option[nt.CloseDate] = None,
+  explanationEntities: Vector[MessageEntity] = Vector.empty,
+  explanationMedia: Option[PollMedia] = None,
+  openPeriod: Option[nt.OpenPeriod] = None,
+  closeDate: Option[nt.CloseDate] = None,
   description: Option[nt.Description] = None,
-  description_entities: Vector[MessageEntity] = Vector.empty,
+  descriptionEntities: Vector[MessageEntity] = Vector.empty,
   media: Option[PollMedia] = None
 )
 
 object Poll:
-  private given question_entitiesDecoder: Decoder[Vector[MessageEntity]] = stelegram.OptionalVector.decoder
-  private given country_codesDecoder: Decoder[Vector[nt.CountryCodes]] = stelegram.OptionalVector.decoder
-  given decoder: Decoder[Poll] = Decoder.derived
+  private given questionEntitiesDecoder: Decoder[Vector[MessageEntity]] = stelegram.OptionalVector.decoder
+  private given countryCodesDecoder: Decoder[Vector[nt.CountryCodes]] = stelegram.OptionalVector.decoder
+  given decoder: Decoder[Poll] = ConfiguredDecoder.derived

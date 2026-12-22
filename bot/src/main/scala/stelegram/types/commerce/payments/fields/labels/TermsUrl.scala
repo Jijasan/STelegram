@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package commerce.payments
+package commerce.payments.fields.labels
 
 object TermsUrlHolder:
   opaque type TermsUrl = String
@@ -13,5 +13,4 @@ object TermsUrlHolder:
   extension (v: TermsUrl)
     def value: String = v
 
-type TermsUrl = TermsUrlHolder.TermsUrl
-val TermsUrl: TermsUrlHolder.TermsUrl.type = TermsUrlHolder.TermsUrl
+export TermsUrlHolder.TermsUrl

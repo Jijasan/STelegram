@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package platform.identity.users
+package platform.identity.users.fields.identifiers
 
 object BotManagerIdHolder:
   opaque type BotManagerId = Long
@@ -13,5 +13,4 @@ object BotManagerIdHolder:
   extension (v: BotManagerId)
     def value: Long = v
 
-type BotManagerId = BotManagerIdHolder.BotManagerId
-val BotManagerId: BotManagerIdHolder.BotManagerId.type = BotManagerIdHolder.BotManagerId
+export BotManagerIdHolder.BotManagerId

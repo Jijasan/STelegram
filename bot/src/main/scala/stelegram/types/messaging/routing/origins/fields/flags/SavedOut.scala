@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.routing.origins
+package messaging.routing.origins.fields.flags
 
 object SavedOutHolder:
   opaque type SavedOut = Boolean
@@ -13,5 +13,4 @@ object SavedOutHolder:
   extension (v: SavedOut)
     def value: Boolean = v
 
-type SavedOut = SavedOutHolder.SavedOut
-val SavedOut: SavedOutHolder.SavedOut.type = SavedOutHolder.SavedOut
+export SavedOutHolder.SavedOut

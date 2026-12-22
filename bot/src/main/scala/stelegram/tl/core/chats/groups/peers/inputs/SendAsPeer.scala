@@ -10,9 +10,10 @@ import stelegram.types as nt
 sealed trait SendAsPeer extends stelegram.tl.core.platform.common.TlObject
 
 object SendAsPeer:
+
   /** [Telegram TL constructor · sendAsPeer](https://core.telegram.org/constructor/sendAsPeer) */
   final case class SendAsPeer(
-    premium_required: nt.PremiumRequired = nt.PremiumRequired(false),
+    premiumRequired: nt.PremiumRequired = nt.PremiumRequired(false),
     peer: tl.Peer
   ) extends stelegram.tl.core.chats.groups.peers.inputs.SendAsPeer:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1206095820)

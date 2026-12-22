@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.messages.search
+package messaging.messages.search.fields.numbers
 
 object PtsCountHolder:
   opaque type PtsCount = Int
@@ -13,5 +13,4 @@ object PtsCountHolder:
   extension (v: PtsCount)
     def value: Int = v
 
-type PtsCount = PtsCountHolder.PtsCount
-val PtsCount: PtsCountHolder.PtsCount.type = PtsCountHolder.PtsCount
+export PtsCountHolder.PtsCount

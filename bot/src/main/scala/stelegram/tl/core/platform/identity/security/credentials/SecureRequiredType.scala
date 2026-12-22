@@ -10,14 +10,16 @@ import stelegram.types as nt
 sealed trait SecureRequiredType extends stelegram.tl.core.platform.common.TlObject
 
 object SecureRequiredType:
+
   /** [Telegram TL constructor · secureRequiredType](https://core.telegram.org/constructor/secureRequiredType) */
   final case class SecureRequiredType(
-    native_names: nt.NativeNames = nt.NativeNames(false),
-    selfie_required: nt.SelfieRequired = nt.SelfieRequired(false),
-    translation_required: nt.TranslationRequired = nt.TranslationRequired(false),
+    nativeNames: nt.NativeNames = nt.NativeNames(false),
+    selfieRequired: nt.SelfieRequired = nt.SelfieRequired(false),
+    translationRequired: nt.TranslationRequired = nt.TranslationRequired(false),
     `type`: tl.SecureValueType
   ) extends stelegram.tl.core.platform.identity.security.credentials.SecureRequiredType:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-2103600678)
+
   /** [Telegram TL constructor · secureRequiredTypeOneOf](https://core.telegram.org/constructor/secureRequiredTypeOneOf) */
   final case class SecureRequiredTypeOneOf(
     types: Vector[tl.SecureRequiredType]

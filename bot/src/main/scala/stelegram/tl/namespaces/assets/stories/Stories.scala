@@ -9,11 +9,12 @@ import stelegram.types as nt
 sealed trait Stories extends stelegram.tl.core.platform.common.TlObject
 
 object Stories:
+
   /** [Telegram TL constructor · stories.stories](https://core.telegram.org/constructor/stories.stories) */
   final case class Stories(
     count: nt.Count,
     stories: Vector[tl.StoryItem],
-    pinned_to_top: Option[Vector[nt.PinnedToTop]] = None,
+    pinnedToTop: Option[Vector[nt.PinnedToTop]] = None,
     chats: Vector[tl.Chat],
     users: Vector[tl.User]
   ) extends stelegram.tl.namespaces.assets.stories.Stories:

@@ -3,6 +3,8 @@
 package stelegram.api.messaging.interactions.chatactions.domain.requests
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.api.BotMethod
 import stelegram.api.messaging.interactions.chatactions.domain.responses.SendMessageDraftResponse
 import stelegram.bot
@@ -10,18 +12,18 @@ import stelegram.types as nt
 
 /** Parameters for [sendMessageDraft](https://core.telegram.org/bots/api#sendmessagedraft). */
 final case class SendMessageDraftRequest(
-  chat_id: nt.ChatId,
-  draft_id: nt.DraftId,
-  message_thread_id: Option[nt.MessageThreadId] = None,
+  chatId: nt.ChatId,
+  draftId: nt.DraftId,
+  messageThreadId: Option[nt.MessageThreadId] = None,
   text: Option[nt.Text] = None,
-  parse_mode: Option[nt.ParseMode] = None,
+  parseMode: Option[nt.ParseMode] = None,
   entities: Vector[bot.MessageEntity] = Vector.empty,
-  can_stop: Option[nt.CanStop] = None,
-  keep_on_stop: Option[nt.KeepOnStop] = None
+  canStop: Option[nt.CanStop] = None,
+  keepOnStop: Option[nt.KeepOnStop] = None
 )
 
 object SendMessageDraftRequest:
   private given entitiesEncoder: Encoder[Vector[bot.MessageEntity]] = stelegram.OptionalVector.encoder
-  given encoder: Encoder.AsObject[SendMessageDraftRequest] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[SendMessageDraftRequest] = ConfiguredEncoder.derived
   given method: BotMethod[SendMessageDraftRequest, SendMessageDraftResponse] =
     BotMethod(nt.BotMethodName("sendMessageDraft"))

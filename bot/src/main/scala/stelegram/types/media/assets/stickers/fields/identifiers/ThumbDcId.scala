@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.assets.stickers
+package media.assets.stickers.fields.identifiers
 
 object ThumbDcIdHolder:
   opaque type ThumbDcId = Int
@@ -13,5 +13,4 @@ object ThumbDcIdHolder:
   extension (v: ThumbDcId)
     def value: Int = v
 
-type ThumbDcId = ThumbDcIdHolder.ThumbDcId
-val ThumbDcId: ThumbDcIdHolder.ThumbDcId.type = ThumbDcIdHolder.ThumbDcId
+export ThumbDcIdHolder.ThumbDcId

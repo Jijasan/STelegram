@@ -5,15 +5,17 @@ package bot
 package commerce.wallet
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · TonWalletTransfer](https://core.telegram.org/bots/api#tonwallettransfer) */
 final case class TonWalletTransfer(
-  transaction_id: nt.TransactionId,
-  peer_address: nt.PeerAddress,
+  transactionId: nt.TransactionId,
+  peerAddress: nt.PeerAddress,
   amount: nt.AmountString,
   comment: Option[nt.Comment] = None
 )
 
 object TonWalletTransfer:
-  given decoder: Decoder[TonWalletTransfer] = Decoder.derived
+  given decoder: Decoder[TonWalletTransfer] = ConfiguredDecoder.derived

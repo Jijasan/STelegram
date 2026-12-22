@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package platform.identity.security.credentials
+package platform.identity.security.credentials.fields.binary
 
 object SaltHolder:
   opaque type Salt = Vector[Byte]
@@ -13,5 +13,4 @@ object SaltHolder:
   extension (v: Salt)
     def value: Vector[Byte] = v
 
-type Salt = SaltHolder.Salt
-val Salt: SaltHolder.Salt.type = SaltHolder.Salt
+export SaltHolder.Salt

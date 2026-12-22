@@ -3,6 +3,8 @@
 package stelegram.api.platform.lifecycle.session.domain.requests
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.api.BotMethod
 import stelegram.api.platform.lifecycle.session.domain.responses.CloseResponse
 import stelegram.types as nt
@@ -11,6 +13,6 @@ import stelegram.types as nt
 final case class CloseRequest()
 
 object CloseRequest:
-  given encoder: Encoder.AsObject[CloseRequest] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[CloseRequest] = ConfiguredEncoder.derived
   given method: BotMethod[CloseRequest, CloseResponse] =
     BotMethod(nt.BotMethodName("close"))

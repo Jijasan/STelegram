@@ -4,6 +4,7 @@ import io.circe.Json
 import io.circe.syntax.*
 import scala.compiletime.testing.typeChecks
 import stelegram.{bot, types as nt}
+import stelegram.bot.MessageContent.*
 import stelegram.api.chatactions.ChatActionsService
 import stelegram.api.forwarding.ForwardingService
 import stelegram.api.pinnedmessages.PinnedMessagesService
@@ -42,15 +43,15 @@ class SyntaxSuite extends munit.FunSuite:
     overrideService(using TextService(api))
   }
   private val message = bot.MessageContent(
-    message_id = nt.MessageId(7), date = nt.Date(42), chat = chat, from = Some(sender),
-    message_thread_id = Some(nt.MessageThreadId(3))
+    Identity.Regular(nt.MessageId(7)), date = nt.Date(42), chat = chat, from = Some(sender),
+    conversation = Conversation.InChat(Topic.Thread(nt.MessageThreadId(3)))
   )
 
   test("only the source carries Telegram identity and supports message operations") {
     given BotApi[Capture] = api
     val data: bot.MessageContent.Data = message.content
     assert(typeChecks("""data.text"""))
-    assert(!typeChecks("""data.message_id"""))
+    assert(!typeChecks("""data.messageId"""))
     assert(!typeChecks("""data.chat"""))
     assert(!typeChecks("""data.from"""))
     assert(typeChecks("""message.reply(nt.Text("ok"))"""))
@@ -106,13 +107,13 @@ class SyntaxSuite extends munit.FunSuite:
 
   test("reply takes its destination from the message and retains custom options") {
     given TextService[Capture] = TextService(api)
-    val topic = bot.MessageContent(message.message_id, date = message.date, chat = chat,
-      message_thread_id = message.message_thread_id, is_topic_message = Some(true),
-      business_connection_id = Some(nt.BusinessConnectionId("biz")))
+    val topic = message.copy(
+      conversation = Conversation.InChat(Topic.Forum(nt.MessageThreadId(3))),
+      business = Business.Connected(nt.BusinessConnectionId("biz")))
     val request = SendMessageRequest(
-      nt.Text("ok"), chat_id = Some(nt.ChatId(99)), disable_notification = Some(nt.DisableNotification(true)),
-      reply_parameters = Some(bot.ReplyParameters(
-        chat_id = Some(nt.ChatId(99)), message_id = Some(nt.MessageId(10)), quote = Some(nt.Quote("Hi"))
+      nt.Text("ok"), chatId = Some(nt.ChatId(99)), disableNotification = Some(nt.DisableNotification(true)),
+      replyParameters = Some(bot.ReplyParameters(
+        chatId = Some(nt.ChatId(99)), messageId = Some(nt.MessageId(10)), quote = Some(nt.Quote("Hi"))
       ))
     )
     assertEquals(topic.reply(request), ("sendMessage", Json.obj(
@@ -124,13 +125,26 @@ class SyntaxSuite extends munit.FunSuite:
 
   test("an ephemeral reply targets the sender and uses the ephemeral identifier") {
     given TextService[Capture] = TextService(api)
-    val incoming = bot.MessageContent(nt.MessageId(0), date = message.date, chat = chat,
-      from = Some(sender), ephemeral_message_id = Some(nt.EphemeralMessageId(41)))
+    val incoming = message.copy(identity = Identity.Ephemeral(nt.EphemeralMessageId(41)))
     assertEquals(incoming.reply(nt.Text("ok")), ("sendMessage", Json.obj(
       "chat_id" -> (-101).asJson, "text" -> "ok".asJson,
       "ephemeral_message_parameters" -> Json.obj("receiver_user_id" -> 8.asJson),
       "reply_parameters" -> Json.obj("ephemeral_message_id" -> 41.asJson)
     )))
+  }
+
+  test("direct replies use the direct topic and fall back to the ephemeral receiver") {
+    given TextService[Capture] = TextService(api)
+    val source = message.copy(
+      identity = Identity.Ephemeral(nt.EphemeralMessageId(23), Some(sender)),
+      from = None,
+      conversation = Conversation.InChat(Topic.Direct(bot.DirectMessagesTopic(nt.TopicId(5))))
+    )
+    assertEquals(source.reply(nt.Text("ok"))._2, Json.obj(
+      "chat_id" -> (-101).asJson, "text" -> "ok".asJson, "direct_messages_topic_id" -> 5.asJson,
+      "ephemeral_message_parameters" -> Json.obj("receiver_user_id" -> 8.asJson),
+      "reply_parameters" -> Json.obj("ephemeral_message_id" -> 23.asJson)
+    ))
   }
 
   test("forward and copy keep source and destination distinct") {
@@ -142,8 +156,7 @@ class SyntaxSuite extends munit.FunSuite:
 
   test("pin and unpin select the same message and business connection") {
     given PinnedMessagesService[Capture] = PinnedMessagesService(api)
-    val target = bot.MessageContent(message.message_id, date = message.date, chat = chat,
-      business_connection_id = Some(nt.BusinessConnectionId("biz")))
+    val target = message.copy(business = Business.Connected(nt.BusinessConnectionId("biz")))
     val fields = Json.obj("chat_id" -> (-101).asJson, "message_id" -> 7.asJson, "business_connection_id" -> "biz".asJson)
     assertEquals(target.pin, ("pinChatMessage", fields))
     assertEquals(target.unpin, ("unpinChatMessage", fields))
@@ -161,7 +174,7 @@ class SyntaxSuite extends munit.FunSuite:
 
   test("callback queries can be acknowledged with or without text") {
     given QueriesService[Capture] = QueriesService(api)
-    val query = bot.CallbackQuery(nt.CallbackQueryId("id"), sender, chat_instance = nt.ChatInstance("chat"))
+    val query = bot.CallbackQuery(nt.CallbackQueryId("id"), sender, chatInstance = nt.ChatInstance("chat"))
     val target = Json.obj("callback_query_id" -> "id".asJson)
     assertEquals(query.answer, ("answerCallbackQuery", target))
     assertEquals(query.answer(nt.Text("Done")), ("answerCallbackQuery", target.deepMerge(Json.obj("text" -> "Done".asJson))))

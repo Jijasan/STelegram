@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.events.calls
+package messaging.events.calls.fields.identifiers
 
 object InputPhoneCallIdHolder:
   opaque type InputPhoneCallId = Long
@@ -13,5 +13,4 @@ object InputPhoneCallIdHolder:
   extension (v: InputPhoneCallId)
     def value: Long = v
 
-type InputPhoneCallId = InputPhoneCallIdHolder.InputPhoneCallId
-val InputPhoneCallId: InputPhoneCallIdHolder.InputPhoneCallId.type = InputPhoneCallIdHolder.InputPhoneCallId
+export InputPhoneCallIdHolder.InputPhoneCallId

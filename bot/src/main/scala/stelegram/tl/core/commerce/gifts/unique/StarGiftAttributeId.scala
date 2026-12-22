@@ -10,18 +10,21 @@ import stelegram.types as nt
 sealed trait StarGiftAttributeId extends stelegram.tl.core.platform.common.TlObject
 
 object StarGiftAttributeId:
+
   /** [Telegram TL constructor · starGiftAttributeIdModel](https://core.telegram.org/constructor/starGiftAttributeIdModel) */
   final case class StarGiftAttributeIdModel(
-    document_id: nt.DocumentId
+    documentId: nt.DocumentId
   ) extends stelegram.tl.core.commerce.gifts.unique.StarGiftAttributeId:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1219145276)
+
   /** [Telegram TL constructor · starGiftAttributeIdPattern](https://core.telegram.org/constructor/starGiftAttributeIdPattern) */
   final case class StarGiftAttributeIdPattern(
-    document_id: nt.DocumentId
+    documentId: nt.DocumentId
   ) extends stelegram.tl.core.commerce.gifts.unique.StarGiftAttributeId:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1242965043)
+
   /** [Telegram TL constructor · starGiftAttributeIdBackdrop](https://core.telegram.org/constructor/starGiftAttributeIdBackdrop) */
   final case class StarGiftAttributeIdBackdrop(
-    backdrop_id: nt.BackdropId
+    backdropId: nt.BackdropId
   ) extends stelegram.tl.core.commerce.gifts.unique.StarGiftAttributeId:
     val constructorId: nt.ConstructorId = nt.ConstructorId(520210263)

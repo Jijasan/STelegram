@@ -10,18 +10,19 @@ import stelegram.types as nt
 sealed trait PeerNotifySettings extends stelegram.tl.core.platform.common.TlObject
 
 object PeerNotifySettings:
+
   /** [Telegram TL constructor · peerNotifySettings](https://core.telegram.org/constructor/peerNotifySettings) */
   final case class PeerNotifySettings(
-    show_previews: Option[nt.ShowPreviews] = None,
+    showPreviews: Option[nt.ShowPreviews] = None,
     silent: Option[nt.Silent] = None,
-    mute_until: Option[nt.MuteUntil] = None,
-    ios_sound: Option[tl.NotificationSound] = None,
-    android_sound: Option[tl.NotificationSound] = None,
-    other_sound: Option[tl.NotificationSound] = None,
-    stories_muted: Option[nt.StoriesMuted] = None,
-    stories_hide_sender: Option[nt.StoriesHideSender] = None,
-    stories_ios_sound: Option[tl.NotificationSound] = None,
-    stories_android_sound: Option[tl.NotificationSound] = None,
-    stories_other_sound: Option[tl.NotificationSound] = None
+    muteUntil: Option[nt.MuteUntil] = None,
+    iosSound: Option[tl.NotificationSound] = None,
+    androidSound: Option[tl.NotificationSound] = None,
+    otherSound: Option[tl.NotificationSound] = None,
+    storiesMuted: Option[nt.StoriesMuted] = None,
+    storiesHideSender: Option[nt.StoriesHideSender] = None,
+    storiesIosSound: Option[tl.NotificationSound] = None,
+    storiesAndroidSound: Option[tl.NotificationSound] = None,
+    storiesOtherSound: Option[tl.NotificationSound] = None
   ) extends stelegram.tl.core.chats.groups.peers.notifications.PeerNotifySettings:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1721619444)

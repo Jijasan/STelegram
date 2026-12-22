@@ -10,6 +10,7 @@ import stelegram.types as nt
 sealed trait PaymentSavedCredentials extends stelegram.tl.core.platform.common.TlObject
 
 object PaymentSavedCredentials:
+
   /** [Telegram TL constructor · paymentSavedCredentialsCard](https://core.telegram.org/constructor/paymentSavedCredentialsCard) */
   final case class PaymentSavedCredentialsCard(
     id: nt.PaymentSavedCredentialsId,

@@ -5,6 +5,8 @@ package bot
 package media.entertainment.emoji
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · EmojiTypeEmoji](https://core.telegram.org/bots/api#emojitypeemoji) */
@@ -16,4 +18,4 @@ final case class EmojiTypeEmoji(
 object EmojiTypeEmoji:
   export EmojiType.{decoder as emojiTypeDecoder}
 
-  given decoder: Decoder[EmojiTypeEmoji] = Decoder.derived
+  given decoder: Decoder[EmojiTypeEmoji] = ConfiguredDecoder.derived

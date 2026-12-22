@@ -17,5 +17,4 @@ object ThumbnailWidthHolder:
   extension (v: ThumbnailWidth)
     def value: Long = v
 
-type ThumbnailWidth = ThumbnailWidthHolder.ThumbnailWidth
-val ThumbnailWidth: ThumbnailWidthHolder.ThumbnailWidth.type = ThumbnailWidthHolder.ThumbnailWidth
+export ThumbnailWidthHolder.ThumbnailWidth

@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.content.rich.pages.layout
+package messaging.content.rich.pages.layout.fields.flags
 
 object AlignRightHolder:
   opaque type AlignRight = Boolean
@@ -13,5 +13,4 @@ object AlignRightHolder:
   extension (v: AlignRight)
     def value: Boolean = v
 
-type AlignRight = AlignRightHolder.AlignRight
-val AlignRight: AlignRightHolder.AlignRight.type = AlignRightHolder.AlignRight
+export AlignRightHolder.AlignRight

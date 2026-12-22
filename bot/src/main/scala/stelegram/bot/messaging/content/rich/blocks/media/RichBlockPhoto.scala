@@ -5,14 +5,16 @@ package bot
 package messaging.content.rich.blocks.media
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 
 /** [Telegram Bot API · RichBlockPhoto](https://core.telegram.org/bots/api#richblockphoto) */
 final case class RichBlockPhoto(
   `type`: "photo" = "photo",
   photo: Vector[PhotoSize],
-  has_spoiler: Option[true] = None,
+  hasSpoiler: Option[true] = None,
   caption: Option[RichBlockCaption] = None
 )
 
 object RichBlockPhoto:
-  given decoder: Decoder[RichBlockPhoto] = Decoder.derived
+  given decoder: Decoder[RichBlockPhoto] = ConfiguredDecoder.derived

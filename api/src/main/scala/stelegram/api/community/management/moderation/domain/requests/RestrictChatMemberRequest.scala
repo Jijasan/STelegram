@@ -3,6 +3,8 @@
 package stelegram.api.community.management.moderation.domain.requests
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.api.BotMethod
 import stelegram.api.community.management.moderation.domain.responses.RestrictChatMemberResponse
 import stelegram.bot
@@ -10,14 +12,14 @@ import stelegram.types as nt
 
 /** Parameters for [restrictChatMember](https://core.telegram.org/bots/api#restrictchatmember). */
 final case class RestrictChatMemberRequest(
-  chat_id: nt.ChatId | nt.ChatIdString,
-  user_id: nt.UserId,
+  chatId: nt.ChatId | nt.ChatIdString,
+  userId: nt.UserId,
   permissions: bot.ChatPermissions,
-  use_independent_chat_permissions: Option[nt.UseIndependentChatPermissions] = None,
-  until_date: Option[nt.UntilDate] = None
+  useIndependentChatPermissions: Option[nt.UseIndependentChatPermissions] = None,
+  untilDate: Option[nt.UntilDate] = None
 )
 
 object RestrictChatMemberRequest:
-  given encoder: Encoder.AsObject[RestrictChatMemberRequest] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[RestrictChatMemberRequest] = ConfiguredEncoder.derived
   given method: BotMethod[RestrictChatMemberRequest, RestrictChatMemberResponse] =
     BotMethod(nt.BotMethodName("restrictChatMember"))

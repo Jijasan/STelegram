@@ -18,5 +18,4 @@ object SizeHolder:
   extension (v: Size)
     def value: Long = v
 
-type Size = SizeHolder.Size
-val Size: SizeHolder.Size.type = SizeHolder.Size
+export SizeHolder.Size

@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.content.keyboards.inline
+package messaging.content.keyboards.inline.fields.labels
 
 import io.circe.{Decoder, Encoder}
 
@@ -18,5 +18,4 @@ object CallbackDataHolder:
   extension (v: CallbackData)
     def value: String = v
 
-type CallbackData = CallbackDataHolder.CallbackData
-val CallbackData: CallbackDataHolder.CallbackData.type = CallbackDataHolder.CallbackData
+export CallbackDataHolder.CallbackData

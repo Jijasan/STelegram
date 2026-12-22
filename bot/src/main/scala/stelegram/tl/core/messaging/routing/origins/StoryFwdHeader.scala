@@ -10,11 +10,12 @@ import stelegram.types as nt
 sealed trait StoryFwdHeader extends stelegram.tl.core.platform.common.TlObject
 
 object StoryFwdHeader:
+
   /** [Telegram TL constructor · storyFwdHeader](https://core.telegram.org/constructor/storyFwdHeader) */
   final case class StoryFwdHeader(
     modified: nt.Modified = nt.Modified(false),
     from: Option[tl.Peer] = None,
-    from_name: Option[nt.FromName] = None,
-    story_id: Option[nt.StoryIdInt] = None
+    fromName: Option[nt.FromName] = None,
+    storyId: Option[nt.StoryIdInt] = None
   ) extends stelegram.tl.core.messaging.routing.origins.StoryFwdHeader:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1205411504)

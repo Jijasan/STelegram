@@ -10,6 +10,7 @@ import stelegram.types as nt
 sealed trait Error extends stelegram.tl.core.platform.common.TlObject
 
 object Error:
+
   /** [Telegram TL constructor · error](https://core.telegram.org/constructor/error) */
   final case class Error(
     code: nt.Code,

@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package chats.members
+package chats.members.fields.numbers
 
 object PromotedByHolder:
   opaque type PromotedBy = Long
@@ -13,5 +13,4 @@ object PromotedByHolder:
   extension (v: PromotedBy)
     def value: Long = v
 
-type PromotedBy = PromotedByHolder.PromotedBy
-val PromotedBy: PromotedByHolder.PromotedBy.type = PromotedByHolder.PromotedBy
+export PromotedByHolder.PromotedBy

@@ -5,6 +5,8 @@ package bot
 package messaging.content.rich.blocks.text
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 
 /** [Telegram Bot API · RichBlockDivider](https://core.telegram.org/bots/api#richblockdivider) */
 final case class RichBlockDivider(
@@ -12,4 +14,4 @@ final case class RichBlockDivider(
 )
 
 object RichBlockDivider:
-  given decoder: Decoder[RichBlockDivider] = Decoder.derived
+  given decoder: Decoder[RichBlockDivider] = ConfiguredDecoder.derived

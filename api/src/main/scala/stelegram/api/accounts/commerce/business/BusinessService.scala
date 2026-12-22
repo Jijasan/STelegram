@@ -7,22 +7,31 @@ import stelegram.api.accounts.commerce.business.domain.requests.*
 import stelegram.api.accounts.commerce.business.domain.responses.*
 
 trait BusinessService[F[_]]:
+
   /** [Telegram Bot API · getBusinessConnection](https://core.telegram.org/bots/api#getbusinessconnection) */
   def getBusinessConnection(request: GetBusinessConnectionRequest): F[GetBusinessConnectionResponse]
+
   /** [Telegram Bot API · readBusinessMessage](https://core.telegram.org/bots/api#readbusinessmessage) */
   def readBusinessMessage(request: ReadBusinessMessageRequest): F[ReadBusinessMessageResponse]
+
   /** [Telegram Bot API · deleteBusinessMessages](https://core.telegram.org/bots/api#deletebusinessmessages) */
   def deleteBusinessMessages(request: DeleteBusinessMessagesRequest): F[DeleteBusinessMessagesResponse]
+
   /** [Telegram Bot API · setBusinessAccountName](https://core.telegram.org/bots/api#setbusinessaccountname) */
   def setBusinessAccountName(request: SetBusinessAccountNameRequest): F[SetBusinessAccountNameResponse]
+
   /** [Telegram Bot API · setBusinessAccountUsername](https://core.telegram.org/bots/api#setbusinessaccountusername) */
   def setBusinessAccountUsername(request: SetBusinessAccountUsernameRequest): F[SetBusinessAccountUsernameResponse]
+
   /** [Telegram Bot API · setBusinessAccountBio](https://core.telegram.org/bots/api#setbusinessaccountbio) */
   def setBusinessAccountBio(request: SetBusinessAccountBioRequest): F[SetBusinessAccountBioResponse]
+
   /** [Telegram Bot API · setBusinessAccountProfilePhoto](https://core.telegram.org/bots/api#setbusinessaccountprofilephoto) */
   def setBusinessAccountProfilePhoto(request: SetBusinessAccountProfilePhotoRequest): F[SetBusinessAccountProfilePhotoResponse]
+
   /** [Telegram Bot API · removeBusinessAccountProfilePhoto](https://core.telegram.org/bots/api#removebusinessaccountprofilephoto) */
   def removeBusinessAccountProfilePhoto(request: RemoveBusinessAccountProfilePhotoRequest): F[RemoveBusinessAccountProfilePhotoResponse]
+
   /** [Telegram Bot API · setBusinessAccountGiftSettings](https://core.telegram.org/bots/api#setbusinessaccountgiftsettings) */
   def setBusinessAccountGiftSettings(request: SetBusinessAccountGiftSettingsRequest): F[SetBusinessAccountGiftSettingsResponse]
 

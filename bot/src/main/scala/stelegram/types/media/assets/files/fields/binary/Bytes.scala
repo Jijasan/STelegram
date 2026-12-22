@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.assets.files
+package media.assets.files.fields.binary
 
 object BytesHolder:
   opaque type Bytes = Vector[Byte]
@@ -13,5 +13,4 @@ object BytesHolder:
   extension (v: Bytes)
     def value: Vector[Byte] = v
 
-type Bytes = BytesHolder.Bytes
-val Bytes: BytesHolder.Bytes.type = BytesHolder.Bytes
+export BytesHolder.Bytes

@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.events.calls
+package messaging.events.calls.fields.numbers
 
 object MinLayerHolder:
   opaque type MinLayer = Int
@@ -13,5 +13,4 @@ object MinLayerHolder:
   extension (v: MinLayer)
     def value: Int = v
 
-type MinLayer = MinLayerHolder.MinLayer
-val MinLayer: MinLayerHolder.MinLayer.type = MinLayerHolder.MinLayer
+export MinLayerHolder.MinLayer

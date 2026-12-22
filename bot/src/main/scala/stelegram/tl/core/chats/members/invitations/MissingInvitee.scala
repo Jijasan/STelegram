@@ -10,10 +10,11 @@ import stelegram.types as nt
 sealed trait MissingInvitee extends stelegram.tl.core.platform.common.TlObject
 
 object MissingInvitee:
+
   /** [Telegram TL constructor · missingInvitee](https://core.telegram.org/constructor/missingInvitee) */
   final case class MissingInvitee(
-    premium_would_allow_invite: nt.PremiumWouldAllowInvite = nt.PremiumWouldAllowInvite(false),
-    premium_required_for_pm: nt.PremiumRequiredForPm = nt.PremiumRequiredForPm(false),
-    user_id: nt.UserId
+    premiumWouldAllowInvite: nt.PremiumWouldAllowInvite = nt.PremiumWouldAllowInvite(false),
+    premiumRequiredForPm: nt.PremiumRequiredForPm = nt.PremiumRequiredForPm(false),
+    userId: nt.UserId
   ) extends stelegram.tl.core.chats.members.invitations.MissingInvitee:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1653379620)

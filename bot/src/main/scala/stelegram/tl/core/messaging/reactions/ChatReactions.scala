@@ -10,14 +10,17 @@ import stelegram.types as nt
 sealed trait ChatReactions extends stelegram.tl.core.platform.common.TlObject
 
 object ChatReactions:
+
   /** [Telegram TL constructor · chatReactionsNone](https://core.telegram.org/constructor/chatReactionsNone) */
   case object ChatReactionsNone extends stelegram.tl.core.messaging.reactions.ChatReactions:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-352570692)
+
   /** [Telegram TL constructor · chatReactionsAll](https://core.telegram.org/constructor/chatReactionsAll) */
   final case class ChatReactionsAll(
-    allow_custom: nt.AllowCustom = nt.AllowCustom(false)
+    allowCustom: nt.AllowCustom = nt.AllowCustom(false)
   ) extends stelegram.tl.core.messaging.reactions.ChatReactions:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1385335754)
+
   /** [Telegram TL constructor · chatReactionsSome](https://core.telegram.org/constructor/chatReactionsSome) */
   final case class ChatReactionsSome(
     reactions: Vector[tl.Reaction]

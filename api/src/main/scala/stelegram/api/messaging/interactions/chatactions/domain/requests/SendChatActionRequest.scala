@@ -3,19 +3,21 @@
 package stelegram.api.messaging.interactions.chatactions.domain.requests
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.api.BotMethod
 import stelegram.api.messaging.interactions.chatactions.domain.responses.SendChatActionResponse
 import stelegram.types as nt
 
 /** Parameters for [sendChatAction](https://core.telegram.org/bots/api#sendchataction). */
 final case class SendChatActionRequest(
-  chat_id: nt.ChatId | nt.ChatIdString,
+  chatId: nt.ChatId | nt.ChatIdString,
   action: nt.ChatAction,
-  business_connection_id: Option[nt.BusinessConnectionId] = None,
-  message_thread_id: Option[nt.MessageThreadId] = None
+  businessConnectionId: Option[nt.BusinessConnectionId] = None,
+  messageThreadId: Option[nt.MessageThreadId] = None
 )
 
 object SendChatActionRequest:
-  given encoder: Encoder.AsObject[SendChatActionRequest] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[SendChatActionRequest] = ConfiguredEncoder.derived
   given method: BotMethod[SendChatActionRequest, SendChatActionResponse] =
     BotMethod(nt.BotMethodName("sendChatAction"))

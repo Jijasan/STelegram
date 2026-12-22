@@ -10,11 +10,12 @@ import stelegram.types as nt
 sealed trait SponsoredPeer extends stelegram.tl.core.platform.common.TlObject
 
 object SponsoredPeer:
+
   /** [Telegram TL constructor · sponsoredPeer](https://core.telegram.org/constructor/sponsoredPeer) */
   final case class SponsoredPeer(
-    random_id: nt.RandomIdBytes,
+    randomId: nt.RandomIdBytes,
     peer: tl.Peer,
-    sponsor_info: Option[nt.SponsorInfo] = None,
-    additional_info: Option[nt.AdditionalInfo] = None
+    sponsorInfo: Option[nt.SponsorInfo] = None,
+    additionalInfo: Option[nt.AdditionalInfo] = None
   ) extends stelegram.tl.core.commerce.promotions.SponsoredPeer:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-963180333)

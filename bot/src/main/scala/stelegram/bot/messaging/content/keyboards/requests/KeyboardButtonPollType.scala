@@ -5,6 +5,8 @@ package bot
 package messaging.content.keyboards.requests
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · KeyboardButtonPollType](https://core.telegram.org/bots/api#keyboardbuttonpolltype) */
@@ -13,4 +15,4 @@ final case class KeyboardButtonPollType(
 )
 
 object KeyboardButtonPollType:
-  given encoder: Encoder.AsObject[KeyboardButtonPollType] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[KeyboardButtonPollType] = ConfiguredEncoder.derived

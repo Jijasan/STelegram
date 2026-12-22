@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.entertainment
+package media.entertainment.fields.numbers
 
 object EdgeColorIntHolder:
   opaque type EdgeColorInt = Int
@@ -13,5 +13,4 @@ object EdgeColorIntHolder:
   extension (v: EdgeColorInt)
     def value: Int = v
 
-type EdgeColorInt = EdgeColorIntHolder.EdgeColorInt
-val EdgeColorInt: EdgeColorIntHolder.EdgeColorInt.type = EdgeColorIntHolder.EdgeColorInt
+export EdgeColorIntHolder.EdgeColorInt

@@ -5,9 +5,11 @@ package bot
 package messaging.events.video
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 
 /** [Telegram Bot API · VideoChatStarted](https://core.telegram.org/bots/api#videochatstarted) */
 final case class VideoChatStarted()
 
 object VideoChatStarted:
-  given decoder: Decoder[VideoChatStarted] = Decoder.derived
+  given decoder: Decoder[VideoChatStarted] = ConfiguredDecoder.derived

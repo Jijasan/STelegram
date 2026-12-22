@@ -10,11 +10,13 @@ import stelegram.types as nt
 sealed trait ForumTopic extends stelegram.tl.core.platform.common.TlObject
 
 object ForumTopic:
+
   /** [Telegram TL constructor · forumTopicDeleted](https://core.telegram.org/constructor/forumTopicDeleted) */
   final case class ForumTopicDeleted(
     id: nt.ForumTopicId
   ) extends stelegram.tl.core.chats.forums.ForumTopic:
     val constructorId: nt.ConstructorId = nt.ConstructorId(37687451)
+
   /** [Telegram TL constructor · forumTopic](https://core.telegram.org/constructor/forumTopic) */
   final case class ForumTopic(
     my: nt.My = nt.My(false),
@@ -22,22 +24,22 @@ object ForumTopic:
     pinned: nt.Pinned = nt.Pinned(false),
     short: nt.Short = nt.Short(false),
     hidden: nt.Hidden = nt.Hidden(false),
-    title_missing: nt.TitleMissing = nt.TitleMissing(false),
+    titleMissing: nt.TitleMissing = nt.TitleMissing(false),
     id: nt.ForumTopicId,
     date: nt.DateInt,
     peer: tl.Peer,
     title: nt.Title,
-    icon_color: nt.IconColorInt,
-    icon_emoji_id: Option[nt.IconEmojiId] = None,
-    top_message: nt.TopMessage,
-    read_inbox_max_id: nt.ReadInboxMaxId,
-    read_outbox_max_id: nt.ReadOutboxMaxId,
-    unread_count: nt.UnreadCount,
-    unread_mentions_count: nt.UnreadMentionsCount,
-    unread_reactions_count: nt.UnreadReactionsCount,
-    unread_poll_votes_count: nt.UnreadPollVotesCount,
-    from_id: tl.Peer,
-    notify_settings: tl.PeerNotifySettings,
+    iconColor: nt.IconColorInt,
+    iconEmojiId: Option[nt.IconEmojiId] = None,
+    topMessage: nt.TopMessage,
+    readInboxMaxId: nt.ReadInboxMaxId,
+    readOutboxMaxId: nt.ReadOutboxMaxId,
+    unreadCount: nt.UnreadCount,
+    unreadMentionsCount: nt.UnreadMentionsCount,
+    unreadReactionsCount: nt.UnreadReactionsCount,
+    unreadPollVotesCount: nt.UnreadPollVotesCount,
+    fromId: tl.Peer,
+    notifySettings: tl.PeerNotifySettings,
     draft: Option[tl.DraftMessage] = None
   ) extends stelegram.tl.core.chats.forums.ForumTopic:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-52766699)

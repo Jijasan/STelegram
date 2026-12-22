@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.assets.files.web
+package media.assets.files.web.fields.numbers
 
 object HashIntHolder:
   opaque type HashInt = Int
@@ -13,5 +13,4 @@ object HashIntHolder:
   extension (v: HashInt)
     def value: Int = v
 
-type HashInt = HashIntHolder.HashInt
-val HashInt: HashIntHolder.HashInt.type = HashIntHolder.HashInt
+export HashIntHolder.HashInt

@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package commerce.payments.credentials
+package commerce.payments.credentials.fields.flags
 
 object RestoreHolder:
   opaque type Restore = Boolean
@@ -13,5 +13,4 @@ object RestoreHolder:
   extension (v: Restore)
     def value: Boolean = v
 
-type Restore = RestoreHolder.Restore
-val Restore: RestoreHolder.Restore.type = RestoreHolder.Restore
+export RestoreHolder.Restore

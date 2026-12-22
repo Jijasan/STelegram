@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.assets.photos.wallpapers
+package media.assets.photos.wallpapers.fields.flags
 
 object MotionHolder:
   opaque type Motion = Boolean
@@ -13,5 +13,4 @@ object MotionHolder:
   extension (v: Motion)
     def value: Boolean = v
 
-type Motion = MotionHolder.Motion
-val Motion: MotionHolder.Motion.type = MotionHolder.Motion
+export MotionHolder.Motion

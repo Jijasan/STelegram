@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.content.inline.inputs
+package messaging.content.inline.inputs.fields.numbers
 
 import io.circe.Encoder
 
@@ -17,5 +17,4 @@ object MaxTipAmountHolder:
   extension (v: MaxTipAmount)
     def value: Long = v
 
-type MaxTipAmount = MaxTipAmountHolder.MaxTipAmount
-val MaxTipAmount: MaxTipAmountHolder.MaxTipAmount.type = MaxTipAmountHolder.MaxTipAmount
+export MaxTipAmountHolder.MaxTipAmount

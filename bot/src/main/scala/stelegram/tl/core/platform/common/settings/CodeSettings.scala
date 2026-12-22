@@ -10,16 +10,17 @@ import stelegram.types as nt
 sealed trait CodeSettings extends stelegram.tl.core.platform.common.TlObject
 
 object CodeSettings:
+
   /** [Telegram TL constructor · codeSettings](https://core.telegram.org/constructor/codeSettings) */
   final case class CodeSettings(
-    allow_flashcall: nt.AllowFlashcall = nt.AllowFlashcall(false),
-    current_number: nt.CurrentNumber = nt.CurrentNumber(false),
-    allow_app_hash: nt.AllowAppHash = nt.AllowAppHash(false),
-    allow_missed_call: nt.AllowMissedCall = nt.AllowMissedCall(false),
-    allow_firebase: nt.AllowFirebase = nt.AllowFirebase(false),
-    unknown_number: nt.UnknownNumber = nt.UnknownNumber(false),
-    logout_tokens: Option[Vector[nt.LogoutTokens]] = None,
+    allowFlashcall: nt.AllowFlashcall = nt.AllowFlashcall(false),
+    currentNumber: nt.CurrentNumber = nt.CurrentNumber(false),
+    allowAppHash: nt.AllowAppHash = nt.AllowAppHash(false),
+    allowMissedCall: nt.AllowMissedCall = nt.AllowMissedCall(false),
+    allowFirebase: nt.AllowFirebase = nt.AllowFirebase(false),
+    unknownNumber: nt.UnknownNumber = nt.UnknownNumber(false),
+    logoutTokens: Option[Vector[nt.LogoutTokens]] = None,
     token: Option[nt.Token] = None,
-    app_sandbox: Option[nt.AppSandbox] = None
+    appSandbox: Option[nt.AppSandbox] = None
   ) extends stelegram.tl.core.platform.common.settings.CodeSettings:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1390068360)

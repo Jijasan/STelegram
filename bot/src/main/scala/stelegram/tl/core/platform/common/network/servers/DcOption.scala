@@ -10,16 +10,17 @@ import stelegram.types as nt
 sealed trait DcOption extends stelegram.tl.core.platform.common.TlObject
 
 object DcOption:
+
   /** [Telegram TL constructor · dcOption](https://core.telegram.org/constructor/dcOption) */
   final case class DcOption(
     ipv6: nt.Ipv6 = nt.Ipv6(false),
-    media_only: nt.MediaOnly = nt.MediaOnly(false),
-    tcpo_only: nt.TcpoOnly = nt.TcpoOnly(false),
+    mediaOnly: nt.MediaOnly = nt.MediaOnly(false),
+    tcpoOnly: nt.TcpoOnly = nt.TcpoOnly(false),
     cdn: nt.Cdn = nt.Cdn(false),
     static: nt.Static = nt.Static(false),
-    this_port_only: nt.ThisPortOnly = nt.ThisPortOnly(false),
+    thisPortOnly: nt.ThisPortOnly = nt.ThisPortOnly(false),
     id: nt.DcOptionId,
-    ip_address: nt.IpAddress,
+    ipAddress: nt.IpAddress,
     port: nt.Port,
     secret: Option[nt.SecretBytes] = None
   ) extends stelegram.tl.core.platform.common.network.servers.DcOption:

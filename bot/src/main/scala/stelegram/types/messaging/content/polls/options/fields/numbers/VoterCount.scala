@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.content.polls.options
+package messaging.content.polls.options.fields.numbers
 
 import io.circe.Decoder
 
@@ -17,5 +17,4 @@ object VoterCountHolder:
   extension (v: VoterCount)
     def value: Long = v
 
-type VoterCount = VoterCountHolder.VoterCount
-val VoterCount: VoterCountHolder.VoterCount.type = VoterCountHolder.VoterCount
+export VoterCountHolder.VoterCount

@@ -5,6 +5,8 @@ package bot
 package media.places
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · Venue](https://core.telegram.org/bots/api#venue) */
@@ -12,11 +14,11 @@ final case class Venue(
   location: Location,
   title: nt.Title,
   address: nt.Address,
-  foursquare_id: Option[nt.FoursquareId] = None,
-  foursquare_type: Option[nt.FoursquareType] = None,
-  google_place_id: Option[nt.GooglePlaceId] = None,
-  google_place_type: Option[nt.GooglePlaceType] = None
+  foursquareId: Option[nt.FoursquareId] = None,
+  foursquareType: Option[nt.FoursquareType] = None,
+  googlePlaceId: Option[nt.GooglePlaceId] = None,
+  googlePlaceType: Option[nt.GooglePlaceType] = None
 )
 
 object Venue:
-  given decoder: Decoder[Venue] = Decoder.derived
+  given decoder: Decoder[Venue] = ConfiguredDecoder.derived

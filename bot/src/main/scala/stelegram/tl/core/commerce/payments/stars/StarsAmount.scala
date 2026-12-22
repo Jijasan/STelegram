@@ -10,12 +10,14 @@ import stelegram.types as nt
 sealed trait StarsAmount extends stelegram.tl.core.platform.common.TlObject
 
 object StarsAmount:
+
   /** [Telegram TL constructor · starsAmount](https://core.telegram.org/constructor/starsAmount) */
   final case class StarsAmount(
     amount: nt.Amount,
     nanos: nt.Nanos
   ) extends stelegram.tl.core.commerce.payments.stars.StarsAmount:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1145654109)
+
   /** [Telegram TL constructor · starsTonAmount](https://core.telegram.org/constructor/starsTonAmount) */
   final case class StarsTonAmount(
     amount: nt.Amount

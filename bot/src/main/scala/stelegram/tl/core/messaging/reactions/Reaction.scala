@@ -10,19 +10,23 @@ import stelegram.types as nt
 sealed trait Reaction extends stelegram.tl.core.platform.common.TlObject
 
 object Reaction:
+
   /** [Telegram TL constructor · reactionEmpty](https://core.telegram.org/constructor/reactionEmpty) */
   case object ReactionEmpty extends stelegram.tl.core.messaging.reactions.Reaction:
     val constructorId: nt.ConstructorId = nt.ConstructorId(2046153753)
+
   /** [Telegram TL constructor · reactionEmoji](https://core.telegram.org/constructor/reactionEmoji) */
   final case class ReactionEmoji(
     emoticon: nt.Emoticon
   ) extends stelegram.tl.core.messaging.reactions.Reaction:
     val constructorId: nt.ConstructorId = nt.ConstructorId(455247544)
+
   /** [Telegram TL constructor · reactionCustomEmoji](https://core.telegram.org/constructor/reactionCustomEmoji) */
   final case class ReactionCustomEmoji(
-    document_id: nt.DocumentId
+    documentId: nt.DocumentId
   ) extends stelegram.tl.core.messaging.reactions.Reaction:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1992950669)
+
   /** [Telegram TL constructor · reactionPaid](https://core.telegram.org/constructor/reactionPaid) */
   case object ReactionPaid extends stelegram.tl.core.messaging.reactions.Reaction:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1379771627)

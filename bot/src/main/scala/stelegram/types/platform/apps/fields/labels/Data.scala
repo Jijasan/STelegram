@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package platform.apps
+package platform.apps.fields.labels
 
 import io.circe.{Decoder, Encoder}
 
@@ -18,5 +18,4 @@ object DataHolder:
   extension (v: Data)
     def value: String = v
 
-type Data = DataHolder.Data
-val Data: DataHolder.Data.type = DataHolder.Data
+export DataHolder.Data

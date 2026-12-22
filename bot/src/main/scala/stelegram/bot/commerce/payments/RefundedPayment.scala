@@ -5,16 +5,18 @@ package bot
 package commerce.payments
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · RefundedPayment](https://core.telegram.org/bots/api#refundedpayment) */
 final case class RefundedPayment(
   currency: "XTR" = "XTR",
-  total_amount: nt.TotalAmount,
-  invoice_payload: nt.InvoicePayload,
-  telegram_payment_charge_id: nt.TelegramPaymentChargeId,
-  provider_payment_charge_id: Option[nt.ProviderPaymentChargeId] = None
+  totalAmount: nt.TotalAmount,
+  invoicePayload: nt.InvoicePayload,
+  telegramPaymentChargeId: nt.TelegramPaymentChargeId,
+  providerPaymentChargeId: Option[nt.ProviderPaymentChargeId] = None
 )
 
 object RefundedPayment:
-  given decoder: Decoder[RefundedPayment] = Decoder.derived
+  given decoder: Decoder[RefundedPayment] = ConfiguredDecoder.derived

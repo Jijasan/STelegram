@@ -5,6 +5,8 @@ package bot
 package chats.members.roles.restrictions
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · ChatMemberRestricted](https://core.telegram.org/bots/api#chatmemberrestricted) */
@@ -12,25 +14,25 @@ final case class ChatMemberRestricted(
   status: "restricted" = "restricted",
   tag: Option[nt.Tag] = None,
   user: User,
-  is_member: nt.IsMember,
-  can_send_messages: nt.CanSendMessages,
-  can_send_audios: nt.CanSendAudios,
-  can_send_documents: nt.CanSendDocuments,
-  can_send_photos: nt.CanSendPhotos,
-  can_send_videos: nt.CanSendVideos,
-  can_send_video_notes: nt.CanSendVideoNotes,
-  can_send_voice_notes: nt.CanSendVoiceNotes,
-  can_send_polls: nt.CanSendPolls,
-  can_send_other_messages: nt.CanSendOtherMessages,
-  can_add_web_page_previews: nt.CanAddWebPagePreviews,
-  can_react_to_messages: nt.CanReactToMessages,
-  can_edit_tag: nt.CanEditTag,
-  can_change_info: nt.CanChangeInfo,
-  can_invite_users: nt.CanInviteUsers,
-  can_pin_messages: nt.CanPinMessages,
-  can_manage_topics: nt.CanManageTopics,
-  until_date: nt.UntilDate
+  isMember: nt.IsMember,
+  canSendMessages: nt.CanSendMessages,
+  canSendAudios: nt.CanSendAudios,
+  canSendDocuments: nt.CanSendDocuments,
+  canSendPhotos: nt.CanSendPhotos,
+  canSendVideos: nt.CanSendVideos,
+  canSendVideoNotes: nt.CanSendVideoNotes,
+  canSendVoiceNotes: nt.CanSendVoiceNotes,
+  canSendPolls: nt.CanSendPolls,
+  canSendOtherMessages: nt.CanSendOtherMessages,
+  canAddWebPagePreviews: nt.CanAddWebPagePreviews,
+  canReactToMessages: nt.CanReactToMessages,
+  canEditTag: nt.CanEditTag,
+  canChangeInfo: nt.CanChangeInfo,
+  canInviteUsers: nt.CanInviteUsers,
+  canPinMessages: nt.CanPinMessages,
+  canManageTopics: nt.CanManageTopics,
+  untilDate: nt.UntilDate
 )
 
 object ChatMemberRestricted:
-  given decoder: Decoder[ChatMemberRestricted] = Decoder.derived
+  given decoder: Decoder[ChatMemberRestricted] = ConfiguredDecoder.derived

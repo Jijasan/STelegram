@@ -5,6 +5,8 @@ package bot
 package messaging.content.rich.blocks.layouts
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 
 /** [Telegram Bot API · RichBlockCollage](https://core.telegram.org/bots/api#richblockcollage) */
 final case class RichBlockCollage(
@@ -14,4 +16,4 @@ final case class RichBlockCollage(
 )
 
 object RichBlockCollage:
-  given decoder: Decoder[RichBlockCollage] = Decoder.derived
+  given decoder: Decoder[RichBlockCollage] = ConfiguredDecoder.derived

@@ -10,40 +10,42 @@ import stelegram.types as nt
 sealed trait GroupCall extends stelegram.tl.core.platform.common.TlObject
 
 object GroupCall:
+
   /** [Telegram TL constructor · groupCallDiscarded](https://core.telegram.org/constructor/groupCallDiscarded) */
   final case class GroupCallDiscarded(
     id: nt.GroupCallId,
-    access_hash: nt.AccessHash,
+    accessHash: nt.AccessHash,
     duration: nt.DurationInt
   ) extends stelegram.tl.core.chats.groups.calls.GroupCall:
     val constructorId: nt.ConstructorId = nt.ConstructorId(2004925620)
+
   /** [Telegram TL constructor · groupCall](https://core.telegram.org/constructor/groupCall) */
   final case class GroupCall(
-    join_muted: nt.JoinMuted = nt.JoinMuted(false),
-    can_change_join_muted: nt.CanChangeJoinMuted = nt.CanChangeJoinMuted(false),
-    join_date_asc: nt.JoinDateAsc = nt.JoinDateAsc(false),
-    schedule_start_subscribed: nt.ScheduleStartSubscribed = nt.ScheduleStartSubscribed(false),
-    can_start_video: nt.CanStartVideo = nt.CanStartVideo(false),
-    record_video_active: nt.RecordVideoActive = nt.RecordVideoActive(false),
-    rtmp_stream: nt.RtmpStream = nt.RtmpStream(false),
-    listeners_hidden: nt.ListenersHidden = nt.ListenersHidden(false),
+    joinMuted: nt.JoinMuted = nt.JoinMuted(false),
+    canChangeJoinMuted: nt.CanChangeJoinMuted = nt.CanChangeJoinMuted(false),
+    joinDateAsc: nt.JoinDateAsc = nt.JoinDateAsc(false),
+    scheduleStartSubscribed: nt.ScheduleStartSubscribed = nt.ScheduleStartSubscribed(false),
+    canStartVideo: nt.CanStartVideo = nt.CanStartVideo(false),
+    recordVideoActive: nt.RecordVideoActive = nt.RecordVideoActive(false),
+    rtmpStream: nt.RtmpStream = nt.RtmpStream(false),
+    listenersHidden: nt.ListenersHidden = nt.ListenersHidden(false),
     conference: nt.Conference = nt.Conference(false),
     creator: nt.Creator = nt.Creator(false),
-    messages_enabled: nt.MessagesEnabled = nt.MessagesEnabled(false),
-    can_change_messages_enabled: nt.CanChangeMessagesEnabled = nt.CanChangeMessagesEnabled(false),
+    messagesEnabled: nt.MessagesEnabled = nt.MessagesEnabled(false),
+    canChangeMessagesEnabled: nt.CanChangeMessagesEnabled = nt.CanChangeMessagesEnabled(false),
     min: nt.Min = nt.Min(false),
     id: nt.GroupCallId,
-    access_hash: nt.AccessHash,
-    participants_count: nt.ParticipantsCount,
+    accessHash: nt.AccessHash,
+    participantsCount: nt.ParticipantsCount,
     title: Option[nt.Title] = None,
-    stream_dc_id: Option[nt.StreamDcId] = None,
-    record_start_date: Option[nt.RecordStartDate] = None,
-    schedule_date: Option[nt.ScheduleDate] = None,
-    unmuted_video_count: Option[nt.UnmutedVideoCount] = None,
-    unmuted_video_limit: nt.UnmutedVideoLimit,
+    streamDcId: Option[nt.StreamDcId] = None,
+    recordStartDate: Option[nt.RecordStartDate] = None,
+    scheduleDate: Option[nt.ScheduleDate] = None,
+    unmutedVideoCount: Option[nt.UnmutedVideoCount] = None,
+    unmutedVideoLimit: nt.UnmutedVideoLimit,
     version: nt.Version,
-    invite_link: Option[nt.InviteLink] = None,
-    send_paid_messages_stars: Option[nt.SendPaidMessagesStars] = None,
-    default_send_as: Option[tl.Peer] = None
+    inviteLink: Option[nt.InviteLink] = None,
+    sendPaidMessagesStars: Option[nt.SendPaidMessagesStars] = None,
+    defaultSendAs: Option[tl.Peer] = None
   ) extends stelegram.tl.core.chats.groups.calls.GroupCall:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-273500649)

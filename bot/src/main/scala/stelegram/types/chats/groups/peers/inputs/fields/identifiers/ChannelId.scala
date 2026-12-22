@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package chats.groups.peers.inputs
+package chats.groups.peers.inputs.fields.identifiers
 
 object ChannelIdHolder:
   opaque type ChannelId = Long
@@ -13,5 +13,4 @@ object ChannelIdHolder:
   extension (v: ChannelId)
     def value: Long = v
 
-type ChannelId = ChannelIdHolder.ChannelId
-val ChannelId: ChannelIdHolder.ChannelId.type = ChannelIdHolder.ChannelId
+export ChannelIdHolder.ChannelId

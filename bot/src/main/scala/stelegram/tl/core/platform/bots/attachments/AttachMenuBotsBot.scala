@@ -10,6 +10,7 @@ import stelegram.types as nt
 sealed trait AttachMenuBotsBot extends stelegram.tl.core.platform.common.TlObject
 
 object AttachMenuBotsBot:
+
   /** [Telegram TL constructor · attachMenuBotsBot](https://core.telegram.org/constructor/attachMenuBotsBot) */
   final case class AttachMenuBotsBot(
     bot: tl.AttachMenuBot,

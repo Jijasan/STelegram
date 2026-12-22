@@ -10,47 +10,59 @@ import stelegram.types as nt
 sealed trait InputPrivacyRule extends stelegram.tl.core.platform.common.TlObject
 
 object InputPrivacyRule:
+
   /** [Telegram TL constructor · inputPrivacyValueAllowContacts](https://core.telegram.org/constructor/inputPrivacyValueAllowContacts) */
   case object InputPrivacyValueAllowContacts extends stelegram.tl.core.platform.identity.security.privacy.InputPrivacyRule:
     val constructorId: nt.ConstructorId = nt.ConstructorId(218751099)
+
   /** [Telegram TL constructor · inputPrivacyValueAllowAll](https://core.telegram.org/constructor/inputPrivacyValueAllowAll) */
   case object InputPrivacyValueAllowAll extends stelegram.tl.core.platform.identity.security.privacy.InputPrivacyRule:
     val constructorId: nt.ConstructorId = nt.ConstructorId(407582158)
+
   /** [Telegram TL constructor · inputPrivacyValueAllowUsers](https://core.telegram.org/constructor/inputPrivacyValueAllowUsers) */
   final case class InputPrivacyValueAllowUsers(
     users: Vector[tl.InputUser]
   ) extends stelegram.tl.core.platform.identity.security.privacy.InputPrivacyRule:
     val constructorId: nt.ConstructorId = nt.ConstructorId(320652927)
+
   /** [Telegram TL constructor · inputPrivacyValueDisallowContacts](https://core.telegram.org/constructor/inputPrivacyValueDisallowContacts) */
   case object InputPrivacyValueDisallowContacts extends stelegram.tl.core.platform.identity.security.privacy.InputPrivacyRule:
     val constructorId: nt.ConstructorId = nt.ConstructorId(195371015)
+
   /** [Telegram TL constructor · inputPrivacyValueDisallowAll](https://core.telegram.org/constructor/inputPrivacyValueDisallowAll) */
   case object InputPrivacyValueDisallowAll extends stelegram.tl.core.platform.identity.security.privacy.InputPrivacyRule:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-697604407)
+
   /** [Telegram TL constructor · inputPrivacyValueDisallowUsers](https://core.telegram.org/constructor/inputPrivacyValueDisallowUsers) */
   final case class InputPrivacyValueDisallowUsers(
     users: Vector[tl.InputUser]
   ) extends stelegram.tl.core.platform.identity.security.privacy.InputPrivacyRule:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1877932953)
+
   /** [Telegram TL constructor · inputPrivacyValueAllowChatParticipants](https://core.telegram.org/constructor/inputPrivacyValueAllowChatParticipants) */
   final case class InputPrivacyValueAllowChatParticipants(
     chats: Vector[nt.Chats]
   ) extends stelegram.tl.core.platform.identity.security.privacy.InputPrivacyRule:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-2079962673)
+
   /** [Telegram TL constructor · inputPrivacyValueDisallowChatParticipants](https://core.telegram.org/constructor/inputPrivacyValueDisallowChatParticipants) */
   final case class InputPrivacyValueDisallowChatParticipants(
     chats: Vector[nt.Chats]
   ) extends stelegram.tl.core.platform.identity.security.privacy.InputPrivacyRule:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-380694650)
+
   /** [Telegram TL constructor · inputPrivacyValueAllowCloseFriends](https://core.telegram.org/constructor/inputPrivacyValueAllowCloseFriends) */
   case object InputPrivacyValueAllowCloseFriends extends stelegram.tl.core.platform.identity.security.privacy.InputPrivacyRule:
     val constructorId: nt.ConstructorId = nt.ConstructorId(793067081)
+
   /** [Telegram TL constructor · inputPrivacyValueAllowPremium](https://core.telegram.org/constructor/inputPrivacyValueAllowPremium) */
   case object InputPrivacyValueAllowPremium extends stelegram.tl.core.platform.identity.security.privacy.InputPrivacyRule:
     val constructorId: nt.ConstructorId = nt.ConstructorId(2009975281)
+
   /** [Telegram TL constructor · inputPrivacyValueAllowBots](https://core.telegram.org/constructor/inputPrivacyValueAllowBots) */
   case object InputPrivacyValueAllowBots extends stelegram.tl.core.platform.identity.security.privacy.InputPrivacyRule:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1515179237)
+
   /** [Telegram TL constructor · inputPrivacyValueDisallowBots](https://core.telegram.org/constructor/inputPrivacyValueDisallowBots) */
   case object InputPrivacyValueDisallowBots extends stelegram.tl.core.platform.identity.security.privacy.InputPrivacyRule:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-991594219)

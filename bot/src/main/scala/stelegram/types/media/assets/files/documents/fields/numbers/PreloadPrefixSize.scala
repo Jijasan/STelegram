@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.assets.files.documents
+package media.assets.files.documents.fields.numbers
 
 object PreloadPrefixSizeHolder:
   opaque type PreloadPrefixSize = Int
@@ -13,5 +13,4 @@ object PreloadPrefixSizeHolder:
   extension (v: PreloadPrefixSize)
     def value: Int = v
 
-type PreloadPrefixSize = PreloadPrefixSizeHolder.PreloadPrefixSize
-val PreloadPrefixSize: PreloadPrefixSizeHolder.PreloadPrefixSize.type = PreloadPrefixSizeHolder.PreloadPrefixSize
+export PreloadPrefixSizeHolder.PreloadPrefixSize

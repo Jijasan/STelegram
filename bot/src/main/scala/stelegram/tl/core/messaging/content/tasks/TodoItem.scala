@@ -10,6 +10,7 @@ import stelegram.types as nt
 sealed trait TodoItem extends stelegram.tl.core.platform.common.TlObject
 
 object TodoItem:
+
   /** [Telegram TL constructor · todoItem](https://core.telegram.org/constructor/todoItem) */
   final case class TodoItem(
     id: nt.TodoItemId,

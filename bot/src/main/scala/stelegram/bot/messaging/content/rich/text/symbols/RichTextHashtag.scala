@@ -5,6 +5,9 @@ package bot
 package messaging.content.rich.text.symbols
 
 import io.circe.{Decoder, Encoder}
+import io.circe.derivation.ConfiguredDecoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · RichTextHashtag](https://core.telegram.org/bots/api#richtexthashtag) */
@@ -15,5 +18,5 @@ final case class RichTextHashtag(
 )
 
 object RichTextHashtag:
-  given encoder: Encoder.AsObject[RichTextHashtag] = Encoder.AsObject.derived
-  given decoder: Decoder[RichTextHashtag] = Decoder.derived
+  given encoder: Encoder.AsObject[RichTextHashtag] = ConfiguredEncoder.derived
+  given decoder: Decoder[RichTextHashtag] = ConfiguredDecoder.derived

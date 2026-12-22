@@ -5,6 +5,8 @@ package bot
 package messaging.content.rich.blocks.text
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 
 /** [Telegram Bot API · RichBlockFooter](https://core.telegram.org/bots/api#richblockfooter) */
 final case class RichBlockFooter(
@@ -13,4 +15,4 @@ final case class RichBlockFooter(
 )
 
 object RichBlockFooter:
-  given decoder: Decoder[RichBlockFooter] = Decoder.derived
+  given decoder: Decoder[RichBlockFooter] = ConfiguredDecoder.derived

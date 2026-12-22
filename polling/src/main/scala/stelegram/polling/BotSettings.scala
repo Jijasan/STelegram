@@ -4,7 +4,7 @@ import cats.MonadThrow
 import cats.data.OptionT
 import cats.effect.std.Env
 import cats.syntax.all.*
-import stelegram.types.{AllowedUpdates, Limit, Timeout, Token}
+import stelegram.types.*
 
 final case class BotSettings(
   token: Token,

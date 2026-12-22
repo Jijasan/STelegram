@@ -5,6 +5,8 @@ package bot
 package messaging.content.inline.results
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · InlineQueryResultArticle](https://core.telegram.org/bots/api#inlinequeryresultarticle) */
@@ -12,14 +14,14 @@ final case class InlineQueryResultArticle(
   `type`: "article" = "article",
   id: nt.InlineQueryResultArticleId,
   title: nt.Title,
-  input_message_content: InputMessageContent,
-  reply_markup: Option[InlineKeyboardMarkup] = None,
+  inputMessageContent: InputMessageContent,
+  replyMarkup: Option[InlineKeyboardMarkup] = None,
   url: Option[nt.Url] = None,
   description: Option[nt.Description] = None,
-  thumbnail_url: Option[nt.ThumbnailUrl] = None,
-  thumbnail_width: Option[nt.ThumbnailWidth] = None,
-  thumbnail_height: Option[nt.ThumbnailHeight] = None
+  thumbnailUrl: Option[nt.ThumbnailUrl] = None,
+  thumbnailWidth: Option[nt.ThumbnailWidth] = None,
+  thumbnailHeight: Option[nt.ThumbnailHeight] = None
 )
 
 object InlineQueryResultArticle:
-  given encoder: Encoder.AsObject[InlineQueryResultArticle] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[InlineQueryResultArticle] = ConfiguredEncoder.derived

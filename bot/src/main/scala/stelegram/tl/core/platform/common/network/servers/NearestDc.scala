@@ -10,10 +10,11 @@ import stelegram.types as nt
 sealed trait NearestDc extends stelegram.tl.core.platform.common.TlObject
 
 object NearestDc:
+
   /** [Telegram TL constructor · nearestDc](https://core.telegram.org/constructor/nearestDc) */
   final case class NearestDc(
     country: nt.Country,
-    this_dc: nt.ThisDc,
-    nearest_dc: nt.NearestDc
+    thisDc: nt.ThisDc,
+    nearestDc: nt.NearestDc
   ) extends stelegram.tl.core.platform.common.network.servers.NearestDc:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1910892683)

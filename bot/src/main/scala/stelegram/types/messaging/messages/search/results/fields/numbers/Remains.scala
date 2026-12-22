@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.messages.search.results
+package messaging.messages.search.results.fields.numbers
 
 object RemainsHolder:
   opaque type Remains = Int
@@ -13,5 +13,4 @@ object RemainsHolder:
   extension (v: Remains)
     def value: Int = v
 
-type Remains = RemainsHolder.Remains
-val Remains: RemainsHolder.Remains.type = RemainsHolder.Remains
+export RemainsHolder.Remains

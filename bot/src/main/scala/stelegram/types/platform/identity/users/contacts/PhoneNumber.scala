@@ -18,5 +18,4 @@ object PhoneNumberHolder:
   extension (v: PhoneNumber)
     def value: String = v
 
-type PhoneNumber = PhoneNumberHolder.PhoneNumber
-val PhoneNumber: PhoneNumberHolder.PhoneNumber.type = PhoneNumberHolder.PhoneNumber
+export PhoneNumberHolder.PhoneNumber

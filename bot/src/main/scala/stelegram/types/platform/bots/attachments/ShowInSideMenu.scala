@@ -13,5 +13,4 @@ object ShowInSideMenuHolder:
   extension (v: ShowInSideMenu)
     def value: Boolean = v
 
-type ShowInSideMenu = ShowInSideMenuHolder.ShowInSideMenu
-val ShowInSideMenu: ShowInSideMenuHolder.ShowInSideMenu.type = ShowInSideMenuHolder.ShowInSideMenu
+export ShowInSideMenuHolder.ShowInSideMenu

@@ -5,14 +5,16 @@ package bot
 package commerce.gifts.owned
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · OwnedGifts](https://core.telegram.org/bots/api#ownedgifts) */
 final case class OwnedGifts(
-  total_count: nt.TotalCount,
+  totalCount: nt.TotalCount,
   gifts: Vector[OwnedGift],
-  next_offset: Option[nt.NextOffset] = None
+  nextOffset: Option[nt.NextOffset] = None
 )
 
 object OwnedGifts:
-  given decoder: Decoder[OwnedGifts] = Decoder.derived
+  given decoder: Decoder[OwnedGifts] = ConfiguredDecoder.derived

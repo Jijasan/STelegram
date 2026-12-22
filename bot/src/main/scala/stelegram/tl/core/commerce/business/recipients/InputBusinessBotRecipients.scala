@@ -10,14 +10,15 @@ import stelegram.types as nt
 sealed trait InputBusinessBotRecipients extends stelegram.tl.core.platform.common.TlObject
 
 object InputBusinessBotRecipients:
+
   /** [Telegram TL constructor · inputBusinessBotRecipients](https://core.telegram.org/constructor/inputBusinessBotRecipients) */
   final case class InputBusinessBotRecipients(
-    existing_chats: nt.ExistingChats = nt.ExistingChats(false),
-    new_chats: nt.NewChats = nt.NewChats(false),
+    existingChats: nt.ExistingChats = nt.ExistingChats(false),
+    newChats: nt.NewChats = nt.NewChats(false),
     contacts: nt.Contacts = nt.Contacts(false),
-    non_contacts: nt.NonContacts = nt.NonContacts(false),
-    exclude_selected: nt.ExcludeSelected = nt.ExcludeSelected(false),
+    nonContacts: nt.NonContacts = nt.NonContacts(false),
+    excludeSelected: nt.ExcludeSelected = nt.ExcludeSelected(false),
     users: Option[Vector[tl.InputUser]] = None,
-    exclude_users: Option[Vector[tl.InputUser]] = None
+    excludeUsers: Option[Vector[tl.InputUser]] = None
   ) extends stelegram.tl.core.commerce.business.recipients.InputBusinessBotRecipients:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-991587810)

@@ -10,12 +10,13 @@ import stelegram.types as nt
 sealed trait StarRefProgram extends stelegram.tl.core.platform.common.TlObject
 
 object StarRefProgram:
+
   /** [Telegram TL constructor · starRefProgram](https://core.telegram.org/constructor/starRefProgram) */
   final case class StarRefProgram(
-    bot_id: nt.BotId,
-    commission_permille: nt.CommissionPerMilleInt,
-    duration_months: Option[nt.DurationMonths] = None,
-    end_date: Option[nt.EndDate] = None,
-    daily_revenue_per_user: Option[tl.StarsAmount] = None
+    botId: nt.BotId,
+    commissionPermille: nt.CommissionPerMilleInt,
+    durationMonths: Option[nt.DurationMonths] = None,
+    endDate: Option[nt.EndDate] = None,
+    dailyRevenuePerUser: Option[tl.StarsAmount] = None
   ) extends stelegram.tl.core.commerce.payments.stars.referrals.StarRefProgram:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-586389774)

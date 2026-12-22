@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.assets.files.web
+package media.assets.files.web.fields.labels
 
 object EmbedTypeHolder:
   opaque type EmbedType = String
@@ -13,5 +13,4 @@ object EmbedTypeHolder:
   extension (v: EmbedType)
     def value: String = v
 
-type EmbedType = EmbedTypeHolder.EmbedType
-val EmbedType: EmbedTypeHolder.EmbedType.type = EmbedTypeHolder.EmbedType
+export EmbedTypeHolder.EmbedType

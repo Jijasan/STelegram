@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package platform.common.settings
+package platform.common.settings.fields.identifiers
 
 object NotificationSoundIdHolder:
   opaque type NotificationSoundId = Long
@@ -13,5 +13,4 @@ object NotificationSoundIdHolder:
   extension (v: NotificationSoundId)
     def value: Long = v
 
-type NotificationSoundId = NotificationSoundIdHolder.NotificationSoundId
-val NotificationSoundId: NotificationSoundIdHolder.NotificationSoundId.type = NotificationSoundIdHolder.NotificationSoundId
+export NotificationSoundIdHolder.NotificationSoundId

@@ -10,15 +10,16 @@ import stelegram.types as nt
 sealed trait GlobalPrivacySettings extends stelegram.tl.core.platform.common.TlObject
 
 object GlobalPrivacySettings:
+
   /** [Telegram TL constructor · globalPrivacySettings](https://core.telegram.org/constructor/globalPrivacySettings) */
   final case class GlobalPrivacySettings(
-    archive_and_mute_new_noncontact_peers: nt.ArchiveAndMuteNewNoncontactPeers = nt.ArchiveAndMuteNewNoncontactPeers(false),
-    keep_archived_unmuted: nt.KeepArchivedUnmuted = nt.KeepArchivedUnmuted(false),
-    keep_archived_folders: nt.KeepArchivedFolders = nt.KeepArchivedFolders(false),
-    hide_read_marks: nt.HideReadMarks = nt.HideReadMarks(false),
-    new_noncontact_peers_require_premium: nt.NewNoncontactPeersRequirePremium = nt.NewNoncontactPeersRequirePremium(false),
-    display_gifts_button: nt.DisplayGiftsButton = nt.DisplayGiftsButton(false),
-    noncontact_peers_paid_stars: Option[nt.NoncontactPeersPaidStars] = None,
-    disallowed_gifts: Option[tl.DisallowedGiftsSettings] = None
+    archiveAndMuteNewNoncontactPeers: nt.ArchiveAndMuteNewNoncontactPeers = nt.ArchiveAndMuteNewNoncontactPeers(false),
+    keepArchivedUnmuted: nt.KeepArchivedUnmuted = nt.KeepArchivedUnmuted(false),
+    keepArchivedFolders: nt.KeepArchivedFolders = nt.KeepArchivedFolders(false),
+    hideReadMarks: nt.HideReadMarks = nt.HideReadMarks(false),
+    newNoncontactPeersRequirePremium: nt.NewNoncontactPeersRequirePremium = nt.NewNoncontactPeersRequirePremium(false),
+    displayGiftsButton: nt.DisplayGiftsButton = nt.DisplayGiftsButton(false),
+    noncontactPeersPaidStars: Option[nt.NoncontactPeersPaidStars] = None,
+    disallowedGifts: Option[tl.DisallowedGiftsSettings] = None
   ) extends stelegram.tl.core.platform.identity.security.privacy.GlobalPrivacySettings:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-29248689)

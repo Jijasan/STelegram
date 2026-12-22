@@ -13,5 +13,4 @@ object ForChatHolder:
   extension (v: ForChat)
     def value: Boolean = v
 
-type ForChat = ForChatHolder.ForChat
-val ForChat: ForChatHolder.ForChat.type = ForChatHolder.ForChat
+export ForChatHolder.ForChat

@@ -10,40 +10,47 @@ import stelegram.types as nt
 sealed trait InputPeer extends stelegram.tl.core.platform.common.TlObject
 
 object InputPeer:
+
   /** [Telegram TL constructor · inputPeerEmpty](https://core.telegram.org/constructor/inputPeerEmpty) */
   case object InputPeerEmpty extends stelegram.tl.core.chats.groups.peers.inputs.InputPeer:
     val constructorId: nt.ConstructorId = nt.ConstructorId(2134579434)
+
   /** [Telegram TL constructor · inputPeerSelf](https://core.telegram.org/constructor/inputPeerSelf) */
   case object InputPeerSelf extends stelegram.tl.core.chats.groups.peers.inputs.InputPeer:
     val constructorId: nt.ConstructorId = nt.ConstructorId(2107670217)
+
   /** [Telegram TL constructor · inputPeerChat](https://core.telegram.org/constructor/inputPeerChat) */
   final case class InputPeerChat(
-    chat_id: nt.ChatId
+    chatId: nt.ChatId
   ) extends stelegram.tl.core.chats.groups.peers.inputs.InputPeer:
     val constructorId: nt.ConstructorId = nt.ConstructorId(900291769)
+
   /** [Telegram TL constructor · inputPeerUser](https://core.telegram.org/constructor/inputPeerUser) */
   final case class InputPeerUser(
-    user_id: nt.UserId,
-    access_hash: nt.AccessHash
+    userId: nt.UserId,
+    accessHash: nt.AccessHash
   ) extends stelegram.tl.core.chats.groups.peers.inputs.InputPeer:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-571955892)
+
   /** [Telegram TL constructor · inputPeerChannel](https://core.telegram.org/constructor/inputPeerChannel) */
   final case class InputPeerChannel(
-    channel_id: nt.ChannelId,
-    access_hash: nt.AccessHash
+    channelId: nt.ChannelId,
+    accessHash: nt.AccessHash
   ) extends stelegram.tl.core.chats.groups.peers.inputs.InputPeer:
     val constructorId: nt.ConstructorId = nt.ConstructorId(666680316)
+
   /** [Telegram TL constructor · inputPeerUserFromMessage](https://core.telegram.org/constructor/inputPeerUserFromMessage) */
   final case class InputPeerUserFromMessage(
     peer: tl.InputPeer,
-    msg_id: nt.MsgId,
-    user_id: nt.UserId
+    msgId: nt.MsgId,
+    userId: nt.UserId
   ) extends stelegram.tl.core.chats.groups.peers.inputs.InputPeer:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1468331492)
+
   /** [Telegram TL constructor · inputPeerChannelFromMessage](https://core.telegram.org/constructor/inputPeerChannelFromMessage) */
   final case class InputPeerChannelFromMessage(
     peer: tl.InputPeer,
-    msg_id: nt.MsgId,
-    channel_id: nt.ChannelId
+    msgId: nt.MsgId,
+    channelId: nt.ChannelId
   ) extends stelegram.tl.core.chats.groups.peers.inputs.InputPeer:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1121318848)

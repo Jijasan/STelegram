@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package platform.identity.security
+package platform.identity.security.fields.flags
 
 object HasSecureValuesHolder:
   opaque type HasSecureValues = Boolean
@@ -13,5 +13,4 @@ object HasSecureValuesHolder:
   extension (v: HasSecureValues)
     def value: Boolean = v
 
-type HasSecureValues = HasSecureValuesHolder.HasSecureValues
-val HasSecureValues: HasSecureValuesHolder.HasSecureValues.type = HasSecureValuesHolder.HasSecureValues
+export HasSecureValuesHolder.HasSecureValues

@@ -10,10 +10,11 @@ import stelegram.types as nt
 sealed trait ChatAdminWithInvites extends stelegram.tl.core.platform.common.TlObject
 
 object ChatAdminWithInvites:
+
   /** [Telegram TL constructor · chatAdminWithInvites](https://core.telegram.org/constructor/chatAdminWithInvites) */
   final case class ChatAdminWithInvites(
-    admin_id: nt.AdminId,
-    invites_count: nt.InvitesCount,
-    revoked_invites_count: nt.RevokedInvitesCount
+    adminId: nt.AdminId,
+    invitesCount: nt.InvitesCount,
+    revokedInvitesCount: nt.RevokedInvitesCount
   ) extends stelegram.tl.core.chats.members.invitations.ChatAdminWithInvites:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-219353309)

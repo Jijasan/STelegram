@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package commerce.gifts.unique.appearance
+package commerce.gifts.unique.appearance.fields.identifiers
 
 import io.circe.Decoder
 
@@ -17,5 +17,4 @@ object SymbolCustomEmojiIdHolder:
   extension (v: SymbolCustomEmojiId)
     def value: String = v
 
-type SymbolCustomEmojiId = SymbolCustomEmojiIdHolder.SymbolCustomEmojiId
-val SymbolCustomEmojiId: SymbolCustomEmojiIdHolder.SymbolCustomEmojiId.type = SymbolCustomEmojiIdHolder.SymbolCustomEmojiId
+export SymbolCustomEmojiIdHolder.SymbolCustomEmojiId

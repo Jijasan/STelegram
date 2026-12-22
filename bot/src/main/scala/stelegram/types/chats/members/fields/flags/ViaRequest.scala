@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package chats.members
+package chats.members.fields.flags
 
 object ViaRequestHolder:
   opaque type ViaRequest = Boolean
@@ -13,5 +13,4 @@ object ViaRequestHolder:
   extension (v: ViaRequest)
     def value: Boolean = v
 
-type ViaRequest = ViaRequestHolder.ViaRequest
-val ViaRequest: ViaRequestHolder.ViaRequest.type = ViaRequestHolder.ViaRequest
+export ViaRequestHolder.ViaRequest

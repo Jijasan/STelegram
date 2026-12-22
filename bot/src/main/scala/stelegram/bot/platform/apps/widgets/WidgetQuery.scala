@@ -5,6 +5,8 @@ package bot
 package platform.apps.widgets
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · WidgetQuery](https://core.telegram.org/bots/api#widgetquery) */
@@ -12,14 +14,14 @@ final case class WidgetQuery(
   id: nt.WidgetQueryId,
   from: User,
   chat: Option[Chat] = None,
-  message_id: Option[nt.MessageId] = None,
-  inline_message_id: Option[nt.InlineMessageId] = None,
-  chat_instance: nt.ChatInstance,
-  chat_type: Option[nt.ChatType] = None,
+  messageId: Option[nt.MessageId] = None,
+  inlineMessageId: Option[nt.InlineMessageId] = None,
+  chatInstance: nt.ChatInstance,
+  chatType: Option[nt.ChatType] = None,
   `type`: WidgetQueryType,
   data: nt.Data,
-  widget_id: Option[nt.WidgetId] = None
+  widgetId: Option[nt.WidgetId] = None
 )
 
 object WidgetQuery:
-  given decoder: Decoder[WidgetQuery] = Decoder.derived
+  given decoder: Decoder[WidgetQuery] = ConfiguredDecoder.derived

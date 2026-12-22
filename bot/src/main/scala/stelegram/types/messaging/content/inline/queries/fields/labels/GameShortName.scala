@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.content.inline.queries
+package messaging.content.inline.queries.fields.labels
 
 import io.circe.{Decoder, Encoder}
 
@@ -18,5 +18,4 @@ object GameShortNameHolder:
   extension (v: GameShortName)
     def value: String = v
 
-type GameShortName = GameShortNameHolder.GameShortName
-val GameShortName: GameShortNameHolder.GameShortName.type = GameShortNameHolder.GameShortName
+export GameShortNameHolder.GameShortName

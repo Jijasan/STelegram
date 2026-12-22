@@ -5,18 +5,20 @@ package bot
 package messaging.content.tasks
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · InputChecklist](https://core.telegram.org/bots/api#inputchecklist) */
 final case class InputChecklist(
   title: nt.Title,
-  parse_mode: Option[nt.ParseMode] = None,
-  title_entities: Vector[MessageEntity] = Vector.empty,
+  parseMode: Option[nt.ParseMode] = None,
+  titleEntities: Vector[MessageEntity] = Vector.empty,
   tasks: Vector[InputChecklistTask],
-  others_can_add_tasks: Option[nt.OthersCanAddTasks] = None,
-  others_can_mark_tasks_as_done: Option[nt.OthersCanMarkTasksAsDone] = None
+  othersCanAddTasks: Option[nt.OthersCanAddTasks] = None,
+  othersCanMarkTasksAsDone: Option[nt.OthersCanMarkTasksAsDone] = None
 )
 
 object InputChecklist:
-  private given title_entitiesEncoder: Encoder[Vector[MessageEntity]] = stelegram.OptionalVector.encoder
-  given encoder: Encoder.AsObject[InputChecklist] = Encoder.AsObject.derived
+  private given titleEntitiesEncoder: Encoder[Vector[MessageEntity]] = stelegram.OptionalVector.encoder
+  given encoder: Encoder.AsObject[InputChecklist] = ConfiguredEncoder.derived

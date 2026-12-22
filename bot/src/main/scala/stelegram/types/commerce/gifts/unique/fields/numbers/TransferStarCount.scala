@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package commerce.gifts.unique
+package commerce.gifts.unique.fields.numbers
 
 import io.circe.Decoder
 
@@ -17,5 +17,4 @@ object TransferStarCountHolder:
   extension (v: TransferStarCount)
     def value: Long = v
 
-type TransferStarCount = TransferStarCountHolder.TransferStarCount
-val TransferStarCount: TransferStarCountHolder.TransferStarCount.type = TransferStarCountHolder.TransferStarCount
+export TransferStarCountHolder.TransferStarCount

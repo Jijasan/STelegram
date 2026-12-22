@@ -5,6 +5,8 @@ package bot
 package messaging.content.rich.input.text
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 
 /** [Telegram Bot API · InputRichBlockFooter](https://core.telegram.org/bots/api#inputrichblockfooter) */
 final case class InputRichBlockFooter(
@@ -13,4 +15,4 @@ final case class InputRichBlockFooter(
 )
 
 object InputRichBlockFooter:
-  given encoder: Encoder.AsObject[InputRichBlockFooter] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[InputRichBlockFooter] = ConfiguredEncoder.derived

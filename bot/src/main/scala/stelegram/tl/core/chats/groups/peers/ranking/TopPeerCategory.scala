@@ -10,33 +10,43 @@ import stelegram.types as nt
 sealed trait TopPeerCategory extends stelegram.tl.core.platform.common.TlObject
 
 object TopPeerCategory:
+
   /** [Telegram TL constructor · topPeerCategoryBotsPM](https://core.telegram.org/constructor/topPeerCategoryBotsPM) */
   case object TopPeerCategoryBotsPM extends stelegram.tl.core.chats.groups.peers.ranking.TopPeerCategory:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1419371685)
+
   /** [Telegram TL constructor · topPeerCategoryBotsInline](https://core.telegram.org/constructor/topPeerCategoryBotsInline) */
   case object TopPeerCategoryBotsInline extends stelegram.tl.core.chats.groups.peers.ranking.TopPeerCategory:
     val constructorId: nt.ConstructorId = nt.ConstructorId(344356834)
+
   /** [Telegram TL constructor · topPeerCategoryCorrespondents](https://core.telegram.org/constructor/topPeerCategoryCorrespondents) */
   case object TopPeerCategoryCorrespondents extends stelegram.tl.core.chats.groups.peers.ranking.TopPeerCategory:
     val constructorId: nt.ConstructorId = nt.ConstructorId(104314861)
+
   /** [Telegram TL constructor · topPeerCategoryGroups](https://core.telegram.org/constructor/topPeerCategoryGroups) */
   case object TopPeerCategoryGroups extends stelegram.tl.core.chats.groups.peers.ranking.TopPeerCategory:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1122524854)
+
   /** [Telegram TL constructor · topPeerCategoryChannels](https://core.telegram.org/constructor/topPeerCategoryChannels) */
   case object TopPeerCategoryChannels extends stelegram.tl.core.chats.groups.peers.ranking.TopPeerCategory:
     val constructorId: nt.ConstructorId = nt.ConstructorId(371037736)
+
   /** [Telegram TL constructor · topPeerCategoryPhoneCalls](https://core.telegram.org/constructor/topPeerCategoryPhoneCalls) */
   case object TopPeerCategoryPhoneCalls extends stelegram.tl.core.chats.groups.peers.ranking.TopPeerCategory:
     val constructorId: nt.ConstructorId = nt.ConstructorId(511092620)
+
   /** [Telegram TL constructor · topPeerCategoryForwardUsers](https://core.telegram.org/constructor/topPeerCategoryForwardUsers) */
   case object TopPeerCategoryForwardUsers extends stelegram.tl.core.chats.groups.peers.ranking.TopPeerCategory:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1472172887)
+
   /** [Telegram TL constructor · topPeerCategoryForwardChats](https://core.telegram.org/constructor/topPeerCategoryForwardChats) */
   case object TopPeerCategoryForwardChats extends stelegram.tl.core.chats.groups.peers.ranking.TopPeerCategory:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-68239120)
+
   /** [Telegram TL constructor · topPeerCategoryBotsApp](https://core.telegram.org/constructor/topPeerCategoryBotsApp) */
   case object TopPeerCategoryBotsApp extends stelegram.tl.core.chats.groups.peers.ranking.TopPeerCategory:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-39945236)
+
   /** [Telegram TL constructor · topPeerCategoryBotsGuestChat](https://core.telegram.org/constructor/topPeerCategoryBotsGuestChat) */
   case object TopPeerCategoryBotsGuestChat extends stelegram.tl.core.chats.groups.peers.ranking.TopPeerCategory:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1814361053)

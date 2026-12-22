@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package chats.members.permissions.log
+package chats.members.permissions.log.fields.labels
 
 object PrevRankHolder:
   opaque type PrevRank = String
@@ -13,5 +13,4 @@ object PrevRankHolder:
   extension (v: PrevRank)
     def value: String = v
 
-type PrevRank = PrevRankHolder.PrevRank
-val PrevRank: PrevRankHolder.PrevRank.type = PrevRankHolder.PrevRank
+export PrevRankHolder.PrevRank

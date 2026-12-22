@@ -5,13 +5,15 @@ package bot
 package media.assets.photos.profiles
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · UserProfilePhotos](https://core.telegram.org/bots/api#userprofilephotos) */
 final case class UserProfilePhotos(
-  total_count: nt.TotalCount,
+  totalCount: nt.TotalCount,
   photos: Vector[Vector[PhotoSize]]
 )
 
 object UserProfilePhotos:
-  given decoder: Decoder[UserProfilePhotos] = Decoder.derived
+  given decoder: Decoder[UserProfilePhotos] = ConfiguredDecoder.derived

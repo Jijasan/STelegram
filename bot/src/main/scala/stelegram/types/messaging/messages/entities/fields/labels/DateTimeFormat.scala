@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.messages.entities
+package messaging.messages.entities.fields.labels
 
 import io.circe.{Decoder, Encoder}
 
@@ -18,5 +18,4 @@ object DateTimeFormatHolder:
   extension (v: DateTimeFormat)
     def value: String = v
 
-type DateTimeFormat = DateTimeFormatHolder.DateTimeFormat
-val DateTimeFormat: DateTimeFormatHolder.DateTimeFormat.type = DateTimeFormatHolder.DateTimeFormat
+export DateTimeFormatHolder.DateTimeFormat

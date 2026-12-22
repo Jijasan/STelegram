@@ -13,5 +13,4 @@ object RevenueHolder:
   extension (v: Revenue)
     def value: Long = v
 
-type Revenue = RevenueHolder.Revenue
-val Revenue: RevenueHolder.Revenue.type = RevenueHolder.Revenue
+export RevenueHolder.Revenue

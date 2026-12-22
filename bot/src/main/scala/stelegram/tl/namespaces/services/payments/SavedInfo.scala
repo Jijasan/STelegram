@@ -9,9 +9,10 @@ import stelegram.types as nt
 sealed trait SavedInfo extends stelegram.tl.core.platform.common.TlObject
 
 object SavedInfo:
+
   /** [Telegram TL constructor · payments.savedInfo](https://core.telegram.org/constructor/payments.savedInfo) */
   final case class SavedInfo(
-    has_saved_credentials: nt.HasSavedCredentials = nt.HasSavedCredentials(false),
-    saved_info: Option[tl.PaymentRequestedInfo] = None
+    hasSavedCredentials: nt.HasSavedCredentials = nt.HasSavedCredentials(false),
+    savedInfo: Option[tl.PaymentRequestedInfo] = None
   ) extends stelegram.tl.namespaces.services.payments.SavedInfo:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-74456004)

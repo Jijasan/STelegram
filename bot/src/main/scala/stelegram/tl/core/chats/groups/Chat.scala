@@ -10,36 +10,40 @@ import stelegram.types as nt
 sealed trait Chat extends stelegram.tl.core.platform.common.TlObject
 
 object Chat:
+
   /** [Telegram TL constructor · chatEmpty](https://core.telegram.org/constructor/chatEmpty) */
   final case class ChatEmpty(
     id: nt.ChatId
   ) extends stelegram.tl.core.chats.groups.Chat:
     val constructorId: nt.ConstructorId = nt.ConstructorId(693512293)
+
   /** [Telegram TL constructor · chat](https://core.telegram.org/constructor/chat) */
   final case class Chat(
     creator: nt.Creator = nt.Creator(false),
     left: nt.Left = nt.Left(false),
     deactivated: nt.Deactivated = nt.Deactivated(false),
-    call_active: nt.CallActive = nt.CallActive(false),
-    call_not_empty: nt.CallNotEmpty = nt.CallNotEmpty(false),
+    callActive: nt.CallActive = nt.CallActive(false),
+    callNotEmpty: nt.CallNotEmpty = nt.CallNotEmpty(false),
     noforwards: nt.Noforwards = nt.Noforwards(false),
     id: nt.ChatId,
     title: nt.Title,
     photo: tl.ChatPhoto,
-    participants_count: nt.ParticipantsCount,
+    participantsCount: nt.ParticipantsCount,
     date: nt.DateInt,
     version: nt.Version,
-    migrated_to: Option[tl.InputChannel] = None,
-    admin_rights: Option[tl.ChatAdminRights] = None,
-    default_banned_rights: Option[tl.ChatBannedRights] = None
+    migratedTo: Option[tl.InputChannel] = None,
+    adminRights: Option[tl.ChatAdminRights] = None,
+    defaultBannedRights: Option[tl.ChatBannedRights] = None
   ) extends stelegram.tl.core.chats.groups.Chat:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1103884886)
+
   /** [Telegram TL constructor · chatForbidden](https://core.telegram.org/constructor/chatForbidden) */
   final case class ChatForbidden(
     id: nt.ChatId,
     title: nt.Title
   ) extends stelegram.tl.core.chats.groups.Chat:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1704108455)
+
   /** [Telegram TL constructor · channel](https://core.telegram.org/constructor/channel) */
   final case class Channel(
     creator: nt.Creator = nt.Creator(false),
@@ -51,56 +55,57 @@ object Chat:
     signatures: nt.Signatures = nt.Signatures(false),
     min: nt.Min = nt.Min(false),
     scam: nt.Scam = nt.Scam(false),
-    has_link: nt.HasLink = nt.HasLink(false),
-    has_geo: nt.HasGeo = nt.HasGeo(false),
-    slowmode_enabled: nt.SlowmodeEnabled = nt.SlowmodeEnabled(false),
-    call_active: nt.CallActive = nt.CallActive(false),
-    call_not_empty: nt.CallNotEmpty = nt.CallNotEmpty(false),
+    hasLink: nt.HasLink = nt.HasLink(false),
+    hasGeo: nt.HasGeo = nt.HasGeo(false),
+    slowmodeEnabled: nt.SlowmodeEnabled = nt.SlowmodeEnabled(false),
+    callActive: nt.CallActive = nt.CallActive(false),
+    callNotEmpty: nt.CallNotEmpty = nt.CallNotEmpty(false),
     fake: nt.Fake = nt.Fake(false),
     gigagroup: nt.Gigagroup = nt.Gigagroup(false),
     noforwards: nt.Noforwards = nt.Noforwards(false),
-    join_to_send: nt.JoinToSend = nt.JoinToSend(false),
-    join_request: nt.JoinRequest = nt.JoinRequest(false),
+    joinToSend: nt.JoinToSend = nt.JoinToSend(false),
+    joinRequest: nt.JoinRequest = nt.JoinRequest(false),
     forum: nt.Forum = nt.Forum(false),
-    stories_hidden: nt.StoriesHidden = nt.StoriesHidden(false),
-    stories_hidden_min: nt.StoriesHiddenMin = nt.StoriesHiddenMin(false),
-    stories_unavailable: nt.StoriesUnavailable = nt.StoriesUnavailable(false),
-    signature_profiles: nt.SignatureProfiles = nt.SignatureProfiles(false),
+    storiesHidden: nt.StoriesHidden = nt.StoriesHidden(false),
+    storiesHiddenMin: nt.StoriesHiddenMin = nt.StoriesHiddenMin(false),
+    storiesUnavailable: nt.StoriesUnavailable = nt.StoriesUnavailable(false),
+    signatureProfiles: nt.SignatureProfiles = nt.SignatureProfiles(false),
     autotranslation: nt.Autotranslation = nt.Autotranslation(false),
-    broadcast_messages_allowed: nt.BroadcastMessagesAllowed = nt.BroadcastMessagesAllowed(false),
+    broadcastMessagesAllowed: nt.BroadcastMessagesAllowed = nt.BroadcastMessagesAllowed(false),
     monoforum: nt.Monoforum = nt.Monoforum(false),
-    forum_tabs: nt.ForumTabs = nt.ForumTabs(false),
+    forumTabs: nt.ForumTabs = nt.ForumTabs(false),
     id: nt.ChatId,
-    access_hash: Option[nt.AccessHash] = None,
+    accessHash: Option[nt.AccessHash] = None,
     title: nt.Title,
     username: Option[nt.Username] = None,
     photo: tl.ChatPhoto,
     date: nt.DateInt,
-    restriction_reason: Option[Vector[tl.RestrictionReason]] = None,
-    admin_rights: Option[tl.ChatAdminRights] = None,
-    banned_rights: Option[tl.ChatBannedRights] = None,
-    default_banned_rights: Option[tl.ChatBannedRights] = None,
-    participants_count: Option[nt.ParticipantsCount] = None,
+    restrictionReason: Option[Vector[tl.RestrictionReason]] = None,
+    adminRights: Option[tl.ChatAdminRights] = None,
+    bannedRights: Option[tl.ChatBannedRights] = None,
+    defaultBannedRights: Option[tl.ChatBannedRights] = None,
+    participantsCount: Option[nt.ParticipantsCount] = None,
     usernames: Option[Vector[tl.Username]] = None,
-    stories_max_id: Option[tl.RecentStory] = None,
+    storiesMaxId: Option[tl.RecentStory] = None,
     color: Option[tl.PeerColor] = None,
-    profile_color: Option[tl.PeerColor] = None,
-    emoji_status: Option[tl.EmojiStatus] = None,
+    profileColor: Option[tl.PeerColor] = None,
+    emojiStatus: Option[tl.EmojiStatus] = None,
     level: Option[nt.LevelInt] = None,
-    subscription_until_date: Option[nt.SubscriptionUntilDate] = None,
-    bot_verification_icon: Option[nt.BotVerificationIcon] = None,
-    send_paid_messages_stars: Option[nt.SendPaidMessagesStars] = None,
-    linked_monoforum_id: Option[nt.LinkedMonoforumId] = None
+    subscriptionUntilDate: Option[nt.SubscriptionUntilDate] = None,
+    botVerificationIcon: Option[nt.BotVerificationIcon] = None,
+    sendPaidMessagesStars: Option[nt.SendPaidMessagesStars] = None,
+    linkedMonoforumId: Option[nt.LinkedMonoforumId] = None
   ) extends stelegram.tl.core.chats.groups.Chat:
     val constructorId: nt.ConstructorId = nt.ConstructorId(473084188)
+
   /** [Telegram TL constructor · channelForbidden](https://core.telegram.org/constructor/channelForbidden) */
   final case class ChannelForbidden(
     broadcast: nt.Broadcast = nt.Broadcast(false),
     megagroup: nt.Megagroup = nt.Megagroup(false),
     monoforum: nt.Monoforum = nt.Monoforum(false),
     id: nt.ChatId,
-    access_hash: nt.AccessHash,
+    accessHash: nt.AccessHash,
     title: nt.Title,
-    until_date: Option[nt.UntilDateInt] = None
+    untilDate: Option[nt.UntilDateInt] = None
   ) extends stelegram.tl.core.chats.groups.Chat:
     val constructorId: nt.ConstructorId = nt.ConstructorId(399807445)

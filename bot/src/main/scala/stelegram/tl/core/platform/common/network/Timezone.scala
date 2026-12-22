@@ -10,10 +10,11 @@ import stelegram.types as nt
 sealed trait Timezone extends stelegram.tl.core.platform.common.TlObject
 
 object Timezone:
+
   /** [Telegram TL constructor · timezone](https://core.telegram.org/constructor/timezone) */
   final case class Timezone(
     id: nt.TimezoneId,
     name: nt.Name,
-    utc_offset: nt.UtcOffset
+    utcOffset: nt.UtcOffset
   ) extends stelegram.tl.core.platform.common.network.Timezone:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-7173643)

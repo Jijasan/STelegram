@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package platform.common
+package platform.common.fields.numbers
 
 object PurchaseDateHolder:
   opaque type PurchaseDate = Int
@@ -13,5 +13,4 @@ object PurchaseDateHolder:
   extension (v: PurchaseDate)
     def value: Int = v
 
-type PurchaseDate = PurchaseDateHolder.PurchaseDate
-val PurchaseDate: PurchaseDateHolder.PurchaseDate.type = PurchaseDateHolder.PurchaseDate
+export PurchaseDateHolder.PurchaseDate

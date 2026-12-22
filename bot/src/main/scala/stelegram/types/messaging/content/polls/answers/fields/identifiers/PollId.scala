@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.content.polls.answers
+package messaging.content.polls.answers.fields.identifiers
 
 import io.circe.Decoder
 
@@ -17,5 +17,4 @@ object PollIdHolder:
   extension (v: PollId)
     def value: String = v
 
-type PollId = PollIdHolder.PollId
-val PollId: PollIdHolder.PollId.type = PollIdHolder.PollId
+export PollIdHolder.PollId

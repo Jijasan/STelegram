@@ -7,12 +7,16 @@ import stelegram.api.community.access.joinrequests.domain.requests.*
 import stelegram.api.community.access.joinrequests.domain.responses.*
 
 trait JoinRequestsService[F[_]]:
+
   /** [Telegram Bot API · approveChatJoinRequest](https://core.telegram.org/bots/api#approvechatjoinrequest) */
   def approveChatJoinRequest(request: ApproveChatJoinRequestRequest): F[ApproveChatJoinRequestResponse]
+
   /** [Telegram Bot API · declineChatJoinRequest](https://core.telegram.org/bots/api#declinechatjoinrequest) */
   def declineChatJoinRequest(request: DeclineChatJoinRequestRequest): F[DeclineChatJoinRequestResponse]
+
   /** [Telegram Bot API · answerChatJoinRequestQuery](https://core.telegram.org/bots/api#answerchatjoinrequestquery) */
   def answerChatJoinRequestQuery(request: AnswerChatJoinRequestQueryRequest): F[AnswerChatJoinRequestQueryResponse]
+
   /** [Telegram Bot API · sendChatJoinRequestWebApp](https://core.telegram.org/bots/api#sendchatjoinrequestwebapp) */
   def sendChatJoinRequestWebApp(request: SendChatJoinRequestWebAppRequest): F[SendChatJoinRequestWebAppResponse]
 

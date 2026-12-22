@@ -45,7 +45,7 @@ class MessageContentSuite extends munit.FunSuite:
     assert(payload.as[MessageContent].isLeft)
     val source = read(payload)
     assertEquals(source.content, content)
-    assertEquals(source.message_id, nt.MessageId(42))
+    assertEquals(source.messageId, nt.MessageId(42))
     assertEquals(source.chat.id, nt.ChatId(7))
   }
 
@@ -71,15 +71,15 @@ class MessageContentSuite extends munit.FunSuite:
     assert(!typeChecks("""def wrap(a: stelegram.bot.Animation) = MessageContent.Animation(a)"""))
     assert(typeChecks("""def wrap(v: stelegram.bot.Voice, c: Caption.Below) = Voice(v, Some(c))"""))
     assert(!typeChecks("""def wrap(v: stelegram.bot.Voice, c: Caption.Above) = Voice(v, Some(c))"""))
-    assert(!typeChecks("""def wrap(v: stelegram.bot.Voice) = Voice(v, has_media_spoiler = Some(true))"""))
+    assert(!typeChecks("""def wrap(v: stelegram.bot.Voice) = Voice(v, spoiler = Spoiler.Hidden)"""))
   }
 
   test("each compatibility pair decodes together and its secondary field also works independently") {
     read(animation).content match
-      case Animation(value, doc, None, None) => assertEquals(value.file_id, doc.file_id)
+      case Animation(value, doc, None, Spoiler.Visible) => assertEquals(value.fileId, doc.fileId)
       case _ => fail("Missing animation or document")
     read(live).content match
-      case LivePhoto(value, sizes, None, None) => assertEquals(sizes.head.width, value.width)
+      case LivePhoto(value, sizes, None, Spoiler.Visible) => assertEquals(sizes.head.width, value.width)
       case _ => fail("Missing live photo or sizes")
     read(Json.obj("venue" -> venue, "location" -> location)).content match
       case Venue(value, coordinates) => assertEquals(value.location, coordinates)
@@ -101,14 +101,14 @@ class MessageContentSuite extends munit.FunSuite:
       val titled = body.deepMerge(caption)
       val source = read(titled)
       assertEquals(source.caption, Some(nt.Caption("Hi")))
-      assertEquals(source.caption_entities.map(_.length.value), Vector(2L))
+      assertEquals(source.captionEntities.map(_.length.value), Vector(2L))
       assertEquals(decode(titled.deepMerge(above)).isRight, movable(body), body.noSpaces)
       assertEquals(decode(body.deepMerge(spoiler)).isRight, coverable(body), body.noSpaces)
       assertEquals(decode(titled.deepMerge(above).deepMerge(spoiler)).isRight, coverable(body))
       assert(decode(body.deepMerge(above)).isLeft)
       assert(decode(body.deepMerge(Json.obj("caption_entities" -> Json.arr(span)))).isLeft)
     read(photo.deepMerge(caption).deepMerge(above).deepMerge(spoiler)).content match
-      case Photo(_, Some(Caption.Above(value, spans)), Some(true)) =>
+      case Photo(_, Some(Caption.Above(value, spans)), Spoiler.Hidden) =>
         assertEquals(value, nt.Caption("Hi"))
         assertEquals(spans.size, 1)
       case _ => fail("Missing caption position or spoiler")
@@ -120,7 +120,7 @@ class MessageContentSuite extends munit.FunSuite:
     val context = Json.obj("reply_to_message" -> header, "reply_markup" -> Json.obj("inline_keyboard" -> Json.arr()))
     val source = read(created.deepMerge(context))
     assertEquals(source.content, GroupChatCreated)
-    assert(source.reply_to_message.isDefined && source.reply_markup.isDefined)
+    assert(source.replyToMessage.isDefined && source.replyMarkup.isDefined)
     assertEquals(read(renamed).content, NewChatTitle(nt.NewChatTitle("New title")))
     assert(decode(renamed.deepMerge(created)).isLeft)
     assert(decode(created.deepMerge(photo)).isLeft)

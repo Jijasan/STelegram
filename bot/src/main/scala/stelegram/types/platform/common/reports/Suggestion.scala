@@ -13,5 +13,4 @@ object SuggestionHolder:
   extension (v: Suggestion)
     def value: String = v
 
-type Suggestion = SuggestionHolder.Suggestion
-val Suggestion: SuggestionHolder.Suggestion.type = SuggestionHolder.Suggestion
+export SuggestionHolder.Suggestion

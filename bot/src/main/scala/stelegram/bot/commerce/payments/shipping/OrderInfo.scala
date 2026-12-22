@@ -5,15 +5,17 @@ package bot
 package commerce.payments.shipping
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · OrderInfo](https://core.telegram.org/bots/api#orderinfo) */
 final case class OrderInfo(
   name: Option[nt.Name] = None,
-  phone_number: Option[nt.PhoneNumber] = None,
+  phoneNumber: Option[nt.PhoneNumber] = None,
   email: Option[nt.Email] = None,
-  shipping_address: Option[ShippingAddress] = None
+  shippingAddress: Option[ShippingAddress] = None
 )
 
 object OrderInfo:
-  given decoder: Decoder[OrderInfo] = Decoder.derived
+  given decoder: Decoder[OrderInfo] = ConfiguredDecoder.derived

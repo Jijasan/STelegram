@@ -10,6 +10,7 @@ import stelegram.types as nt
 sealed trait PageCaption extends stelegram.tl.core.platform.common.TlObject
 
 object PageCaption:
+
   /** [Telegram TL constructor · pageCaption](https://core.telegram.org/constructor/pageCaption) */
   final case class PageCaption(
     text: tl.RichText,

@@ -10,6 +10,7 @@ import stelegram.types as nt
 sealed trait Page extends stelegram.tl.core.platform.common.TlObject
 
 object Page:
+
   /** [Telegram TL constructor · page](https://core.telegram.org/constructor/page) */
   final case class Page(
     part: nt.Part = nt.Part(false),

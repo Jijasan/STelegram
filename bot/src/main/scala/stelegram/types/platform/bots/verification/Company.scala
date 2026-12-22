@@ -13,5 +13,4 @@ object CompanyHolder:
   extension (v: Company)
     def value: String = v
 
-type Company = CompanyHolder.Company
-val Company: CompanyHolder.Company.type = CompanyHolder.Company
+export CompanyHolder.Company

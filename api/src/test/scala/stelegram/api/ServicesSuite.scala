@@ -53,7 +53,7 @@ class ServicesSuite extends CatsEffectSuite:
       response
 
   test("a service passes its typed request unchanged to another interpreter") {
-    val expected = SendMessageRequest(nt.Text("hello"), chat_id = Some(nt.ChatId(5)))
+    val expected = SendMessageRequest(nt.Text("hello"), chatId = Some(nt.ChatId(5)))
     type Trace[A] = (nt.BotMethodName, Boolean)
     val trace = new BotApi[Trace]:
       def call[Q, A](request: Q)(using method: BotMethod[Q, A]): Trace[A] =
@@ -65,16 +65,16 @@ class ServicesSuite extends CatsEffectSuite:
   }
 
   test("method scalars prevent swapping flags and passing untyped media references") {
-    assert(typeChecks("SendMessageRequest(nt.Text(\"hi\"), disable_notification = Some(nt.DisableNotification(true)))"))
-    assert(!typeChecks("SendMessageRequest(nt.Text(\"hi\"), disable_notification = Some(nt.ProtectContent(true)))"))
-    assert(!typeChecks("SendMessageRequest(nt.Text(\"hi\"), disable_notification = Some(true))"))
+    assert(typeChecks("SendMessageRequest(nt.Text(\"hi\"), disableNotification = Some(nt.DisableNotification(true)))"))
+    assert(!typeChecks("SendMessageRequest(nt.Text(\"hi\"), disableNotification = Some(nt.ProtectContent(true)))"))
+    assert(!typeChecks("SendMessageRequest(nt.Text(\"hi\"), disableNotification = Some(true))"))
     assert(!typeChecks("SendPhotoRequest(\"id\")"))
     assert(!typeChecks("GetChatMemberCountResponse(1L)"))
     assert(!typeChecks("""BotMethod[SendMessageRequest, SendMessageResponse]("sendMessage")"""))
   }
 
   test("fixed request and success values use Telegram literals") {
-    val request = CreateChatSubscriptionInviteLinkRequest(nt.ChatId(5), subscription_price = nt.SubscriptionPrice(10))
+    val request = CreateChatSubscriptionInviteLinkRequest(nt.ChatId(5), subscriptionPrice = nt.SubscriptionPrice(10))
     assertEquals(request.asJson.hcursor.get[Long]("subscription_period"), Right(2592000L))
     assert(!typeChecks("CreateChatSubscriptionInviteLinkRequest(nt.ChatId(5), 1L, nt.SubscriptionPrice(10))"))
     assert(!typeChecks("SetMyCommandsResponse(false)"))
@@ -88,6 +88,18 @@ class ServicesSuite extends CatsEffectSuite:
     assertEquals(envelope.as[GetChatMemberCountResponse], Right(GetChatMemberCountResponse(nt.ChatMemberCount(42L))))
   }
 
+  test("snake_case wire keys keep digits, literal tags and arbitrary field values intact") {
+    val gif = bot.InlineQueryResultCachedMpeg4Gif(
+      id = nt.InlineQueryResultCachedMpeg4GifId("camelCase"),
+      mpeg4FileId = nt.Mpeg4FileId("f_4"),
+      showCaptionAboveMedia = Some(nt.ShowCaptionAboveMedia(true))
+    )
+    assertEquals(gif.asJson.deepDropNullValues, Json.obj(
+      "type" -> "mpeg4_gif".asJson, "id" -> "camelCase".asJson, "mpeg4_file_id" -> "f_4".asJson,
+      "show_caption_above_media" -> Json.True
+    ))
+  }
+
   test("companions supply method metadata, scalar and union codecs without imports") {
     val method = summon[BotMethod[SendMessageRequest, SendMessageResponse]]
     assertEquals(method.name, nt.BotMethodName("sendMessage"))
@@ -96,7 +108,7 @@ class ServicesSuite extends CatsEffectSuite:
     assertEquals(rich.asJson.as[bot.RichText], Right(rich))
     val reaction: bot.ReactionType = bot.ReactionTypeEmoji(emoji = nt.Emoji("👍"))
     assertEquals(reaction.asJson.as[bot.ReactionType], Right(reaction))
-    assertEquals(message.as[bot.MessageContent].map(_.message_id), Right(nt.MessageId(19)))
+    assertEquals(message.as[bot.MessageContent].map(_.messageId), Right(nt.MessageId(19)))
   }
 
   test("optional collections default to empty without weakening required or malformed fields") {
@@ -113,21 +125,21 @@ class ServicesSuite extends CatsEffectSuite:
 
   test("omitted update filters differ from an explicit reset") {
     assertEquals(GetUpdatesRequest().asJson.deepDropNullValues, Json.obj())
-    assertEquals(GetUpdatesRequest(allowed_updates = Some(Vector.empty)).asJson.deepDropNullValues,
+    assertEquals(GetUpdatesRequest(allowedUpdates = Some(Vector.empty)).asJson.deepDropNullValues,
       Json.obj("allowed_updates" -> Json.arr()))
   }
 
   test("message transformation preserves nested content, chat events and reply markup") {
-    val button = bot.InlineKeyboardButton(nt.Text("Open"), callback_data = Some(nt.CallbackData("open")))
+    val button = bot.InlineKeyboardButton(nt.Text("Open"), callbackData = Some(nt.CallbackData("open")))
     val markup = bot.InlineKeyboardMarkup(Vector(Vector(button)))
     val pinned = message.deepMerge(Json.obj("text" -> "Welcome".asJson, "reply_markup" -> markup.asJson))
     val event = message.deepMerge(Json.obj("message_id" -> 20.asJson, "pinned_message" -> pinned))
     val decoded = event.as[bot.MessageContent].fold(error => fail(error.getMessage), identity)
-    assertEquals(decoded.message_id, nt.MessageId(20))
+    assertEquals(decoded.messageId, nt.MessageId(20))
     decoded.content match
       case bot.MessageContent.PinnedMessage(post: bot.MessageContent) =>
         assertEquals(post.text, Some(nt.Text("Welcome")))
-        assertEquals(post.reply_markup, Some(markup))
+        assertEquals(post.replyMarkup, Some(markup))
       case _ => fail("Missing pinned message")
   }
 
@@ -140,21 +152,21 @@ class ServicesSuite extends CatsEffectSuite:
     val info = profile.deepMerge(Json.obj("accepted_gift_types" -> gifts.asJson, "slow_mode_delay" -> 30.asJson))
     val decoded = info.as[bot.ChatFullInfo].fold(error => fail(error.getMessage), identity)
     assertEquals(decoded.id, nt.ChatFullInfoId(5000000000L))
-    assertEquals(decoded.accepted_gift_types, gifts)
-    assertEquals(decoded.slow_mode_delay, Some(nt.SlowModeDelay(30)))
-    assertEquals(decoded.available_reactions, None)
+    assertEquals(decoded.acceptedGiftTypes, gifts)
+    assertEquals(decoded.slowModeDelay, Some(nt.SlowModeDelay(30)))
+    assertEquals(decoded.availableReactions, None)
     val restricted = info.deepMerge(Json.obj("available_reactions" -> Json.arr()))
-    assertEquals(restricted.as[bot.ChatFullInfo].map(_.available_reactions), Right(Some(Vector.empty)))
+    assertEquals(restricted.as[bot.ChatFullInfo].map(_.availableReactions), Right(Some(Vector.empty)))
     assert(profile.as[bot.ChatFullInfo].isLeft)
   }
 
   test("text service encodes optional fields and returns a full message with nested content") {
     val request = SendMessageRequest(
       text = nt.Text("hello"),
-      chat_id = Some(nt.ChatIdString("@destination")),
-      disable_notification = Some(nt.DisableNotification(false)),
-      reply_markup = Some(bot.InlineKeyboardMarkup(Vector(Vector(
-        bot.InlineKeyboardButton(nt.Text("go"), callback_data = Some(nt.CallbackData("go")))
+      chatId = Some(nt.ChatIdString("@destination")),
+      disableNotification = Some(nt.DisableNotification(false)),
+      replyMarkup = Some(bot.InlineKeyboardMarkup(Vector(Vector(
+        bot.InlineKeyboardButton(nt.Text("go"), callbackData = Some(nt.CallbackData("go")))
       ))))
     )
     val button = Json.obj("text" -> "go".asJson, "callback_data" -> "go".asJson)
@@ -168,7 +180,7 @@ class ServicesSuite extends CatsEffectSuite:
     ))
     jsonCall("sendMessage", params, result)(api => TextService(api).sendMessage(request)).map { response =>
       assertEquals(response.result.chat.id.value, 5000000000L)
-      assertEquals(response.result.reply_to_message.map(_.message_id.value), Some(19L))
+      assertEquals(response.result.replyToMessage.map(_.messageId.value), Some(19L))
       assertEquals(response.result.entities.map(_.`type`.value), Vector("bold"))
     }
   }
@@ -176,7 +188,7 @@ class ServicesSuite extends CatsEffectSuite:
   test("commands encode discriminator tags, arrays and numeric chat IDs") {
     val request = SetMyCommandsRequest(
       Vector(bot.BotCommand(nt.Command("help"), nt.Description("Help"))),
-      Some(bot.BotCommandScopeChat(chat_id = nt.ChatId(-55)))
+      Some(bot.BotCommandScopeChat(chatId = nt.ChatId(-55)))
     )
     val params = Json.obj(
       "commands" -> Json.arr(Json.obj("command" -> "help".asJson, "description" -> "Help".asJson)),
@@ -193,9 +205,9 @@ class ServicesSuite extends CatsEffectSuite:
     ))
     val request = SendMessageRequest(
       text = nt.Text("reply"),
-      chat_id = Some(nt.ChatId(5)),
-      reply_parameters = Some(bot.ReplyParameters(
-        message_id = Some(nt.MessageId(7)), quote_rich_texts = Vector(rich)
+      chatId = Some(nt.ChatId(5)),
+      replyParameters = Some(bot.ReplyParameters(
+        messageId = Some(nt.MessageId(7)), quoteRichTexts = Vector(rich)
       ))
     )
     val parts = Json.arr(Json.arr("Hello ".asJson, Json.obj("type" -> "bold".asJson, "text" -> "world".asJson)))
@@ -206,7 +218,11 @@ class ServicesSuite extends CatsEffectSuite:
     val quote = Json.obj("text" -> "Hello world".asJson, "position" -> 0.asJson, "rich_texts" -> parts)
     jsonCall("sendMessage", params, message.mapObject(_.add("quote", quote))) { api =>
       TextService(api).sendMessage(request)
-    }.map(response => assertEquals(response.result.quote.map(_.rich_texts), Some(Vector(rich))))
+    }.map { response =>
+      response.result.replyTarget match
+        case bot.MessageContent.ReplyTarget.Quoted(value) => assertEquals(value.richTexts, Vector(rich))
+        case _ => fail("Missing quote for the unresolved target")
+    }
   }
 
   test("members service selects the variant by status and rejects unknown tags") {
@@ -245,7 +261,7 @@ class ServicesSuite extends CatsEffectSuite:
       rejected <- SessionService(stub(invalid)(_ => IO.unit)).getMe(GetMeRequest()).attempt
     yield
       assertEquals(me.result.id.value, 5000000000L)
-      assertEquals(me.result.first_name.value, "Echo")
+      assertEquals(me.result.firstName.value, "Echo")
       assert(rejected.isLeft)
   }
 
@@ -263,8 +279,8 @@ class ServicesSuite extends CatsEffectSuite:
   test("file references stay in JSON") {
     val params = Json.obj("chat_id" -> 3.asJson, "photo" -> "existing-file".asJson)
     jsonCall("sendPhoto", params, message) { api =>
-      MediaService(api).sendPhoto(SendPhotoRequest(nt.Media("existing-file"), chat_id = Some(nt.ChatId(3))))
-    }.map(response => assertEquals(response.result.message_id.value, 19L))
+      MediaService(api).sendPhoto(SendPhotoRequest(nt.Media("existing-file"), chatId = Some(nt.ChatId(3))))
+    }.map(response => assertEquals(response.result.messageId.value, 19L))
   }
 
   private def multipart[A](result: Json)(send: BotApi[IO] => IO[A]): IO[String] =
@@ -282,7 +298,7 @@ class ServicesSuite extends CatsEffectSuite:
 
   test("direct uploads carry binary file parts and scalar form fields") {
     multipart(message) { api =>
-      MediaService(api).sendPhoto(SendPhotoRequest(upload, chat_id = Some(nt.ChatId(42))))
+      MediaService(api).sendPhoto(SendPhotoRequest(upload, chatId = Some(nt.ChatId(42))))
     }.map { wire =>
       assert(wire.contains("name=\"photo\""))
       assert(wire.contains("name=\"chat_id\""))
@@ -308,7 +324,7 @@ class ServicesSuite extends CatsEffectSuite:
     jsonCall("getUpdates", Json.obj(), result)(api => UpdatesService(api).getUpdates(GetUpdatesRequest()))
       .map { response =>
         val ids = response.result.flatMap(_.event).collect {
-          case bot.UpdateEvent.MessageEdited(edited) => edited.message_id.value
+          case bot.UpdateEvent.MessageEdited(edited) => edited.messageId.value
         }
         assertEquals(ids, Vector(19L))
       }

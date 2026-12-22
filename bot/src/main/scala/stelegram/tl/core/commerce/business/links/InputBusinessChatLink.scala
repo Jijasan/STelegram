@@ -10,6 +10,7 @@ import stelegram.types as nt
 sealed trait InputBusinessChatLink extends stelegram.tl.core.platform.common.TlObject
 
 object InputBusinessChatLink:
+
   /** [Telegram TL constructor · inputBusinessChatLink](https://core.telegram.org/constructor/inputBusinessChatLink) */
   final case class InputBusinessChatLink(
     message: nt.Message,

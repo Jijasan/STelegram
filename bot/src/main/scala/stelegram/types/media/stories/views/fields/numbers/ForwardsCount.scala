@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.stories.views
+package media.stories.views.fields.numbers
 
 object ForwardsCountHolder:
   opaque type ForwardsCount = Int
@@ -13,5 +13,4 @@ object ForwardsCountHolder:
   extension (v: ForwardsCount)
     def value: Int = v
 
-type ForwardsCount = ForwardsCountHolder.ForwardsCount
-val ForwardsCount: ForwardsCountHolder.ForwardsCount.type = ForwardsCountHolder.ForwardsCount
+export ForwardsCountHolder.ForwardsCount

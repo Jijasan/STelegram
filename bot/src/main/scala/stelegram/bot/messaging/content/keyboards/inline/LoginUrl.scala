@@ -5,16 +5,19 @@ package bot
 package messaging.content.keyboards.inline
 
 import io.circe.{Decoder, Encoder}
+import io.circe.derivation.ConfiguredDecoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · LoginUrl](https://core.telegram.org/bots/api#loginurl) */
 final case class LoginUrl(
   url: nt.Url,
-  forward_text: Option[nt.ForwardText] = None,
-  bot_username: Option[nt.BotUsername] = None,
-  request_write_access: Option[nt.RequestWriteAccess] = None
+  forwardText: Option[nt.ForwardText] = None,
+  botUsername: Option[nt.BotUsername] = None,
+  requestWriteAccess: Option[nt.RequestWriteAccess] = None
 )
 
 object LoginUrl:
-  given encoder: Encoder.AsObject[LoginUrl] = Encoder.AsObject.derived
-  given decoder: Decoder[LoginUrl] = Decoder.derived
+  given encoder: Encoder.AsObject[LoginUrl] = ConfiguredEncoder.derived
+  given decoder: Decoder[LoginUrl] = ConfiguredDecoder.derived

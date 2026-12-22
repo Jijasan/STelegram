@@ -10,9 +10,11 @@ import stelegram.types as nt
 sealed trait Bool extends stelegram.tl.core.platform.common.TlObject
 
 object Bool:
+
   /** [Telegram TL constructor · boolFalse](https://core.telegram.org/constructor/boolFalse) */
   case object BoolFalse extends stelegram.tl.core.platform.common.Bool:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1132882121)
+
   /** [Telegram TL constructor · boolTrue](https://core.telegram.org/constructor/boolTrue) */
   case object BoolTrue extends stelegram.tl.core.platform.common.Bool:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1720552011)

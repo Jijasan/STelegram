@@ -5,14 +5,17 @@ package bot
 package messaging.reactions.types
 
 import io.circe.{Decoder, Encoder}
+import io.circe.derivation.ConfiguredDecoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · ReactionTypeCustomEmoji](https://core.telegram.org/bots/api#reactiontypecustomemoji) */
 final case class ReactionTypeCustomEmoji(
   `type`: "custom_emoji" = "custom_emoji",
-  custom_emoji_id: nt.CustomEmojiId
+  customEmojiId: nt.CustomEmojiId
 )
 
 object ReactionTypeCustomEmoji:
-  given encoder: Encoder.AsObject[ReactionTypeCustomEmoji] = Encoder.AsObject.derived
-  given decoder: Decoder[ReactionTypeCustomEmoji] = Decoder.derived
+  given encoder: Encoder.AsObject[ReactionTypeCustomEmoji] = ConfiguredEncoder.derived
+  given decoder: Decoder[ReactionTypeCustomEmoji] = ConfiguredDecoder.derived

@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package chats.groups.dialogs
+package chats.groups.dialogs.fields.flags
 
 object NopaidMessagesExceptionHolder:
   opaque type NopaidMessagesException = Boolean
@@ -13,5 +13,4 @@ object NopaidMessagesExceptionHolder:
   extension (v: NopaidMessagesException)
     def value: Boolean = v
 
-type NopaidMessagesException = NopaidMessagesExceptionHolder.NopaidMessagesException
-val NopaidMessagesException: NopaidMessagesExceptionHolder.NopaidMessagesException.type = NopaidMessagesExceptionHolder.NopaidMessagesException
+export NopaidMessagesExceptionHolder.NopaidMessagesException

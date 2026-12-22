@@ -3,18 +3,20 @@
 package stelegram.api.messaging.interactions.pinnedmessages.domain.requests
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.api.BotMethod
 import stelegram.api.messaging.interactions.pinnedmessages.domain.responses.UnpinChatMessageResponse
 import stelegram.types as nt
 
 /** Parameters for [unpinChatMessage](https://core.telegram.org/bots/api#unpinchatmessage). */
 final case class UnpinChatMessageRequest(
-  chat_id: nt.ChatId | nt.ChatIdString,
-  business_connection_id: Option[nt.BusinessConnectionId] = None,
-  message_id: Option[nt.MessageId] = None
+  chatId: nt.ChatId | nt.ChatIdString,
+  businessConnectionId: Option[nt.BusinessConnectionId] = None,
+  messageId: Option[nt.MessageId] = None
 )
 
 object UnpinChatMessageRequest:
-  given encoder: Encoder.AsObject[UnpinChatMessageRequest] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[UnpinChatMessageRequest] = ConfiguredEncoder.derived
   given method: BotMethod[UnpinChatMessageRequest, UnpinChatMessageResponse] =
     BotMethod(nt.BotMethodName("unpinChatMessage"))

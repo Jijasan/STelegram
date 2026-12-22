@@ -5,6 +5,8 @@ package bot
 package messaging.content.keyboards
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · PreparedKeyboardButton](https://core.telegram.org/bots/api#preparedkeyboardbutton) */
@@ -13,4 +15,4 @@ final case class PreparedKeyboardButton(
 )
 
 object PreparedKeyboardButton:
-  given decoder: Decoder[PreparedKeyboardButton] = Decoder.derived
+  given decoder: Decoder[PreparedKeyboardButton] = ConfiguredDecoder.derived

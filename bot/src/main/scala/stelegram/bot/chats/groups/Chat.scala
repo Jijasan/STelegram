@@ -5,6 +5,8 @@ package bot
 package chats.groups
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · Chat](https://core.telegram.org/bots/api#chat) */
@@ -13,11 +15,11 @@ final case class Chat(
   `type`: nt.Type,
   title: Option[nt.Title] = None,
   username: Option[nt.Username] = None,
-  first_name: Option[nt.FirstName] = None,
-  last_name: Option[nt.LastName] = None,
-  is_forum: Option[true] = None,
-  is_direct_messages: Option[true] = None
+  firstName: Option[nt.FirstName] = None,
+  lastName: Option[nt.LastName] = None,
+  isForum: Option[true] = None,
+  isDirectMessages: Option[true] = None
 )
 
 object Chat:
-  given decoder: Decoder[Chat] = Decoder.derived
+  given decoder: Decoder[Chat] = ConfiguredDecoder.derived

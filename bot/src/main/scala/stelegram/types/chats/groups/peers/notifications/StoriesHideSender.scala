@@ -13,5 +13,4 @@ object StoriesHideSenderHolder:
   extension (v: StoriesHideSender)
     def value: Boolean = v
 
-type StoriesHideSender = StoriesHideSenderHolder.StoriesHideSender
-val StoriesHideSender: StoriesHideSenderHolder.StoriesHideSender.type = StoriesHideSenderHolder.StoriesHideSender
+export StoriesHideSenderHolder.StoriesHideSender

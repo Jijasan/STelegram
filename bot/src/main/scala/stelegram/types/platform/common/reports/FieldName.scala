@@ -13,5 +13,4 @@ object FieldNameHolder:
   extension (v: FieldName)
     def value: String = v
 
-type FieldName = FieldNameHolder.FieldName
-val FieldName: FieldNameHolder.FieldName.type = FieldNameHolder.FieldName
+export FieldNameHolder.FieldName

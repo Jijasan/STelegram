@@ -10,13 +10,14 @@ import stelegram.types as nt
 sealed trait GroupCallMessage extends stelegram.tl.core.platform.common.TlObject
 
 object GroupCallMessage:
+
   /** [Telegram TL constructor · groupCallMessage](https://core.telegram.org/constructor/groupCallMessage) */
   final case class GroupCallMessage(
-    from_admin: nt.FromAdmin = nt.FromAdmin(false),
+    fromAdmin: nt.FromAdmin = nt.FromAdmin(false),
     id: nt.GroupCallMessageId,
-    from_id: tl.Peer,
+    fromId: tl.Peer,
     date: nt.DateInt,
     message: tl.TextWithEntities,
-    paid_message_stars: Option[nt.PaidMessageStars] = None
+    paidMessageStars: Option[nt.PaidMessageStars] = None
   ) extends stelegram.tl.core.chats.groups.calls.GroupCallMessage:
     val constructorId: nt.ConstructorId = nt.ConstructorId(445316222)

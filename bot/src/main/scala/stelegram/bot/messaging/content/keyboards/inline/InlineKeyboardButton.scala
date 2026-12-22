@@ -5,26 +5,29 @@ package bot
 package messaging.content.keyboards.inline
 
 import io.circe.{Decoder, Encoder}
+import io.circe.derivation.ConfiguredDecoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · InlineKeyboardButton](https://core.telegram.org/bots/api#inlinekeyboardbutton) */
 final case class InlineKeyboardButton(
   text: nt.Text,
-  icon_custom_emoji_id: Option[nt.IconCustomEmojiId] = None,
+  iconCustomEmojiId: Option[nt.IconCustomEmojiId] = None,
   style: Option[nt.Style] = None,
   url: Option[nt.Url] = None,
-  callback_data: Option[nt.CallbackData] = None,
-  web_app: Option[WebAppInfo] = None,
-  login_url: Option[LoginUrl] = None,
-  switch_inline_query: Option[nt.SwitchInlineQuery] = None,
-  switch_inline_query_current_chat: Option[nt.SwitchInlineQueryCurrentChat] = None,
-  switch_inline_query_chosen_chat: Option[SwitchInlineQueryChosenChat] = None,
-  copy_text: Option[CopyTextButton] = None,
-  callback_game: Option[CallbackGame] = None,
+  callbackData: Option[nt.CallbackData] = None,
+  webApp: Option[WebAppInfo] = None,
+  loginUrl: Option[LoginUrl] = None,
+  switchInlineQuery: Option[nt.SwitchInlineQuery] = None,
+  switchInlineQueryCurrentChat: Option[nt.SwitchInlineQueryCurrentChat] = None,
+  switchInlineQueryChosenChat: Option[SwitchInlineQueryChosenChat] = None,
+  copyText: Option[CopyTextButton] = None,
+  callbackGame: Option[CallbackGame] = None,
   pay: Option[nt.Pay] = None,
   disabled: Option[DisabledButton] = None
 )
 
 object InlineKeyboardButton:
-  given encoder: Encoder.AsObject[InlineKeyboardButton] = Encoder.AsObject.derived
-  given decoder: Decoder[InlineKeyboardButton] = Decoder.derived
+  given encoder: Encoder.AsObject[InlineKeyboardButton] = ConfiguredEncoder.derived
+  given decoder: Decoder[InlineKeyboardButton] = ConfiguredDecoder.derived

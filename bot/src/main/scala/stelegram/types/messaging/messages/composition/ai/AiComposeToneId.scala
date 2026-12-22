@@ -13,5 +13,4 @@ object AiComposeToneIdHolder:
   extension (v: AiComposeToneId)
     def value: Long = v
 
-type AiComposeToneId = AiComposeToneIdHolder.AiComposeToneId
-val AiComposeToneId: AiComposeToneIdHolder.AiComposeToneId.type = AiComposeToneIdHolder.AiComposeToneId
+export AiComposeToneIdHolder.AiComposeToneId

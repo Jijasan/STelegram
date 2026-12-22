@@ -3,18 +3,20 @@
 package stelegram.api.accounts.profiles.users.domain.requests
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.api.BotMethod
 import stelegram.api.accounts.profiles.users.domain.responses.SetUserEmojiStatusResponse
 import stelegram.types as nt
 
 /** Parameters for [setUserEmojiStatus](https://core.telegram.org/bots/api#setuseremojistatus). */
 final case class SetUserEmojiStatusRequest(
-  user_id: nt.UserId,
-  emoji_status_custom_emoji_id: Option[nt.EmojiStatusCustomEmojiId] = None,
-  emoji_status_expiration_date: Option[nt.EmojiStatusExpirationDate] = None
+  userId: nt.UserId,
+  emojiStatusCustomEmojiId: Option[nt.EmojiStatusCustomEmojiId] = None,
+  emojiStatusExpirationDate: Option[nt.EmojiStatusExpirationDate] = None
 )
 
 object SetUserEmojiStatusRequest:
-  given encoder: Encoder.AsObject[SetUserEmojiStatusRequest] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[SetUserEmojiStatusRequest] = ConfiguredEncoder.derived
   given method: BotMethod[SetUserEmojiStatusRequest, SetUserEmojiStatusResponse] =
     BotMethod(nt.BotMethodName("setUserEmojiStatus"))

@@ -10,35 +10,37 @@ import stelegram.types as nt
 sealed trait Dialog extends stelegram.tl.core.platform.common.TlObject
 
 object Dialog:
+
   /** [Telegram TL constructor · dialog](https://core.telegram.org/constructor/dialog) */
   final case class Dialog(
     pinned: nt.Pinned = nt.Pinned(false),
-    unread_mark: nt.UnreadMark = nt.UnreadMark(false),
-    view_forum_as_messages: nt.ViewForumAsMessages = nt.ViewForumAsMessages(false),
+    unreadMark: nt.UnreadMark = nt.UnreadMark(false),
+    viewForumAsMessages: nt.ViewForumAsMessages = nt.ViewForumAsMessages(false),
     peer: tl.Peer,
-    top_message: nt.TopMessage,
-    read_inbox_max_id: nt.ReadInboxMaxId,
-    read_outbox_max_id: nt.ReadOutboxMaxId,
-    unread_count: nt.UnreadCount,
-    unread_mentions_count: nt.UnreadMentionsCount,
-    unread_reactions_count: nt.UnreadReactionsCount,
-    unread_poll_votes_count: nt.UnreadPollVotesCount,
-    notify_settings: tl.PeerNotifySettings,
+    topMessage: nt.TopMessage,
+    readInboxMaxId: nt.ReadInboxMaxId,
+    readOutboxMaxId: nt.ReadOutboxMaxId,
+    unreadCount: nt.UnreadCount,
+    unreadMentionsCount: nt.UnreadMentionsCount,
+    unreadReactionsCount: nt.UnreadReactionsCount,
+    unreadPollVotesCount: nt.UnreadPollVotesCount,
+    notifySettings: tl.PeerNotifySettings,
     pts: Option[nt.Pts] = None,
     draft: Option[tl.DraftMessage] = None,
-    folder_id: Option[nt.FolderId] = None,
-    ttl_period: Option[nt.TtlPeriod] = None
+    folderId: Option[nt.FolderId] = None,
+    ttlPeriod: Option[nt.TtlPeriod] = None
   ) extends stelegram.tl.core.chats.groups.dialogs.Dialog:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-58066957)
+
   /** [Telegram TL constructor · dialogFolder](https://core.telegram.org/constructor/dialogFolder) */
   final case class DialogFolder(
     pinned: nt.Pinned = nt.Pinned(false),
     folder: tl.Folder,
     peer: tl.Peer,
-    top_message: nt.TopMessage,
-    unread_muted_peers_count: nt.UnreadMutedPeersCount,
-    unread_unmuted_peers_count: nt.UnreadUnmutedPeersCount,
-    unread_muted_messages_count: nt.UnreadMutedMessagesCount,
-    unread_unmuted_messages_count: nt.UnreadUnmutedMessagesCount
+    topMessage: nt.TopMessage,
+    unreadMutedPeersCount: nt.UnreadMutedPeersCount,
+    unreadUnmutedPeersCount: nt.UnreadUnmutedPeersCount,
+    unreadMutedMessagesCount: nt.UnreadMutedMessagesCount,
+    unreadUnmutedMessagesCount: nt.UnreadUnmutedMessagesCount
   ) extends stelegram.tl.core.chats.groups.dialogs.Dialog:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1908216652)

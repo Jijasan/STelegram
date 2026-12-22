@@ -7,14 +7,19 @@ import stelegram.api.platform.lifecycle.commands.domain.requests.*
 import stelegram.api.platform.lifecycle.commands.domain.responses.*
 
 trait CommandsService[F[_]]:
+
   /** [Telegram Bot API · setMyCommands](https://core.telegram.org/bots/api#setmycommands) */
   def setMyCommands(request: SetMyCommandsRequest): F[SetMyCommandsResponse]
+
   /** [Telegram Bot API · deleteMyCommands](https://core.telegram.org/bots/api#deletemycommands) */
   def deleteMyCommands(request: DeleteMyCommandsRequest): F[DeleteMyCommandsResponse]
+
   /** [Telegram Bot API · getMyCommands](https://core.telegram.org/bots/api#getmycommands) */
   def getMyCommands(request: GetMyCommandsRequest): F[GetMyCommandsResponse]
+
   /** [Telegram Bot API · setChatMenuButton](https://core.telegram.org/bots/api#setchatmenubutton) */
   def setChatMenuButton(request: SetChatMenuButtonRequest): F[SetChatMenuButtonResponse]
+
   /** [Telegram Bot API · getChatMenuButton](https://core.telegram.org/bots/api#getchatmenubutton) */
   def getChatMenuButton(request: GetChatMenuButtonRequest): F[GetChatMenuButtonResponse]
 

@@ -5,15 +5,17 @@ package bot
 package commerce.gifts.unique.appearance
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · UniqueGiftModel](https://core.telegram.org/bots/api#uniquegiftmodel) */
 final case class UniqueGiftModel(
   name: nt.Name,
   sticker: Sticker,
-  rarity_per_mille: nt.RarityPerMille,
+  rarityPerMille: nt.RarityPerMille,
   rarity: Option[nt.Rarity] = None
 )
 
 object UniqueGiftModel:
-  given decoder: Decoder[UniqueGiftModel] = Decoder.derived
+  given decoder: Decoder[UniqueGiftModel] = ConfiguredDecoder.derived

@@ -5,29 +5,31 @@ package bot
 package commerce.gifts.owned
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · OwnedGiftRegular](https://core.telegram.org/bots/api#ownedgiftregular) */
 final case class OwnedGiftRegular(
   `type`: "regular" = "regular",
   gift: Gift,
-  owned_gift_id: Option[nt.OwnedGiftId] = None,
-  sender_user: Option[User] = None,
-  send_date: nt.SendDate,
+  ownedGiftId: Option[nt.OwnedGiftId] = None,
+  senderUser: Option[User] = None,
+  sendDate: nt.SendDate,
   text: Option[nt.Text] = None,
   entities: Vector[MessageEntity] = Vector.empty,
-  is_private: Option[true] = None,
-  is_saved: Option[true] = None,
-  can_be_upgraded: Option[true] = None,
-  was_refunded: Option[true] = None,
-  convert_star_count: Option[nt.ConvertStarCount] = None,
-  prepaid_upgrade_star_count: Option[nt.PrepaidUpgradeStarCount] = None,
-  is_upgrade_separate: Option[true] = None,
-  unique_gift_number: Option[nt.UniqueGiftNumber] = None
+  isPrivate: Option[true] = None,
+  isSaved: Option[true] = None,
+  canBeUpgraded: Option[true] = None,
+  wasRefunded: Option[true] = None,
+  convertStarCount: Option[nt.ConvertStarCount] = None,
+  prepaidUpgradeStarCount: Option[nt.PrepaidUpgradeStarCount] = None,
+  isUpgradeSeparate: Option[true] = None,
+  uniqueGiftNumber: Option[nt.UniqueGiftNumber] = None
 )
 
 object OwnedGiftRegular:
   export OwnedGift.{decoder as ownedGiftDecoder}
 
   private given entitiesDecoder: Decoder[Vector[MessageEntity]] = stelegram.OptionalVector.decoder
-  given decoder: Decoder[OwnedGiftRegular] = Decoder.derived
+  given decoder: Decoder[OwnedGiftRegular] = ConfiguredDecoder.derived

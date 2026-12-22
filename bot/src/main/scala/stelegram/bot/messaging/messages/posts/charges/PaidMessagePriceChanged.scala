@@ -5,12 +5,14 @@ package bot
 package messaging.messages.posts.charges
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · PaidMessagePriceChanged](https://core.telegram.org/bots/api#paidmessagepricechanged) */
 final case class PaidMessagePriceChanged(
-  paid_message_star_count: nt.PaidMessageStarCount
+  paidMessageStarCount: nt.PaidMessageStarCount
 )
 
 object PaidMessagePriceChanged:
-  given decoder: Decoder[PaidMessagePriceChanged] = Decoder.derived
+  given decoder: Decoder[PaidMessagePriceChanged] = ConfiguredDecoder.derived

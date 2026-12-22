@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package chats.appearance.themes
+package chats.appearance.themes.fields.numbers
 
 object OutboxAccentColorHolder:
   opaque type OutboxAccentColor = Int
@@ -13,5 +13,4 @@ object OutboxAccentColorHolder:
   extension (v: OutboxAccentColor)
     def value: Int = v
 
-type OutboxAccentColor = OutboxAccentColorHolder.OutboxAccentColor
-val OutboxAccentColor: OutboxAccentColorHolder.OutboxAccentColor.type = OutboxAccentColorHolder.OutboxAccentColor
+export OutboxAccentColorHolder.OutboxAccentColor

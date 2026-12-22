@@ -3,19 +3,21 @@
 package stelegram.api.messaging.interactions.pinnedmessages.domain.requests
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.api.BotMethod
 import stelegram.api.messaging.interactions.pinnedmessages.domain.responses.PinChatMessageResponse
 import stelegram.types as nt
 
 /** Parameters for [pinChatMessage](https://core.telegram.org/bots/api#pinchatmessage). */
 final case class PinChatMessageRequest(
-  chat_id: nt.ChatId | nt.ChatIdString,
-  message_id: nt.MessageId,
-  business_connection_id: Option[nt.BusinessConnectionId] = None,
-  disable_notification: Option[nt.DisableNotification] = None
+  chatId: nt.ChatId | nt.ChatIdString,
+  messageId: nt.MessageId,
+  businessConnectionId: Option[nt.BusinessConnectionId] = None,
+  disableNotification: Option[nt.DisableNotification] = None
 )
 
 object PinChatMessageRequest:
-  given encoder: Encoder.AsObject[PinChatMessageRequest] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[PinChatMessageRequest] = ConfiguredEncoder.derived
   given method: BotMethod[PinChatMessageRequest, PinChatMessageResponse] =
     BotMethod(nt.BotMethodName("pinChatMessage"))

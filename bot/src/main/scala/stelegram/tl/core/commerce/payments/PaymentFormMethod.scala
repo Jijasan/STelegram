@@ -10,6 +10,7 @@ import stelegram.types as nt
 sealed trait PaymentFormMethod extends stelegram.tl.core.platform.common.TlObject
 
 object PaymentFormMethod:
+
   /** [Telegram TL constructor · paymentFormMethod](https://core.telegram.org/constructor/paymentFormMethod) */
   final case class PaymentFormMethod(
     url: nt.Url,

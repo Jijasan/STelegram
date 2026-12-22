@@ -10,6 +10,7 @@ import stelegram.types as nt
 sealed trait AiComposeToneExample extends stelegram.tl.core.platform.common.TlObject
 
 object AiComposeToneExample:
+
   /** [Telegram TL constructor · aiComposeToneExample](https://core.telegram.org/constructor/aiComposeToneExample) */
   final case class AiComposeToneExample(
     from: tl.TextWithEntities,

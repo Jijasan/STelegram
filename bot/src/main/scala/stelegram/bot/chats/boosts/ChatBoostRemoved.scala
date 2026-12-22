@@ -5,15 +5,17 @@ package bot
 package chats.boosts
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · ChatBoostRemoved](https://core.telegram.org/bots/api#chatboostremoved) */
 final case class ChatBoostRemoved(
   chat: Chat,
-  boost_id: nt.BoostId,
-  remove_date: nt.RemoveDate,
+  boostId: nt.BoostId,
+  removeDate: nt.RemoveDate,
   source: ChatBoostSource
 )
 
 object ChatBoostRemoved:
-  given decoder: Decoder[ChatBoostRemoved] = Decoder.derived
+  given decoder: Decoder[ChatBoostRemoved] = ConfiguredDecoder.derived

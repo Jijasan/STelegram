@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.entertainment.effects
+package media.entertainment.effects.fields.labels
 
 object EmoticonsHolder:
   opaque type Emoticons = String
@@ -13,5 +13,4 @@ object EmoticonsHolder:
   extension (v: Emoticons)
     def value: String = v
 
-type Emoticons = EmoticonsHolder.Emoticons
-val Emoticons: EmoticonsHolder.Emoticons.type = EmoticonsHolder.Emoticons
+export EmoticonsHolder.Emoticons

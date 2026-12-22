@@ -5,10 +5,13 @@ package bot
 package media.entertainment.games
 
 import io.circe.{Decoder, Encoder}
+import io.circe.derivation.ConfiguredDecoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 
 /** [Telegram Bot API · CallbackGame](https://core.telegram.org/bots/api#callbackgame) */
 final case class CallbackGame()
 
 object CallbackGame:
-  given encoder: Encoder.AsObject[CallbackGame] = Encoder.AsObject.derived
-  given decoder: Decoder[CallbackGame] = Decoder.derived
+  given encoder: Encoder.AsObject[CallbackGame] = ConfiguredEncoder.derived
+  given decoder: Decoder[CallbackGame] = ConfiguredDecoder.derived

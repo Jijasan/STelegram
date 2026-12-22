@@ -10,22 +10,24 @@ import stelegram.types as nt
 sealed trait Document extends stelegram.tl.core.platform.common.TlObject
 
 object Document:
+
   /** [Telegram TL constructor · documentEmpty](https://core.telegram.org/constructor/documentEmpty) */
   final case class DocumentEmpty(
     id: nt.DocumentId
   ) extends stelegram.tl.core.media.assets.files.documents.Document:
     val constructorId: nt.ConstructorId = nt.ConstructorId(922273905)
+
   /** [Telegram TL constructor · document](https://core.telegram.org/constructor/document) */
   final case class Document(
     id: nt.DocumentId,
-    access_hash: nt.AccessHash,
-    file_reference: nt.FileReference,
+    accessHash: nt.AccessHash,
+    fileReference: nt.FileReference,
     date: nt.DateInt,
-    mime_type: nt.MimeType,
+    mimeType: nt.MimeType,
     size: nt.Size,
     thumbs: Option[Vector[tl.PhotoSize]] = None,
-    video_thumbs: Option[Vector[tl.VideoSize]] = None,
-    dc_id: nt.DcId,
+    videoThumbs: Option[Vector[tl.VideoSize]] = None,
+    dcId: nt.DcId,
     attributes: Vector[tl.DocumentAttribute]
   ) extends stelegram.tl.core.media.assets.files.documents.Document:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1881881384)

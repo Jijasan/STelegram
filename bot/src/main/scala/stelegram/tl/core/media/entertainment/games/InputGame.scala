@@ -10,15 +10,17 @@ import stelegram.types as nt
 sealed trait InputGame extends stelegram.tl.core.platform.common.TlObject
 
 object InputGame:
+
   /** [Telegram TL constructor · inputGameID](https://core.telegram.org/constructor/inputGameID) */
   final case class InputGameID(
     id: nt.InputGameId,
-    access_hash: nt.AccessHash
+    accessHash: nt.AccessHash
   ) extends stelegram.tl.core.media.entertainment.games.InputGame:
     val constructorId: nt.ConstructorId = nt.ConstructorId(53231223)
+
   /** [Telegram TL constructor · inputGameShortName](https://core.telegram.org/constructor/inputGameShortName) */
   final case class InputGameShortName(
-    bot_id: tl.InputUser,
-    short_name: nt.ShortName
+    botId: tl.InputUser,
+    shortName: nt.ShortName
   ) extends stelegram.tl.core.media.entertainment.games.InputGame:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1020139510)

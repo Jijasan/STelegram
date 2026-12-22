@@ -9,9 +9,10 @@ import stelegram.types as nt
 sealed trait MyBoosts extends stelegram.tl.core.platform.common.TlObject
 
 object MyBoosts:
+
   /** [Telegram TL constructor · premium.myBoosts](https://core.telegram.org/constructor/premium.myBoosts) */
   final case class MyBoosts(
-    my_boosts: Vector[tl.MyBoost],
+    myBoosts: Vector[tl.MyBoost],
     chats: Vector[tl.Chat],
     users: Vector[tl.User]
   ) extends stelegram.tl.namespaces.services.premium.MyBoosts:

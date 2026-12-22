@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package platform.identity.security.passkeys
+package platform.identity.security.passkeys.fields.labels
 
 object UserHandleHolder:
   opaque type UserHandle = String
@@ -13,5 +13,4 @@ object UserHandleHolder:
   extension (v: UserHandle)
     def value: String = v
 
-type UserHandle = UserHandleHolder.UserHandle
-val UserHandle: UserHandleHolder.UserHandle.type = UserHandleHolder.UserHandle
+export UserHandleHolder.UserHandle

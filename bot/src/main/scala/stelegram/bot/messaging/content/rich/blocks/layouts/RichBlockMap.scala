@@ -5,6 +5,8 @@ package bot
 package messaging.content.rich.blocks.layouts
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · RichBlockMap](https://core.telegram.org/bots/api#richblockmap) */
@@ -18,4 +20,4 @@ final case class RichBlockMap(
 )
 
 object RichBlockMap:
-  given decoder: Decoder[RichBlockMap] = Decoder.derived
+  given decoder: Decoder[RichBlockMap] = ConfiguredDecoder.derived

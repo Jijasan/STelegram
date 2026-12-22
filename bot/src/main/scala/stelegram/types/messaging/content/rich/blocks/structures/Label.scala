@@ -18,5 +18,4 @@ object LabelHolder:
   extension (v: Label)
     def value: String = v
 
-type Label = LabelHolder.Label
-val Label: LabelHolder.Label.type = LabelHolder.Label
+export LabelHolder.Label

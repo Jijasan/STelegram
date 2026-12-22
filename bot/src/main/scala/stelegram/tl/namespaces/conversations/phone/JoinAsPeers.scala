@@ -9,6 +9,7 @@ import stelegram.types as nt
 sealed trait JoinAsPeers extends stelegram.tl.core.platform.common.TlObject
 
 object JoinAsPeers:
+
   /** [Telegram TL constructor · phone.joinAsPeers](https://core.telegram.org/constructor/phone.joinAsPeers) */
   final case class JoinAsPeers(
     peers: Vector[tl.Peer],

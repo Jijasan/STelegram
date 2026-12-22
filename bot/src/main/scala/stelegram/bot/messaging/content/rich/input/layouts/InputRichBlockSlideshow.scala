@@ -5,6 +5,8 @@ package bot
 package messaging.content.rich.input.layouts
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 
 /** [Telegram Bot API · InputRichBlockSlideshow](https://core.telegram.org/bots/api#inputrichblockslideshow) */
 final case class InputRichBlockSlideshow(
@@ -14,4 +16,4 @@ final case class InputRichBlockSlideshow(
 )
 
 object InputRichBlockSlideshow:
-  given encoder: Encoder.AsObject[InputRichBlockSlideshow] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[InputRichBlockSlideshow] = ConfiguredEncoder.derived

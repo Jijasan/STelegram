@@ -3,6 +3,8 @@
 package stelegram.api.messaging.interactions.chatactions.domain.requests
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.api.BotMethod
 import stelegram.api.messaging.interactions.chatactions.domain.responses.SetMessageReactionResponse
 import stelegram.bot
@@ -10,13 +12,13 @@ import stelegram.types as nt
 
 /** Parameters for [setMessageReaction](https://core.telegram.org/bots/api#setmessagereaction). */
 final case class SetMessageReactionRequest(
-  chat_id: nt.ChatId | nt.ChatIdString,
-  message_id: nt.MessageId,
+  chatId: nt.ChatId | nt.ChatIdString,
+  messageId: nt.MessageId,
   reaction: Vector[bot.ReactionType] = Vector.empty,
-  is_big: Option[nt.IsBig] = None
+  isBig: Option[nt.IsBig] = None
 )
 
 object SetMessageReactionRequest:
-  given encoder: Encoder.AsObject[SetMessageReactionRequest] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[SetMessageReactionRequest] = ConfiguredEncoder.derived
   given method: BotMethod[SetMessageReactionRequest, SetMessageReactionResponse] =
     BotMethod(nt.BotMethodName("setMessageReaction"))

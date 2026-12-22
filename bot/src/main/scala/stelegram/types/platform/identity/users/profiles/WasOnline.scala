@@ -13,5 +13,4 @@ object WasOnlineHolder:
   extension (v: WasOnline)
     def value: Int = v
 
-type WasOnline = WasOnlineHolder.WasOnline
-val WasOnline: WasOnlineHolder.WasOnline.type = WasOnlineHolder.WasOnline
+export WasOnlineHolder.WasOnline

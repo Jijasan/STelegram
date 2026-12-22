@@ -10,9 +10,11 @@ import stelegram.types as nt
 sealed trait AttachMenuBots extends stelegram.tl.core.platform.common.TlObject
 
 object AttachMenuBots:
+
   /** [Telegram TL constructor · attachMenuBotsNotModified](https://core.telegram.org/constructor/attachMenuBotsNotModified) */
   case object AttachMenuBotsNotModified extends stelegram.tl.core.platform.bots.attachments.AttachMenuBots:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-237467044)
+
   /** [Telegram TL constructor · attachMenuBots](https://core.telegram.org/constructor/attachMenuBots) */
   final case class AttachMenuBots(
     hash: nt.HashLong,

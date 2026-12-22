@@ -9,6 +9,7 @@ import stelegram.types as nt
 sealed trait ChannelDifference extends stelegram.tl.core.platform.common.TlObject
 
 object ChannelDifference:
+
   /** [Telegram TL constructor · updates.channelDifferenceEmpty](https://core.telegram.org/constructor/updates.channelDifferenceEmpty) */
   final case class ChannelDifferenceEmpty(
     `final`: nt.Final = nt.Final(false),
@@ -16,6 +17,7 @@ object ChannelDifference:
     timeout: Option[nt.Timeout] = None
   ) extends stelegram.tl.namespaces.conversations.updates.ChannelDifference:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1041346555)
+
   /** [Telegram TL constructor · updates.channelDifferenceTooLong](https://core.telegram.org/constructor/updates.channelDifferenceTooLong) */
   final case class ChannelDifferenceTooLong(
     `final`: nt.Final = nt.Final(false),
@@ -26,13 +28,14 @@ object ChannelDifference:
     users: Vector[tl.User]
   ) extends stelegram.tl.namespaces.conversations.updates.ChannelDifference:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1531132162)
+
   /** [Telegram TL constructor · updates.channelDifference](https://core.telegram.org/constructor/updates.channelDifference) */
   final case class ChannelDifference(
     `final`: nt.Final = nt.Final(false),
     pts: nt.Pts,
     timeout: Option[nt.Timeout] = None,
-    new_messages: Vector[tl.Message],
-    other_updates: Vector[tl.Update],
+    newMessages: Vector[tl.Message],
+    otherUpdates: Vector[tl.Update],
     chats: Vector[tl.Chat],
     users: Vector[tl.User]
   ) extends stelegram.tl.namespaces.conversations.updates.ChannelDifference:

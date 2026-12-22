@@ -10,6 +10,7 @@ import stelegram.types as nt
 sealed trait BotInlineResult extends stelegram.tl.core.platform.common.TlObject
 
 object BotInlineResult:
+
   /** [Telegram TL constructor · botInlineResult](https://core.telegram.org/constructor/botInlineResult) */
   final case class BotInlineResult(
     id: nt.BotInlineResultId,
@@ -19,9 +20,10 @@ object BotInlineResult:
     url: Option[nt.Url] = None,
     thumb: Option[tl.WebDocument] = None,
     content: Option[tl.WebDocument] = None,
-    send_message: tl.BotInlineMessage
+    sendMessage: tl.BotInlineMessage
   ) extends stelegram.tl.core.messaging.content.inline.queries.BotInlineResult:
     val constructorId: nt.ConstructorId = nt.ConstructorId(295067450)
+
   /** [Telegram TL constructor · botInlineMediaResult](https://core.telegram.org/constructor/botInlineMediaResult) */
   final case class BotInlineMediaResult(
     id: nt.BotInlineResultId,
@@ -30,6 +32,6 @@ object BotInlineResult:
     document: Option[tl.Document] = None,
     title: Option[nt.Title] = None,
     description: Option[nt.Description] = None,
-    send_message: tl.BotInlineMessage
+    sendMessage: tl.BotInlineMessage
   ) extends stelegram.tl.core.messaging.content.inline.queries.BotInlineResult:
     val constructorId: nt.ConstructorId = nt.ConstructorId(400266251)

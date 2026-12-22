@@ -5,6 +5,8 @@ package bot
 package messaging.content.rich.input.quotes
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 
 /** [Telegram Bot API · InputRichBlockExpandableBlockQuotation](https://core.telegram.org/bots/api#inputrichblockexpandableblockquotation) */
 final case class InputRichBlockExpandableBlockQuotation(
@@ -14,4 +16,4 @@ final case class InputRichBlockExpandableBlockQuotation(
 )
 
 object InputRichBlockExpandableBlockQuotation:
-  given encoder: Encoder.AsObject[InputRichBlockExpandableBlockQuotation] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[InputRichBlockExpandableBlockQuotation] = ConfiguredEncoder.derived

@@ -13,5 +13,4 @@ object ReactionsAsTagsHolder:
   extension (v: ReactionsAsTags)
     def value: Boolean = v
 
-type ReactionsAsTags = ReactionsAsTagsHolder.ReactionsAsTags
-val ReactionsAsTags: ReactionsAsTagsHolder.ReactionsAsTags.type = ReactionsAsTagsHolder.ReactionsAsTags
+export ReactionsAsTagsHolder.ReactionsAsTags

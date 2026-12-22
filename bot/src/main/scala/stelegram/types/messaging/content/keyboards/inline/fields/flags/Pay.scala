@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.content.keyboards.inline
+package messaging.content.keyboards.inline.fields.flags
 
 import io.circe.{Decoder, Encoder}
 
@@ -18,5 +18,4 @@ object PayHolder:
   extension (v: Pay)
     def value: Boolean = v
 
-type Pay = PayHolder.Pay
-val Pay: PayHolder.Pay.type = PayHolder.Pay
+export PayHolder.Pay

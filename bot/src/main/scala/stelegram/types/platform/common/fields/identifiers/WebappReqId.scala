@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package platform.common
+package platform.common.fields.identifiers
 
 object WebappReqIdHolder:
   opaque type WebappReqId = String
@@ -13,5 +13,4 @@ object WebappReqIdHolder:
   extension (v: WebappReqId)
     def value: String = v
 
-type WebappReqId = WebappReqIdHolder.WebappReqId
-val WebappReqId: WebappReqIdHolder.WebappReqId.type = WebappReqIdHolder.WebappReqId
+export WebappReqIdHolder.WebappReqId

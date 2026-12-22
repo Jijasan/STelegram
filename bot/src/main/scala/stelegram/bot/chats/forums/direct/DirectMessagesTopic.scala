@@ -5,13 +5,15 @@ package bot
 package chats.forums.direct
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · DirectMessagesTopic](https://core.telegram.org/bots/api#directmessagestopic) */
 final case class DirectMessagesTopic(
-  topic_id: nt.TopicId,
+  topicId: nt.TopicId,
   user: Option[User] = None
 )
 
 object DirectMessagesTopic:
-  given decoder: Decoder[DirectMessagesTopic] = Decoder.derived
+  given decoder: Decoder[DirectMessagesTopic] = ConfiguredDecoder.derived

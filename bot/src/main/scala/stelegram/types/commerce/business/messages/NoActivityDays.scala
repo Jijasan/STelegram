@@ -13,5 +13,4 @@ object NoActivityDaysHolder:
   extension (v: NoActivityDays)
     def value: Int = v
 
-type NoActivityDays = NoActivityDaysHolder.NoActivityDays
-val NoActivityDays: NoActivityDaysHolder.NoActivityDays.type = NoActivityDaysHolder.NoActivityDays
+export NoActivityDaysHolder.NoActivityDays

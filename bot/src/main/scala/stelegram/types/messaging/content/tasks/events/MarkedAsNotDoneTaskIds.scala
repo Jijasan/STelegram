@@ -17,5 +17,4 @@ object MarkedAsNotDoneTaskIdsHolder:
   extension (v: MarkedAsNotDoneTaskIds)
     def value: Long = v
 
-type MarkedAsNotDoneTaskIds = MarkedAsNotDoneTaskIdsHolder.MarkedAsNotDoneTaskIds
-val MarkedAsNotDoneTaskIds: MarkedAsNotDoneTaskIdsHolder.MarkedAsNotDoneTaskIds.type = MarkedAsNotDoneTaskIdsHolder.MarkedAsNotDoneTaskIds
+export MarkedAsNotDoneTaskIdsHolder.MarkedAsNotDoneTaskIds

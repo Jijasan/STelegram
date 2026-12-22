@@ -9,6 +9,7 @@ import stelegram.types as nt
 sealed trait ChannelParticipant extends stelegram.tl.core.platform.common.TlObject
 
 object ChannelParticipant:
+
   /** [Telegram TL constructor · channels.channelParticipant](https://core.telegram.org/constructor/channels.channelParticipant) */
   final case class ChannelParticipant(
     participant: tl.ChannelParticipant,

@@ -5,6 +5,8 @@ package bot
 package media.stories
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · Story](https://core.telegram.org/bots/api#story) */
@@ -14,4 +16,4 @@ final case class Story(
 )
 
 object Story:
-  given decoder: Decoder[Story] = Decoder.derived
+  given decoder: Decoder[Story] = ConfiguredDecoder.derived

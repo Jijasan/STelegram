@@ -10,13 +10,14 @@ import stelegram.types as nt
 sealed trait ChatInviteImporter extends stelegram.tl.core.platform.common.TlObject
 
 object ChatInviteImporter:
+
   /** [Telegram TL constructor · chatInviteImporter](https://core.telegram.org/constructor/chatInviteImporter) */
   final case class ChatInviteImporter(
     requested: nt.RequestedBoolean = nt.RequestedBoolean(false),
-    via_chatlist: nt.ViaChatlist = nt.ViaChatlist(false),
-    user_id: nt.UserId,
+    viaChatlist: nt.ViaChatlist = nt.ViaChatlist(false),
+    userId: nt.UserId,
     date: nt.DateInt,
     about: Option[nt.About] = None,
-    approved_by: Option[nt.ApprovedBy] = None
+    approvedBy: Option[nt.ApprovedBy] = None
   ) extends stelegram.tl.core.chats.members.invitations.ChatInviteImporter:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1940201511)

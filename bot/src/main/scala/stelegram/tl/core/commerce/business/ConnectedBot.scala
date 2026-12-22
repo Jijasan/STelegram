@@ -10,9 +10,10 @@ import stelegram.types as nt
 sealed trait ConnectedBot extends stelegram.tl.core.platform.common.TlObject
 
 object ConnectedBot:
+
   /** [Telegram TL constructor · connectedBot](https://core.telegram.org/constructor/connectedBot) */
   final case class ConnectedBot(
-    bot_id: nt.BotId,
+    botId: nt.BotId,
     recipients: tl.BusinessBotRecipients,
     rights: tl.BusinessBotRights
   ) extends stelegram.tl.core.commerce.business.ConnectedBot:

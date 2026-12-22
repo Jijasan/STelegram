@@ -13,5 +13,4 @@ object RatingDoubleHolder:
   extension (v: RatingDouble)
     def value: Double = v
 
-type RatingDouble = RatingDoubleHolder.RatingDouble
-val RatingDouble: RatingDoubleHolder.RatingDouble.type = RatingDoubleHolder.RatingDouble
+export RatingDoubleHolder.RatingDouble

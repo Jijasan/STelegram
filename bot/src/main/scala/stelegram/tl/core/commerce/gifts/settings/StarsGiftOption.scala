@@ -10,11 +10,12 @@ import stelegram.types as nt
 sealed trait StarsGiftOption extends stelegram.tl.core.platform.common.TlObject
 
 object StarsGiftOption:
+
   /** [Telegram TL constructor · starsGiftOption](https://core.telegram.org/constructor/starsGiftOption) */
   final case class StarsGiftOption(
     extended: nt.Extended = nt.Extended(false),
     stars: nt.Stars,
-    store_product: Option[nt.StoreProduct] = None,
+    storeProduct: Option[nt.StoreProduct] = None,
     currency: nt.Currency,
     amount: nt.Amount
   ) extends stelegram.tl.core.commerce.gifts.settings.StarsGiftOption:

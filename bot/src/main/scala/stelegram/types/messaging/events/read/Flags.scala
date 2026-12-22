@@ -13,5 +13,4 @@ object FlagsHolder:
   extension (v: Flags)
     def value: Int = v
 
-type Flags = FlagsHolder.Flags
-val Flags: FlagsHolder.Flags.type = FlagsHolder.Flags
+export FlagsHolder.Flags

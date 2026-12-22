@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.content.tasks
+package messaging.content.tasks.fields.numbers
 
 import io.circe.Decoder
 
@@ -17,5 +17,4 @@ object CompletionDateHolder:
   extension (v: CompletionDate)
     def value: Long = v
 
-type CompletionDate = CompletionDateHolder.CompletionDate
-val CompletionDate: CompletionDateHolder.CompletionDate.type = CompletionDateHolder.CompletionDate
+export CompletionDateHolder.CompletionDate

@@ -7,10 +7,13 @@ import stelegram.api.community.management.members.domain.requests.*
 import stelegram.api.community.management.members.domain.responses.*
 
 trait MembersService[F[_]]:
+
   /** [Telegram Bot API · getChatAdministrators](https://core.telegram.org/bots/api#getchatadministrators) */
   def getChatAdministrators(request: GetChatAdministratorsRequest): F[GetChatAdministratorsResponse]
+
   /** [Telegram Bot API · getChatMemberCount](https://core.telegram.org/bots/api#getchatmembercount) */
   def getChatMemberCount(request: GetChatMemberCountRequest): F[GetChatMemberCountResponse]
+
   /** [Telegram Bot API · getChatMember](https://core.telegram.org/bots/api#getchatmember) */
   def getChatMember(request: GetChatMemberRequest): F[GetChatMemberResponse]
 

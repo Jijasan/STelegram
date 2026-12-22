@@ -9,32 +9,36 @@ import stelegram.types as nt
 sealed trait Difference extends stelegram.tl.core.platform.common.TlObject
 
 object Difference:
+
   /** [Telegram TL constructor · updates.differenceEmpty](https://core.telegram.org/constructor/updates.differenceEmpty) */
   final case class DifferenceEmpty(
     date: nt.DateInt,
     seq: nt.Seq
   ) extends stelegram.tl.namespaces.conversations.updates.Difference:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1567990072)
+
   /** [Telegram TL constructor · updates.difference](https://core.telegram.org/constructor/updates.difference) */
   final case class Difference(
-    new_messages: Vector[tl.Message],
-    new_encrypted_messages: Vector[tl.EncryptedMessage],
-    other_updates: Vector[tl.Update],
+    newMessages: Vector[tl.Message],
+    newEncryptedMessages: Vector[tl.EncryptedMessage],
+    otherUpdates: Vector[tl.Update],
     chats: Vector[tl.Chat],
     users: Vector[tl.User],
     state: tl.updates.State
   ) extends stelegram.tl.namespaces.conversations.updates.Difference:
     val constructorId: nt.ConstructorId = nt.ConstructorId(16030880)
+
   /** [Telegram TL constructor · updates.differenceSlice](https://core.telegram.org/constructor/updates.differenceSlice) */
   final case class DifferenceSlice(
-    new_messages: Vector[tl.Message],
-    new_encrypted_messages: Vector[tl.EncryptedMessage],
-    other_updates: Vector[tl.Update],
+    newMessages: Vector[tl.Message],
+    newEncryptedMessages: Vector[tl.EncryptedMessage],
+    otherUpdates: Vector[tl.Update],
     chats: Vector[tl.Chat],
     users: Vector[tl.User],
-    intermediate_state: tl.updates.State
+    intermediateState: tl.updates.State
   ) extends stelegram.tl.namespaces.conversations.updates.Difference:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1459938943)
+
   /** [Telegram TL constructor · updates.differenceTooLong](https://core.telegram.org/constructor/updates.differenceTooLong) */
   final case class DifferenceTooLong(
     pts: nt.Pts

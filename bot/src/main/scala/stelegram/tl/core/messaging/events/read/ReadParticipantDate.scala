@@ -10,9 +10,10 @@ import stelegram.types as nt
 sealed trait ReadParticipantDate extends stelegram.tl.core.platform.common.TlObject
 
 object ReadParticipantDate:
+
   /** [Telegram TL constructor · readParticipantDate](https://core.telegram.org/constructor/readParticipantDate) */
   final case class ReadParticipantDate(
-    user_id: nt.UserId,
+    userId: nt.UserId,
     date: nt.DateInt
   ) extends stelegram.tl.core.messaging.events.read.ReadParticipantDate:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1246753138)

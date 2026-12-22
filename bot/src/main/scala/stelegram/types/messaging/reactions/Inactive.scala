@@ -13,5 +13,4 @@ object InactiveHolder:
   extension (v: Inactive)
     def value: Boolean = v
 
-type Inactive = InactiveHolder.Inactive
-val Inactive: InactiveHolder.Inactive.type = InactiveHolder.Inactive
+export InactiveHolder.Inactive

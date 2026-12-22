@@ -9,18 +9,21 @@ import stelegram.types as nt
 sealed trait LoginToken extends stelegram.tl.core.platform.common.TlObject
 
 object LoginToken:
+
   /** [Telegram TL constructor · auth.loginToken](https://core.telegram.org/constructor/auth.loginToken) */
   final case class LoginToken(
     expires: nt.Expires,
     token: nt.TokenBytes
   ) extends stelegram.tl.namespaces.access.auth.LoginToken:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1654593920)
+
   /** [Telegram TL constructor · auth.loginTokenMigrateTo](https://core.telegram.org/constructor/auth.loginTokenMigrateTo) */
   final case class LoginTokenMigrateTo(
-    dc_id: nt.DcId,
+    dcId: nt.DcId,
     token: nt.TokenBytes
   ) extends stelegram.tl.namespaces.access.auth.LoginToken:
     val constructorId: nt.ConstructorId = nt.ConstructorId(110008598)
+
   /** [Telegram TL constructor · auth.loginTokenSuccess](https://core.telegram.org/constructor/auth.loginTokenSuccess) */
   final case class LoginTokenSuccess(
     authorization: tl.auth.Authorization

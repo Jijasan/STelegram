@@ -10,49 +10,56 @@ import stelegram.types as nt
 sealed trait SecureValueError extends stelegram.tl.core.platform.common.TlObject
 
 object SecureValueError:
+
   /** [Telegram TL constructor · secureValueErrorData](https://core.telegram.org/constructor/secureValueErrorData) */
   final case class SecureValueErrorData(
     `type`: tl.SecureValueType,
-    data_hash: nt.DataHashBytes,
+    dataHash: nt.DataHashBytes,
     field: nt.Field,
     text: nt.Text
   ) extends stelegram.tl.core.platform.identity.passport.values.SecureValueError:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-391902247)
+
   /** [Telegram TL constructor · secureValueErrorFrontSide](https://core.telegram.org/constructor/secureValueErrorFrontSide) */
   final case class SecureValueErrorFrontSide(
     `type`: tl.SecureValueType,
-    file_hash: nt.FileHashBytes,
+    fileHash: nt.FileHashBytes,
     text: nt.Text
   ) extends stelegram.tl.core.platform.identity.passport.values.SecureValueError:
     val constructorId: nt.ConstructorId = nt.ConstructorId(12467706)
+
   /** [Telegram TL constructor · secureValueErrorReverseSide](https://core.telegram.org/constructor/secureValueErrorReverseSide) */
   final case class SecureValueErrorReverseSide(
     `type`: tl.SecureValueType,
-    file_hash: nt.FileHashBytes,
+    fileHash: nt.FileHashBytes,
     text: nt.Text
   ) extends stelegram.tl.core.platform.identity.passport.values.SecureValueError:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-2037765467)
+
   /** [Telegram TL constructor · secureValueErrorSelfie](https://core.telegram.org/constructor/secureValueErrorSelfie) */
   final case class SecureValueErrorSelfie(
     `type`: tl.SecureValueType,
-    file_hash: nt.FileHashBytes,
+    fileHash: nt.FileHashBytes,
     text: nt.Text
   ) extends stelegram.tl.core.platform.identity.passport.values.SecureValueError:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-449327402)
+
   /** [Telegram TL constructor · secureValueErrorFile](https://core.telegram.org/constructor/secureValueErrorFile) */
   final case class SecureValueErrorFile(
     `type`: tl.SecureValueType,
-    file_hash: nt.FileHashBytes,
+    fileHash: nt.FileHashBytes,
     text: nt.Text
   ) extends stelegram.tl.core.platform.identity.passport.values.SecureValueError:
     val constructorId: nt.ConstructorId = nt.ConstructorId(2054162547)
+
   /** [Telegram TL constructor · secureValueErrorFiles](https://core.telegram.org/constructor/secureValueErrorFiles) */
   final case class SecureValueErrorFiles(
     `type`: tl.SecureValueType,
-    file_hash: Vector[nt.FileHashBytes],
+    fileHash: Vector[nt.FileHashBytes],
     text: nt.Text
   ) extends stelegram.tl.core.platform.identity.passport.values.SecureValueError:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1717706985)
+
   /** [Telegram TL constructor · secureValueError](https://core.telegram.org/constructor/secureValueError) */
   final case class SecureValueError(
     `type`: tl.SecureValueType,
@@ -60,17 +67,19 @@ object SecureValueError:
     text: nt.Text
   ) extends stelegram.tl.core.platform.identity.passport.values.SecureValueError:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-2036501105)
+
   /** [Telegram TL constructor · secureValueErrorTranslationFile](https://core.telegram.org/constructor/secureValueErrorTranslationFile) */
   final case class SecureValueErrorTranslationFile(
     `type`: tl.SecureValueType,
-    file_hash: nt.FileHashBytes,
+    fileHash: nt.FileHashBytes,
     text: nt.Text
   ) extends stelegram.tl.core.platform.identity.passport.values.SecureValueError:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1592506512)
+
   /** [Telegram TL constructor · secureValueErrorTranslationFiles](https://core.telegram.org/constructor/secureValueErrorTranslationFiles) */
   final case class SecureValueErrorTranslationFiles(
     `type`: tl.SecureValueType,
-    file_hash: Vector[nt.FileHashBytes],
+    fileHash: Vector[nt.FileHashBytes],
     text: nt.Text
   ) extends stelegram.tl.core.platform.identity.passport.values.SecureValueError:
     val constructorId: nt.ConstructorId = nt.ConstructorId(878931416)

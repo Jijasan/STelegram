@@ -5,16 +5,18 @@ package bot
 package media.assets.photos
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · PhotoSize](https://core.telegram.org/bots/api#photosize) */
 final case class PhotoSize(
-  file_id: nt.FileId,
-  file_unique_id: nt.FileUniqueId,
+  fileId: nt.FileId,
+  fileUniqueId: nt.FileUniqueId,
   width: nt.Width,
   height: nt.Height,
-  file_size: Option[nt.FileSize] = None
+  fileSize: Option[nt.FileSize] = None
 )
 
 object PhotoSize:
-  given decoder: Decoder[PhotoSize] = Decoder.derived
+  given decoder: Decoder[PhotoSize] = ConfiguredDecoder.derived

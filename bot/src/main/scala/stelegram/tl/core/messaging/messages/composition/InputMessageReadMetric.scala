@@ -10,13 +10,14 @@ import stelegram.types as nt
 sealed trait InputMessageReadMetric extends stelegram.tl.core.platform.common.TlObject
 
 object InputMessageReadMetric:
+
   /** [Telegram TL constructor · inputMessageReadMetric](https://core.telegram.org/constructor/inputMessageReadMetric) */
   final case class InputMessageReadMetric(
-    msg_id: nt.MsgId,
-    view_id: nt.ViewId,
-    time_in_view_ms: nt.TimeInViewMs,
-    active_time_in_view_ms: nt.ActiveTimeInViewMs,
-    height_to_viewport_ratio_permille: nt.HeightToViewportRatioPermille,
-    seen_range_ratio_permille: nt.SeenRangeRatioPermille
+    msgId: nt.MsgId,
+    viewId: nt.ViewId,
+    timeInViewMs: nt.TimeInViewMs,
+    activeTimeInViewMs: nt.ActiveTimeInViewMs,
+    heightToViewportRatioPermille: nt.HeightToViewportRatioPermille,
+    seenRangeRatioPermille: nt.SeenRangeRatioPermille
   ) extends stelegram.tl.core.messaging.messages.composition.InputMessageReadMetric:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1076577429)

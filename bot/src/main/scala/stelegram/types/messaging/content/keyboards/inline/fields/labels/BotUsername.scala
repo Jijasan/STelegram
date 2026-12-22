@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.content.keyboards.inline
+package messaging.content.keyboards.inline.fields.labels
 
 import io.circe.{Decoder, Encoder}
 
@@ -18,5 +18,4 @@ object BotUsernameHolder:
   extension (v: BotUsername)
     def value: String = v
 
-type BotUsername = BotUsernameHolder.BotUsername
-val BotUsername: BotUsernameHolder.BotUsername.type = BotUsernameHolder.BotUsername
+export BotUsernameHolder.BotUsername

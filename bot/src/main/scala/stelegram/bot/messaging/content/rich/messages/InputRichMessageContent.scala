@@ -5,11 +5,13 @@ package bot
 package messaging.content.rich.messages
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 
 /** [Telegram Bot API · InputRichMessageContent](https://core.telegram.org/bots/api#inputrichmessagecontent) */
 final case class InputRichMessageContent(
-  rich_message: InputRichMessage
+  richMessage: InputRichMessage
 )
 
 object InputRichMessageContent:
-  given encoder: Encoder.AsObject[InputRichMessageContent] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[InputRichMessageContent] = ConfiguredEncoder.derived

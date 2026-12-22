@@ -5,17 +5,19 @@ package bot
 package platform.identity.passport
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · EncryptedPassportElement](https://core.telegram.org/bots/api#encryptedpassportelement) */
 final case class EncryptedPassportElement(
   `type`: nt.Type,
   data: Option[nt.Data] = None,
-  phone_number: Option[nt.PhoneNumber] = None,
+  phoneNumber: Option[nt.PhoneNumber] = None,
   email: Option[nt.Email] = None,
   files: Vector[PassportFile] = Vector.empty,
-  front_side: Option[PassportFile] = None,
-  reverse_side: Option[PassportFile] = None,
+  frontSide: Option[PassportFile] = None,
+  reverseSide: Option[PassportFile] = None,
   selfie: Option[PassportFile] = None,
   translation: Vector[PassportFile] = Vector.empty,
   hash: nt.Hash
@@ -23,4 +25,4 @@ final case class EncryptedPassportElement(
 
 object EncryptedPassportElement:
   private given filesDecoder: Decoder[Vector[PassportFile]] = stelegram.OptionalVector.decoder
-  given decoder: Decoder[EncryptedPassportElement] = Decoder.derived
+  given decoder: Decoder[EncryptedPassportElement] = ConfiguredDecoder.derived

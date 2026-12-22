@@ -10,16 +10,17 @@ import stelegram.types as nt
 sealed trait PollResults extends stelegram.tl.core.platform.common.TlObject
 
 object PollResults:
+
   /** [Telegram TL constructor · pollResults](https://core.telegram.org/constructor/pollResults) */
   final case class PollResults(
     min: nt.Min = nt.Min(false),
-    has_unread_votes: nt.HasUnreadVotes = nt.HasUnreadVotes(false),
-    can_view_stats: nt.CanViewStats = nt.CanViewStats(false),
+    hasUnreadVotes: nt.HasUnreadVotes = nt.HasUnreadVotes(false),
+    canViewStats: nt.CanViewStats = nt.CanViewStats(false),
     results: Option[Vector[tl.PollAnswerVoters]] = None,
-    total_voters: Option[nt.TotalVoters] = None,
-    recent_voters: Option[Vector[tl.Peer]] = None,
+    totalVoters: Option[nt.TotalVoters] = None,
+    recentVoters: Option[Vector[tl.Peer]] = None,
     solution: Option[nt.Solution] = None,
-    solution_entities: Option[Vector[tl.MessageEntity]] = None,
-    solution_media: Option[tl.MessageMedia] = None
+    solutionEntities: Option[Vector[tl.MessageEntity]] = None,
+    solutionMedia: Option[tl.MessageMedia] = None
   ) extends stelegram.tl.core.messaging.content.polls.answers.PollResults:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1166298786)

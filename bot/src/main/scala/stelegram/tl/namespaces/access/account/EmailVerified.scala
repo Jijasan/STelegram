@@ -9,14 +9,16 @@ import stelegram.types as nt
 sealed trait EmailVerified extends stelegram.tl.core.platform.common.TlObject
 
 object EmailVerified:
+
   /** [Telegram TL constructor · account.emailVerified](https://core.telegram.org/constructor/account.emailVerified) */
   final case class EmailVerified(
     email: nt.Email
   ) extends stelegram.tl.namespaces.access.account.EmailVerified:
     val constructorId: nt.ConstructorId = nt.ConstructorId(731303195)
+
   /** [Telegram TL constructor · account.emailVerifiedLogin](https://core.telegram.org/constructor/account.emailVerifiedLogin) */
   final case class EmailVerifiedLogin(
     email: nt.Email,
-    sent_code: tl.auth.SentCode
+    sentCode: tl.auth.SentCode
   ) extends stelegram.tl.namespaces.access.account.EmailVerified:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-507835039)

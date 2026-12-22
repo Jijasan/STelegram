@@ -7,12 +7,16 @@ import stelegram.api.platform.lifecycle.managedbots.domain.requests.*
 import stelegram.api.platform.lifecycle.managedbots.domain.responses.*
 
 trait ManagedBotsService[F[_]]:
+
   /** [Telegram Bot API · getManagedBotToken](https://core.telegram.org/bots/api#getmanagedbottoken) */
   def getManagedBotToken(request: GetManagedBotTokenRequest): F[GetManagedBotTokenResponse]
+
   /** [Telegram Bot API · replaceManagedBotToken](https://core.telegram.org/bots/api#replacemanagedbottoken) */
   def replaceManagedBotToken(request: ReplaceManagedBotTokenRequest): F[ReplaceManagedBotTokenResponse]
+
   /** [Telegram Bot API · getManagedBotAccessSettings](https://core.telegram.org/bots/api#getmanagedbotaccesssettings) */
   def getManagedBotAccessSettings(request: GetManagedBotAccessSettingsRequest): F[GetManagedBotAccessSettingsResponse]
+
   /** [Telegram Bot API · setManagedBotAccessSettings](https://core.telegram.org/bots/api#setmanagedbotaccesssettings) */
   def setManagedBotAccessSettings(request: SetManagedBotAccessSettingsRequest): F[SetManagedBotAccessSettingsResponse]
 

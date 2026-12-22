@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.content.inline.inputs
+package messaging.content.inline.inputs.fields.labels
 
 import io.circe.Encoder
 
@@ -17,5 +17,4 @@ object MessageTextHolder:
   extension (v: MessageText)
     def value: String = v
 
-type MessageText = MessageTextHolder.MessageText
-val MessageText: MessageTextHolder.MessageText.type = MessageTextHolder.MessageText
+export MessageTextHolder.MessageText

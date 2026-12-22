@@ -5,18 +5,20 @@ package bot
 package messaging.content.tasks
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · ChecklistTask](https://core.telegram.org/bots/api#checklisttask) */
 final case class ChecklistTask(
   id: nt.ChecklistTaskId,
   text: nt.Text,
-  text_entities: Vector[MessageEntity] = Vector.empty,
-  completed_by_user: Option[User] = None,
-  completed_by_chat: Option[Chat] = None,
-  completion_date: Option[nt.CompletionDate] = None
+  textEntities: Vector[MessageEntity] = Vector.empty,
+  completedByUser: Option[User] = None,
+  completedByChat: Option[Chat] = None,
+  completionDate: Option[nt.CompletionDate] = None
 )
 
 object ChecklistTask:
-  private given text_entitiesDecoder: Decoder[Vector[MessageEntity]] = stelegram.OptionalVector.decoder
-  given decoder: Decoder[ChecklistTask] = Decoder.derived
+  private given textEntitiesDecoder: Decoder[Vector[MessageEntity]] = stelegram.OptionalVector.decoder
+  given decoder: Decoder[ChecklistTask] = ConfiguredDecoder.derived

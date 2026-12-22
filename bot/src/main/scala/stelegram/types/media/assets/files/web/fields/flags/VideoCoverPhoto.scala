@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.assets.files.web
+package media.assets.files.web.fields.flags
 
 object VideoCoverPhotoHolder:
   opaque type VideoCoverPhoto = Boolean
@@ -13,5 +13,4 @@ object VideoCoverPhotoHolder:
   extension (v: VideoCoverPhoto)
     def value: Boolean = v
 
-type VideoCoverPhoto = VideoCoverPhotoHolder.VideoCoverPhoto
-val VideoCoverPhoto: VideoCoverPhotoHolder.VideoCoverPhoto.type = VideoCoverPhotoHolder.VideoCoverPhoto
+export VideoCoverPhotoHolder.VideoCoverPhoto

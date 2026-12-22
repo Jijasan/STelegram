@@ -3,35 +3,37 @@
 package stelegram.api.community.management.moderation.domain.requests
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.api.BotMethod
 import stelegram.api.community.management.moderation.domain.responses.PromoteChatMemberResponse
 import stelegram.types as nt
 
 /** Parameters for [promoteChatMember](https://core.telegram.org/bots/api#promotechatmember). */
 final case class PromoteChatMemberRequest(
-  chat_id: nt.ChatId | nt.ChatIdString,
-  user_id: nt.UserId,
-  is_anonymous: Option[nt.IsAnonymous] = None,
-  can_manage_chat: Option[nt.CanManageChat] = None,
-  can_delete_messages: Option[nt.CanDeleteMessages] = None,
-  can_manage_video_chats: Option[nt.CanManageVideoChats] = None,
-  can_restrict_members: Option[nt.CanRestrictMembers] = None,
-  can_promote_members: Option[nt.CanPromoteMembers] = None,
-  can_change_info: Option[nt.CanChangeInfo] = None,
-  can_invite_users: Option[nt.CanInviteUsers] = None,
-  can_post_stories: Option[nt.CanPostStories] = None,
-  can_edit_stories: Option[nt.CanEditStories] = None,
-  can_delete_stories: Option[nt.CanDeleteStories] = None,
-  can_post_messages: Option[nt.CanPostMessages] = None,
-  can_edit_messages: Option[nt.CanEditMessages] = None,
-  can_pin_messages: Option[nt.CanPinMessages] = None,
-  can_manage_topics: Option[nt.CanManageTopics] = None,
-  can_manage_direct_messages: Option[nt.CanManageDirectMessages] = None,
-  can_manage_tags: Option[nt.CanManageTags] = None,
-  can_send_welcome_messages: Option[nt.CanSendWelcomeMessages] = None
+  chatId: nt.ChatId | nt.ChatIdString,
+  userId: nt.UserId,
+  isAnonymous: Option[nt.IsAnonymous] = None,
+  canManageChat: Option[nt.CanManageChat] = None,
+  canDeleteMessages: Option[nt.CanDeleteMessages] = None,
+  canManageVideoChats: Option[nt.CanManageVideoChats] = None,
+  canRestrictMembers: Option[nt.CanRestrictMembers] = None,
+  canPromoteMembers: Option[nt.CanPromoteMembers] = None,
+  canChangeInfo: Option[nt.CanChangeInfo] = None,
+  canInviteUsers: Option[nt.CanInviteUsers] = None,
+  canPostStories: Option[nt.CanPostStories] = None,
+  canEditStories: Option[nt.CanEditStories] = None,
+  canDeleteStories: Option[nt.CanDeleteStories] = None,
+  canPostMessages: Option[nt.CanPostMessages] = None,
+  canEditMessages: Option[nt.CanEditMessages] = None,
+  canPinMessages: Option[nt.CanPinMessages] = None,
+  canManageTopics: Option[nt.CanManageTopics] = None,
+  canManageDirectMessages: Option[nt.CanManageDirectMessages] = None,
+  canManageTags: Option[nt.CanManageTags] = None,
+  canSendWelcomeMessages: Option[nt.CanSendWelcomeMessages] = None
 )
 
 object PromoteChatMemberRequest:
-  given encoder: Encoder.AsObject[PromoteChatMemberRequest] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[PromoteChatMemberRequest] = ConfiguredEncoder.derived
   given method: BotMethod[PromoteChatMemberRequest, PromoteChatMemberResponse] =
     BotMethod(nt.BotMethodName("promoteChatMember"))

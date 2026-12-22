@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.routing.replies
+package messaging.routing.replies.fields.labels
 
 import io.circe.Encoder
 
@@ -17,5 +17,4 @@ object QuoteParseModeHolder:
   extension (v: QuoteParseMode)
     def value: String = v
 
-type QuoteParseMode = QuoteParseModeHolder.QuoteParseMode
-val QuoteParseMode: QuoteParseModeHolder.QuoteParseMode.type = QuoteParseModeHolder.QuoteParseMode
+export QuoteParseModeHolder.QuoteParseMode

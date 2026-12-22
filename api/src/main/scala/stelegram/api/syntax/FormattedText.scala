@@ -4,7 +4,7 @@ import cats.Monoid
 import cats.syntax.all.*
 import stelegram.api.messaging.delivery.text.domain.requests.SendMessageRequest
 import stelegram.bot.{MessageEntity, User}
-import stelegram.types.{CustomEmojiId, DateTimeFormat, Language, Length, Offset, Text, Type, UnixTime, Url}
+import stelegram.types.{Option as _, Seq as _, *}
 
 /** Literal Telegram text with UTF-16 entity ranges. No markup parsing or escaping required. */
 final case class FormattedText(text: Text, entities: Vector[MessageEntity] = Vector.empty):
@@ -40,9 +40,9 @@ extension (text: Text)
   def link(url: Url): FormattedText = text.entity("text_link", _.copy(url = Some(url)))
   def mention(user: User): FormattedText = text.entity("text_mention", _.copy(user = Some(user)))
   def customEmoji(id: CustomEmojiId): FormattedText =
-    text.entity("custom_emoji", _.copy(custom_emoji_id = Some(id)))
+    text.entity("custom_emoji", _.copy(customEmojiId = Some(id)))
   def dateTime(time: UnixTime, format: Option[DateTimeFormat] = None): FormattedText =
-    text.entity("date_time", _.copy(unix_time = Some(time), date_time_format = format))
+    text.entity("date_time", _.copy(unixTime = Some(time), dateTimeFormat = format))
 
 extension (context: StringContext)
   private def literal(args: Seq[Text]): Text = Text(context.s(args.map(_.value)*))
@@ -62,6 +62,7 @@ extension (context: StringContext)
     val literals = context.parts.toVector.map(part => FormattedText(Text(StringContext.processEscapes(part))))
     val values = args.map {
       case formatted: FormattedText => formatted
+
       // The only remaining member of the union is the opaque Text type.
       case plain: Text @unchecked => FormattedText(plain)
     }

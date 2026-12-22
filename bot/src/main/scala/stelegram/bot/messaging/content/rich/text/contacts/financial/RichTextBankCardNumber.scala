@@ -5,15 +5,18 @@ package bot
 package messaging.content.rich.text.contacts.financial
 
 import io.circe.{Decoder, Encoder}
+import io.circe.derivation.ConfiguredDecoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · RichTextBankCardNumber](https://core.telegram.org/bots/api#richtextbankcardnumber) */
 final case class RichTextBankCardNumber(
   `type`: "bank_card_number" = "bank_card_number",
   text: RichText,
-  bank_card_number: nt.BankCardNumber
+  bankCardNumber: nt.BankCardNumber
 )
 
 object RichTextBankCardNumber:
-  given encoder: Encoder.AsObject[RichTextBankCardNumber] = Encoder.AsObject.derived
-  given decoder: Decoder[RichTextBankCardNumber] = Decoder.derived
+  given encoder: Encoder.AsObject[RichTextBankCardNumber] = ConfiguredEncoder.derived
+  given decoder: Decoder[RichTextBankCardNumber] = ConfiguredDecoder.derived

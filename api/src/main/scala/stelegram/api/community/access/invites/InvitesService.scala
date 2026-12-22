@@ -7,16 +7,22 @@ import stelegram.api.community.access.invites.domain.requests.*
 import stelegram.api.community.access.invites.domain.responses.*
 
 trait InvitesService[F[_]]:
+
   /** [Telegram Bot API · exportChatInviteLink](https://core.telegram.org/bots/api#exportchatinvitelink) */
   def exportChatInviteLink(request: ExportChatInviteLinkRequest): F[ExportChatInviteLinkResponse]
+
   /** [Telegram Bot API · createChatInviteLink](https://core.telegram.org/bots/api#createchatinvitelink) */
   def createChatInviteLink(request: CreateChatInviteLinkRequest): F[CreateChatInviteLinkResponse]
+
   /** [Telegram Bot API · editChatInviteLink](https://core.telegram.org/bots/api#editchatinvitelink) */
   def editChatInviteLink(request: EditChatInviteLinkRequest): F[EditChatInviteLinkResponse]
+
   /** [Telegram Bot API · createChatSubscriptionInviteLink](https://core.telegram.org/bots/api#createchatsubscriptioninvitelink) */
   def createChatSubscriptionInviteLink(request: CreateChatSubscriptionInviteLinkRequest): F[CreateChatSubscriptionInviteLinkResponse]
+
   /** [Telegram Bot API · editChatSubscriptionInviteLink](https://core.telegram.org/bots/api#editchatsubscriptioninvitelink) */
   def editChatSubscriptionInviteLink(request: EditChatSubscriptionInviteLinkRequest): F[EditChatSubscriptionInviteLinkResponse]
+
   /** [Telegram Bot API · revokeChatInviteLink](https://core.telegram.org/bots/api#revokechatinvitelink) */
   def revokeChatInviteLink(request: RevokeChatInviteLinkRequest): F[RevokeChatInviteLinkResponse]
 

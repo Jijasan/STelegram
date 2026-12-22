@@ -9,9 +9,10 @@ import stelegram.types as nt
 sealed trait SentEmailCode extends stelegram.tl.core.platform.common.TlObject
 
 object SentEmailCode:
+
   /** [Telegram TL constructor · account.sentEmailCode](https://core.telegram.org/constructor/account.sentEmailCode) */
   final case class SentEmailCode(
-    email_pattern: nt.EmailPattern,
+    emailPattern: nt.EmailPattern,
     length: nt.LengthInt
   ) extends stelegram.tl.namespaces.access.account.SentEmailCode:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-2128640689)

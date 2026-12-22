@@ -10,12 +10,13 @@ import stelegram.types as nt
 sealed trait BotAppSettings extends stelegram.tl.core.platform.common.TlObject
 
 object BotAppSettings:
+
   /** [Telegram TL constructor · botAppSettings](https://core.telegram.org/constructor/botAppSettings) */
   final case class BotAppSettings(
-    placeholder_path: Option[nt.PlaceholderPath] = None,
-    background_color: Option[nt.BackgroundColorInt] = None,
-    background_dark_color: Option[nt.BackgroundDarkColor] = None,
-    header_color: Option[nt.HeaderColor] = None,
-    header_dark_color: Option[nt.HeaderDarkColor] = None
+    placeholderPath: Option[nt.PlaceholderPath] = None,
+    backgroundColor: Option[nt.BackgroundColorInt] = None,
+    backgroundDarkColor: Option[nt.BackgroundDarkColor] = None,
+    headerColor: Option[nt.HeaderColor] = None,
+    headerDarkColor: Option[nt.HeaderDarkColor] = None
   ) extends stelegram.tl.core.platform.bots.applications.BotAppSettings:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-912582320)

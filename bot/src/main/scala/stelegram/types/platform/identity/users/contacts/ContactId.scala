@@ -13,5 +13,4 @@ object ContactIdHolder:
   extension (v: ContactId)
     def value: Long = v
 
-type ContactId = ContactIdHolder.ContactId
-val ContactId: ContactIdHolder.ContactId.type = ContactIdHolder.ContactId
+export ContactIdHolder.ContactId

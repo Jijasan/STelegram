@@ -24,7 +24,7 @@ function indexModels(results) {
     if (!['class', 'trait', 'type', 'enum'].includes(k)) continue
     const pkg = d.match(/^stelegram\.(bot|types|miniapp|tl)\.[a-z.]+$/)
     if (!pkg) continue
-    const namespace = d.match(/^stelegram\.tl\.namespaces\.\w+\.(\w+)$/)
+    const namespace = d.match(/^stelegram\.tl\.namespaces\.\w+\.(\w+)(?:\.|$)/)
     const root = 'stelegram/' + pkg[1] + (namespace ? '/' + namespace[1] : '')
     aliases.set(root + '.html#' + n + '-0', l.replace(/#$/, ''))
   }
@@ -56,6 +56,7 @@ function between(html, start, end) {
 
 function merge(main, object) {
   const intro = between(object, '<div class="main-signature', '<section id="attributes">') + '</div>'
+
   // Keep the object's documentation and members. The page already has a
   // diagram, navigation and filter controls for the type.
   const members = object.includes('<section id="members-list">')
@@ -80,11 +81,12 @@ function link(file, hash) {
 function updateLinks(html, file, scalars) {
   const dir = path.dirname(file)
   const merged = ref => companions.has(path.join(dir, ref))
-  if (scalars.packages.has(file)) html = scalarPackage(html)
+  if (scalars.packages.has(file)) html = scalarPackage(html, scalars.packages.get(file))
   if (/^stelegram\/(bot|types|miniapp|tl)\.html$/.test(file)) {
     html = html.replace(/^( *)<section id="Exports">\n[\s\S]*?^\1<\/section>/m, '')
       .replace(/<li><a href="#Exports">.*?<\/ul><\/li>/, '')
   }
+
   // Each member card has its closing div on a line with matching indentation.
   // Leave standalone objects and the corresponding class/trait cards intact.
   return html.replace(/^( *)<div class="documentableElement">\n[\s\S]*?^\1<\/div>/gm, card => {
@@ -114,6 +116,9 @@ if (companions.size) {
     return true
   })
 
+  const indexedTypes = index.filter(entry => entry.k === 'type' && entry.t.startsWith('opaque type '))
+  assert.equal(indexedTypes.length, scalars.sources.size / 2, 'Missing newtypes in Scaladoc search')
+
   for (const file of pages.keys()) {
     if (companions.has(file)) continue
     const scalar = scalars.sources.get(file)
@@ -130,6 +135,7 @@ if (companions.size) {
     const updated = updateLinks(html, file, scalars)
     if (updated !== original) write(file, updated)
   }
+
   // Old bookmarks, including links to individual companion methods, still work.
   for (const [file, { target, section }] of scalars.sources) {
     const href = path.basename(target)
@@ -145,6 +151,7 @@ if (companions.size) {
       '<a href="' + href + '">Companion object</a>')
   }
   write(searchFile, 'pages = ' + JSON.stringify(index) + ';\n')
+
   // Some members have no expandable details. Deep links must still initialize.
   const ux = 'scripts/ux.js'
   write(ux, read(ux).replaceAll('btn.classList.toggle(', 'btn?.classList.toggle('))

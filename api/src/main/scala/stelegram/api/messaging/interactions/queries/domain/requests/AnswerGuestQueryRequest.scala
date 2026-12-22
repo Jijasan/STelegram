@@ -3,6 +3,8 @@
 package stelegram.api.messaging.interactions.queries.domain.requests
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.api.BotMethod
 import stelegram.api.messaging.interactions.queries.domain.responses.AnswerGuestQueryResponse
 import stelegram.bot
@@ -10,12 +12,12 @@ import stelegram.types as nt
 
 /** Parameters for [answerGuestQuery](https://core.telegram.org/bots/api#answerguestquery). */
 final case class AnswerGuestQueryRequest(
-  guest_query_id: nt.GuestQueryId,
+  guestQueryId: nt.GuestQueryId,
   result: bot.InlineQueryResult,
   attachments: Map[nt.AttachmentName, bot.InputFile] = Map.empty
 )
 
 object AnswerGuestQueryRequest:
-  given encoder: Encoder.AsObject[AnswerGuestQueryRequest] = Encoder.AsObject.derived[AnswerGuestQueryRequest].mapJsonObject(_.remove("attachments"))
+  given encoder: Encoder.AsObject[AnswerGuestQueryRequest] = ConfiguredEncoder.derived[AnswerGuestQueryRequest].mapJsonObject(_.remove("attachments"))
   given method: BotMethod[AnswerGuestQueryRequest, AnswerGuestQueryResponse] =
     BotMethod(nt.BotMethodName("answerGuestQuery"), r => r.attachments)

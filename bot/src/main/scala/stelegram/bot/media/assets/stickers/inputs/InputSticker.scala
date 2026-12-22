@@ -10,7 +10,7 @@ import stelegram.types as nt
 final case class InputSticker(
   sticker: nt.Sticker,
   format: nt.Format,
-  emoji_list: Vector[nt.EmojiList],
-  mask_position: Option[MaskPosition] = None,
+  emojiList: Vector[nt.EmojiList],
+  maskPosition: Option[MaskPosition] = None,
   keywords: Vector[nt.Keywords] = Vector.empty
 )

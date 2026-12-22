@@ -13,5 +13,4 @@ object InputBotInlineMessageIDIdIntHolder:
   extension (v: InputBotInlineMessageIDIdInt)
     def value: Int = v
 
-type InputBotInlineMessageIDIdInt = InputBotInlineMessageIDIdIntHolder.InputBotInlineMessageIDIdInt
-val InputBotInlineMessageIDIdInt: InputBotInlineMessageIDIdIntHolder.InputBotInlineMessageIDIdInt.type = InputBotInlineMessageIDIdIntHolder.InputBotInlineMessageIDIdInt
+export InputBotInlineMessageIDIdIntHolder.InputBotInlineMessageIDIdInt

@@ -5,15 +5,17 @@ package bot
 package messaging.reactions
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · MessageReactionCountUpdated](https://core.telegram.org/bots/api#messagereactioncountupdated) */
 final case class MessageReactionCountUpdated(
   chat: Chat,
-  message_id: nt.MessageId,
+  messageId: nt.MessageId,
   date: nt.Date,
   reactions: Vector[ReactionCount]
 )
 
 object MessageReactionCountUpdated:
-  given decoder: Decoder[MessageReactionCountUpdated] = Decoder.derived
+  given decoder: Decoder[MessageReactionCountUpdated] = ConfiguredDecoder.derived

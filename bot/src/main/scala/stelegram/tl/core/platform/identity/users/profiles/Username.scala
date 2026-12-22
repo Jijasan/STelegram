@@ -10,6 +10,7 @@ import stelegram.types as nt
 sealed trait Username extends stelegram.tl.core.platform.common.TlObject
 
 object Username:
+
   /** [Telegram TL constructor · username](https://core.telegram.org/constructor/username) */
   final case class Username(
     editable: nt.Editable = nt.Editable(false),

@@ -10,6 +10,7 @@ import stelegram.types as nt
 sealed trait Null extends stelegram.tl.core.platform.common.TlObject
 
 object Null:
+
   /** [Telegram TL constructor · null](https://core.telegram.org/constructor/null) */
   case object Null extends stelegram.tl.core.platform.common.data.Null:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1450380236)

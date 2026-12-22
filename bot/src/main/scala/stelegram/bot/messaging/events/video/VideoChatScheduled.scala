@@ -5,12 +5,14 @@ package bot
 package messaging.events.video
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · VideoChatScheduled](https://core.telegram.org/bots/api#videochatscheduled) */
 final case class VideoChatScheduled(
-  start_date: nt.StartDate
+  startDate: nt.StartDate
 )
 
 object VideoChatScheduled:
-  given decoder: Decoder[VideoChatScheduled] = Decoder.derived
+  given decoder: Decoder[VideoChatScheduled] = ConfiguredDecoder.derived

@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package commerce.payments.partners.services
+package commerce.payments.settlement.partners.services
 
 object RequestCountHolder:
   opaque type RequestCount = Long
@@ -13,5 +13,4 @@ object RequestCountHolder:
   extension (v: RequestCount)
     def value: Long = v
 
-type RequestCount = RequestCountHolder.RequestCount
-val RequestCount: RequestCountHolder.RequestCount.type = RequestCountHolder.RequestCount
+export RequestCountHolder.RequestCount

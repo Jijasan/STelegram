@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package platform.identity.security.privacy
+package platform.identity.security.privacy.fields.flags
 
 object KeepArchivedFoldersHolder:
   opaque type KeepArchivedFolders = Boolean
@@ -13,5 +13,4 @@ object KeepArchivedFoldersHolder:
   extension (v: KeepArchivedFolders)
     def value: Boolean = v
 
-type KeepArchivedFolders = KeepArchivedFoldersHolder.KeepArchivedFolders
-val KeepArchivedFolders: KeepArchivedFoldersHolder.KeepArchivedFolders.type = KeepArchivedFoldersHolder.KeepArchivedFolders
+export KeepArchivedFoldersHolder.KeepArchivedFolders

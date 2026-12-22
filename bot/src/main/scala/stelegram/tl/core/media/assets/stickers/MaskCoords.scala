@@ -10,6 +10,7 @@ import stelegram.types as nt
 sealed trait MaskCoords extends stelegram.tl.core.platform.common.TlObject
 
 object MaskCoords:
+
   /** [Telegram TL constructor · maskCoords](https://core.telegram.org/constructor/maskCoords) */
   final case class MaskCoords(
     n: nt.N,

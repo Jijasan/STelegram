@@ -47,6 +47,7 @@ export function botCodecs(models, methods) {
 
   function scalar(name, base) {
     const lines = []
+
     // Inside the holder the opaque type and its representation are identical.
     // Use the primitive instance directly to avoid recursively summoning itself.
     if (written.has('nt.' + name)) lines.push('    given encoder: Encoder[' + name + '] = Encoder.encode' + base)
@@ -66,7 +67,7 @@ export function botCodecs(models, methods) {
     if (lines.length) lines.push('')
     if (message) return [...lines, ...message.decoder]
     if (name === 'InputFile') {
-      lines.push(
+      lines.push('',
         '  // Uploaded bytes travel as multipart parts, never as JSON fields.',
         '  given encoder: Encoder[InputFile] = Encoder.instance(_ => Json.Null)',
         '  given fileOrReference: Encoder[InputFile | nt.Media] = Encoder.instance {',
@@ -76,13 +77,13 @@ export function botCodecs(models, methods) {
     } else if (inputs.has(name)) {
       lines.push(...vectorCodecs(fields, 'Encoder'))
       if (variants) lines.push(...unionEncoder('encoder', name, variants))
-      else lines.push('  given encoder: Encoder.AsObject[' + name + '] = Encoder.AsObject.derived')
+      else lines.push('  given encoder: Encoder.AsObject[' + name + '] = ConfiguredEncoder.derived')
     }
     if (outputs.has(name)) {
       lines.push(...vectorCodecs(fields, 'Decoder'))
       if (variants) lines.push(...(inputs.has(name) ? [''] : []), ...unionDecoder(models, name, variants))
       else if (fields.length > 40) lines.push(...largeDecoder(name, fields))
-      else lines.push('  given decoder: Decoder[' + name + '] = Decoder.derived')
+      else lines.push('  given decoder: Decoder[' + name + '] = ConfiguredDecoder.derived')
     }
     for (const [union, { label, variants }] of inline) {
       if (variants[0] === name) lines.push('', ...unionEncoder(label, union, variants))
@@ -97,7 +98,10 @@ export function codecImports(lines) {
   const names = [...new Set(code.match(/\b(?:Decoder|DecodingFailure|Encoder|HCursor|Json|KeyEncoder)\b/g) ?? [])].sort()
   return [
     ...(code.includes('.mapN') ? ['import cats.syntax.all.*'] : []),
-    ...(names.length ? ['import io.circe.' + (names.length === 1 ? names[0] : '{' + names.join(', ') + '}')] : []),
+    ...(names.length ? ['import io.circe.' + (names.length > 3 ? '*' : names.length === 1 ? names[0] : '{' + names.join(', ') + '}')] : []),
+    ...(code.includes('ConfiguredDecoder.') ? ['import io.circe.derivation.ConfiguredDecoder'] : []),
+    ...(code.includes('ConfiguredEncoder.') ? ['import io.circe.derivation.ConfiguredEncoder'] : []),
+    ...(code.includes('Configured') ? ['import stelegram.TelegramJson.given'] : []),
     ...(code.includes('.asJson') ? ['import io.circe.syntax.*'] : []),
     ...(code.includes('.into[') ? ['import io.scalaland.chimney.dsl.*'] : [])
   ]
@@ -166,7 +170,7 @@ function largeDecoder(name, fields) {
     ]),
     '  given decoder: Decoder[' + botType(name) + '] =',
     '    (',
-    '      ' + parts.map(p => 'Decoder.derived[' + p.type + ']').join(',\n      '),
+    '      ' + parts.map(p => 'ConfiguredDecoder.derived[' + p.type + ']: Decoder[' + p.type + ']').join(',\n      '),
     '    ).mapN { (' + parts.map(p => p.local).join(', ') + ') =>',
     '      ' + parts[0].local + '.into[' + botType(name) + ']',
     ...parts.slice(1).map(p => '        .withFallback(' + p.local + ')'),

@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package platform.common
+package platform.common.fields.identifiers
 
 object ConstructorIdHolder:
   opaque type ConstructorId = Int
@@ -13,5 +13,4 @@ object ConstructorIdHolder:
   extension (v: ConstructorId)
     def value: Int = v
 
-type ConstructorId = ConstructorIdHolder.ConstructorId
-val ConstructorId: ConstructorIdHolder.ConstructorId.type = ConstructorIdHolder.ConstructorId
+export ConstructorIdHolder.ConstructorId

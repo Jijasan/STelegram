@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.messages.search.results
+package messaging.messages.search.results.fields.identifiers
 
 object MaxMsgIdHolder:
   opaque type MaxMsgId = Int
@@ -13,5 +13,4 @@ object MaxMsgIdHolder:
   extension (v: MaxMsgId)
     def value: Int = v
 
-type MaxMsgId = MaxMsgIdHolder.MaxMsgId
-val MaxMsgId: MaxMsgIdHolder.MaxMsgId.type = MaxMsgIdHolder.MaxMsgId
+export MaxMsgIdHolder.MaxMsgId

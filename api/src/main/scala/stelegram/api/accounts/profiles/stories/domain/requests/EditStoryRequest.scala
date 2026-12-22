@@ -3,6 +3,8 @@
 package stelegram.api.accounts.profiles.stories.domain.requests
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.api.BotMethod
 import stelegram.api.accounts.profiles.stories.domain.responses.EditStoryResponse
 import stelegram.bot
@@ -10,19 +12,19 @@ import stelegram.types as nt
 
 /** Parameters for [editStory](https://core.telegram.org/bots/api#editstory). */
 final case class EditStoryRequest(
-  business_connection_id: nt.BusinessConnectionId,
-  story_id: nt.StoryId,
+  businessConnectionId: nt.BusinessConnectionId,
+  storyId: nt.StoryId,
   content: bot.InputStoryContent,
   caption: Option[nt.Caption] = None,
-  parse_mode: Option[nt.ParseMode] = None,
-  caption_entities: Vector[bot.MessageEntity] = Vector.empty,
+  parseMode: Option[nt.ParseMode] = None,
+  captionEntities: Vector[bot.MessageEntity] = Vector.empty,
   areas: Vector[bot.StoryArea] = Vector.empty,
   attachments: Map[nt.AttachmentName, bot.InputFile] = Map.empty
 )
 
 object EditStoryRequest:
-  private given caption_entitiesEncoder: Encoder[Vector[bot.MessageEntity]] = stelegram.OptionalVector.encoder
+  private given captionEntitiesEncoder: Encoder[Vector[bot.MessageEntity]] = stelegram.OptionalVector.encoder
   private given areasEncoder: Encoder[Vector[bot.StoryArea]] = stelegram.OptionalVector.encoder
-  given encoder: Encoder.AsObject[EditStoryRequest] = Encoder.AsObject.derived[EditStoryRequest].mapJsonObject(_.remove("attachments"))
+  given encoder: Encoder.AsObject[EditStoryRequest] = ConfiguredEncoder.derived[EditStoryRequest].mapJsonObject(_.remove("attachments"))
   given method: BotMethod[EditStoryRequest, EditStoryResponse] =
     BotMethod(nt.BotMethodName("editStory"), r => r.attachments)

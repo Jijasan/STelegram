@@ -5,15 +5,17 @@ package bot
 package platform.identity.users
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · UserRating](https://core.telegram.org/bots/api#userrating) */
 final case class UserRating(
   level: nt.Level,
   rating: nt.Rating,
-  current_level_rating: nt.CurrentLevelRating,
-  next_level_rating: Option[nt.NextLevelRating] = None
+  currentLevelRating: nt.CurrentLevelRating,
+  nextLevelRating: Option[nt.NextLevelRating] = None
 )
 
 object UserRating:
-  given decoder: Decoder[UserRating] = Decoder.derived
+  given decoder: Decoder[UserRating] = ConfiguredDecoder.derived

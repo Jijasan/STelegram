@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.content.rich.pages
+package messaging.content.rich.pages.fields.identifiers
 
 object VideoIdHolder:
   opaque type VideoId = Long
@@ -13,5 +13,4 @@ object VideoIdHolder:
   extension (v: VideoId)
     def value: Long = v
 
-type VideoId = VideoIdHolder.VideoId
-val VideoId: VideoIdHolder.VideoId.type = VideoIdHolder.VideoId
+export VideoIdHolder.VideoId

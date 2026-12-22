@@ -13,5 +13,4 @@ object VideoDurationIntHolder:
   extension (v: VideoDurationInt)
     def value: Int = v
 
-type VideoDurationInt = VideoDurationIntHolder.VideoDurationInt
-val VideoDurationInt: VideoDurationIntHolder.VideoDurationInt.type = VideoDurationIntHolder.VideoDurationInt
+export VideoDurationIntHolder.VideoDurationInt

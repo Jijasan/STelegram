@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package platform.identity.security.privacy
+package platform.identity.security.privacy.fields.flags
 
 object KeepArchivedUnmutedHolder:
   opaque type KeepArchivedUnmuted = Boolean
@@ -13,5 +13,4 @@ object KeepArchivedUnmutedHolder:
   extension (v: KeepArchivedUnmuted)
     def value: Boolean = v
 
-type KeepArchivedUnmuted = KeepArchivedUnmutedHolder.KeepArchivedUnmuted
-val KeepArchivedUnmuted: KeepArchivedUnmutedHolder.KeepArchivedUnmuted.type = KeepArchivedUnmutedHolder.KeepArchivedUnmuted
+export KeepArchivedUnmutedHolder.KeepArchivedUnmuted

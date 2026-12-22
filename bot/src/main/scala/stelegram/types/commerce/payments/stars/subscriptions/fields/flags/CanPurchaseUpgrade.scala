@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package commerce.payments.stars.subscriptions
+package commerce.payments.stars.subscriptions.fields.flags
 
 object CanPurchaseUpgradeHolder:
   opaque type CanPurchaseUpgrade = Boolean
@@ -13,5 +13,4 @@ object CanPurchaseUpgradeHolder:
   extension (v: CanPurchaseUpgrade)
     def value: Boolean = v
 
-type CanPurchaseUpgrade = CanPurchaseUpgradeHolder.CanPurchaseUpgrade
-val CanPurchaseUpgrade: CanPurchaseUpgradeHolder.CanPurchaseUpgrade.type = CanPurchaseUpgradeHolder.CanPurchaseUpgrade
+export CanPurchaseUpgradeHolder.CanPurchaseUpgrade

@@ -10,10 +10,11 @@ import stelegram.types as nt
 sealed trait StatsGroupTopPoster extends stelegram.tl.core.platform.common.TlObject
 
 object StatsGroupTopPoster:
+
   /** [Telegram TL constructor · statsGroupTopPoster](https://core.telegram.org/constructor/statsGroupTopPoster) */
   final case class StatsGroupTopPoster(
-    user_id: nt.UserId,
+    userId: nt.UserId,
     messages: nt.Messages,
-    avg_chars: nt.AvgChars
+    avgChars: nt.AvgChars
   ) extends stelegram.tl.core.messaging.events.stats.groups.StatsGroupTopPoster:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1660637285)

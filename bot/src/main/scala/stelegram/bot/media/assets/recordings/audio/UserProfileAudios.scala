@@ -5,13 +5,15 @@ package bot
 package media.assets.recordings.audio
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · UserProfileAudios](https://core.telegram.org/bots/api#userprofileaudios) */
 final case class UserProfileAudios(
-  total_count: nt.TotalCount,
+  totalCount: nt.TotalCount,
   audios: Vector[Audio]
 )
 
 object UserProfileAudios:
-  given decoder: Decoder[UserProfileAudios] = Decoder.derived
+  given decoder: Decoder[UserProfileAudios] = ConfiguredDecoder.derived

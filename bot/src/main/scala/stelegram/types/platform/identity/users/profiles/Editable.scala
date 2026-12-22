@@ -13,5 +13,4 @@ object EditableHolder:
   extension (v: Editable)
     def value: Boolean = v
 
-type Editable = EditableHolder.Editable
-val Editable: EditableHolder.Editable.type = EditableHolder.Editable
+export EditableHolder.Editable

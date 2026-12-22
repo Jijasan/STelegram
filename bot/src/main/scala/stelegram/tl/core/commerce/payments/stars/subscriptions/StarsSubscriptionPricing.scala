@@ -10,6 +10,7 @@ import stelegram.types as nt
 sealed trait StarsSubscriptionPricing extends stelegram.tl.core.platform.common.TlObject
 
 object StarsSubscriptionPricing:
+
   /** [Telegram TL constructor · starsSubscriptionPricing](https://core.telegram.org/constructor/starsSubscriptionPricing) */
   final case class StarsSubscriptionPricing(
     period: nt.Period,

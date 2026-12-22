@@ -5,12 +5,14 @@ package bot
 package commerce.wallet
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · TonNft](https://core.telegram.org/bots/api#tonnft) */
 final case class TonNft(
   address: nt.Address,
-  collection_address: Option[nt.CollectionAddress] = None,
+  collectionAddress: Option[nt.CollectionAddress] = None,
   index: nt.Index,
   name: nt.Name,
   description: nt.Description,
@@ -20,4 +22,4 @@ final case class TonNft(
 
 object TonNft:
   private given attributesDecoder: Decoder[Vector[TonNftAttribute]] = stelegram.OptionalVector.decoder
-  given decoder: Decoder[TonNft] = Decoder.derived
+  given decoder: Decoder[TonNft] = ConfiguredDecoder.derived

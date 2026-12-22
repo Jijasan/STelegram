@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package commerce.payments.partners
+package commerce.payments.settlement.partners
 
 object PremiumSubscriptionDurationHolder:
   opaque type PremiumSubscriptionDuration = Long
@@ -13,5 +13,4 @@ object PremiumSubscriptionDurationHolder:
   extension (v: PremiumSubscriptionDuration)
     def value: Long = v
 
-type PremiumSubscriptionDuration = PremiumSubscriptionDurationHolder.PremiumSubscriptionDuration
-val PremiumSubscriptionDuration: PremiumSubscriptionDurationHolder.PremiumSubscriptionDuration.type = PremiumSubscriptionDurationHolder.PremiumSubscriptionDuration
+export PremiumSubscriptionDurationHolder.PremiumSubscriptionDuration

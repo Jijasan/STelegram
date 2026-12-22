@@ -5,6 +5,8 @@ package bot
 package messaging.content.rich.messages
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · InputRichMessage](https://core.telegram.org/bots/api#inputrichmessage) */
@@ -13,10 +15,10 @@ final case class InputRichMessage(
   html: Option[nt.Html] = None,
   markdown: Option[nt.Markdown] = None,
   media: Vector[InputRichMessageMedia] = Vector.empty,
-  is_rtl: Option[nt.IsRtl] = None,
-  skip_entity_detection: Option[nt.SkipEntityDetection] = None
+  isRtl: Option[nt.IsRtl] = None,
+  skipEntityDetection: Option[nt.SkipEntityDetection] = None
 )
 
 object InputRichMessage:
   private given mediaEncoder: Encoder[Vector[InputRichMessageMedia]] = stelegram.OptionalVector.encoder
-  given encoder: Encoder.AsObject[InputRichMessage] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[InputRichMessage] = ConfiguredEncoder.derived

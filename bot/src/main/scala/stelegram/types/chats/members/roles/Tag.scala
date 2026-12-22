@@ -18,5 +18,4 @@ object TagHolder:
   extension (v: Tag)
     def value: String = v
 
-type Tag = TagHolder.Tag
-val Tag: TagHolder.Tag.type = TagHolder.Tag
+export TagHolder.Tag

@@ -9,13 +9,15 @@ import stelegram.types as nt
 sealed trait Contacts extends stelegram.tl.core.platform.common.TlObject
 
 object Contacts:
+
   /** [Telegram TL constructor · contacts.contactsNotModified](https://core.telegram.org/constructor/contacts.contactsNotModified) */
   case object ContactsNotModified extends stelegram.tl.namespaces.access.contacts.Contacts:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1219778094)
+
   /** [Telegram TL constructor · contacts.contacts](https://core.telegram.org/constructor/contacts.contacts) */
   final case class Contacts(
     contacts: Vector[tl.Contact],
-    saved_count: nt.SavedCount,
+    savedCount: nt.SavedCount,
     users: Vector[tl.User]
   ) extends stelegram.tl.namespaces.access.contacts.Contacts:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-353862078)

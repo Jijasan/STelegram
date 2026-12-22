@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.routing.replies
+package messaging.routing.replies.fields.numbers
 
 object QuoteOffsetHolder:
   opaque type QuoteOffset = Int
@@ -13,5 +13,4 @@ object QuoteOffsetHolder:
   extension (v: QuoteOffset)
     def value: Int = v
 
-type QuoteOffset = QuoteOffsetHolder.QuoteOffset
-val QuoteOffset: QuoteOffsetHolder.QuoteOffset.type = QuoteOffsetHolder.QuoteOffset
+export QuoteOffsetHolder.QuoteOffset

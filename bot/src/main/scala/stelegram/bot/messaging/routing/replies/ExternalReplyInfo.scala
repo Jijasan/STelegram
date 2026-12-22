@@ -5,33 +5,35 @@ package bot
 package messaging.routing.replies
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · ExternalReplyInfo](https://core.telegram.org/bots/api#externalreplyinfo) */
 final case class ExternalReplyInfo(
   origin: MessageOrigin,
   chat: Option[Chat] = None,
-  message_id: Option[nt.MessageId] = None,
-  link_preview_options: Option[LinkPreviewOptions] = None,
+  messageId: Option[nt.MessageId] = None,
+  linkPreviewOptions: Option[LinkPreviewOptions] = None,
   animation: Option[Animation] = None,
   audio: Option[Audio] = None,
   document: Option[Document] = None,
-  live_photo: Option[LivePhoto] = None,
-  paid_media: Option[PaidMediaInfo] = None,
+  livePhoto: Option[LivePhoto] = None,
+  paidMedia: Option[PaidMediaInfo] = None,
   photo: Vector[PhotoSize] = Vector.empty,
   sticker: Option[Sticker] = None,
   story: Option[Story] = None,
   video: Option[Video] = None,
-  video_note: Option[VideoNote] = None,
+  videoNote: Option[VideoNote] = None,
   voice: Option[Voice] = None,
   widget: Option[Widget] = None,
-  has_media_spoiler: Option[true] = None,
+  hasMediaSpoiler: Option[true] = None,
   checklist: Option[Checklist] = None,
   contact: Option[Contact] = None,
   dice: Option[Dice] = None,
   game: Option[Game] = None,
   giveaway: Option[Giveaway] = None,
-  giveaway_winners: Option[GiveawayWinners] = None,
+  giveawayWinners: Option[GiveawayWinners] = None,
   invoice: Option[Invoice] = None,
   location: Option[Location] = None,
   poll: Option[Poll] = None,
@@ -40,4 +42,4 @@ final case class ExternalReplyInfo(
 
 object ExternalReplyInfo:
   private given photoDecoder: Decoder[Vector[PhotoSize]] = stelegram.OptionalVector.decoder
-  given decoder: Decoder[ExternalReplyInfo] = Decoder.derived
+  given decoder: Decoder[ExternalReplyInfo] = ConfiguredDecoder.derived

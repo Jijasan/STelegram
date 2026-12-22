@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package platform.common.settings
+package platform.common.settings.fields.numbers
 
 object VideoMaxSizeHolder:
   opaque type VideoMaxSize = Long
@@ -13,5 +13,4 @@ object VideoMaxSizeHolder:
   extension (v: VideoMaxSize)
     def value: Long = v
 
-type VideoMaxSize = VideoMaxSizeHolder.VideoMaxSize
-val VideoMaxSize: VideoMaxSizeHolder.VideoMaxSize.type = VideoMaxSizeHolder.VideoMaxSize
+export VideoMaxSizeHolder.VideoMaxSize

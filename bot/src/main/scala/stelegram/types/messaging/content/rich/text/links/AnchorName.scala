@@ -18,5 +18,4 @@ object AnchorNameHolder:
   extension (v: AnchorName)
     def value: String = v
 
-type AnchorName = AnchorNameHolder.AnchorName
-val AnchorName: AnchorNameHolder.AnchorName.type = AnchorNameHolder.AnchorName
+export AnchorNameHolder.AnchorName

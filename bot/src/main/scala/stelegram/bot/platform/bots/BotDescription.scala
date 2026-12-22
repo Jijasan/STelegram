@@ -5,6 +5,8 @@ package bot
 package platform.bots
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · BotDescription](https://core.telegram.org/bots/api#botdescription) */
@@ -13,4 +15,4 @@ final case class BotDescription(
 )
 
 object BotDescription:
-  given decoder: Decoder[BotDescription] = Decoder.derived
+  given decoder: Decoder[BotDescription] = ConfiguredDecoder.derived

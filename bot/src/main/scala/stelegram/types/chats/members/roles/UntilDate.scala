@@ -18,5 +18,4 @@ object UntilDateHolder:
   extension (v: UntilDate)
     def value: Long = v
 
-type UntilDate = UntilDateHolder.UntilDate
-val UntilDate: UntilDateHolder.UntilDate.type = UntilDateHolder.UntilDate
+export UntilDateHolder.UntilDate

@@ -5,6 +5,8 @@ package bot
 package platform.apps.widgets
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · Widget](https://core.telegram.org/bots/api#widget) */
@@ -13,9 +15,9 @@ final case class Widget(
   width: Option[nt.Width] = None,
   height: Option[nt.Height] = None,
   html: nt.Html,
-  public_data: Option[nt.PublicData] = None,
-  chat_data: Option[nt.ChatData] = None
+  publicData: Option[nt.PublicData] = None,
+  chatData: Option[nt.ChatData] = None
 )
 
 object Widget:
-  given decoder: Decoder[Widget] = Decoder.derived
+  given decoder: Decoder[Widget] = ConfiguredDecoder.derived

@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package platform.apps
+package platform.apps.fields.flags
 
 object FullsizeHolder:
   opaque type Fullsize = Boolean
@@ -13,5 +13,4 @@ object FullsizeHolder:
   extension (v: Fullsize)
     def value: Boolean = v
 
-type Fullsize = FullsizeHolder.Fullsize
-val Fullsize: FullsizeHolder.Fullsize.type = FullsizeHolder.Fullsize
+export FullsizeHolder.Fullsize

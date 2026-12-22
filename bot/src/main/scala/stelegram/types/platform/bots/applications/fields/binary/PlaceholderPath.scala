@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package platform.bots.applications
+package platform.bots.applications.fields.binary
 
 object PlaceholderPathHolder:
   opaque type PlaceholderPath = Vector[Byte]
@@ -13,5 +13,4 @@ object PlaceholderPathHolder:
   extension (v: PlaceholderPath)
     def value: Vector[Byte] = v
 
-type PlaceholderPath = PlaceholderPathHolder.PlaceholderPath
-val PlaceholderPath: PlaceholderPathHolder.PlaceholderPath.type = PlaceholderPathHolder.PlaceholderPath
+export PlaceholderPathHolder.PlaceholderPath

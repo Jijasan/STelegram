@@ -17,5 +17,4 @@ object MsgHashHolder:
   extension (v: MsgHash)
     def value: String = v
 
-type MsgHash = MsgHashHolder.MsgHash
-val MsgHash: MsgHashHolder.MsgHash.type = MsgHashHolder.MsgHash
+export MsgHashHolder.MsgHash

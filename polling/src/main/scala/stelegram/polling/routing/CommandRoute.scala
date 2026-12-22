@@ -13,6 +13,7 @@ final class CommandRoute[F[_]: Monad] private[routing] (
   name: Command,
   accepts: Username => F[Boolean]
 ):
+
   /** Receive the original message, whether or not the command has arguments. */
   def apply(run: MessageContent => F[Unit]): UpdateHandler[F] =
     handle(cmd => run(cmd.original))

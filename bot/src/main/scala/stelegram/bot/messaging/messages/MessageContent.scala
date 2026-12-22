@@ -5,68 +5,61 @@ package bot
 package messaging.messages
 
 import io.circe.Decoder
+import stelegram.bot.messaging.messages.context.MessageContext
 import stelegram.types as nt
 
 /** [Telegram Bot API · Message](https://core.telegram.org/bots/api#message) */
 final case class MessageContent(
-  message_id: nt.MessageId,
-  message_thread_id: Option[nt.MessageThreadId] = None,
-  direct_messages_topic: Option[DirectMessagesTopic] = None,
-  from: Option[User] = None,
-  sender_chat: Option[Chat] = None,
-  sender_boost_count: Option[nt.SenderBoostCount] = None,
-  sender_business_bot: Option[User] = None,
-  sender_tag: Option[nt.SenderTag] = None,
-  receiver_user: Option[User] = None,
-  ephemeral_message_id: Option[nt.EphemeralMessageId] = None,
+  identity: MessageContext.Identity,
+  from: Option[bot.User] = None,
+  senderChat: Option[bot.Chat] = None,
+  senderBoostCount: Option[nt.SenderBoostCount] = None,
+  senderTag: Option[nt.SenderTag] = None,
   date: nt.Date,
-  guest_query_id: Option[nt.GuestQueryId] = None,
-  business_connection_id: Option[nt.BusinessConnectionId] = None,
-  chat: Chat,
-  forward_origin: Option[MessageOrigin] = None,
-  is_topic_message: Option[true] = None,
-  is_automatic_forward: Option[true] = None,
-  reply_to_message: Option[MessageContent] = None,
-  external_reply: Option[ExternalReplyInfo] = None,
-  quote: Option[TextQuote] = None,
-  reply_to_story: Option[Story] = None,
-  reply_to_checklist_task_id: Option[nt.ReplyToChecklistTaskId] = None,
-  reply_to_poll_option_id: Option[nt.ReplyToPollOptionId] = None,
-  via_bot: Option[User] = None,
-  guest_bot_caller_user: Option[User] = None,
-  guest_bot_caller_chat: Option[Chat] = None,
-  edit_date: Option[nt.EditDate] = None,
-  has_protected_content: Option[true] = None,
-  is_from_offline: Option[true] = None,
-  is_paid_post: Option[true] = None,
-  media_group_id: Option[nt.MediaGroupId] = None,
-  author_signature: Option[nt.AuthorSignature] = None,
-  paid_star_count: Option[nt.PaidStarCount] = None,
-  suggested_post_info: Option[SuggestedPostInfo] = None,
-  effect_id: Option[nt.EffectId] = None,
-  reply_markup: Option[InlineKeyboardMarkup] = None,
+  guestQueryId: Option[nt.GuestQueryId] = None,
+  chat: bot.Chat,
+  viaBot: Option[bot.User] = None,
+  editDate: Option[nt.EditDate] = None,
+  mediaGroupId: Option[nt.MediaGroupId] = None,
+  authorSignature: Option[nt.AuthorSignature] = None,
+  paidStarCount: Option[nt.PaidStarCount] = None,
+  suggestedPostInfo: Option[bot.SuggestedPostInfo] = None,
+  effectId: Option[nt.EffectId] = None,
+  replyMarkup: Option[bot.InlineKeyboardMarkup] = None,
+  guestCaller: MessageContext.GuestCaller = MessageContext.GuestCaller.Absent,
+  business: MessageContext.Business = MessageContext.Business.Personal,
+  forward: MessageContext.Forward = MessageContext.Forward.Original,
+  conversation: MessageContext.Conversation = MessageContext.Conversation.InChat(),
+  flags: Set[MessageContext.Flag] = Set.empty,
   content: MessageContent.Data = MessageContent.Empty
 ):
+  def messageId: nt.MessageId = identity.messageId
+  def businessConnectionId: Option[nt.BusinessConnectionId] = business.connectionId
+  def topic: MessageContext.Topic = conversation.topic
+  def replyTarget: MessageContext.ReplyTarget = conversation.target
+  def replyToMessage: Option[bot.MessageContent] = conversation.replyToMessage
   def text: Option[nt.Text] = content.text
-  def entities: Vector[MessageEntity] = content.entities
+  def entities: Vector[bot.MessageEntity] = content.entities
   def caption: Option[nt.Caption] = content.caption
-  def caption_entities: Vector[MessageEntity] = content.caption_entities
+  def captionEntities: Vector[bot.MessageEntity] = content.captionEntities
 
 object MessageContent:
+  export MessageContext.*
+
   /** Standalone data without a source identity or Telegram operations. */
   enum Data:
     case Empty
     case Text(
       value: nt.Text,
       entities: Vector[bot.MessageEntity] = Vector.empty,
-      link_preview_options: Option[bot.LinkPreviewOptions] = None
+      linkPreviewOptions: Option[bot.LinkPreviewOptions] = None
     )
     case RichMessage(value: bot.RichMessage)
     case Animation(
       value: bot.Animation,
       document: bot.Document,
       caption: Option[MessageContent.Caption] = None,
-      has_media_spoiler: Option[true] = None
+      spoiler: Spoiler = Spoiler.Visible
     ) extends Data with MessageContent.Captioned
     case Audio(
       value: bot.Audio,
@@ -80,7 +73,7 @@ object MessageContent:
       value: bot.LivePhoto,
       photo: Vector[bot.PhotoSize],
       caption: Option[MessageContent.Caption] = None,
-      has_media_spoiler: Option[true] = None
+      spoiler: Spoiler = Spoiler.Visible
     ) extends Data with MessageContent.Captioned
     case PaidMedia(
       value: bot.PaidMediaInfo,
@@ -89,14 +82,14 @@ object MessageContent:
     case Photo(
       value: Vector[bot.PhotoSize],
       caption: Option[MessageContent.Caption] = None,
-      has_media_spoiler: Option[true] = None
+      spoiler: Spoiler = Spoiler.Visible
     ) extends Data with MessageContent.Captioned
     case Sticker(value: bot.Sticker)
     case Story(value: bot.Story)
     case Video(
       value: bot.Video,
       caption: Option[MessageContent.Caption] = None,
-      has_media_spoiler: Option[true] = None
+      spoiler: Spoiler = Spoiler.Visible
     ) extends Data with MessageContent.Captioned
     case VideoNote(value: bot.VideoNote)
     case Voice(
@@ -195,9 +188,9 @@ object MessageContent:
         case _ => None
 
       def caption: Option[nt.Caption] = formattedCaption.map(_.text)
-      def caption_entities: Vector[bot.MessageEntity] = formattedCaption.fold(Vector.empty[bot.MessageEntity])(_.entities)
+      def captionEntities: Vector[bot.MessageEntity] = formattedCaption.fold(Vector.empty[bot.MessageEntity])(_.entities)
 
-  export Data.{text as _, entities as _, caption as _, caption_entities as _, *}
+  export Data.{text as _, entities as _, caption as _, captionEntities as _, *}
 
   /** Only supported media can place their caption above the attachment. */
   enum Caption:

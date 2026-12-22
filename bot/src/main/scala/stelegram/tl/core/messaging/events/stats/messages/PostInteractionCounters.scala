@@ -10,17 +10,19 @@ import stelegram.types as nt
 sealed trait PostInteractionCounters extends stelegram.tl.core.platform.common.TlObject
 
 object PostInteractionCounters:
+
   /** [Telegram TL constructor · postInteractionCountersMessage](https://core.telegram.org/constructor/postInteractionCountersMessage) */
   final case class PostInteractionCountersMessage(
-    msg_id: nt.MsgId,
+    msgId: nt.MsgId,
     views: nt.Views,
     forwards: nt.Forwards,
     reactions: nt.Reactions
   ) extends stelegram.tl.core.messaging.events.stats.messages.PostInteractionCounters:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-419066241)
+
   /** [Telegram TL constructor · postInteractionCountersStory](https://core.telegram.org/constructor/postInteractionCountersStory) */
   final case class PostInteractionCountersStory(
-    story_id: nt.StoryIdInt,
+    storyId: nt.StoryIdInt,
     views: nt.Views,
     forwards: nt.Forwards,
     reactions: nt.Reactions

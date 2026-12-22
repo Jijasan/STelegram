@@ -10,14 +10,15 @@ import stelegram.types as nt
 sealed trait InputThemeSettings extends stelegram.tl.core.platform.common.TlObject
 
 object InputThemeSettings:
+
   /** [Telegram TL constructor · inputThemeSettings](https://core.telegram.org/constructor/inputThemeSettings) */
   final case class InputThemeSettings(
-    message_colors_animated: nt.MessageColorsAnimated = nt.MessageColorsAnimated(false),
-    base_theme: tl.BaseTheme,
-    accent_color: nt.AccentColor,
-    outbox_accent_color: Option[nt.OutboxAccentColor] = None,
-    message_colors: Option[Vector[nt.MessageColors]] = None,
+    messageColorsAnimated: nt.MessageColorsAnimated = nt.MessageColorsAnimated(false),
+    baseTheme: tl.BaseTheme,
+    accentColor: nt.AccentColor,
+    outboxAccentColor: Option[nt.OutboxAccentColor] = None,
+    messageColors: Option[Vector[nt.MessageColors]] = None,
     wallpaper: Option[tl.InputWallPaper] = None,
-    wallpaper_settings: Option[tl.WallPaperSettings] = None
+    wallpaperSettings: Option[tl.WallPaperSettings] = None
   ) extends stelegram.tl.core.chats.appearance.themes.InputThemeSettings:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1881255857)

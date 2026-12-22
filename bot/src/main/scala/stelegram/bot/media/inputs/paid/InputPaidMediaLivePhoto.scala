@@ -5,6 +5,8 @@ package bot
 package media.inputs.paid
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · InputPaidMediaLivePhoto](https://core.telegram.org/bots/api#inputpaidmedialivephoto) */
@@ -17,4 +19,4 @@ final case class InputPaidMediaLivePhoto(
 object InputPaidMediaLivePhoto:
   export InputPaidMedia.{encoder as inputPaidMediaEncoder}
 
-  given encoder: Encoder.AsObject[InputPaidMediaLivePhoto] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[InputPaidMediaLivePhoto] = ConfiguredEncoder.derived

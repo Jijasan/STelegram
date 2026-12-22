@@ -5,12 +5,14 @@ package bot
 package commerce.promotions
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · GiveawayCreated](https://core.telegram.org/bots/api#giveawaycreated) */
 final case class GiveawayCreated(
-  prize_star_count: Option[nt.PrizeStarCount] = None
+  prizeStarCount: Option[nt.PrizeStarCount] = None
 )
 
 object GiveawayCreated:
-  given decoder: Decoder[GiveawayCreated] = Decoder.derived
+  given decoder: Decoder[GiveawayCreated] = ConfiguredDecoder.derived

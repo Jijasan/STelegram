@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.assets.files
+package media.assets.files.fields.labels
 
 object ThumbSizeHolder:
   opaque type ThumbSize = String
@@ -13,5 +13,4 @@ object ThumbSizeHolder:
   extension (v: ThumbSize)
     def value: String = v
 
-type ThumbSize = ThumbSizeHolder.ThumbSize
-val ThumbSize: ThumbSizeHolder.ThumbSize.type = ThumbSizeHolder.ThumbSize
+export ThumbSizeHolder.ThumbSize

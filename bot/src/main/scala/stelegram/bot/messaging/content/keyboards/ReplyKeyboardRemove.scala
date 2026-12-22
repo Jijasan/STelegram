@@ -5,13 +5,15 @@ package bot
 package messaging.content.keyboards
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · ReplyKeyboardRemove](https://core.telegram.org/bots/api#replykeyboardremove) */
 final case class ReplyKeyboardRemove(
-  remove_keyboard: true = true,
+  removeKeyboard: true = true,
   selective: Option[nt.Selective] = None
 )
 
 object ReplyKeyboardRemove:
-  given encoder: Encoder.AsObject[ReplyKeyboardRemove] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[ReplyKeyboardRemove] = ConfiguredEncoder.derived

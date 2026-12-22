@@ -10,6 +10,7 @@ import stelegram.types as nt
 sealed trait JSONObjectValue extends stelegram.tl.core.platform.common.TlObject
 
 object JSONObjectValue:
+
   /** [Telegram TL constructor · jsonObjectValue](https://core.telegram.org/constructor/jsonObjectValue) */
   final case class JsonObjectValue(
     key: nt.Key,

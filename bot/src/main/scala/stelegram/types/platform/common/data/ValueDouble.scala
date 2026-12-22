@@ -13,5 +13,4 @@ object ValueDoubleHolder:
   extension (v: ValueDouble)
     def value: Double = v
 
-type ValueDouble = ValueDoubleHolder.ValueDouble
-val ValueDouble: ValueDoubleHolder.ValueDouble.type = ValueDoubleHolder.ValueDouble
+export ValueDoubleHolder.ValueDouble

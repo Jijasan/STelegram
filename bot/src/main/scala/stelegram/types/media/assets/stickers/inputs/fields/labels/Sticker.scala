@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.assets.stickers.inputs
+package media.assets.stickers.inputs.fields.labels
 
 object StickerHolder:
   opaque type Sticker = String
@@ -13,5 +13,4 @@ object StickerHolder:
   extension (v: Sticker)
     def value: String = v
 
-type Sticker = StickerHolder.Sticker
-val Sticker: StickerHolder.Sticker.type = StickerHolder.Sticker
+export StickerHolder.Sticker

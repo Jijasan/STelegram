@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package chats.members.invitations
+package chats.members.invitations.fields.labels
 
 object LinkHolder:
   opaque type Link = String
@@ -13,5 +13,4 @@ object LinkHolder:
   extension (v: Link)
     def value: String = v
 
-type Link = LinkHolder.Link
-val Link: LinkHolder.Link.type = LinkHolder.Link
+export LinkHolder.Link

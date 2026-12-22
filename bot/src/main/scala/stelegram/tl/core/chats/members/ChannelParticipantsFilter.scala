@@ -10,38 +10,46 @@ import stelegram.types as nt
 sealed trait ChannelParticipantsFilter extends stelegram.tl.core.platform.common.TlObject
 
 object ChannelParticipantsFilter:
+
   /** [Telegram TL constructor · channelParticipantsRecent](https://core.telegram.org/constructor/channelParticipantsRecent) */
   case object ChannelParticipantsRecent extends stelegram.tl.core.chats.members.ChannelParticipantsFilter:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-566281095)
+
   /** [Telegram TL constructor · channelParticipantsAdmins](https://core.telegram.org/constructor/channelParticipantsAdmins) */
   case object ChannelParticipantsAdmins extends stelegram.tl.core.chats.members.ChannelParticipantsFilter:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1268741783)
+
   /** [Telegram TL constructor · channelParticipantsKicked](https://core.telegram.org/constructor/channelParticipantsKicked) */
   final case class ChannelParticipantsKicked(
     q: nt.Q
   ) extends stelegram.tl.core.chats.members.ChannelParticipantsFilter:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1548400251)
+
   /** [Telegram TL constructor · channelParticipantsBots](https://core.telegram.org/constructor/channelParticipantsBots) */
   case object ChannelParticipantsBots extends stelegram.tl.core.chats.members.ChannelParticipantsFilter:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1328445861)
+
   /** [Telegram TL constructor · channelParticipantsBanned](https://core.telegram.org/constructor/channelParticipantsBanned) */
   final case class ChannelParticipantsBanned(
     q: nt.Q
   ) extends stelegram.tl.core.chats.members.ChannelParticipantsFilter:
     val constructorId: nt.ConstructorId = nt.ConstructorId(338142689)
+
   /** [Telegram TL constructor · channelParticipantsSearch](https://core.telegram.org/constructor/channelParticipantsSearch) */
   final case class ChannelParticipantsSearch(
     q: nt.Q
   ) extends stelegram.tl.core.chats.members.ChannelParticipantsFilter:
     val constructorId: nt.ConstructorId = nt.ConstructorId(106343499)
+
   /** [Telegram TL constructor · channelParticipantsContacts](https://core.telegram.org/constructor/channelParticipantsContacts) */
   final case class ChannelParticipantsContacts(
     q: nt.Q
   ) extends stelegram.tl.core.chats.members.ChannelParticipantsFilter:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1150621555)
+
   /** [Telegram TL constructor · channelParticipantsMentions](https://core.telegram.org/constructor/channelParticipantsMentions) */
   final case class ChannelParticipantsMentions(
     q: Option[nt.Q] = None,
-    top_msg_id: Option[nt.TopMsgId] = None
+    topMsgId: Option[nt.TopMsgId] = None
   ) extends stelegram.tl.core.chats.members.ChannelParticipantsFilter:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-531931925)

@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package platform.updates
+package platform.updates.fields.binary
 
 object DataBytesHolder:
   opaque type DataBytes = Vector[Byte]
@@ -13,5 +13,4 @@ object DataBytesHolder:
   extension (v: DataBytes)
     def value: Vector[Byte] = v
 
-type DataBytes = DataBytesHolder.DataBytes
-val DataBytes: DataBytesHolder.DataBytes.type = DataBytesHolder.DataBytes
+export DataBytesHolder.DataBytes

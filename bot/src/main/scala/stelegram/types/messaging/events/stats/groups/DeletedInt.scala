@@ -13,5 +13,4 @@ object DeletedIntHolder:
   extension (v: DeletedInt)
     def value: Int = v
 
-type DeletedInt = DeletedIntHolder.DeletedInt
-val DeletedInt: DeletedIntHolder.DeletedInt.type = DeletedIntHolder.DeletedInt
+export DeletedIntHolder.DeletedInt

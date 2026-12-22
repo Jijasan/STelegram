@@ -5,15 +5,18 @@ package bot
 package messaging.content.rich.text.symbols
 
 import io.circe.{Decoder, Encoder}
+import io.circe.derivation.ConfiguredDecoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · RichTextCustomEmoji](https://core.telegram.org/bots/api#richtextcustomemoji) */
 final case class RichTextCustomEmoji(
   `type`: "custom_emoji" = "custom_emoji",
-  custom_emoji_id: nt.CustomEmojiId,
-  alternative_text: nt.AlternativeText
+  customEmojiId: nt.CustomEmojiId,
+  alternativeText: nt.AlternativeText
 )
 
 object RichTextCustomEmoji:
-  given encoder: Encoder.AsObject[RichTextCustomEmoji] = Encoder.AsObject.derived
-  given decoder: Decoder[RichTextCustomEmoji] = Decoder.derived
+  given encoder: Encoder.AsObject[RichTextCustomEmoji] = ConfiguredEncoder.derived
+  given decoder: Decoder[RichTextCustomEmoji] = ConfiguredDecoder.derived

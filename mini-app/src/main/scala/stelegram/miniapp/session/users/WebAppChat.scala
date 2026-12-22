@@ -12,5 +12,5 @@ final case class WebAppChat(
   `type`: ChatType,
   title: nt.Title,
   username: Option[nt.Username] = None,
-  photo_url: Option[nt.PhotoUrl] = None
+  photoUrl: Option[nt.PhotoUrl] = None
 )

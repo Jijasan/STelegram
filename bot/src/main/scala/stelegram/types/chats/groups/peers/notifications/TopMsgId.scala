@@ -13,5 +13,4 @@ object TopMsgIdHolder:
   extension (v: TopMsgId)
     def value: Int = v
 
-type TopMsgId = TopMsgIdHolder.TopMsgId
-val TopMsgId: TopMsgIdHolder.TopMsgId.type = TopMsgIdHolder.TopMsgId
+export TopMsgIdHolder.TopMsgId

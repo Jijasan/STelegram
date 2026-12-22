@@ -10,11 +10,12 @@ import stelegram.types as nt
 sealed trait InputStickerSetItem extends stelegram.tl.core.platform.common.TlObject
 
 object InputStickerSetItem:
+
   /** [Telegram TL constructor · inputStickerSetItem](https://core.telegram.org/constructor/inputStickerSetItem) */
   final case class InputStickerSetItem(
     document: tl.InputDocument,
     emoji: nt.Emoji,
-    mask_coords: Option[tl.MaskCoords] = None,
+    maskCoords: Option[tl.MaskCoords] = None,
     keywords: Option[nt.Keywords] = None
   ) extends stelegram.tl.core.media.assets.stickers.inputs.InputStickerSetItem:
     val constructorId: nt.ConstructorId = nt.ConstructorId(853188252)

@@ -5,11 +5,13 @@ package bot
 package chats.members
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 
 /** [Telegram Bot API · ChatOwnerChanged](https://core.telegram.org/bots/api#chatownerchanged) */
 final case class ChatOwnerChanged(
-  new_owner: User
+  newOwner: User
 )
 
 object ChatOwnerChanged:
-  given decoder: Decoder[ChatOwnerChanged] = Decoder.derived
+  given decoder: Decoder[ChatOwnerChanged] = ConfiguredDecoder.derived

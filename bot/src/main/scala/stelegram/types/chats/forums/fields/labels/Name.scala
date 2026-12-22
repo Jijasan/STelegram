@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package chats.forums
+package chats.forums.fields.labels
 
 import io.circe.{Decoder, Encoder}
 
@@ -18,5 +18,4 @@ object NameHolder:
   extension (v: Name)
     def value: String = v
 
-type Name = NameHolder.Name
-val Name: NameHolder.Name.type = NameHolder.Name
+export NameHolder.Name

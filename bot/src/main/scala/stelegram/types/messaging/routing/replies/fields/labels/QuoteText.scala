@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.routing.replies
+package messaging.routing.replies.fields.labels
 
 object QuoteTextHolder:
   opaque type QuoteText = String
@@ -13,5 +13,4 @@ object QuoteTextHolder:
   extension (v: QuoteText)
     def value: String = v
 
-type QuoteText = QuoteTextHolder.QuoteText
-val QuoteText: QuoteTextHolder.QuoteText.type = QuoteTextHolder.QuoteText
+export QuoteTextHolder.QuoteText

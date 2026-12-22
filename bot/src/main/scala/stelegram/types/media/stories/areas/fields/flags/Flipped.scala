@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.stories.areas
+package media.stories.areas.fields.flags
 
 object FlippedHolder:
   opaque type Flipped = Boolean
@@ -13,5 +13,4 @@ object FlippedHolder:
   extension (v: Flipped)
     def value: Boolean = v
 
-type Flipped = FlippedHolder.Flipped
-val Flipped: FlippedHolder.Flipped.type = FlippedHolder.Flipped
+export FlippedHolder.Flipped

@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.inputs.visual
+package media.inputs.visual.fields.labels
 
 import io.circe.Encoder
 
@@ -17,5 +17,4 @@ object ThumbnailHolder:
   extension (v: Thumbnail)
     def value: String = v
 
-type Thumbnail = ThumbnailHolder.Thumbnail
-val Thumbnail: ThumbnailHolder.Thumbnail.type = ThumbnailHolder.Thumbnail
+export ThumbnailHolder.Thumbnail

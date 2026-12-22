@@ -10,9 +10,10 @@ import stelegram.types as nt
 sealed trait BusinessLocation extends stelegram.tl.core.platform.common.TlObject
 
 object BusinessLocation:
+
   /** [Telegram TL constructor · businessLocation](https://core.telegram.org/constructor/businessLocation) */
   final case class BusinessLocation(
-    geo_point: Option[tl.GeoPoint] = None,
+    geoPoint: Option[tl.GeoPoint] = None,
     address: nt.Address
   ) extends stelegram.tl.core.commerce.business.BusinessLocation:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1403249929)

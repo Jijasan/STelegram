@@ -5,6 +5,8 @@ package bot
 package media.assets.paid
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · PaidMediaPreview](https://core.telegram.org/bots/api#paidmediapreview) */
@@ -16,4 +18,4 @@ final case class PaidMediaPreview(
 )
 
 object PaidMediaPreview:
-  given decoder: Decoder[PaidMediaPreview] = Decoder.derived
+  given decoder: Decoder[PaidMediaPreview] = ConfiguredDecoder.derived

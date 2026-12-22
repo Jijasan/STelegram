@@ -10,18 +10,21 @@ import stelegram.types as nt
 sealed trait ReportResult extends stelegram.tl.core.platform.common.TlObject
 
 object ReportResult:
+
   /** [Telegram TL constructor · reportResultChooseOption](https://core.telegram.org/constructor/reportResultChooseOption) */
   final case class ReportResultChooseOption(
     title: nt.Title,
     options: Vector[tl.MessageReportOption]
   ) extends stelegram.tl.core.platform.common.reports.ReportResult:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-253435722)
+
   /** [Telegram TL constructor · reportResultAddComment](https://core.telegram.org/constructor/reportResultAddComment) */
   final case class ReportResultAddComment(
     optional: nt.Optional = nt.Optional(false),
     option: nt.Option
   ) extends stelegram.tl.core.platform.common.reports.ReportResult:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1862904881)
+
   /** [Telegram TL constructor · reportResultReported](https://core.telegram.org/constructor/reportResultReported) */
   case object ReportResultReported extends stelegram.tl.core.platform.common.reports.ReportResult:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1917633461)

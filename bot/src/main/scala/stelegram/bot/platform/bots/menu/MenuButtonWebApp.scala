@@ -5,15 +5,18 @@ package bot
 package platform.bots.menu
 
 import io.circe.{Decoder, Encoder}
+import io.circe.derivation.ConfiguredDecoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · MenuButtonWebApp](https://core.telegram.org/bots/api#menubuttonwebapp) */
 final case class MenuButtonWebApp(
   `type`: "web_app" = "web_app",
   text: nt.Text,
-  web_app: WebAppInfo
+  webApp: WebAppInfo
 )
 
 object MenuButtonWebApp:
-  given encoder: Encoder.AsObject[MenuButtonWebApp] = Encoder.AsObject.derived
-  given decoder: Decoder[MenuButtonWebApp] = Decoder.derived
+  given encoder: Encoder.AsObject[MenuButtonWebApp] = ConfiguredEncoder.derived
+  given decoder: Decoder[MenuButtonWebApp] = ConfiguredDecoder.derived

@@ -5,6 +5,8 @@ package bot
 package commerce.wallet
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 
 /** [Telegram Bot API · TonWalletCardSticker](https://core.telegram.org/bots/api#tonwalletcardsticker) */
 final case class TonWalletCardSticker(
@@ -13,4 +15,4 @@ final case class TonWalletCardSticker(
 )
 
 object TonWalletCardSticker:
-  given decoder: Decoder[TonWalletCardSticker] = Decoder.derived
+  given decoder: Decoder[TonWalletCardSticker] = ConfiguredDecoder.derived

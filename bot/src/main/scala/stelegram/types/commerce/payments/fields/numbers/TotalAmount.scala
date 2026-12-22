@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package commerce.payments
+package commerce.payments.fields.numbers
 
 import io.circe.Decoder
 
@@ -17,5 +17,4 @@ object TotalAmountHolder:
   extension (v: TotalAmount)
     def value: Long = v
 
-type TotalAmount = TotalAmountHolder.TotalAmount
-val TotalAmount: TotalAmountHolder.TotalAmount.type = TotalAmountHolder.TotalAmount
+export TotalAmountHolder.TotalAmount

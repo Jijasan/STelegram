@@ -5,6 +5,8 @@ package bot
 package commerce.business.links
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · BusinessIntro](https://core.telegram.org/bots/api#businessintro) */
@@ -15,4 +17,4 @@ final case class BusinessIntro(
 )
 
 object BusinessIntro:
-  given decoder: Decoder[BusinessIntro] = Decoder.derived
+  given decoder: Decoder[BusinessIntro] = ConfiguredDecoder.derived

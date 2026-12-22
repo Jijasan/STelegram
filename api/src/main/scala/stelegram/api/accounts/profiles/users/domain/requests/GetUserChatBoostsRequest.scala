@@ -3,17 +3,19 @@
 package stelegram.api.accounts.profiles.users.domain.requests
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.api.BotMethod
 import stelegram.api.accounts.profiles.users.domain.responses.GetUserChatBoostsResponse
 import stelegram.types as nt
 
 /** Parameters for [getUserChatBoosts](https://core.telegram.org/bots/api#getuserchatboosts). */
 final case class GetUserChatBoostsRequest(
-  chat_id: nt.ChatId | nt.ChatIdString,
-  user_id: nt.UserId
+  chatId: nt.ChatId | nt.ChatIdString,
+  userId: nt.UserId
 )
 
 object GetUserChatBoostsRequest:
-  given encoder: Encoder.AsObject[GetUserChatBoostsRequest] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[GetUserChatBoostsRequest] = ConfiguredEncoder.derived
   given method: BotMethod[GetUserChatBoostsRequest, GetUserChatBoostsResponse] =
     BotMethod(nt.BotMethodName("getUserChatBoosts"))

@@ -5,6 +5,8 @@ package bot
 package media.inputs
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · InputMediaDocument](https://core.telegram.org/bots/api#inputmediadocument) */
@@ -13,11 +15,11 @@ final case class InputMediaDocument(
   media: nt.Media,
   thumbnail: Option[nt.Thumbnail] = None,
   caption: Option[nt.Caption] = None,
-  parse_mode: Option[nt.ParseMode] = None,
-  caption_entities: Vector[MessageEntity] = Vector.empty,
-  disable_content_type_detection: Option[nt.DisableContentTypeDetection] = None
+  parseMode: Option[nt.ParseMode] = None,
+  captionEntities: Vector[MessageEntity] = Vector.empty,
+  disableContentTypeDetection: Option[nt.DisableContentTypeDetection] = None
 )
 
 object InputMediaDocument:
-  private given caption_entitiesEncoder: Encoder[Vector[MessageEntity]] = stelegram.OptionalVector.encoder
-  given encoder: Encoder.AsObject[InputMediaDocument] = Encoder.AsObject.derived
+  private given captionEntitiesEncoder: Encoder[Vector[MessageEntity]] = stelegram.OptionalVector.encoder
+  given encoder: Encoder.AsObject[InputMediaDocument] = ConfiguredEncoder.derived

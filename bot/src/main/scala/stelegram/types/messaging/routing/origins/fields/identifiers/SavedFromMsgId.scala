@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.routing.origins
+package messaging.routing.origins.fields.identifiers
 
 object SavedFromMsgIdHolder:
   opaque type SavedFromMsgId = Int
@@ -13,5 +13,4 @@ object SavedFromMsgIdHolder:
   extension (v: SavedFromMsgId)
     def value: Int = v
 
-type SavedFromMsgId = SavedFromMsgIdHolder.SavedFromMsgId
-val SavedFromMsgId: SavedFromMsgIdHolder.SavedFromMsgId.type = SavedFromMsgIdHolder.SavedFromMsgId
+export SavedFromMsgIdHolder.SavedFromMsgId

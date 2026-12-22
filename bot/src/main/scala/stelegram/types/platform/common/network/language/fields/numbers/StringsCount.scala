@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package platform.common.network.language
+package platform.common.network.language.fields.numbers
 
 object StringsCountHolder:
   opaque type StringsCount = Int
@@ -13,5 +13,4 @@ object StringsCountHolder:
   extension (v: StringsCount)
     def value: Int = v
 
-type StringsCount = StringsCountHolder.StringsCount
-val StringsCount: StringsCountHolder.StringsCount.type = StringsCountHolder.StringsCount
+export StringsCountHolder.StringsCount

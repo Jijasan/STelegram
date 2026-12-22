@@ -10,38 +10,41 @@ import stelegram.types as nt
 sealed trait DialogFilter extends stelegram.tl.core.platform.common.TlObject
 
 object DialogFilter:
+
   /** [Telegram TL constructor · dialogFilter](https://core.telegram.org/constructor/dialogFilter) */
   final case class DialogFilter(
     contacts: nt.Contacts = nt.Contacts(false),
-    non_contacts: nt.NonContacts = nt.NonContacts(false),
+    nonContacts: nt.NonContacts = nt.NonContacts(false),
     groups: nt.Groups = nt.Groups(false),
     broadcasts: nt.Broadcasts = nt.Broadcasts(false),
     bots: nt.Bots = nt.Bots(false),
-    exclude_muted: nt.ExcludeMuted = nt.ExcludeMuted(false),
-    exclude_read: nt.ExcludeRead = nt.ExcludeRead(false),
-    exclude_archived: nt.ExcludeArchived = nt.ExcludeArchived(false),
-    title_noanimate: nt.TitleNoanimate = nt.TitleNoanimate(false),
+    excludeMuted: nt.ExcludeMuted = nt.ExcludeMuted(false),
+    excludeRead: nt.ExcludeRead = nt.ExcludeRead(false),
+    excludeArchived: nt.ExcludeArchived = nt.ExcludeArchived(false),
+    titleNoanimate: nt.TitleNoanimate = nt.TitleNoanimate(false),
     id: nt.DialogFilterId,
     title: tl.TextWithEntities,
     emoticon: Option[nt.Emoticon] = None,
     color: Option[nt.ColorInt] = None,
-    pinned_peers: Vector[tl.InputPeer],
-    include_peers: Vector[tl.InputPeer],
-    exclude_peers: Vector[tl.InputPeer]
+    pinnedPeers: Vector[tl.InputPeer],
+    includePeers: Vector[tl.InputPeer],
+    excludePeers: Vector[tl.InputPeer]
   ) extends stelegram.tl.core.chats.groups.dialogs.filters.DialogFilter:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1438177711)
+
   /** [Telegram TL constructor · dialogFilterDefault](https://core.telegram.org/constructor/dialogFilterDefault) */
   case object DialogFilterDefault extends stelegram.tl.core.chats.groups.dialogs.filters.DialogFilter:
     val constructorId: nt.ConstructorId = nt.ConstructorId(909284270)
+
   /** [Telegram TL constructor · dialogFilterChatlist](https://core.telegram.org/constructor/dialogFilterChatlist) */
   final case class DialogFilterChatlist(
-    has_my_invites: nt.HasMyInvites = nt.HasMyInvites(false),
-    title_noanimate: nt.TitleNoanimate = nt.TitleNoanimate(false),
+    hasMyInvites: nt.HasMyInvites = nt.HasMyInvites(false),
+    titleNoanimate: nt.TitleNoanimate = nt.TitleNoanimate(false),
     id: nt.DialogFilterId,
     title: tl.TextWithEntities,
     emoticon: Option[nt.Emoticon] = None,
     color: Option[nt.ColorInt] = None,
-    pinned_peers: Vector[tl.InputPeer],
-    include_peers: Vector[tl.InputPeer]
+    pinnedPeers: Vector[tl.InputPeer],
+    includePeers: Vector[tl.InputPeer]
   ) extends stelegram.tl.core.chats.groups.dialogs.filters.DialogFilter:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1772913705)

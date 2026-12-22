@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.entertainment.games
+package media.entertainment.games.fields.labels
 
 import io.circe.{Decoder, Encoder}
 
@@ -18,5 +18,4 @@ object EmojiHolder:
   extension (v: Emoji)
     def value: String = v
 
-type Emoji = EmojiHolder.Emoji
-val Emoji: EmojiHolder.Emoji.type = EmojiHolder.Emoji
+export EmojiHolder.Emoji

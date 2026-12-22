@@ -10,11 +10,12 @@ import stelegram.types as nt
 sealed trait ChannelAdminLogEvent extends stelegram.tl.core.platform.common.TlObject
 
 object ChannelAdminLogEvent:
+
   /** [Telegram TL constructor · channelAdminLogEvent](https://core.telegram.org/constructor/channelAdminLogEvent) */
   final case class ChannelAdminLogEvent(
     id: nt.ChannelAdminLogEventId,
     date: nt.DateInt,
-    user_id: nt.UserId,
+    userId: nt.UserId,
     action: tl.ChannelAdminLogEventAction
   ) extends stelegram.tl.core.chats.members.permissions.log.ChannelAdminLogEvent:
     val constructorId: nt.ConstructorId = nt.ConstructorId(531458253)

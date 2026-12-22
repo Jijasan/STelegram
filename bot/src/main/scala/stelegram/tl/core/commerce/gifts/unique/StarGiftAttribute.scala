@@ -10,6 +10,7 @@ import stelegram.types as nt
 sealed trait StarGiftAttribute extends stelegram.tl.core.platform.common.TlObject
 
 object StarGiftAttribute:
+
   /** [Telegram TL constructor · starGiftAttributeModel](https://core.telegram.org/constructor/starGiftAttributeModel) */
   final case class StarGiftAttributeModel(
     crafted: nt.Crafted = nt.Crafted(false),
@@ -18,6 +19,7 @@ object StarGiftAttribute:
     rarity: tl.StarGiftAttributeRarity
   ) extends stelegram.tl.core.commerce.gifts.unique.StarGiftAttribute:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1448235490)
+
   /** [Telegram TL constructor · starGiftAttributePattern](https://core.telegram.org/constructor/starGiftAttributePattern) */
   final case class StarGiftAttributePattern(
     name: nt.Name,
@@ -25,21 +27,23 @@ object StarGiftAttribute:
     rarity: tl.StarGiftAttributeRarity
   ) extends stelegram.tl.core.commerce.gifts.unique.StarGiftAttribute:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1315997162)
+
   /** [Telegram TL constructor · starGiftAttributeBackdrop](https://core.telegram.org/constructor/starGiftAttributeBackdrop) */
   final case class StarGiftAttributeBackdrop(
     name: nt.Name,
-    backdrop_id: nt.BackdropId,
-    center_color: nt.CenterColorInt,
-    edge_color: nt.EdgeColorInt,
-    pattern_color: nt.PatternColor,
-    text_color: nt.TextColorInt,
+    backdropId: nt.BackdropId,
+    centerColor: nt.CenterColorInt,
+    edgeColor: nt.EdgeColorInt,
+    patternColor: nt.PatternColor,
+    textColor: nt.TextColorInt,
     rarity: tl.StarGiftAttributeRarity
   ) extends stelegram.tl.core.commerce.gifts.unique.StarGiftAttribute:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1624963868)
+
   /** [Telegram TL constructor · starGiftAttributeOriginalDetails](https://core.telegram.org/constructor/starGiftAttributeOriginalDetails) */
   final case class StarGiftAttributeOriginalDetails(
-    sender_id: Option[tl.Peer] = None,
-    recipient_id: tl.Peer,
+    senderId: Option[tl.Peer] = None,
+    recipientId: tl.Peer,
     date: nt.DateInt,
     message: Option[tl.TextWithEntities] = None
   ) extends stelegram.tl.core.commerce.gifts.unique.StarGiftAttribute:

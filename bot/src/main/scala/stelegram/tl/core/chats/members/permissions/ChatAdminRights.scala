@@ -10,24 +10,25 @@ import stelegram.types as nt
 sealed trait ChatAdminRights extends stelegram.tl.core.platform.common.TlObject
 
 object ChatAdminRights:
+
   /** [Telegram TL constructor · chatAdminRights](https://core.telegram.org/constructor/chatAdminRights) */
   final case class ChatAdminRights(
-    change_info: nt.ChangeInfo = nt.ChangeInfo(false),
-    post_messages: nt.PostMessages = nt.PostMessages(false),
-    edit_messages: nt.EditMessages = nt.EditMessages(false),
-    delete_messages: nt.DeleteMessages = nt.DeleteMessages(false),
-    ban_users: nt.BanUsers = nt.BanUsers(false),
-    invite_users: nt.InviteUsers = nt.InviteUsers(false),
-    pin_messages: nt.PinMessages = nt.PinMessages(false),
-    add_admins: nt.AddAdmins = nt.AddAdmins(false),
+    changeInfo: nt.ChangeInfo = nt.ChangeInfo(false),
+    postMessages: nt.PostMessages = nt.PostMessages(false),
+    editMessages: nt.EditMessages = nt.EditMessages(false),
+    deleteMessages: nt.DeleteMessages = nt.DeleteMessages(false),
+    banUsers: nt.BanUsers = nt.BanUsers(false),
+    inviteUsers: nt.InviteUsers = nt.InviteUsers(false),
+    pinMessages: nt.PinMessages = nt.PinMessages(false),
+    addAdmins: nt.AddAdmins = nt.AddAdmins(false),
     anonymous: nt.Anonymous = nt.Anonymous(false),
-    manage_call: nt.ManageCall = nt.ManageCall(false),
+    manageCall: nt.ManageCall = nt.ManageCall(false),
     other: nt.Other = nt.Other(false),
-    manage_topics: nt.ManageTopics = nt.ManageTopics(false),
-    post_stories: nt.PostStories = nt.PostStories(false),
-    edit_stories: nt.EditStories = nt.EditStories(false),
-    delete_stories: nt.DeleteStories = nt.DeleteStories(false),
-    manage_direct_messages: nt.ManageDirectMessages = nt.ManageDirectMessages(false),
-    manage_ranks: nt.ManageRanks = nt.ManageRanks(false)
+    manageTopics: nt.ManageTopics = nt.ManageTopics(false),
+    postStories: nt.PostStories = nt.PostStories(false),
+    editStories: nt.EditStories = nt.EditStories(false),
+    deleteStories: nt.DeleteStories = nt.DeleteStories(false),
+    manageDirectMessages: nt.ManageDirectMessages = nt.ManageDirectMessages(false),
+    manageRanks: nt.ManageRanks = nt.ManageRanks(false)
   ) extends stelegram.tl.core.chats.members.permissions.ChatAdminRights:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1605510357)

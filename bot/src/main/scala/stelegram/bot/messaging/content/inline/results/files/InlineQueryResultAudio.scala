@@ -5,23 +5,25 @@ package bot
 package messaging.content.inline.results.files
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · InlineQueryResultAudio](https://core.telegram.org/bots/api#inlinequeryresultaudio) */
 final case class InlineQueryResultAudio(
   `type`: "audio" = "audio",
   id: nt.InlineQueryResultAudioId,
-  audio_url: nt.AudioUrl,
+  audioUrl: nt.AudioUrl,
   title: nt.Title,
   caption: Option[nt.Caption] = None,
-  parse_mode: Option[nt.ParseMode] = None,
-  caption_entities: Vector[MessageEntity] = Vector.empty,
+  parseMode: Option[nt.ParseMode] = None,
+  captionEntities: Vector[MessageEntity] = Vector.empty,
   performer: Option[nt.Performer] = None,
-  audio_duration: Option[nt.AudioDuration] = None,
-  reply_markup: Option[InlineKeyboardMarkup] = None,
-  input_message_content: Option[InputMessageContent] = None
+  audioDuration: Option[nt.AudioDuration] = None,
+  replyMarkup: Option[InlineKeyboardMarkup] = None,
+  inputMessageContent: Option[InputMessageContent] = None
 )
 
 object InlineQueryResultAudio:
-  private given caption_entitiesEncoder: Encoder[Vector[MessageEntity]] = stelegram.OptionalVector.encoder
-  given encoder: Encoder.AsObject[InlineQueryResultAudio] = Encoder.AsObject.derived
+  private given captionEntitiesEncoder: Encoder[Vector[MessageEntity]] = stelegram.OptionalVector.encoder
+  given encoder: Encoder.AsObject[InlineQueryResultAudio] = ConfiguredEncoder.derived

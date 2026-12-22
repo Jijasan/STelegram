@@ -5,17 +5,20 @@ package bot
 package messaging.messages.entities
 
 import io.circe.{Decoder, Encoder}
+import io.circe.derivation.ConfiguredDecoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · LinkPreviewOptions](https://core.telegram.org/bots/api#linkpreviewoptions) */
 final case class LinkPreviewOptions(
-  is_disabled: Option[nt.IsDisabled] = None,
+  isDisabled: Option[nt.IsDisabled] = None,
   url: Option[nt.Url] = None,
-  prefer_small_media: Option[nt.PreferSmallMedia] = None,
-  prefer_large_media: Option[nt.PreferLargeMedia] = None,
-  show_above_text: Option[nt.ShowAboveText] = None
+  preferSmallMedia: Option[nt.PreferSmallMedia] = None,
+  preferLargeMedia: Option[nt.PreferLargeMedia] = None,
+  showAboveText: Option[nt.ShowAboveText] = None
 )
 
 object LinkPreviewOptions:
-  given encoder: Encoder.AsObject[LinkPreviewOptions] = Encoder.AsObject.derived
-  given decoder: Decoder[LinkPreviewOptions] = Decoder.derived
+  given encoder: Encoder.AsObject[LinkPreviewOptions] = ConfiguredEncoder.derived
+  given decoder: Decoder[LinkPreviewOptions] = ConfiguredDecoder.derived

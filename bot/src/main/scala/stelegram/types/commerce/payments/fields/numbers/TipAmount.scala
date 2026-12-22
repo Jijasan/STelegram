@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package commerce.payments
+package commerce.payments.fields.numbers
 
 object TipAmountHolder:
   opaque type TipAmount = Long
@@ -13,5 +13,4 @@ object TipAmountHolder:
   extension (v: TipAmount)
     def value: Long = v
 
-type TipAmount = TipAmountHolder.TipAmount
-val TipAmount: TipAmountHolder.TipAmount.type = TipAmountHolder.TipAmount
+export TipAmountHolder.TipAmount

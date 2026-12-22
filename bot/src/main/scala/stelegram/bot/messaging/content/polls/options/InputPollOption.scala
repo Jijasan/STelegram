@@ -5,16 +5,18 @@ package bot
 package messaging.content.polls.options
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · InputPollOption](https://core.telegram.org/bots/api#inputpolloption) */
 final case class InputPollOption(
   text: nt.Text,
-  text_parse_mode: Option[nt.TextParseMode] = None,
-  text_entities: Vector[MessageEntity] = Vector.empty,
+  textParseMode: Option[nt.TextParseMode] = None,
+  textEntities: Vector[MessageEntity] = Vector.empty,
   media: Option[InputPollOptionMedia] = None
 )
 
 object InputPollOption:
-  private given text_entitiesEncoder: Encoder[Vector[MessageEntity]] = stelegram.OptionalVector.encoder
-  given encoder: Encoder.AsObject[InputPollOption] = Encoder.AsObject.derived
+  private given textEntitiesEncoder: Encoder[Vector[MessageEntity]] = stelegram.OptionalVector.encoder
+  given encoder: Encoder.AsObject[InputPollOption] = ConfiguredEncoder.derived

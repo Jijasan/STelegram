@@ -10,14 +10,15 @@ import stelegram.types as nt
 sealed trait ConnectedBotStarRef extends stelegram.tl.core.platform.common.TlObject
 
 object ConnectedBotStarRef:
+
   /** [Telegram TL constructor · connectedBotStarRef](https://core.telegram.org/constructor/connectedBotStarRef) */
   final case class ConnectedBotStarRef(
     revoked: nt.Revoked = nt.Revoked(false),
     url: nt.Url,
     date: nt.DateInt,
-    bot_id: nt.BotId,
-    commission_permille: nt.CommissionPerMilleInt,
-    duration_months: Option[nt.DurationMonths] = None,
+    botId: nt.BotId,
+    commissionPermille: nt.CommissionPerMilleInt,
+    durationMonths: Option[nt.DurationMonths] = None,
     participants: nt.Participants,
     revenue: nt.Revenue
   ) extends stelegram.tl.core.commerce.payments.stars.referrals.ConnectedBotStarRef:

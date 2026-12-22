@@ -10,6 +10,7 @@ import stelegram.types as nt
 sealed trait BotPreviewMedia extends stelegram.tl.core.platform.common.TlObject
 
 object BotPreviewMedia:
+
   /** [Telegram TL constructor · botPreviewMedia](https://core.telegram.org/constructor/botPreviewMedia) */
   final case class BotPreviewMedia(
     date: nt.DateInt,

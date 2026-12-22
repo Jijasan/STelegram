@@ -13,5 +13,4 @@ object NeedCheckHolder:
   extension (v: NeedCheck)
     def value: Boolean = v
 
-type NeedCheck = NeedCheckHolder.NeedCheck
-val NeedCheck: NeedCheckHolder.NeedCheck.type = NeedCheckHolder.NeedCheck
+export NeedCheckHolder.NeedCheck

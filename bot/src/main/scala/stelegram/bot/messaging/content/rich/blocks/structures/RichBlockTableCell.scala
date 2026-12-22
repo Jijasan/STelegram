@@ -5,12 +5,15 @@ package bot
 package messaging.content.rich.blocks.structures
 
 import io.circe.{Decoder, Encoder}
+import io.circe.derivation.ConfiguredDecoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · RichBlockTableCell](https://core.telegram.org/bots/api#richblocktablecell) */
 final case class RichBlockTableCell(
   text: Option[RichText] = None,
-  is_header: Option[true] = None,
+  isHeader: Option[true] = None,
   colspan: Option[nt.Colspan] = None,
   rowspan: Option[nt.Rowspan] = None,
   align: nt.Align,
@@ -18,5 +21,5 @@ final case class RichBlockTableCell(
 )
 
 object RichBlockTableCell:
-  given encoder: Encoder.AsObject[RichBlockTableCell] = Encoder.AsObject.derived
-  given decoder: Decoder[RichBlockTableCell] = Decoder.derived
+  given encoder: Encoder.AsObject[RichBlockTableCell] = ConfiguredEncoder.derived
+  given decoder: Decoder[RichBlockTableCell] = ConfiguredDecoder.derived

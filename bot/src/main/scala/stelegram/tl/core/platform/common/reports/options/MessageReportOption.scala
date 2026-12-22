@@ -10,6 +10,7 @@ import stelegram.types as nt
 sealed trait MessageReportOption extends stelegram.tl.core.platform.common.TlObject
 
 object MessageReportOption:
+
   /** [Telegram TL constructor · messageReportOption](https://core.telegram.org/constructor/messageReportOption) */
   final case class MessageReportOption(
     text: nt.Text,

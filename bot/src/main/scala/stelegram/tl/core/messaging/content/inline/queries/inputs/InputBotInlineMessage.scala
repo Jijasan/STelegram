@@ -10,57 +10,64 @@ import stelegram.types as nt
 sealed trait InputBotInlineMessage extends stelegram.tl.core.platform.common.TlObject
 
 object InputBotInlineMessage:
+
   /** [Telegram TL constructor · inputBotInlineMessageMediaAuto](https://core.telegram.org/constructor/inputBotInlineMessageMediaAuto) */
   final case class InputBotInlineMessageMediaAuto(
-    invert_media: nt.InvertMedia = nt.InvertMedia(false),
+    invertMedia: nt.InvertMedia = nt.InvertMedia(false),
     message: nt.Message,
     entities: Option[Vector[tl.MessageEntity]] = None,
-    reply_markup: Option[tl.ReplyMarkup] = None
+    replyMarkup: Option[tl.ReplyMarkup] = None
   ) extends stelegram.tl.core.messaging.content.inline.queries.inputs.InputBotInlineMessage:
     val constructorId: nt.ConstructorId = nt.ConstructorId(864077702)
+
   /** [Telegram TL constructor · inputBotInlineMessageText](https://core.telegram.org/constructor/inputBotInlineMessageText) */
   final case class InputBotInlineMessageText(
-    no_webpage: nt.NoWebpage = nt.NoWebpage(false),
-    invert_media: nt.InvertMedia = nt.InvertMedia(false),
+    noWebpage: nt.NoWebpage = nt.NoWebpage(false),
+    invertMedia: nt.InvertMedia = nt.InvertMedia(false),
     message: nt.Message,
     entities: Option[Vector[tl.MessageEntity]] = None,
-    reply_markup: Option[tl.ReplyMarkup] = None
+    replyMarkup: Option[tl.ReplyMarkup] = None
   ) extends stelegram.tl.core.messaging.content.inline.queries.inputs.InputBotInlineMessage:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1036876423)
+
   /** [Telegram TL constructor · inputBotInlineMessageMediaGeo](https://core.telegram.org/constructor/inputBotInlineMessageMediaGeo) */
   final case class InputBotInlineMessageMediaGeo(
-    geo_point: tl.InputGeoPoint,
+    geoPoint: tl.InputGeoPoint,
     heading: Option[nt.HeadingInt] = None,
     period: Option[nt.Period] = None,
-    proximity_notification_radius: Option[nt.ProximityNotificationRadius] = None,
-    reply_markup: Option[tl.ReplyMarkup] = None
+    proximityNotificationRadius: Option[nt.ProximityNotificationRadius] = None,
+    replyMarkup: Option[tl.ReplyMarkup] = None
   ) extends stelegram.tl.core.messaging.content.inline.queries.inputs.InputBotInlineMessage:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1768777083)
+
   /** [Telegram TL constructor · inputBotInlineMessageMediaVenue](https://core.telegram.org/constructor/inputBotInlineMessageMediaVenue) */
   final case class InputBotInlineMessageMediaVenue(
-    geo_point: tl.InputGeoPoint,
+    geoPoint: tl.InputGeoPoint,
     title: nt.Title,
     address: nt.Address,
     provider: nt.Provider,
-    venue_id: nt.VenueId,
-    venue_type: nt.VenueType,
-    reply_markup: Option[tl.ReplyMarkup] = None
+    venueId: nt.VenueId,
+    venueType: nt.VenueType,
+    replyMarkup: Option[tl.ReplyMarkup] = None
   ) extends stelegram.tl.core.messaging.content.inline.queries.inputs.InputBotInlineMessage:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1098628881)
+
   /** [Telegram TL constructor · inputBotInlineMessageMediaContact](https://core.telegram.org/constructor/inputBotInlineMessageMediaContact) */
   final case class InputBotInlineMessageMediaContact(
-    phone_number: nt.PhoneNumber,
-    first_name: nt.FirstName,
-    last_name: nt.LastName,
+    phoneNumber: nt.PhoneNumber,
+    firstName: nt.FirstName,
+    lastName: nt.LastName,
     vcard: nt.Vcard,
-    reply_markup: Option[tl.ReplyMarkup] = None
+    replyMarkup: Option[tl.ReplyMarkup] = None
   ) extends stelegram.tl.core.messaging.content.inline.queries.inputs.InputBotInlineMessage:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1494368259)
+
   /** [Telegram TL constructor · inputBotInlineMessageGame](https://core.telegram.org/constructor/inputBotInlineMessageGame) */
   final case class InputBotInlineMessageGame(
-    reply_markup: Option[tl.ReplyMarkup] = None
+    replyMarkup: Option[tl.ReplyMarkup] = None
   ) extends stelegram.tl.core.messaging.content.inline.queries.inputs.InputBotInlineMessage:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1262639204)
+
   /** [Telegram TL constructor · inputBotInlineMessageMediaInvoice](https://core.telegram.org/constructor/inputBotInlineMessageMediaInvoice) */
   final case class InputBotInlineMessageMediaInvoice(
     title: nt.Title,
@@ -69,19 +76,20 @@ object InputBotInlineMessage:
     invoice: tl.Invoice,
     payload: nt.PayloadBytes,
     provider: nt.Provider,
-    provider_data: tl.DataJSON,
-    reply_markup: Option[tl.ReplyMarkup] = None
+    providerData: tl.DataJSON,
+    replyMarkup: Option[tl.ReplyMarkup] = None
   ) extends stelegram.tl.core.messaging.content.inline.queries.inputs.InputBotInlineMessage:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-672693723)
+
   /** [Telegram TL constructor · inputBotInlineMessageMediaWebPage](https://core.telegram.org/constructor/inputBotInlineMessageMediaWebPage) */
   final case class InputBotInlineMessageMediaWebPage(
-    invert_media: nt.InvertMedia = nt.InvertMedia(false),
-    force_large_media: nt.ForceLargeMedia = nt.ForceLargeMedia(false),
-    force_small_media: nt.ForceSmallMedia = nt.ForceSmallMedia(false),
+    invertMedia: nt.InvertMedia = nt.InvertMedia(false),
+    forceLargeMedia: nt.ForceLargeMedia = nt.ForceLargeMedia(false),
+    forceSmallMedia: nt.ForceSmallMedia = nt.ForceSmallMedia(false),
     optional: nt.Optional = nt.Optional(false),
     message: nt.Message,
     entities: Option[Vector[tl.MessageEntity]] = None,
     url: nt.Url,
-    reply_markup: Option[tl.ReplyMarkup] = None
+    replyMarkup: Option[tl.ReplyMarkup] = None
   ) extends stelegram.tl.core.messaging.content.inline.queries.inputs.InputBotInlineMessage:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1109605104)

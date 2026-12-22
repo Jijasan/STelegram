@@ -317,8 +317,7 @@ export function scalarDirectory(pkg) {
     .replace(/^types\.commerce\.payments\.(?=partners|withdrawals)/, 'types.commerce.payments.settlement.')
 }
 
-// Keep Scala packages stable. Large scalar families use a directory per
-// representation, with alphabetical ranges only where a directory overflows.
+// Alphabetical ranges are also Scala package identifiers.
 export function scalarFolders(names, types) {
   const paths = new Map()
   function split(dir, entries) {
@@ -337,7 +336,7 @@ export function scalarFolders(names, types) {
       const start = boundary(i), end = boundary(i + 1)
       const first = prefix(entries[start], entries[end - 1], entries[start - 1])
       const last = prefix(entries[end - 1], entries[start], entries[end])
-      split(dir + '/' + first + '-' + last, entries.slice(start, end))
+      split(dir + '/' + first.toLowerCase() + 'To' + last, entries.slice(start, end))
     }
   }
   if (names.length <= 5) split('', names)

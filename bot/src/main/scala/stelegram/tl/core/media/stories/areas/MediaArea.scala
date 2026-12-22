@@ -10,6 +10,7 @@ import stelegram.types as nt
 sealed trait MediaArea extends stelegram.tl.core.platform.common.TlObject
 
 object MediaArea:
+
   /** [Telegram TL constructor · mediaAreaVenue](https://core.telegram.org/constructor/mediaAreaVenue) */
   final case class MediaAreaVenue(
     coordinates: tl.MediaAreaCoordinates,
@@ -17,17 +18,19 @@ object MediaArea:
     title: nt.Title,
     address: nt.Address,
     provider: nt.Provider,
-    venue_id: nt.VenueId,
-    venue_type: nt.VenueType
+    venueId: nt.VenueId,
+    venueType: nt.VenueType
   ) extends stelegram.tl.core.media.stories.areas.MediaArea:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1098720356)
+
   /** [Telegram TL constructor · inputMediaAreaVenue](https://core.telegram.org/constructor/inputMediaAreaVenue) */
   final case class InputMediaAreaVenue(
     coordinates: tl.MediaAreaCoordinates,
-    query_id: nt.QueryIdLong,
-    result_id: nt.ResultId
+    queryId: nt.QueryIdLong,
+    resultId: nt.ResultId
   ) extends stelegram.tl.core.media.stories.areas.MediaArea:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1300094593)
+
   /** [Telegram TL constructor · mediaAreaGeoPoint](https://core.telegram.org/constructor/mediaAreaGeoPoint) */
   final case class MediaAreaGeoPoint(
     coordinates: tl.MediaAreaCoordinates,
@@ -35,6 +38,7 @@ object MediaArea:
     address: Option[tl.GeoPointAddress] = None
   ) extends stelegram.tl.core.media.stories.areas.MediaArea:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-891992787)
+
   /** [Telegram TL constructor · mediaAreaSuggestedReaction](https://core.telegram.org/constructor/mediaAreaSuggestedReaction) */
   final case class MediaAreaSuggestedReaction(
     dark: nt.Dark = nt.Dark(false),
@@ -43,34 +47,39 @@ object MediaArea:
     reaction: tl.Reaction
   ) extends stelegram.tl.core.media.stories.areas.MediaArea:
     val constructorId: nt.ConstructorId = nt.ConstructorId(340088945)
+
   /** [Telegram TL constructor · mediaAreaChannelPost](https://core.telegram.org/constructor/mediaAreaChannelPost) */
   final case class MediaAreaChannelPost(
     coordinates: tl.MediaAreaCoordinates,
-    channel_id: nt.ChannelId,
-    msg_id: nt.MsgId
+    channelId: nt.ChannelId,
+    msgId: nt.MsgId
   ) extends stelegram.tl.core.media.stories.areas.MediaArea:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1996756655)
+
   /** [Telegram TL constructor · inputMediaAreaChannelPost](https://core.telegram.org/constructor/inputMediaAreaChannelPost) */
   final case class InputMediaAreaChannelPost(
     coordinates: tl.MediaAreaCoordinates,
     channel: tl.InputChannel,
-    msg_id: nt.MsgId
+    msgId: nt.MsgId
   ) extends stelegram.tl.core.media.stories.areas.MediaArea:
     val constructorId: nt.ConstructorId = nt.ConstructorId(577893055)
+
   /** [Telegram TL constructor · mediaAreaUrl](https://core.telegram.org/constructor/mediaAreaUrl) */
   final case class MediaAreaUrl(
     coordinates: tl.MediaAreaCoordinates,
     url: nt.Url
   ) extends stelegram.tl.core.media.stories.areas.MediaArea:
     val constructorId: nt.ConstructorId = nt.ConstructorId(926421125)
+
   /** [Telegram TL constructor · mediaAreaWeather](https://core.telegram.org/constructor/mediaAreaWeather) */
   final case class MediaAreaWeather(
     coordinates: tl.MediaAreaCoordinates,
     emoji: nt.Emoji,
-    temperature_c: nt.TemperatureC,
+    temperatureC: nt.TemperatureC,
     color: nt.ColorInt
   ) extends stelegram.tl.core.media.stories.areas.MediaArea:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1235637404)
+
   /** [Telegram TL constructor · mediaAreaStarGift](https://core.telegram.org/constructor/mediaAreaStarGift) */
   final case class MediaAreaStarGift(
     coordinates: tl.MediaAreaCoordinates,

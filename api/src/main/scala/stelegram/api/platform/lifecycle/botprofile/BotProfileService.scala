@@ -7,22 +7,31 @@ import stelegram.api.platform.lifecycle.botprofile.domain.requests.*
 import stelegram.api.platform.lifecycle.botprofile.domain.responses.*
 
 trait BotProfileService[F[_]]:
+
   /** [Telegram Bot API · setMySettings](https://core.telegram.org/bots/api#setmysettings) */
   def setMySettings(request: SetMySettingsRequest): F[SetMySettingsResponse]
+
   /** [Telegram Bot API · setMyName](https://core.telegram.org/bots/api#setmyname) */
   def setMyName(request: SetMyNameRequest): F[SetMyNameResponse]
+
   /** [Telegram Bot API · getMyName](https://core.telegram.org/bots/api#getmyname) */
   def getMyName(request: GetMyNameRequest): F[GetMyNameResponse]
+
   /** [Telegram Bot API · setMyDescription](https://core.telegram.org/bots/api#setmydescription) */
   def setMyDescription(request: SetMyDescriptionRequest): F[SetMyDescriptionResponse]
+
   /** [Telegram Bot API · getMyDescription](https://core.telegram.org/bots/api#getmydescription) */
   def getMyDescription(request: GetMyDescriptionRequest): F[GetMyDescriptionResponse]
+
   /** [Telegram Bot API · setMyShortDescription](https://core.telegram.org/bots/api#setmyshortdescription) */
   def setMyShortDescription(request: SetMyShortDescriptionRequest): F[SetMyShortDescriptionResponse]
+
   /** [Telegram Bot API · getMyShortDescription](https://core.telegram.org/bots/api#getmyshortdescription) */
   def getMyShortDescription(request: GetMyShortDescriptionRequest): F[GetMyShortDescriptionResponse]
+
   /** [Telegram Bot API · setMyProfilePhoto](https://core.telegram.org/bots/api#setmyprofilephoto) */
   def setMyProfilePhoto(request: SetMyProfilePhotoRequest): F[SetMyProfilePhotoResponse]
+
   /** [Telegram Bot API · removeMyProfilePhoto](https://core.telegram.org/bots/api#removemyprofilephoto) */
   def removeMyProfilePhoto(request: RemoveMyProfilePhotoRequest): F[RemoveMyProfilePhotoResponse]
 

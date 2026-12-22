@@ -5,6 +5,8 @@ package bot
 package messaging.content.rich.blocks.quotes
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 
 /** [Telegram Bot API · RichBlockBlockQuotation](https://core.telegram.org/bots/api#richblockblockquotation) */
 final case class RichBlockBlockQuotation(
@@ -14,4 +16,4 @@ final case class RichBlockBlockQuotation(
 )
 
 object RichBlockBlockQuotation:
-  given decoder: Decoder[RichBlockBlockQuotation] = Decoder.derived
+  given decoder: Decoder[RichBlockBlockQuotation] = ConfiguredDecoder.derived

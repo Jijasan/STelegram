@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package platform.apps
+package platform.apps.fields.labels
 
 object VersionStringHolder:
   opaque type VersionString = String
@@ -13,5 +13,4 @@ object VersionStringHolder:
   extension (v: VersionString)
     def value: String = v
 
-type VersionString = VersionStringHolder.VersionString
-val VersionString: VersionStringHolder.VersionString.type = VersionStringHolder.VersionString
+export VersionStringHolder.VersionString

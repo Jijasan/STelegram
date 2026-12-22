@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.assets.stickers.inputs
+package media.assets.stickers.inputs.fields.labels
 
 object FormatHolder:
   opaque type Format = String
@@ -13,5 +13,4 @@ object FormatHolder:
   extension (v: Format)
     def value: String = v
 
-type Format = FormatHolder.Format
-val Format: FormatHolder.Format.type = FormatHolder.Format
+export FormatHolder.Format

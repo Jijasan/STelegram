@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.content.polls.options
+package messaging.content.polls.options.fields.identifiers
 
 import io.circe.Decoder
 
@@ -17,5 +17,4 @@ object OptionPersistentIdHolder:
   extension (v: OptionPersistentId)
     def value: String = v
 
-type OptionPersistentId = OptionPersistentIdHolder.OptionPersistentId
-val OptionPersistentId: OptionPersistentIdHolder.OptionPersistentId.type = OptionPersistentIdHolder.OptionPersistentId
+export OptionPersistentIdHolder.OptionPersistentId

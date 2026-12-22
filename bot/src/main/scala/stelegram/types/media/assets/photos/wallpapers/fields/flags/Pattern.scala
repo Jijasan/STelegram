@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.assets.photos.wallpapers
+package media.assets.photos.wallpapers.fields.flags
 
 object PatternHolder:
   opaque type Pattern = Boolean
@@ -13,5 +13,4 @@ object PatternHolder:
   extension (v: Pattern)
     def value: Boolean = v
 
-type Pattern = PatternHolder.Pattern
-val Pattern: PatternHolder.Pattern.type = PatternHolder.Pattern
+export PatternHolder.Pattern

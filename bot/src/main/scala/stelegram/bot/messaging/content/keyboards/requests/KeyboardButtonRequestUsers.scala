@@ -5,18 +5,20 @@ package bot
 package messaging.content.keyboards.requests
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · KeyboardButtonRequestUsers](https://core.telegram.org/bots/api#keyboardbuttonrequestusers) */
 final case class KeyboardButtonRequestUsers(
-  request_id: nt.RequestId,
-  user_is_bot: Option[nt.UserIsBot] = None,
-  user_is_premium: Option[nt.UserIsPremium] = None,
-  max_quantity: Option[nt.MaxQuantity] = None,
-  request_name: Option[nt.RequestName] = None,
-  request_username: Option[nt.RequestUsername] = None,
-  request_photo: Option[nt.RequestPhoto] = None
+  requestId: nt.RequestId,
+  userIsBot: Option[nt.UserIsBot] = None,
+  userIsPremium: Option[nt.UserIsPremium] = None,
+  maxQuantity: Option[nt.MaxQuantity] = None,
+  requestName: Option[nt.RequestName] = None,
+  requestUsername: Option[nt.RequestUsername] = None,
+  requestPhoto: Option[nt.RequestPhoto] = None
 )
 
 object KeyboardButtonRequestUsers:
-  given encoder: Encoder.AsObject[KeyboardButtonRequestUsers] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[KeyboardButtonRequestUsers] = ConfiguredEncoder.derived

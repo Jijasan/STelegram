@@ -3,21 +3,23 @@
 package stelegram.api.accounts.profiles.stories.domain.requests
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.api.BotMethod
 import stelegram.api.accounts.profiles.stories.domain.responses.RepostStoryResponse
 import stelegram.types as nt
 
 /** Parameters for [repostStory](https://core.telegram.org/bots/api#repoststory). */
 final case class RepostStoryRequest(
-  business_connection_id: nt.BusinessConnectionId,
-  from_chat_id: nt.ChatId,
-  from_story_id: nt.StoryId,
-  active_period: nt.ActivePeriod,
-  post_to_chat_page: Option[nt.PostToChatPage] = None,
-  protect_content: Option[nt.ProtectContent] = None
+  businessConnectionId: nt.BusinessConnectionId,
+  fromChatId: nt.ChatId,
+  fromStoryId: nt.StoryId,
+  activePeriod: nt.ActivePeriod,
+  postToChatPage: Option[nt.PostToChatPage] = None,
+  protectContent: Option[nt.ProtectContent] = None
 )
 
 object RepostStoryRequest:
-  given encoder: Encoder.AsObject[RepostStoryRequest] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[RepostStoryRequest] = ConfiguredEncoder.derived
   given method: BotMethod[RepostStoryRequest, RepostStoryResponse] =
     BotMethod(nt.BotMethodName("repostStory"))

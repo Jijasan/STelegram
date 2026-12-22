@@ -9,6 +9,7 @@ import stelegram.types as nt
 sealed trait BotInfo extends stelegram.tl.core.platform.common.TlObject
 
 object BotInfo:
+
   /** [Telegram TL constructor · bots.botInfo](https://core.telegram.org/constructor/bots.botInfo) */
   final case class BotInfo(
     name: nt.Name,

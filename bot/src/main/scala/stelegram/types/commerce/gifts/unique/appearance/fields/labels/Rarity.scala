@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package commerce.gifts.unique.appearance
+package commerce.gifts.unique.appearance.fields.labels
 
 import io.circe.Decoder
 
@@ -17,5 +17,4 @@ object RarityHolder:
   extension (v: Rarity)
     def value: String = v
 
-type Rarity = RarityHolder.Rarity
-val Rarity: RarityHolder.Rarity.type = RarityHolder.Rarity
+export RarityHolder.Rarity

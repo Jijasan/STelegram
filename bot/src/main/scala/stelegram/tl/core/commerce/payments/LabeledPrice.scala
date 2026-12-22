@@ -10,6 +10,7 @@ import stelegram.types as nt
 sealed trait LabeledPrice extends stelegram.tl.core.platform.common.TlObject
 
 object LabeledPrice:
+
   /** [Telegram TL constructor · labeledPrice](https://core.telegram.org/constructor/labeledPrice) */
   final case class LabeledPrice(
     label: nt.Label,

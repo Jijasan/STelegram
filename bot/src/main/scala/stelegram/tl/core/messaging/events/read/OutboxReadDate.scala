@@ -10,6 +10,7 @@ import stelegram.types as nt
 sealed trait OutboxReadDate extends stelegram.tl.core.platform.common.TlObject
 
 object OutboxReadDate:
+
   /** [Telegram TL constructor · outboxReadDate](https://core.telegram.org/constructor/outboxReadDate) */
   final case class OutboxReadDate(
     date: nt.DateInt

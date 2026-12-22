@@ -9,6 +9,6 @@ import stelegram.types as nt
 /** [Telegram Bot API · TransactionPartnerAffiliateProgram](https://core.telegram.org/bots/api#transactionpartneraffiliateprogram) */
 final case class TransactionPartnerAffiliateProgram(
   `type`: "affiliate_program" = "affiliate_program",
-  sponsor_user: Option[User] = None,
-  commission_per_mille: nt.CommissionPerMille
+  sponsorUser: Option[User] = None,
+  commissionPerMille: nt.CommissionPerMille
 )

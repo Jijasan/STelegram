@@ -10,14 +10,15 @@ import stelegram.types as nt
 sealed trait MessageReplies extends stelegram.tl.core.platform.common.TlObject
 
 object MessageReplies:
+
   /** [Telegram TL constructor · messageReplies](https://core.telegram.org/constructor/messageReplies) */
   final case class MessageReplies(
     comments: nt.Comments = nt.Comments(false),
     replies: nt.Replies,
-    replies_pts: nt.RepliesPts,
-    recent_repliers: Option[Vector[tl.Peer]] = None,
-    channel_id: Option[nt.ChannelId] = None,
-    max_id: Option[nt.MaxId] = None,
-    read_max_id: Option[nt.ReadMaxId] = None
+    repliesPts: nt.RepliesPts,
+    recentRepliers: Option[Vector[tl.Peer]] = None,
+    channelId: Option[nt.ChannelId] = None,
+    maxId: Option[nt.MaxId] = None,
+    readMaxId: Option[nt.ReadMaxId] = None
   ) extends stelegram.tl.core.messaging.messages.MessageReplies:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-2083123262)

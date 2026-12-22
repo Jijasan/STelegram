@@ -10,23 +10,25 @@ import stelegram.types as nt
 sealed trait SavedDialog extends stelegram.tl.core.platform.common.TlObject
 
 object SavedDialog:
+
   /** [Telegram TL constructor · savedDialog](https://core.telegram.org/constructor/savedDialog) */
   final case class SavedDialog(
     pinned: nt.Pinned = nt.Pinned(false),
     peer: tl.Peer,
-    top_message: nt.TopMessage
+    topMessage: nt.TopMessage
   ) extends stelegram.tl.core.chats.groups.dialogs.SavedDialog:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1115174036)
+
   /** [Telegram TL constructor · monoForumDialog](https://core.telegram.org/constructor/monoForumDialog) */
   final case class MonoForumDialog(
-    unread_mark: nt.UnreadMark = nt.UnreadMark(false),
-    nopaid_messages_exception: nt.NopaidMessagesException = nt.NopaidMessagesException(false),
+    unreadMark: nt.UnreadMark = nt.UnreadMark(false),
+    nopaidMessagesException: nt.NopaidMessagesException = nt.NopaidMessagesException(false),
     peer: tl.Peer,
-    top_message: nt.TopMessage,
-    read_inbox_max_id: nt.ReadInboxMaxId,
-    read_outbox_max_id: nt.ReadOutboxMaxId,
-    unread_count: nt.UnreadCount,
-    unread_reactions_count: nt.UnreadReactionsCount,
+    topMessage: nt.TopMessage,
+    readInboxMaxId: nt.ReadInboxMaxId,
+    readOutboxMaxId: nt.ReadOutboxMaxId,
+    unreadCount: nt.UnreadCount,
+    unreadReactionsCount: nt.UnreadReactionsCount,
     draft: Option[tl.DraftMessage] = None
   ) extends stelegram.tl.core.chats.groups.dialogs.SavedDialog:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1681948327)

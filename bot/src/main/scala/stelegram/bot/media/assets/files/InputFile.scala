@@ -11,6 +11,7 @@ import stelegram.types as nt
 final case class InputFile(filename: nt.FileName, bytes: nt.Bytes)
 
 object InputFile:
+
   // Uploaded bytes travel as multipart parts, never as JSON fields.
   given encoder: Encoder[InputFile] = Encoder.instance(_ => Json.Null)
   given fileOrReference: Encoder[InputFile | nt.Media] = Encoder.instance {

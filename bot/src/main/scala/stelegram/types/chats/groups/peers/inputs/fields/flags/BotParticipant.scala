@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package chats.groups.peers.inputs
+package chats.groups.peers.inputs.fields.flags
 
 object BotParticipantHolder:
   opaque type BotParticipant = Boolean
@@ -13,5 +13,4 @@ object BotParticipantHolder:
   extension (v: BotParticipant)
     def value: Boolean = v
 
-type BotParticipant = BotParticipantHolder.BotParticipant
-val BotParticipant: BotParticipantHolder.BotParticipant.type = BotParticipantHolder.BotParticipant
+export BotParticipantHolder.BotParticipant

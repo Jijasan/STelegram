@@ -17,5 +17,4 @@ object ClosingMinuteHolder:
   extension (v: ClosingMinute)
     def value: Long = v
 
-type ClosingMinute = ClosingMinuteHolder.ClosingMinute
-val ClosingMinute: ClosingMinuteHolder.ClosingMinute.type = ClosingMinuteHolder.ClosingMinute
+export ClosingMinuteHolder.ClosingMinute

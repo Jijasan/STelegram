@@ -10,9 +10,10 @@ import stelegram.types as nt
 sealed trait ContactStatus extends stelegram.tl.core.platform.common.TlObject
 
 object ContactStatus:
+
   /** [Telegram TL constructor · contactStatus](https://core.telegram.org/constructor/contactStatus) */
   final case class ContactStatus(
-    user_id: nt.UserId,
+    userId: nt.UserId,
     status: tl.UserStatus
   ) extends stelegram.tl.core.platform.identity.users.contacts.ContactStatus:
     val constructorId: nt.ConstructorId = nt.ConstructorId(383348795)

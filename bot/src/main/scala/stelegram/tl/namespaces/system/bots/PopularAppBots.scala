@@ -9,9 +9,10 @@ import stelegram.types as nt
 sealed trait PopularAppBots extends stelegram.tl.core.platform.common.TlObject
 
 object PopularAppBots:
+
   /** [Telegram TL constructor · bots.popularAppBots](https://core.telegram.org/constructor/bots.popularAppBots) */
   final case class PopularAppBots(
-    next_offset: Option[nt.NextOffset] = None,
+    nextOffset: Option[nt.NextOffset] = None,
     users: Vector[tl.User]
   ) extends stelegram.tl.namespaces.system.bots.PopularAppBots:
     val constructorId: nt.ConstructorId = nt.ConstructorId(428978491)

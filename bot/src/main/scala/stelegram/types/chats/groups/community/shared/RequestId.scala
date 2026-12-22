@@ -18,5 +18,4 @@ object RequestIdHolder:
   extension (v: RequestId)
     def value: Long = v
 
-type RequestId = RequestIdHolder.RequestId
-val RequestId: RequestIdHolder.RequestId.type = RequestIdHolder.RequestId
+export RequestIdHolder.RequestId

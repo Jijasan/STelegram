@@ -10,6 +10,7 @@ import stelegram.types as nt
 sealed trait PageTableRow extends stelegram.tl.core.platform.common.TlObject
 
 object PageTableRow:
+
   /** [Telegram TL constructor · pageTableRow](https://core.telegram.org/constructor/pageTableRow) */
   final case class PageTableRow(
     cells: Vector[tl.PageTableCell]

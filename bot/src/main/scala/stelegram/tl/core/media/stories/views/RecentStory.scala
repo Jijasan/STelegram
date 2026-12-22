@@ -10,9 +10,10 @@ import stelegram.types as nt
 sealed trait RecentStory extends stelegram.tl.core.platform.common.TlObject
 
 object RecentStory:
+
   /** [Telegram TL constructor · recentStory](https://core.telegram.org/constructor/recentStory) */
   final case class RecentStory(
     live: nt.Live = nt.Live(false),
-    max_id: Option[nt.MaxId] = None
+    maxId: Option[nt.MaxId] = None
   ) extends stelegram.tl.core.media.stories.views.RecentStory:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1897752877)

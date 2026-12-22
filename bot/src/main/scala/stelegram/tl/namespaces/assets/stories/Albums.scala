@@ -9,9 +9,11 @@ import stelegram.types as nt
 sealed trait Albums extends stelegram.tl.core.platform.common.TlObject
 
 object Albums:
+
   /** [Telegram TL constructor · stories.albumsNotModified](https://core.telegram.org/constructor/stories.albumsNotModified) */
   case object AlbumsNotModified extends stelegram.tl.namespaces.assets.stories.Albums:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1448008427)
+
   /** [Telegram TL constructor · stories.albums](https://core.telegram.org/constructor/stories.albums) */
   final case class Albums(
     hash: nt.HashLong,

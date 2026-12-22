@@ -5,6 +5,9 @@ package bot
 package messaging.messages.entities
 
 import io.circe.{Decoder, Encoder}
+import io.circe.derivation.ConfiguredDecoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · MessageEntity](https://core.telegram.org/bots/api#messageentity) */
@@ -15,11 +18,11 @@ final case class MessageEntity(
   url: Option[nt.Url] = None,
   user: Option[User] = None,
   language: Option[nt.Language] = None,
-  custom_emoji_id: Option[nt.CustomEmojiId] = None,
-  unix_time: Option[nt.UnixTime] = None,
-  date_time_format: Option[nt.DateTimeFormat] = None
+  customEmojiId: Option[nt.CustomEmojiId] = None,
+  unixTime: Option[nt.UnixTime] = None,
+  dateTimeFormat: Option[nt.DateTimeFormat] = None
 )
 
 object MessageEntity:
-  given encoder: Encoder.AsObject[MessageEntity] = Encoder.AsObject.derived
-  given decoder: Decoder[MessageEntity] = Decoder.derived
+  given encoder: Encoder.AsObject[MessageEntity] = ConfiguredEncoder.derived
+  given decoder: Decoder[MessageEntity] = ConfiguredDecoder.derived

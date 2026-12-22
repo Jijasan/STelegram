@@ -10,10 +10,11 @@ import stelegram.types as nt
 sealed trait PeerStories extends stelegram.tl.core.platform.common.TlObject
 
 object PeerStories:
+
   /** [Telegram TL constructor · peerStories](https://core.telegram.org/constructor/peerStories) */
   final case class PeerStories(
     peer: tl.Peer,
-    max_read_id: Option[nt.MaxReadId] = None,
+    maxReadId: Option[nt.MaxReadId] = None,
     stories: Vector[tl.StoryItem]
   ) extends stelegram.tl.core.media.stories.views.PeerStories:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1707742823)

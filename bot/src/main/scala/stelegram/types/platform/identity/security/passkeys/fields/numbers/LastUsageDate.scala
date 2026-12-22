@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package platform.identity.security.passkeys
+package platform.identity.security.passkeys.fields.numbers
 
 object LastUsageDateHolder:
   opaque type LastUsageDate = Int
@@ -13,5 +13,4 @@ object LastUsageDateHolder:
   extension (v: LastUsageDate)
     def value: Int = v
 
-type LastUsageDate = LastUsageDateHolder.LastUsageDate
-val LastUsageDate: LastUsageDateHolder.LastUsageDate.type = LastUsageDateHolder.LastUsageDate
+export LastUsageDateHolder.LastUsageDate

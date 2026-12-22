@@ -13,5 +13,4 @@ object ParticipantsHolder:
   extension (v: Participants)
     def value: Long = v
 
-type Participants = ParticipantsHolder.Participants
-val Participants: ParticipantsHolder.Participants.type = ParticipantsHolder.Participants
+export ParticipantsHolder.Participants

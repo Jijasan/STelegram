@@ -10,6 +10,7 @@ import stelegram.types as nt
 sealed trait DialogFilterSuggested extends stelegram.tl.core.platform.common.TlObject
 
 object DialogFilterSuggested:
+
   /** [Telegram TL constructor · dialogFilterSuggested](https://core.telegram.org/constructor/dialogFilterSuggested) */
   final case class DialogFilterSuggested(
     filter: tl.DialogFilter,

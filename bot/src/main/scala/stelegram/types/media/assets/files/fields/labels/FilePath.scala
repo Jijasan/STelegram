@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.assets.files
+package media.assets.files.fields.labels
 
 import io.circe.Decoder
 
@@ -17,5 +17,4 @@ object FilePathHolder:
   extension (v: FilePath)
     def value: String = v
 
-type FilePath = FilePathHolder.FilePath
-val FilePath: FilePathHolder.FilePath.type = FilePathHolder.FilePath
+export FilePathHolder.FilePath

@@ -10,17 +10,20 @@ import stelegram.types as nt
 sealed trait InputSavedStarGift extends stelegram.tl.core.platform.common.TlObject
 
 object InputSavedStarGift:
+
   /** [Telegram TL constructor · inputSavedStarGiftUser](https://core.telegram.org/constructor/inputSavedStarGiftUser) */
   final case class InputSavedStarGiftUser(
-    msg_id: nt.MsgId
+    msgId: nt.MsgId
   ) extends stelegram.tl.core.commerce.gifts.owned.InputSavedStarGift:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1764202389)
+
   /** [Telegram TL constructor · inputSavedStarGiftChat](https://core.telegram.org/constructor/inputSavedStarGiftChat) */
   final case class InputSavedStarGiftChat(
     peer: tl.InputPeer,
-    saved_id: nt.SavedId
+    savedId: nt.SavedId
   ) extends stelegram.tl.core.commerce.gifts.owned.InputSavedStarGift:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-251549057)
+
   /** [Telegram TL constructor · inputSavedStarGiftSlug](https://core.telegram.org/constructor/inputSavedStarGiftSlug) */
   final case class InputSavedStarGiftSlug(
     slug: nt.Slug

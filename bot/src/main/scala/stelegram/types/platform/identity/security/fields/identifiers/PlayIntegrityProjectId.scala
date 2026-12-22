@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package platform.identity.security
+package platform.identity.security.fields.identifiers
 
 object PlayIntegrityProjectIdHolder:
   opaque type PlayIntegrityProjectId = Long
@@ -13,5 +13,4 @@ object PlayIntegrityProjectIdHolder:
   extension (v: PlayIntegrityProjectId)
     def value: Long = v
 
-type PlayIntegrityProjectId = PlayIntegrityProjectIdHolder.PlayIntegrityProjectId
-val PlayIntegrityProjectId: PlayIntegrityProjectIdHolder.PlayIntegrityProjectId.type = PlayIntegrityProjectIdHolder.PlayIntegrityProjectId
+export PlayIntegrityProjectIdHolder.PlayIntegrityProjectId

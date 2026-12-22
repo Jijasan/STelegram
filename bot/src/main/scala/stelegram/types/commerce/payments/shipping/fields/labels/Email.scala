@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package commerce.payments.shipping
+package commerce.payments.shipping.fields.labels
 
 import io.circe.Decoder
 
@@ -17,5 +17,4 @@ object EmailHolder:
   extension (v: Email)
     def value: String = v
 
-type Email = EmailHolder.Email
-val Email: EmailHolder.Email.type = EmailHolder.Email
+export EmailHolder.Email

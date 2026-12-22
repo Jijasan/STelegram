@@ -13,5 +13,4 @@ object CodeHolder:
   extension (v: Code)
     def value: Int = v
 
-type Code = CodeHolder.Code
-val Code: CodeHolder.Code.type = CodeHolder.Code
+export CodeHolder.Code

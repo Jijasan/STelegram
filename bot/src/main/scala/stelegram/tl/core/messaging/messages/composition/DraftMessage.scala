@@ -10,21 +10,23 @@ import stelegram.types as nt
 sealed trait DraftMessage extends stelegram.tl.core.platform.common.TlObject
 
 object DraftMessage:
+
   /** [Telegram TL constructor · draftMessageEmpty](https://core.telegram.org/constructor/draftMessageEmpty) */
   final case class DraftMessageEmpty(
     date: Option[nt.DateInt] = None
   ) extends stelegram.tl.core.messaging.messages.composition.DraftMessage:
     val constructorId: nt.ConstructorId = nt.ConstructorId(453805082)
+
   /** [Telegram TL constructor · draftMessage](https://core.telegram.org/constructor/draftMessage) */
   final case class DraftMessage(
-    no_webpage: nt.NoWebpage = nt.NoWebpage(false),
-    invert_media: nt.InvertMedia = nt.InvertMedia(false),
-    reply_to: Option[tl.InputReplyTo] = None,
+    noWebpage: nt.NoWebpage = nt.NoWebpage(false),
+    invertMedia: nt.InvertMedia = nt.InvertMedia(false),
+    replyTo: Option[tl.InputReplyTo] = None,
     message: nt.Message,
     entities: Option[Vector[tl.MessageEntity]] = None,
     media: Option[tl.InputMedia] = None,
     date: nt.DateInt,
     effect: Option[nt.Effect] = None,
-    suggested_post: Option[tl.SuggestedPost] = None
+    suggestedPost: Option[tl.SuggestedPost] = None
   ) extends stelegram.tl.core.messaging.messages.composition.DraftMessage:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1763006997)

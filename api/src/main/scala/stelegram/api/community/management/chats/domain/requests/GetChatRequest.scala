@@ -3,16 +3,18 @@
 package stelegram.api.community.management.chats.domain.requests
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.api.BotMethod
 import stelegram.api.community.management.chats.domain.responses.GetChatResponse
 import stelegram.types as nt
 
 /** Parameters for [getChat](https://core.telegram.org/bots/api#getchat). */
 final case class GetChatRequest(
-  chat_id: nt.ChatId | nt.ChatIdString
+  chatId: nt.ChatId | nt.ChatIdString
 )
 
 object GetChatRequest:
-  given encoder: Encoder.AsObject[GetChatRequest] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[GetChatRequest] = ConfiguredEncoder.derived
   given method: BotMethod[GetChatRequest, GetChatResponse] =
     BotMethod(nt.BotMethodName("getChat"))

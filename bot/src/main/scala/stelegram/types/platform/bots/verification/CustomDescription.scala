@@ -17,5 +17,4 @@ object CustomDescriptionHolder:
   extension (v: CustomDescription)
     def value: String = v
 
-type CustomDescription = CustomDescriptionHolder.CustomDescription
-val CustomDescription: CustomDescriptionHolder.CustomDescription.type = CustomDescriptionHolder.CustomDescription
+export CustomDescriptionHolder.CustomDescription

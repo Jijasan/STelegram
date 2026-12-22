@@ -7,5 +7,5 @@ package commerce.payments.partners.services
 /** [Telegram Bot API · TransactionPartnerFragment](https://core.telegram.org/bots/api#transactionpartnerfragment) */
 final case class TransactionPartnerFragment(
   `type`: "fragment" = "fragment",
-  withdrawal_state: Option[RevenueWithdrawalState] = None
+  withdrawalState: Option[RevenueWithdrawalState] = None
 )

@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.inputs.visual
+package media.inputs.visual.fields.flags
 
 import io.circe.Encoder
 
@@ -17,5 +17,4 @@ object ShowCaptionAboveMediaHolder:
   extension (v: ShowCaptionAboveMedia)
     def value: Boolean = v
 
-type ShowCaptionAboveMedia = ShowCaptionAboveMediaHolder.ShowCaptionAboveMedia
-val ShowCaptionAboveMedia: ShowCaptionAboveMediaHolder.ShowCaptionAboveMedia.type = ShowCaptionAboveMediaHolder.ShowCaptionAboveMedia
+export ShowCaptionAboveMediaHolder.ShowCaptionAboveMedia

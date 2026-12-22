@@ -10,6 +10,7 @@ import stelegram.types as nt
 sealed trait WallPaper extends stelegram.tl.core.platform.common.TlObject
 
 object WallPaper:
+
   /** [Telegram TL constructor · wallPaper](https://core.telegram.org/constructor/wallPaper) */
   final case class WallPaper(
     id: nt.WallPaperId,
@@ -17,12 +18,13 @@ object WallPaper:
     default: nt.Default = nt.Default(false),
     pattern: nt.Pattern = nt.Pattern(false),
     dark: nt.Dark = nt.Dark(false),
-    access_hash: nt.AccessHash,
+    accessHash: nt.AccessHash,
     slug: nt.Slug,
     document: tl.Document,
     settings: Option[tl.WallPaperSettings] = None
   ) extends stelegram.tl.core.media.assets.photos.wallpapers.WallPaper:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1539849235)
+
   /** [Telegram TL constructor · wallPaperNoFile](https://core.telegram.org/constructor/wallPaperNoFile) */
   final case class WallPaperNoFile(
     id: nt.WallPaperId,

@@ -10,21 +10,22 @@ import stelegram.types as nt
 sealed trait BusinessBotRights extends stelegram.tl.core.platform.common.TlObject
 
 object BusinessBotRights:
+
   /** [Telegram TL constructor · businessBotRights](https://core.telegram.org/constructor/businessBotRights) */
   final case class BusinessBotRights(
     reply: nt.Reply = nt.Reply(false),
-    read_messages: nt.ReadMessages = nt.ReadMessages(false),
-    delete_sent_messages: nt.DeleteSentMessages = nt.DeleteSentMessages(false),
-    delete_received_messages: nt.DeleteReceivedMessages = nt.DeleteReceivedMessages(false),
-    edit_name: nt.EditName = nt.EditName(false),
-    edit_bio: nt.EditBio = nt.EditBio(false),
-    edit_profile_photo: nt.EditProfilePhoto = nt.EditProfilePhoto(false),
-    edit_username: nt.EditUsername = nt.EditUsername(false),
-    view_gifts: nt.ViewGifts = nt.ViewGifts(false),
-    sell_gifts: nt.SellGifts = nt.SellGifts(false),
-    change_gift_settings: nt.ChangeGiftSettings = nt.ChangeGiftSettings(false),
-    transfer_and_upgrade_gifts: nt.TransferAndUpgradeGifts = nt.TransferAndUpgradeGifts(false),
-    transfer_stars: nt.TransferStarsBoolean = nt.TransferStarsBoolean(false),
-    manage_stories: nt.ManageStories = nt.ManageStories(false)
+    readMessages: nt.ReadMessages = nt.ReadMessages(false),
+    deleteSentMessages: nt.DeleteSentMessages = nt.DeleteSentMessages(false),
+    deleteReceivedMessages: nt.DeleteReceivedMessages = nt.DeleteReceivedMessages(false),
+    editName: nt.EditName = nt.EditName(false),
+    editBio: nt.EditBio = nt.EditBio(false),
+    editProfilePhoto: nt.EditProfilePhoto = nt.EditProfilePhoto(false),
+    editUsername: nt.EditUsername = nt.EditUsername(false),
+    viewGifts: nt.ViewGifts = nt.ViewGifts(false),
+    sellGifts: nt.SellGifts = nt.SellGifts(false),
+    changeGiftSettings: nt.ChangeGiftSettings = nt.ChangeGiftSettings(false),
+    transferAndUpgradeGifts: nt.TransferAndUpgradeGifts = nt.TransferAndUpgradeGifts(false),
+    transferStars: nt.TransferStarsBoolean = nt.TransferStarsBoolean(false),
+    manageStories: nt.ManageStories = nt.ManageStories(false)
   ) extends stelegram.tl.core.commerce.business.BusinessBotRights:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1604170505)

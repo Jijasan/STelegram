@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package platform.identity.security
+package platform.identity.security.fields.flags
 
 object HasPasswordHolder:
   opaque type HasPassword = Boolean
@@ -13,5 +13,4 @@ object HasPasswordHolder:
   extension (v: HasPassword)
     def value: Boolean = v
 
-type HasPassword = HasPasswordHolder.HasPassword
-val HasPassword: HasPasswordHolder.HasPassword.type = HasPasswordHolder.HasPassword
+export HasPasswordHolder.HasPassword

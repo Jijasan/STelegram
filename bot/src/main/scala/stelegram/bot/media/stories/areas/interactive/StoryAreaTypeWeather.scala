@@ -5,6 +5,8 @@ package bot
 package media.stories.areas.interactive
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · StoryAreaTypeWeather](https://core.telegram.org/bots/api#storyareatypeweather) */
@@ -12,8 +14,8 @@ final case class StoryAreaTypeWeather(
   `type`: "weather" = "weather",
   temperature: nt.Temperature,
   emoji: nt.Emoji,
-  background_color: nt.BackgroundColor
+  backgroundColor: nt.BackgroundColor
 )
 
 object StoryAreaTypeWeather:
-  given encoder: Encoder.AsObject[StoryAreaTypeWeather] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[StoryAreaTypeWeather] = ConfiguredEncoder.derived

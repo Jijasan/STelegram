@@ -5,16 +5,18 @@ package bot
 package messaging.content.inline.cached.visual
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · InlineQueryResultCachedSticker](https://core.telegram.org/bots/api#inlinequeryresultcachedsticker) */
 final case class InlineQueryResultCachedSticker(
   `type`: "sticker" = "sticker",
   id: nt.InlineQueryResultCachedStickerId,
-  sticker_file_id: nt.StickerFileId,
-  reply_markup: Option[InlineKeyboardMarkup] = None,
-  input_message_content: Option[InputMessageContent] = None
+  stickerFileId: nt.StickerFileId,
+  replyMarkup: Option[InlineKeyboardMarkup] = None,
+  inputMessageContent: Option[InputMessageContent] = None
 )
 
 object InlineQueryResultCachedSticker:
-  given encoder: Encoder.AsObject[InlineQueryResultCachedSticker] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[InlineQueryResultCachedSticker] = ConfiguredEncoder.derived

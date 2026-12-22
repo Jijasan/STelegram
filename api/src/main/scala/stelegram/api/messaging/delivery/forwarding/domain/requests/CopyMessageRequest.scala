@@ -3,6 +3,8 @@
 package stelegram.api.messaging.delivery.forwarding.domain.requests
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.api.BotMethod
 import stelegram.api.messaging.delivery.forwarding.domain.responses.CopyMessageResponse
 import stelegram.bot
@@ -10,27 +12,27 @@ import stelegram.types as nt
 
 /** Parameters for [copyMessage](https://core.telegram.org/bots/api#copymessage). */
 final case class CopyMessageRequest(
-  chat_id: nt.ChatId | nt.ChatIdString,
-  from_chat_id: nt.ChatId | nt.ChatIdString,
-  message_id: nt.MessageId,
-  message_thread_id: Option[nt.MessageThreadId] = None,
-  direct_messages_topic_id: Option[nt.TopicId] = None,
-  video_start_timestamp: Option[nt.StartTimestamp] = None,
+  chatId: nt.ChatId | nt.ChatIdString,
+  fromChatId: nt.ChatId | nt.ChatIdString,
+  messageId: nt.MessageId,
+  messageThreadId: Option[nt.MessageThreadId] = None,
+  directMessagesTopicId: Option[nt.TopicId] = None,
+  videoStartTimestamp: Option[nt.StartTimestamp] = None,
   caption: Option[nt.Caption] = None,
-  parse_mode: Option[nt.ParseMode] = None,
-  caption_entities: Vector[bot.MessageEntity] = Vector.empty,
-  show_caption_above_media: Option[nt.ShowCaptionAboveMedia] = None,
-  disable_notification: Option[nt.DisableNotification] = None,
-  protect_content: Option[nt.ProtectContent] = None,
-  allow_paid_broadcast: Option[nt.AllowPaidBroadcast] = None,
-  message_effect_id: Option[nt.EffectId] = None,
-  suggested_post_parameters: Option[bot.SuggestedPostParameters] = None,
-  reply_parameters: Option[bot.ReplyParameters] = None,
-  reply_markup: Option[bot.InlineKeyboardMarkup | bot.ReplyKeyboardMarkup | bot.ReplyKeyboardRemove | bot.ForceReply] = None
+  parseMode: Option[nt.ParseMode] = None,
+  captionEntities: Vector[bot.MessageEntity] = Vector.empty,
+  showCaptionAboveMedia: Option[nt.ShowCaptionAboveMedia] = None,
+  disableNotification: Option[nt.DisableNotification] = None,
+  protectContent: Option[nt.ProtectContent] = None,
+  allowPaidBroadcast: Option[nt.AllowPaidBroadcast] = None,
+  messageEffectId: Option[nt.EffectId] = None,
+  suggestedPostParameters: Option[bot.SuggestedPostParameters] = None,
+  replyParameters: Option[bot.ReplyParameters] = None,
+  replyMarkup: Option[bot.InlineKeyboardMarkup | bot.ReplyKeyboardMarkup | bot.ReplyKeyboardRemove | bot.ForceReply] = None
 )
 
 object CopyMessageRequest:
-  private given caption_entitiesEncoder: Encoder[Vector[bot.MessageEntity]] = stelegram.OptionalVector.encoder
-  given encoder: Encoder.AsObject[CopyMessageRequest] = Encoder.AsObject.derived
+  private given captionEntitiesEncoder: Encoder[Vector[bot.MessageEntity]] = stelegram.OptionalVector.encoder
+  given encoder: Encoder.AsObject[CopyMessageRequest] = ConfiguredEncoder.derived
   given method: BotMethod[CopyMessageRequest, CopyMessageResponse] =
     BotMethod(nt.BotMethodName("copyMessage"))

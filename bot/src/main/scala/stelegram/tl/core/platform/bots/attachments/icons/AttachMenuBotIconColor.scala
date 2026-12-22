@@ -10,6 +10,7 @@ import stelegram.types as nt
 sealed trait AttachMenuBotIconColor extends stelegram.tl.core.platform.common.TlObject
 
 object AttachMenuBotIconColor:
+
   /** [Telegram TL constructor · attachMenuBotIconColor](https://core.telegram.org/constructor/attachMenuBotIconColor) */
   final case class AttachMenuBotIconColor(
     name: nt.Name,

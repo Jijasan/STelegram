@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package messaging.content.inline.results.visual
+package messaging.content.inline.results.visual.fields.identifiers
 
 import io.circe.Encoder
 
@@ -17,5 +17,4 @@ object InlineQueryResultPhotoIdHolder:
   extension (v: InlineQueryResultPhotoId)
     def value: String = v
 
-type InlineQueryResultPhotoId = InlineQueryResultPhotoIdHolder.InlineQueryResultPhotoId
-val InlineQueryResultPhotoId: InlineQueryResultPhotoIdHolder.InlineQueryResultPhotoId.type = InlineQueryResultPhotoIdHolder.InlineQueryResultPhotoId
+export InlineQueryResultPhotoIdHolder.InlineQueryResultPhotoId

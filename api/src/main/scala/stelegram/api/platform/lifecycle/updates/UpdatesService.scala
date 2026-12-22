@@ -7,6 +7,7 @@ import stelegram.api.platform.lifecycle.updates.domain.requests.*
 import stelegram.api.platform.lifecycle.updates.domain.responses.*
 
 trait UpdatesService[F[_]]:
+
   /** [Telegram Bot API · getUpdates](https://core.telegram.org/bots/api#getupdates) */
   def getUpdates(request: GetUpdatesRequest): F[GetUpdatesResponse]
 

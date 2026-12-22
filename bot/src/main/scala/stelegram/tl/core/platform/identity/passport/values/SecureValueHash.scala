@@ -10,6 +10,7 @@ import stelegram.types as nt
 sealed trait SecureValueHash extends stelegram.tl.core.platform.common.TlObject
 
 object SecureValueHash:
+
   /** [Telegram TL constructor · secureValueHash](https://core.telegram.org/constructor/secureValueHash) */
   final case class SecureValueHash(
     `type`: tl.SecureValueType,

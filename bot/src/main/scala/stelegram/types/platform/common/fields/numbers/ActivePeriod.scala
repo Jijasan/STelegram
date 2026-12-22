@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package platform.common
+package platform.common.fields.numbers
 
 import io.circe.Encoder
 
@@ -17,5 +17,4 @@ object ActivePeriodHolder:
   extension (v: ActivePeriod)
     def value: Long = v
 
-type ActivePeriod = ActivePeriodHolder.ActivePeriod
-val ActivePeriod: ActivePeriodHolder.ActivePeriod.type = ActivePeriodHolder.ActivePeriod
+export ActivePeriodHolder.ActivePeriod

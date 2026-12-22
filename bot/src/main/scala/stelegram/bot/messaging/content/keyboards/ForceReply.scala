@@ -5,14 +5,16 @@ package bot
 package messaging.content.keyboards
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · ForceReply](https://core.telegram.org/bots/api#forcereply) */
 final case class ForceReply(
-  force_reply: true = true,
-  input_field_placeholder: Option[nt.InputFieldPlaceholder] = None,
+  forceReply: true = true,
+  inputFieldPlaceholder: Option[nt.InputFieldPlaceholder] = None,
   selective: Option[nt.Selective] = None
 )
 
 object ForceReply:
-  given encoder: Encoder.AsObject[ForceReply] = Encoder.AsObject.derived
+  given encoder: Encoder.AsObject[ForceReply] = ConfiguredEncoder.derived

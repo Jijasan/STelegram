@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package platform.identity.security.credentials
+package platform.identity.security.credentials.fields.flags
 
 object TranslationRequiredHolder:
   opaque type TranslationRequired = Boolean
@@ -13,5 +13,4 @@ object TranslationRequiredHolder:
   extension (v: TranslationRequired)
     def value: Boolean = v
 
-type TranslationRequired = TranslationRequiredHolder.TranslationRequired
-val TranslationRequired: TranslationRequiredHolder.TranslationRequired.type = TranslationRequiredHolder.TranslationRequired
+export TranslationRequiredHolder.TranslationRequired

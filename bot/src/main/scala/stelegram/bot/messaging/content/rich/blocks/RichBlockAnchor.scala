@@ -5,6 +5,8 @@ package bot
 package messaging.content.rich.blocks
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · RichBlockAnchor](https://core.telegram.org/bots/api#richblockanchor) */
@@ -14,4 +16,4 @@ final case class RichBlockAnchor(
 )
 
 object RichBlockAnchor:
-  given decoder: Decoder[RichBlockAnchor] = Decoder.derived
+  given decoder: Decoder[RichBlockAnchor] = ConfiguredDecoder.derived

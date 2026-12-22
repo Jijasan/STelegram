@@ -10,14 +10,15 @@ import stelegram.types as nt
 sealed trait PageRelatedArticle extends stelegram.tl.core.platform.common.TlObject
 
 object PageRelatedArticle:
+
   /** [Telegram TL constructor · pageRelatedArticle](https://core.telegram.org/constructor/pageRelatedArticle) */
   final case class PageRelatedArticle(
     url: nt.Url,
-    webpage_id: nt.WebPageId,
+    webpageId: nt.WebPageId,
     title: Option[nt.Title] = None,
     description: Option[nt.Description] = None,
-    photo_id: Option[nt.PhotoId] = None,
+    photoId: Option[nt.PhotoId] = None,
     author: Option[nt.Author] = None,
-    published_date: Option[nt.PublishedDate] = None
+    publishedDate: Option[nt.PublishedDate] = None
   ) extends stelegram.tl.core.messaging.content.rich.pages.PageRelatedArticle:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1282352120)

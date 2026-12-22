@@ -9,11 +9,12 @@ import stelegram.types as nt
 sealed trait ImportedContacts extends stelegram.tl.core.platform.common.TlObject
 
 object ImportedContacts:
+
   /** [Telegram TL constructor · contacts.importedContacts](https://core.telegram.org/constructor/contacts.importedContacts) */
   final case class ImportedContacts(
     imported: Vector[tl.ImportedContact],
-    popular_invites: Vector[tl.PopularContact],
-    retry_contacts: Vector[nt.RetryContacts],
+    popularInvites: Vector[tl.PopularContact],
+    retryContacts: Vector[nt.RetryContacts],
     users: Vector[tl.User]
   ) extends stelegram.tl.namespaces.access.contacts.ImportedContacts:
     val constructorId: nt.ConstructorId = nt.ConstructorId(2010127419)

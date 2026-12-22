@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package commerce.gifts.settings
+package commerce.gifts.settings.fields.flags
 
 object DisallowPremiumGiftsHolder:
   opaque type DisallowPremiumGifts = Boolean
@@ -13,5 +13,4 @@ object DisallowPremiumGiftsHolder:
   extension (v: DisallowPremiumGifts)
     def value: Boolean = v
 
-type DisallowPremiumGifts = DisallowPremiumGiftsHolder.DisallowPremiumGifts
-val DisallowPremiumGifts: DisallowPremiumGiftsHolder.DisallowPremiumGifts.type = DisallowPremiumGiftsHolder.DisallowPremiumGifts
+export DisallowPremiumGiftsHolder.DisallowPremiumGifts

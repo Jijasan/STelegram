@@ -7,10 +7,13 @@ import stelegram.api.messaging.interactions.pinnedmessages.domain.requests.*
 import stelegram.api.messaging.interactions.pinnedmessages.domain.responses.*
 
 trait PinnedMessagesService[F[_]]:
+
   /** [Telegram Bot API · pinChatMessage](https://core.telegram.org/bots/api#pinchatmessage) */
   def pinChatMessage(request: PinChatMessageRequest): F[PinChatMessageResponse]
+
   /** [Telegram Bot API · unpinChatMessage](https://core.telegram.org/bots/api#unpinchatmessage) */
   def unpinChatMessage(request: UnpinChatMessageRequest): F[UnpinChatMessageResponse]
+
   /** [Telegram Bot API · unpinAllChatMessages](https://core.telegram.org/bots/api#unpinallchatmessages) */
   def unpinAllChatMessages(request: UnpinAllChatMessagesRequest): F[UnpinAllChatMessagesResponse]
 

@@ -5,6 +5,8 @@ package bot
 package messaging.events.video
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 
 /** [Telegram Bot API · VideoChatParticipantsInvited](https://core.telegram.org/bots/api#videochatparticipantsinvited) */
 final case class VideoChatParticipantsInvited(
@@ -12,4 +14,4 @@ final case class VideoChatParticipantsInvited(
 )
 
 object VideoChatParticipantsInvited:
-  given decoder: Decoder[VideoChatParticipantsInvited] = Decoder.derived
+  given decoder: Decoder[VideoChatParticipantsInvited] = ConfiguredDecoder.derived

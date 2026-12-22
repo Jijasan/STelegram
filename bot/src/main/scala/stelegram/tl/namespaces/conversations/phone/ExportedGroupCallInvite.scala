@@ -9,6 +9,7 @@ import stelegram.types as nt
 sealed trait ExportedGroupCallInvite extends stelegram.tl.core.platform.common.TlObject
 
 object ExportedGroupCallInvite:
+
   /** [Telegram TL constructor · phone.exportedGroupCallInvite](https://core.telegram.org/constructor/phone.exportedGroupCallInvite) */
   final case class ExportedGroupCallInvite(
     link: nt.Link

@@ -5,6 +5,8 @@ package bot
 package platform.bots.managed
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 
 /** [Telegram Bot API · ManagedBotCreated](https://core.telegram.org/bots/api#managedbotcreated) */
 final case class ManagedBotCreated(
@@ -12,4 +14,4 @@ final case class ManagedBotCreated(
 )
 
 object ManagedBotCreated:
-  given decoder: Decoder[ManagedBotCreated] = Decoder.derived
+  given decoder: Decoder[ManagedBotCreated] = ConfiguredDecoder.derived

@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package media.inputs
+package media.inputs.fields.binary
 
 object PayloadBytesHolder:
   opaque type PayloadBytes = Vector[Byte]
@@ -13,5 +13,4 @@ object PayloadBytesHolder:
   extension (v: PayloadBytes)
     def value: Vector[Byte] = v
 
-type PayloadBytes = PayloadBytesHolder.PayloadBytes
-val PayloadBytes: PayloadBytesHolder.PayloadBytes.type = PayloadBytesHolder.PayloadBytes
+export PayloadBytesHolder.PayloadBytes

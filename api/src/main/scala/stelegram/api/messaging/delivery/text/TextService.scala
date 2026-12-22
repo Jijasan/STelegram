@@ -7,6 +7,7 @@ import stelegram.api.messaging.delivery.text.domain.requests.*
 import stelegram.api.messaging.delivery.text.domain.responses.*
 
 trait TextService[F[_]]:
+
   /** [Telegram Bot API · sendMessage](https://core.telegram.org/bots/api#sendmessage) */
   def sendMessage(request: SendMessageRequest): F[SendMessageResponse]
 

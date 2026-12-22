@@ -5,6 +5,8 @@ package bot
 package platform.apps.widgets
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · SharedWidgetQuery](https://core.telegram.org/bots/api#sharedwidgetquery) */
@@ -13,8 +15,8 @@ final case class SharedWidgetQuery(
   from: User,
   `type`: WidgetQueryType,
   data: nt.Data,
-  widget_id: nt.WidgetId
+  widgetId: nt.WidgetId
 )
 
 object SharedWidgetQuery:
-  given decoder: Decoder[SharedWidgetQuery] = Decoder.derived
+  given decoder: Decoder[SharedWidgetQuery] = ConfiguredDecoder.derived

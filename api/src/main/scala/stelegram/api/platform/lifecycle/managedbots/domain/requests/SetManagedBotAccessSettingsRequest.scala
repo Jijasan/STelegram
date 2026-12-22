@@ -3,19 +3,21 @@
 package stelegram.api.platform.lifecycle.managedbots.domain.requests
 
 import io.circe.Encoder
+import io.circe.derivation.ConfiguredEncoder
+import stelegram.TelegramJson.given
 import stelegram.api.BotMethod
 import stelegram.api.platform.lifecycle.managedbots.domain.responses.SetManagedBotAccessSettingsResponse
 import stelegram.types as nt
 
 /** Parameters for [setManagedBotAccessSettings](https://core.telegram.org/bots/api#setmanagedbotaccesssettings). */
 final case class SetManagedBotAccessSettingsRequest(
-  user_id: nt.UserId,
-  is_access_restricted: nt.IsAccessRestricted,
-  added_user_ids: Vector[nt.UserId] = Vector.empty
+  userId: nt.UserId,
+  isAccessRestricted: nt.IsAccessRestricted,
+  addedUserIds: Vector[nt.UserId] = Vector.empty
 )
 
 object SetManagedBotAccessSettingsRequest:
-  private given added_user_idsEncoder: Encoder[Vector[nt.UserId]] = stelegram.OptionalVector.encoder
-  given encoder: Encoder.AsObject[SetManagedBotAccessSettingsRequest] = Encoder.AsObject.derived
+  private given addedUserIdsEncoder: Encoder[Vector[nt.UserId]] = stelegram.OptionalVector.encoder
+  given encoder: Encoder.AsObject[SetManagedBotAccessSettingsRequest] = ConfiguredEncoder.derived
   given method: BotMethod[SetManagedBotAccessSettingsRequest, SetManagedBotAccessSettingsResponse] =
     BotMethod(nt.BotMethodName("setManagedBotAccessSettings"))

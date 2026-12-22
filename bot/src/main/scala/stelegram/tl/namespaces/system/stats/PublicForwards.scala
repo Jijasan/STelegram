@@ -9,11 +9,12 @@ import stelegram.types as nt
 sealed trait PublicForwards extends stelegram.tl.core.platform.common.TlObject
 
 object PublicForwards:
+
   /** [Telegram TL constructor · stats.publicForwards](https://core.telegram.org/constructor/stats.publicForwards) */
   final case class PublicForwards(
     count: nt.Count,
     forwards: Vector[tl.PublicForward],
-    next_offset: Option[nt.NextOffset] = None,
+    nextOffset: Option[nt.NextOffset] = None,
     chats: Vector[tl.Chat],
     users: Vector[tl.User]
   ) extends stelegram.tl.namespaces.system.stats.PublicForwards:

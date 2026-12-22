@@ -10,12 +10,13 @@ import stelegram.types as nt
 sealed trait PhoneCallProtocol extends stelegram.tl.core.platform.common.TlObject
 
 object PhoneCallProtocol:
+
   /** [Telegram TL constructor · phoneCallProtocol](https://core.telegram.org/constructor/phoneCallProtocol) */
   final case class PhoneCallProtocol(
-    udp_p2p: nt.UdpP2p = nt.UdpP2p(false),
-    udp_reflector: nt.UdpReflector = nt.UdpReflector(false),
-    min_layer: nt.MinLayer,
-    max_layer: nt.MaxLayer,
-    library_versions: Vector[nt.LibraryVersions]
+    udpP2p: nt.UdpP2p = nt.UdpP2p(false),
+    udpReflector: nt.UdpReflector = nt.UdpReflector(false),
+    minLayer: nt.MinLayer,
+    maxLayer: nt.MaxLayer,
+    libraryVersions: Vector[nt.LibraryVersions]
   ) extends stelegram.tl.core.messaging.events.calls.PhoneCallProtocol:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-58224696)

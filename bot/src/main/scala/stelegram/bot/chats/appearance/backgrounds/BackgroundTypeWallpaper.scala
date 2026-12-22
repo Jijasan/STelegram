@@ -5,16 +5,18 @@ package bot
 package chats.appearance.backgrounds
 
 import io.circe.Decoder
+import io.circe.derivation.ConfiguredDecoder
+import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · BackgroundTypeWallpaper](https://core.telegram.org/bots/api#backgroundtypewallpaper) */
 final case class BackgroundTypeWallpaper(
   `type`: "wallpaper" = "wallpaper",
   document: Document,
-  dark_theme_dimming: nt.DarkThemeDimming,
-  is_blurred: Option[true] = None,
-  is_moving: Option[true] = None
+  darkThemeDimming: nt.DarkThemeDimming,
+  isBlurred: Option[true] = None,
+  isMoving: Option[true] = None
 )
 
 object BackgroundTypeWallpaper:
-  given decoder: Decoder[BackgroundTypeWallpaper] = Decoder.derived
+  given decoder: Decoder[BackgroundTypeWallpaper] = ConfiguredDecoder.derived

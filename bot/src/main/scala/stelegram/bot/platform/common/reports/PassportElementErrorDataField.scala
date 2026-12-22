@@ -10,7 +10,7 @@ import stelegram.types as nt
 final case class PassportElementErrorDataField(
   source: "data" = "data",
   `type`: nt.Type,
-  field_name: nt.FieldName,
-  data_hash: nt.DataHash,
+  fieldName: nt.FieldName,
+  dataHash: nt.DataHash,
   message: nt.Message
 )

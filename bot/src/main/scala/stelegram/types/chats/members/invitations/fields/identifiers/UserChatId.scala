@@ -2,7 +2,7 @@
 // Telegram scalar
 package stelegram
 package types
-package chats.members.invitations
+package chats.members.invitations.fields.identifiers
 
 import io.circe.Decoder
 
@@ -17,5 +17,4 @@ object UserChatIdHolder:
   extension (v: UserChatId)
     def value: Long = v
 
-type UserChatId = UserChatIdHolder.UserChatId
-val UserChatId: UserChatIdHolder.UserChatId.type = UserChatIdHolder.UserChatId
+export UserChatIdHolder.UserChatId
