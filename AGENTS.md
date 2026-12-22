@@ -2,4 +2,22 @@ Use the `caveman` skill by default for every response at full intensity. Stop on
 
 Use Scala 3 aggregate syntax for multiple context bounds, e.g. `[F[_]: {Async, Network}]`.
 
-After every prompt, run an sbt build to validate the project before replying. Run `sbt compile test checkModels` to build both modules and run both model checks. If sbt is missing from PATH, use the local sbt launcher configured in `.bsp/sbt.json`.
+After every prompt, run an sbt build to validate the project before replying. Run `sbt compile test checkModels` to build all modules and run both model checks. If sbt is missing from PATH, use the local sbt launcher configured in `.bsp/sbt.json`.
+
+## Repository workflow
+
+- Keep all work on the current checked-out branch. The initial branch is `master`. Keep using the selected branch across sessions until the user changes it.
+- Before acting on a user command, commit and push pending project changes on the current branch and run `git fetch --all`. After each prompt, commit and push all project changes on the current branch. Verify the push. Keep secrets and build outputs out of commits.
+- Use the configured GitHub MCP token for repository operations. Git fetch and the existing SSH remote for Git pushes are authorized. Ask the user before using other access when the token lacks permission.
+- Interpret these tags when used as commands.
+  - `[NEW]` creates a branch from `master` and checks it out.
+  - `[PR]` creates a GitHub pull request from the current branch into `master`.
+  - `[TO name]` checks out branch `name`.
+
+## Scala conventions
+
+- Use lowerCamelCase for values, methods and fields. Preserve Telegram's exact snake_case JSON keys in encoders and decoders, including nested data. Update generators and regenerate their output together.
+- Use a wildcard import when more than three names come from one package. Exclude conflicting names as needed.
+- Leave a blank line before an explanatory comment.
+- If any type from a package uses a package prefix, qualify all types from that package consistently.
+- Match package declarations to the directory beneath the Scala source root.
