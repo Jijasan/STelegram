@@ -2,11 +2,12 @@ package stelegram.api
 
 import io.circe.Json
 import io.circe.syntax.*
+import munit.CatsEffectSuite
 import scala.compiletime.testing.typeChecks
 import stelegram.{bot, types as nt}
 import stelegram.bot.MessageContent.*
 
-class MessageContextSuite extends munit.FunSuite:
+class MessageContextSuite extends CatsEffectSuite:
   private val chat = Json.obj("id" -> 7.asJson, "type" -> "supergroup".asJson)
   private val user = Json.obj("id" -> 9.asJson, "first_name" -> "Sam".asJson, "is_bot" -> Json.True)
   private val origin = Json.obj("type" -> "user".asJson, "sender_user" -> user, "date" -> 3.asJson)

@@ -16,6 +16,7 @@ After every prompt, run an sbt build to validate the project before replying. Ru
 
 ## Scala conventions
 
+- Write tests as named MUnit tests in `CatsEffectSuite` classes. Use direct assertions for pure code and return `IO` for effectful tests.
 - Use lowerCamelCase for values, methods and fields. Preserve Telegram's exact snake_case JSON keys in encoders and decoders, including nested data. Update generators and regenerate their output together.
 - Use a wildcard import when more than three names come from one package. Exclude conflicting names as needed.
 - Leave a blank line before an explanatory comment.

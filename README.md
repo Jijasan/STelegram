@@ -254,6 +254,12 @@ omitting a list differs from sending an empty one.
 
 ## Verify
 
+Run `sbt test` for all MUnit suites across the four modules. Run `sbt checkModels`
+to select just the Bot API, TL and Mini App model tests. All suites extend
+`munit.CatsEffectSuite` and can return `IO` directly from a test.
+
+Full repository check
+
 ```sh
 sbt compile test checkModels
 ```

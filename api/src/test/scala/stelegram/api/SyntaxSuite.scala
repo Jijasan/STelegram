@@ -2,6 +2,7 @@ package stelegram.api
 
 import io.circe.Json
 import io.circe.syntax.*
+import munit.CatsEffectSuite
 import scala.compiletime.testing.typeChecks
 import stelegram.{bot, types as nt}
 import stelegram.bot.MessageContent.*
@@ -13,7 +14,7 @@ import stelegram.api.syntax.*
 import stelegram.api.text.TextService
 import stelegram.api.text.domain.requests.SendMessageRequest
 
-class SyntaxSuite extends munit.FunSuite:
+class SyntaxSuite extends CatsEffectSuite:
   private type Capture[A] = (String, Json)
   private val api = new BotApi[Capture]:
     def call[Q, A](request: Q)(using method: BotMethod[Q, A]): Capture[A] =
