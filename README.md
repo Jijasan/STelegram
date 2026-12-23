@@ -3,7 +3,7 @@
 Scala 3 library for Telegram bots. Uses Cats Effect, http4s and Circe.
 
 - [api](api/) provides 29 independent Tagless Final services for Telegram’s [Available methods](https://core.telegram.org/bots/api#available-methods) and `getUpdates`.
-- [polling](polling/) runs bots with long polling. The [echo example](polling/src/main/scala/stelegram/example/) uses `SessionService`, `UpdatesService` and `TextService`.
+- [polling](polling/) runs bots with long polling. Try the [echo bot](#run-the-echo-bot) or the [interactive lunch bot](#run-the-lunch-bot).
 - [bot](bot/) and [mini-app](mini-app/) contain generated Bot API, TL and Mini Apps [models](docs/models.md).
 
 ## Run the echo bot
@@ -12,6 +12,60 @@ Set `TELEGRAM_BOT_TOKEN` in your environment, then run `sbt polling/run`.
 Use one polling process per token and disable any existing webhook first.
 Send plain text for a direct echo. Use `/echo` with formatted text or a media
 caption to echo just the arguments and preserve formatting.
+
+## Run the lunch bot
+
+Set `TELEGRAM_BOT_TOKEN` in your environment. Stop any other bot using that
+token and disable its webhook before starting this example. Run
+[LunchBot.scala](polling/src/main/scala/stelegram/example/lunch/LunchBot.scala)
+in IntelliJ or use sbt from the project root.
+
+```sh
+sbt "polling/runMain stelegram.example.lunch.LunchBot"
+```
+
+Open a **private chat** with your bot. Follow these steps in order.
+
+| What you do | What the bot receives | What you see |
+| --- | --- | --- |
+| Send `/start` | A command | A reply keyboard next to the text input |
+| Tap **Lunch menu** | A text message containing `Lunch menu` | A message with inline buttons underneath |
+| Tap **Vote on lunch** | A callback carrying `LunchAction:Vote` | A brief “Received LunchAction.Vote” notification, then a 60-second poll |
+| Pick **Pizza** and **Salad**, then submit | A [poll answer](https://core.telegram.org/bots/api#pollanswer) | “You selected Pizza, Salad.” Retract the vote to see “Vote withdrawn.” |
+| Tap **Back to menu**, then **Food quiz** | Two more callbacks | A shuffled quiz. Select Tomato and Cucumber for the correct answer. |
+| Wait for a poll to close | A poll update | The final count for each option |
+
+### Why the callback has a type
+
+Follow one button in [LunchHandler.scala](polling/src/main/scala/stelegram/example/lunch/LunchHandler.scala).
+
+```scala
+enum LunchAction derives CallbackCodec:
+  case Vote, Quiz, Menu
+
+val button = nt.Text("Vote on lunch").callback(LunchAction.Vote)
+val actions = UpdateHandler.onCallbackQuery.decode[LunchAction]
+```
+
+The user sees **Vote on lunch**. The button carries the short string
+`LunchAction:Vote`. When the user taps it, `decode[LunchAction]` turns that
+string back into the Scala value `LunchAction.Vote`. The handler answers the
+[callback query](https://core.telegram.org/bots/api#callbackquery) to stop
+the spinner, then runs the matching `case` to send the poll.
+
+Try changing **Vote on lunch** to **What's for lunch?** in the button definition.
+Restart the example and open a fresh menu. The same `case LunchAction.Vote`
+still runs. An unrecognized action falls through to the old-button handler.
+
+The lunch poll uses public voting so the bot can confirm your choices. The quiz
+is anonymous and Telegram grades it. [PollReplies.scala](polling/src/main/scala/stelegram/example/lunch/PollReplies.scala)
+uses an in-memory map to match poll IDs to chats. Closing a poll removes its
+entry. Restarting forgets open polls, so their later updates are ignored.
+
+Send `/start` again to try **Hide keyboard** or **Create my own poll**.
+The [phone and location buttons](https://core.telegram.org/bots/api#keyboardbutton)
+are optional. They send real data if you approve sharing. The example
+acknowledges the message without storing or repeating those details.
 
 ## Bot identity and handlers
 
@@ -188,6 +242,8 @@ original message. The echo bot now sends linked replies.
 | `message.reply(draft)`, `chat.sendPoll(draft)` | `InteractiveService`, `MonadThrow` |
 
 ## Keyboards and polls
+
+For a complete working example, [run the lunch bot](#run-the-lunch-bot).
 
 Use an **inline keyboard** when a click should run your code. A **reply keyboard**
 offers shortcuts in the input area. Use a **native poll** when Telegram should

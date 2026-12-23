@@ -61,6 +61,7 @@ lazy val api = project.in(file("api"))
 lazy val polling = project.in(file("polling"))
   .dependsOn(api)
   .settings(
+    Compile / run / mainClass := Some("stelegram.example.Main"),
     Compile / run / fork := true,
     libraryDependencies ++= Seq(
       chimney,
