@@ -1,5 +1,9 @@
 package stelegram.api.syntax
 
+import cats.MonadThrow
+import cats.syntax.all.*
+import stelegram.api.messaging.delivery.interactive.InteractiveService
+import stelegram.api.messaging.delivery.interactive.domain.responses.SendPollResponse
 import stelegram.api.messaging.interactions.chatactions.ChatActionsService
 import stelegram.api.messaging.interactions.chatactions.domain.requests.SendChatActionRequest
 import stelegram.api.messaging.interactions.chatactions.domain.responses.SendChatActionResponse
@@ -15,6 +19,12 @@ extension (chat: Chat)
 
   def sendMessage[F[_]: TextService](text: FormattedText): F[SendMessageResponse] =
     chat.sendMessage(text.toRequest)
+
+  def sendMessage[F[_]: {MonadThrow, TextService}](text: Text | FormattedText, keys: KeyboardLayout): F[SendMessageResponse] =
+    keyboardMessage(text, keys).liftTo[F].flatMap(chat.sendMessage[F](_))
+
+  def sendPoll[F[_]: {MonadThrow, InteractiveService}](draft: PollDraft): F[SendPollResponse] =
+    draft.toRequest(chat.id).liftTo[F].flatMap(InteractiveService[F].sendPoll)
 
   def sendMessage[F[_]: TextService](request: SendMessageRequest): F[SendMessageResponse] =
     TextService[F].sendMessage(request.copy(chatId = Some(chat.id)))

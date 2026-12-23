@@ -4,7 +4,8 @@ import cats.{Applicative, Monad}
 import cats.data.OptionT
 import cats.mtl.Ask
 import cats.syntax.all.*
-import stelegram.bot.{MessageContent, Update, UpdateEvent}
+import stelegram.api.syntax.CallbackCodec
+import stelegram.bot.*
 import stelegram.polling.{BotF, BotInfo, UpdateHandler}
 import stelegram.types.{Command, Username}
 
@@ -18,6 +19,9 @@ final class EventSelector[+A] private (private val select: Update => Option[A]):
   def map[B](f: A => B): EventSelector[B] =
     new EventSelector(update => select(update).map(f))
 
+  def mapFilter[B](f: A => Option[B]): EventSelector[B] =
+    new EventSelector(update => select(update).flatMap(f))
+
   def filter(accept: A => Boolean): EventSelector[A] =
     new EventSelector(update => select(update).filter(accept))
 
@@ -25,6 +29,12 @@ final class EventSelector[+A] private (private val select: Update => Option[A]):
     update => OptionT(select(update).traverse(run))
 
 object EventSelector:
+  extension (queries: EventSelector[CallbackQuery])
+
+    /** Unmatched data (including game callbacks) falls through to the next handler. */
+    def decode[A: CallbackCodec as codec]: EventSelector[(CallbackQuery, A)] =
+      queries.mapFilter(query => query.data.flatMap(codec.decode).tupleLeft(query))
+
   def apply[A](select: PartialFunction[UpdateEvent, A]): EventSelector[A] =
     new EventSelector(_.event.collect(select))
 

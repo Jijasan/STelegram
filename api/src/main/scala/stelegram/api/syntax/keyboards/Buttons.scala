@@ -1,0 +1,62 @@
+package stelegram.api.syntax.keyboards
+
+import java.nio.charset.StandardCharsets
+import stelegram.{bot, types as nt}
+
+final class InlineKey private[keyboards] (
+  private[keyboards] val button: Either[IllegalArgumentException, bot.InlineKeyboardButton]
+)
+
+final class ReplyKey private[keyboards] (private[keyboards] val button: bot.KeyboardButton)
+
+object Buttons:
+  extension (label: nt.Text)
+    def callback[A: CallbackCodec as codec](action: A): InlineKey =
+      val data = codec.encode(action)
+      val size = data.value.getBytes(StandardCharsets.UTF_8).length
+      new InlineKey(Either.cond(
+        size >= 1 && size <= 64,
+        bot.InlineKeyboardButton(label, callbackData = Some(data)),
+        new IllegalArgumentException(s"callback_data must be 1–64 UTF-8 bytes, got $size")
+      ))
+
+    def url(target: nt.Url): InlineKey =
+      new InlineKey(Right(bot.InlineKeyboardButton(label, url = Some(target))))
+
+    def copyText(value: nt.Text): InlineKey =
+      val length = value.value.codePointCount(0, value.value.length)
+      new InlineKey(Either.cond(
+        length >= 1 && length <= 256,
+        bot.InlineKeyboardButton(label, copyText = Some(bot.CopyTextButton(value))),
+        new IllegalArgumentException("Clipboard text must be 1–256 characters")
+      ))
+
+    def login(target: bot.LoginUrl): InlineKey =
+      new InlineKey(Right(bot.InlineKeyboardButton(label, loginUrl = Some(target))))
+
+    def webApp(app: bot.WebAppInfo): InlineKey =
+      new InlineKey(Right(bot.InlineKeyboardButton(label, webApp = Some(app))))
+
+    def switchInline(query: nt.SwitchInlineQuery): InlineKey =
+      new InlineKey(Right(bot.InlineKeyboardButton(label, switchInlineQuery = Some(query))))
+
+    def switchInlineHere(query: nt.SwitchInlineQueryCurrentChat): InlineKey =
+      new InlineKey(Right(bot.InlineKeyboardButton(label, switchInlineQueryCurrentChat = Some(query))))
+
+    def requestContact: ReplyKey =
+      new ReplyKey(bot.KeyboardButton(label, requestContact = Some(nt.RequestContact(true))))
+
+    def requestLocation: ReplyKey =
+      new ReplyKey(bot.KeyboardButton(label, requestLocation = Some(nt.RequestLocation(true))))
+
+    def requestPoll: ReplyKey =
+      new ReplyKey(bot.KeyboardButton(label, requestPoll = Some(bot.KeyboardButtonPollType())))
+
+    def requestUsers(users: bot.KeyboardButtonRequestUsers): ReplyKey =
+      new ReplyKey(bot.KeyboardButton(label, requestUsers = Some(users)))
+
+    def requestChat(chat: bot.KeyboardButtonRequestChat): ReplyKey =
+      new ReplyKey(bot.KeyboardButton(label, requestChat = Some(chat)))
+
+    def requestWebApp(app: bot.WebAppInfo): ReplyKey =
+      new ReplyKey(bot.KeyboardButton(label, webApp = Some(app)))

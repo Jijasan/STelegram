@@ -4,22 +4,9 @@ Dear STelegram maintainers,
 
 Across seven GitHub bot libraries in Scala, Python, TypeScript and Rust, **all seven** support long polling, webhooks, command handlers and inline buttons with callbacks. **Six** provide sessions or multi-step conversations. **Five** offer dedicated filters for callback payloads.
 
-**Start with typed buttons.** STelegram already has `onCallbackQuery` and `query.answer`. Today a button takes `types.CallbackData`, while a click returns `Option[types.Data]`. A shared codec could connect both sides, following [aiogram’s typed callbacks](https://github.com/aiogram/aiogram/blob/5071b9ba0c982d369ef000334b7c51434c8475b6/docs/dispatcher/filters/callback_data.rst#L70-L97) and [grammY’s keyboard rows](https://github.com/grammyjs/grammY/blob/7289258184855e5fcd33615a95cae1712b2388d0/src/convenience/keyboard.ts#L745-L810).
+**Typed buttons are now available.** The [working examples](../README.md#keyboards-and-polls) combine the ideas behind [aiogram’s typed callbacks](https://github.com/aiogram/aiogram/blob/5071b9ba0c982d369ef000334b7c51434c8475b6/docs/dispatcher/filters/callback_data.rst#L70-L97) and [grammY’s keyboard rows](https://github.com/grammyjs/grammY/blob/7289258184855e5fcd33615a95cae1712b2388d0/src/convenience/keyboard.ts#L745-L810). Use a typed action when your handler owns the decision. For voting, Telegram can collect answers and tally a [native poll](../README.md#native-polls-and-quizzes).
 
-With the proposed syntax, changing a button label would leave its action intact.
-
-```scala
-enum Vote:
-  case Yes, No
-
-val choices = keyboard.row(Text("Yes").callback(Vote.Yes), Text("No").callback(Vote.No))
-val votes = UpdateHandler.onCallbackQuery.decode[Vote]
-
-def handleVotes[F[_]: {Monad, QueriesService}](save: Vote => F[Unit]): UpdateHandler[F] =
-  votes[F] { case (query, vote) => query.answer[F] *> save(vote) }
-```
-
-Send the keyboard with `message.reply(tg"Continue?", choices)`. Check [Telegram’s 1–64 byte limit](https://core.telegram.org/bots/api#inlinekeyboardbutton) when building buttons. Let unrelated payloads fall through to the next handler. A failed save should still propagate.
+The [follow-up research](bot-library-ideas.md) lists 100 more workflows, from stale menu clicks to retracted votes and replaying interrupted conversations.
 
 Two smaller shortcuts would fit existing selectors. [Telegraf’s text matching](https://github.com/telegraf/telegraf/blob/4fb0a27b994cdc8e01148c333d772e7c1ced0631/README.md#L53-L62) suggests `incoming.hears(Text("ping"))`. [bot4s command aliases](https://github.com/bot4s/telegram/blob/fe1ac57f841890480b49ca567b6193fbaefc894c/README.md#L145-L165) suggest `incoming.command[F](Command("help") | Command("h"))(showHelp)`.
 

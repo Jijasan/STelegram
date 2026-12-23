@@ -1,5 +1,9 @@
 package stelegram.api.syntax
 
+import cats.MonadThrow
+import cats.syntax.all.*
+import stelegram.api.messaging.delivery.interactive.InteractiveService
+import stelegram.api.messaging.delivery.interactive.domain.responses.SendPollResponse
 import stelegram.{bot, types as nt}
 import io.scalaland.chimney.dsl.*
 import stelegram.api.messaging.interactions.chatactions.ChatActionsService
@@ -21,6 +25,26 @@ extension (message: bot.MessageContent)
 
   def reply[F[_]: TextService](text: FormattedText): F[SendMessageResponse] =
     message.reply(text.toRequest)
+
+  def reply[F[_]: {MonadThrow, TextService}](text: nt.Text | FormattedText, keys: KeyboardLayout): F[SendMessageResponse] =
+    keyboardMessage(text, keys).liftTo[F].flatMap(message.reply[F](_))
+
+  def reply[F[_]: {MonadThrow, InteractiveService}](draft: PollDraft): F[SendPollResponse] =
+    import bot.MessageContent.{Identity, Topic}
+
+    val request = (message.identity, message.topic) match
+      case (Identity.Ephemeral(_, _), _) | (_, Topic.Direct(_)) =>
+        Left(new IllegalArgumentException("sendPoll cannot target ephemeral messages or direct message topics"))
+      case (Identity.Regular(id), topic) =>
+        val thread = topic match
+          case Topic.Forum(threadId) => Some(threadId)
+          case _ => None
+        draft.toRequest(message.chat.id).map(_.copy(
+          businessConnectionId = message.businessConnectionId,
+          messageThreadId = thread,
+          replyParameters = Some(bot.ReplyParameters(messageId = Some(id)))
+        ))
+    request.liftTo[F].flatMap(InteractiveService[F].sendPoll)
 
   /** Keep formatting and quote options, taking the destination and reply target from this message. */
   def reply[F[_]: TextService](request: SendMessageRequest): F[SendMessageResponse] =

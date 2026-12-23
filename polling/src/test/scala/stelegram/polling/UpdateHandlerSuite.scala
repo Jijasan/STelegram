@@ -6,12 +6,16 @@ import cats.effect.{IO, Ref}
 import cats.syntax.all.*
 import munit.CatsEffectSuite
 import stelegram.{bot, types}
+import stelegram.api.syntax.*
 import stelegram.bot.UpdateEvent.*
 import stelegram.bot.MessageContent.{Business, Conversation, Identity}
 import stelegram.polling.routing.EventSelector
 import stelegram.polling.syntax.*
 
 class UpdateHandlerSuite extends CatsEffectSuite:
+  private enum Vote derives CallbackCodec:
+    case Yes, No
+
   private val update = bot.Update(types.UpdateId(1))
   private val chat = bot.Chat(types.ChatId(2), types.Type("private"))
   private val message = bot.MessageContent(Identity.Regular(types.MessageId(1)), date = types.Date(1), chat = chat)
@@ -41,6 +45,38 @@ class UpdateHandlerSuite extends CatsEffectSuite:
       _ <- events.traverse_(event => combined.handle(update.copy(event = Some(event))))
       result <- calls.get
     yield assertEquals(result, Vector("new 1", "edit 1", "posted", "query q"))
+  }
+
+  test("a typed callback preserves the query, with other tags, malformed data and games falling through") {
+    val user = bot.User(types.UserId(42), types.IsBot(false), types.FirstName("Ada"))
+    val query = bot.CallbackQuery(types.CallbackQueryId("q"), user, chatInstance = types.ChatInstance("c"))
+    val votes = UpdateHandler.onCallbackQuery.decode[Vote]
+    val events = List("Vote:Yes", "Vote:No", "Other:Yes", "Vote:Maybe").map { payload =>
+      query.copy(data = Some(types.Data(payload)))
+    } :+ query.copy(gameShortName = Some(types.GameShortName("play")))
+    for
+      calls <- Ref.of[IO, Vector[(bot.CallbackQuery, Option[Vote])]](Vector.empty)
+      matches = votes[IO] { (q, vote) => calls.update(_ :+ (q -> Some(vote))) }
+      fallback = UpdateHandler.onCallbackQuery[IO](q => calls.update(_ :+ (q -> None)))
+      _ <- events.traverse_(q => (matches |+| fallback).handle(update.copy(event = Some(CallbackQuery(q)))))
+      result <- calls.get
+    yield assertEquals(result, events.toVector.zip(Vector(Some(Vote.Yes), Some(Vote.No), None, None, None)))
+  }
+
+  test("custom callback tags work for cases carrying a payload") {
+    final case class Page(id: types.MessageId)
+    given CallbackCodec[Page] = CallbackCodec.instance[Page](page => types.CallbackData(s"page:${page.id.value}")) {
+      data => data.value match
+        case s"page:$id" => id.toLongOption.map(n => Page(types.MessageId(n)))
+        case _ => None
+    }
+    val page = Page(types.MessageId(42))
+    val button = keyboard.row(types.Text("Next").callback(page)).build
+    val codec = summon[CallbackCodec[Page]]
+    val decoded = button.toOption.flatMap(_.inlineKeyboard.head.head.callbackData).flatMap(tag => codec.decode(types.Data(tag.value)))
+    assertEquals(decoded, Some(page))
+    assertEquals(codec.decode(types.Data("page:broken")), None)
+    assertEquals(codec.decode(types.Data("42")), None)
   }
 
   test("map can wrap a handler in another effect and keep the original update") {

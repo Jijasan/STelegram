@@ -184,6 +184,113 @@ original message. The echo bot now sends linked replies.
 | `message.react(Emoji("👍"))`, `message.clearReaction`, `chat.typing` | `ChatActionsService` |
 | `message.pin`, `message.unpin` | `PinnedMessagesService` |
 | `query.answer`, `query.answer(Text("Done"))` | `QueriesService` |
+| `message.reply(text, keys)`, `chat.sendMessage(text, keys)` | `TextService`, `MonadThrow` |
+| `message.reply(draft)`, `chat.sendPoll(draft)` | `InteractiveService`, `MonadThrow` |
+
+## Keyboards and polls
+
+Use an **inline keyboard** when a click should run your code. A **reply keyboard**
+offers shortcuts in the input area. Use a **native poll** when Telegram should
+collect and count the votes.
+
+### Inline buttons and typed callbacks
+
+```scala
+import cats.{Monad, MonadThrow}
+import cats.syntax.all.*
+import stelegram.api.messaging.delivery.text.TextService
+import stelegram.api.messaging.interactions.queries.QueriesService
+import stelegram.api.syntax.*
+import stelegram.bot.{CallbackQuery, MessageContent}
+import stelegram.polling.UpdateHandler
+import stelegram.types.{Text, Url}
+
+enum Vote derives CallbackCodec:
+  case Yes, No
+
+val choices = keyboard
+  .row(Text("Yes").callback(Vote.Yes), Text("No").callback(Vote.No))
+  .row(Text("Help").url(Url("https://core.telegram.org/bots")))
+
+def ask[F[_]: {MonadThrow, TextService}](message: MessageContent): F[Unit] =
+  message.reply[F](bold"Continue?", choices).void
+
+def handleVotes[F[_]: {Monad, QueriesService}](
+  save: (CallbackQuery, Vote) => F[Unit]
+): UpdateHandler[F] =
+  val votes = UpdateHandler.onCallbackQuery.decode[Vote]
+  votes[F] { (query, vote) => query.answer[F] *> save(query, vote) }
+```
+
+Changing the label to “Oui” keeps the same action. The derived codec writes
+`Vote:Yes` into `callback_data` and reads it back as `Vote.Yes`. The handler
+also gets the original query so it can check who clicked and which message
+they clicked on. Check permissions before changing state. Decoding only checks
+the payload shape. [Answer the query](https://core.telegram.org/bots/api#callbackquery)
+to stop the client’s progress indicator.
+
+Missing or unrecognized data skips this handler, so another route can try it.
+Place a fallback after the typed routes to acknowledge obsolete buttons.
+Use `CallbackCodec.instance[A](write)(read)` for parameterized actions, stable
+tags across renames, or two enums with the same simple name. The functions
+have types `A => CallbackData` and `Data => Option[A]`. For a raw tag, pass
+`CallbackData` directly to `.callback`.
+
+### Reply keyboards
+
+```scala
+import stelegram.api.syntax.*
+import stelegram.types.{InputFieldPlaceholder, Text}
+
+val contact = replyKeyboard
+  .row(Text("Share phone").requestContact, Text("Skip"))
+  .row(Text("Share location").requestLocation)
+  .resized.oneTime.placeholder(InputFieldPlaceholder("Choose an option"))
+```
+
+In a private chat, use `chat.sendMessage[F](tg"How can we reach you?", contact)`
+and later `chat.sendMessage[F](tg"Thanks!", replyKeyboard.remove)`.
+Plain labels send text. [Request buttons](https://core.telegram.org/bots/api#keyboardbutton)
+ask the user to share data. Inline and reply buttons have separate types.
+Every row needs at least one button.
+
+### Native polls and quizzes
+
+```scala
+import cats.MonadThrow
+import cats.syntax.all.*
+import stelegram.api.messaging.delivery.interactive.InteractiveService
+import stelegram.api.syntax.*
+import stelegram.bot.MessageContent
+import stelegram.types.{OpenPeriod, Question, Text}
+
+val lunch = poll(Question("Lunch?"), Text("Soup"), Text("Salad"))
+  .publicVotes.multipleAnswers.openFor(OpenPeriod(300))
+
+val quiz = poll.quiz(Question("Which are prime?"),
+  Text("2").correct, Text("4"), Text("5").correct)
+
+def askQuiz[F[_]: {MonadThrow, InteractiveService}](message: MessageContent): F[Unit] =
+  message.reply[F](quiz).void
+```
+
+Use `chat.sendPoll[F](lunch)` for a standalone poll. Regular polls default to
+anonymous, single-choice voting. Marking multiple correct answers enables
+multiple selection and derives the zero-based answer IDs in display order.
+Pass an `Explanation` immediately after the quiz question to include a hint.
+Use `.shuffle` to randomize display and `.withKeyboard(choices)` to add buttons.
+Handle aggregate results with `UpdateHandler.onPoll` and individual votes in
+non-anonymous polls with `UpdateHandler.onPollAnswer`.
+
+Inspect `choices.build`, `request.withKeyboard(choices)` on a `SendMessageRequest`,
+or `quiz.toRequest(chat.id)` to validate and customize before sending. Each
+returns an `Either`. The send helpers raise validation errors in `F` before an API
+call. Checks cover [callback size](https://core.telegram.org/bots/api#inlinekeyboardbutton)
+(1–64 UTF-8 bytes), [poll limits](https://core.telegram.org/bots/api#sendpoll)
+(including 1–12 choices) and missing correct answers. Poll replies carry the
+source message, forum topic and business connection. They reject ephemeral
+messages and direct message topics because `sendPoll` lacks those routing fields.
+Telegram still enforces chat-specific permissions and button availability.
 
 ## Format messages
 
@@ -254,7 +361,8 @@ omitting a list differs from sending an empty one.
 
 ## Design notes
 
-[Seven Telegram bot libraries compared](docs/telegram-libraries.md) covers common features and proposed Scala syntax for typed callbacks, text matching and command aliases.
+[Seven Telegram bot libraries compared](docs/telegram-libraries.md) covers common features.
+[100 ways to simplify Telegram bot code](docs/bot-library-ideas.md) explores less common workflows, with links to the source behind each idea.
 
 ## Verify
 
