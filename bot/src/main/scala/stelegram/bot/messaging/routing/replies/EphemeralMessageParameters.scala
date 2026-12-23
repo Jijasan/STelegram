@@ -11,10 +11,28 @@ import stelegram.types as nt
 
 /** [Telegram Bot API · EphemeralMessageParameters](https://core.telegram.org/bots/api#ephemeralmessageparameters) */
 final case class EphemeralMessageParameters(
-  receiverUserId: Option[nt.ReceiverUserId] = None,
-  callbackQueryId: Option[nt.CallbackQueryId] = None,
-  replaceCallbackQueryMessage: Option[nt.ReplaceCallbackQueryMessage] = None
+  target: EphemeralMessageParameters.Target
 )
 
 object EphemeralMessageParameters:
-  given encoder: Encoder.AsObject[EphemeralMessageParameters] = ConfiguredEncoder.derived
+  enum Target:
+    case User(receiverUserId: nt.ReceiverUserId)
+    case Callback(callbackQueryId: nt.CallbackQueryId, receiverUserId: Option[nt.ReceiverUserId] = None, replaceCallbackQueryMessage: Option[nt.ReplaceCallbackQueryMessage] = None)
+
+  private final case class Wire(
+    receiverUserId: Option[nt.ReceiverUserId],
+    callbackQueryId: Option[nt.CallbackQueryId],
+    replaceCallbackQueryMessage: Option[nt.ReplaceCallbackQueryMessage]
+  )
+
+  given encoder: Encoder.AsObject[EphemeralMessageParameters] =
+    ConfiguredEncoder.derived[Wire].contramapObject { value =>
+      val (receiverUserId, callbackQueryId, replaceCallbackQueryMessage) = value.target match
+        case Target.User(receiverUserId) => (Some(receiverUserId), None, None)
+        case Target.Callback(callbackQueryId, receiverUserId, replaceCallbackQueryMessage) => (receiverUserId, Some(callbackQueryId), replaceCallbackQueryMessage)
+      Wire(
+        receiverUserId = receiverUserId,
+        callbackQueryId = callbackQueryId,
+        replaceCallbackQueryMessage = replaceCallbackQueryMessage
+      )
+    }

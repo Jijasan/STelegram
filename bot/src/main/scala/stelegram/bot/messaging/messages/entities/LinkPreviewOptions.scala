@@ -14,11 +14,53 @@ import stelegram.types as nt
 final case class LinkPreviewOptions(
   isDisabled: Option[nt.IsDisabled] = None,
   url: Option[nt.Url] = None,
-  preferSmallMedia: Option[nt.PreferSmallMedia] = None,
-  preferLargeMedia: Option[nt.PreferLargeMedia] = None,
-  showAboveText: Option[nt.ShowAboveText] = None
+  showAboveText: Option[nt.ShowAboveText] = None,
+  size: LinkPreviewOptions.Size = LinkPreviewOptions.Size.Default
 )
 
 object LinkPreviewOptions:
-  given encoder: Encoder.AsObject[LinkPreviewOptions] = ConfiguredEncoder.derived
-  given decoder: Decoder[LinkPreviewOptions] = ConfiguredDecoder.derived
+  enum Size:
+    case Default
+    case Small
+    case Large
+
+  private final case class Wire(
+    isDisabled: Option[nt.IsDisabled],
+    url: Option[nt.Url],
+    preferSmallMedia: Option[nt.PreferSmallMedia],
+    preferLargeMedia: Option[nt.PreferLargeMedia],
+    showAboveText: Option[nt.ShowAboveText]
+  )
+
+  private def readSize(w: Wire): Either[String, Size] =
+    (w.preferSmallMedia.map(_.value), w.preferLargeMedia.map(_.value)) match
+      case (None, None) => Right(Size.Default)
+      case (Some(true), None) => Right(Size.Small)
+      case (None, Some(true)) => Right(Size.Large)
+      case _ => Left("Invalid LinkPreviewOptions.size combination")
+
+  given encoder: Encoder.AsObject[LinkPreviewOptions] =
+    ConfiguredEncoder.derived[Wire].contramapObject { value =>
+      val (preferSmallMedia, preferLargeMedia) = value.size match
+        case Size.Default => (None, None)
+        case Size.Small => (Some(nt.PreferSmallMedia(true)), None)
+        case Size.Large => (None, Some(nt.PreferLargeMedia(true)))
+      Wire(
+        isDisabled = value.isDisabled,
+        url = value.url,
+        preferSmallMedia = preferSmallMedia,
+        preferLargeMedia = preferLargeMedia,
+        showAboveText = value.showAboveText
+      )
+    }
+  given decoder: Decoder[LinkPreviewOptions] =
+    ConfiguredDecoder.derived[Wire].emap { w =>
+      for
+        size <- readSize(w)
+      yield LinkPreviewOptions(
+        w.isDisabled,
+        w.url,
+        w.showAboveText,
+        size
+      )
+    }

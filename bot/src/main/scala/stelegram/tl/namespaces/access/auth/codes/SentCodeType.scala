@@ -69,13 +69,23 @@ object SentCodeType:
   /** [Telegram TL constructor · auth.sentCodeTypeFirebaseSms](https://core.telegram.org/constructor/auth.sentCodeTypeFirebaseSms) */
   final case class SentCodeTypeFirebaseSms(
     nonce: Option[nt.Nonce] = None,
-    playIntegrityProjectId: Option[nt.PlayIntegrityProjectId] = None,
-    playIntegrityNonce: Option[nt.PlayIntegrityNonce] = None,
-    receipt: Option[nt.Receipt] = None,
-    pushTimeout: Option[nt.PushTimeout] = None,
+    playIntegrity: SentCodeTypeFirebaseSms.PlayIntegrity = SentCodeTypeFirebaseSms.PlayIntegrity.Absent,
+    pushNotification: SentCodeTypeFirebaseSms.PushNotification = SentCodeTypeFirebaseSms.PushNotification.Absent,
     length: nt.LengthInt
   ) extends stelegram.tl.namespaces.access.auth.codes.SentCodeType:
     val constructorId: nt.ConstructorId = nt.ConstructorId(10475318)
+
+  object SentCodeTypeFirebaseSms:
+
+    /** flags.2 controls play_integrity_project_id, play_integrity_nonce. */
+    enum PlayIntegrity:
+      case Absent
+      case Present(playIntegrityProjectId: nt.PlayIntegrityProjectId, playIntegrityNonce: nt.PlayIntegrityNonce)
+
+    /** flags.1 controls receipt, push_timeout. */
+    enum PushNotification:
+      case Absent
+      case Present(receipt: nt.Receipt, pushTimeout: nt.PushTimeout)
 
   /** [Telegram TL constructor · auth.sentCodeTypeSmsWord](https://core.telegram.org/constructor/auth.sentCodeTypeSmsWord) */
   final case class SentCodeTypeSmsWord(

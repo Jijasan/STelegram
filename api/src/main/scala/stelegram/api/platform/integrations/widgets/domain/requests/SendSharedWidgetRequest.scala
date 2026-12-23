@@ -16,20 +16,52 @@ final case class SendSharedWidgetRequest(
   widgetId: nt.WidgetId,
   messageThreadId: Option[nt.MessageThreadId] = None,
   chatData: Option[nt.ChatData] = None,
-  caption: Option[nt.Caption] = None,
-  parseMode: Option[nt.ParseMode] = None,
-  captionEntities: Vector[bot.MessageEntity] = Vector.empty,
-  showCaptionAboveMedia: Option[nt.ShowCaptionAboveMedia] = None,
   disableNotification: Option[nt.DisableNotification] = None,
   protectContent: Option[nt.ProtectContent] = None,
   allowPaidBroadcast: Option[nt.AllowPaidBroadcast] = None,
   messageEffectId: Option[nt.EffectId] = None,
   replyParameters: Option[bot.ReplyParameters] = None,
-  replyMarkup: Option[bot.InlineKeyboardMarkup | bot.ReplyKeyboardMarkup | bot.ReplyKeyboardRemove | bot.ForceReply] = None
+  replyMarkup: Option[bot.InlineKeyboardMarkup | bot.ReplyKeyboardMarkup | bot.ReplyKeyboardRemove | bot.ForceReply] = None,
+  caption: bot.InputCaption = bot.InputCaption.Omitted
 )
 
 object SendSharedWidgetRequest:
+  private final case class Wire(
+    chatId: nt.ChatId | nt.ChatIdString,
+    widgetId: nt.WidgetId,
+    messageThreadId: Option[nt.MessageThreadId],
+    chatData: Option[nt.ChatData],
+    caption: Option[nt.Caption],
+    parseMode: Option[nt.ParseMode],
+    captionEntities: Vector[bot.MessageEntity],
+    showCaptionAboveMedia: Option[nt.ShowCaptionAboveMedia],
+    disableNotification: Option[nt.DisableNotification],
+    protectContent: Option[nt.ProtectContent],
+    allowPaidBroadcast: Option[nt.AllowPaidBroadcast],
+    messageEffectId: Option[nt.EffectId],
+    replyParameters: Option[bot.ReplyParameters],
+    replyMarkup: Option[bot.InlineKeyboardMarkup | bot.ReplyKeyboardMarkup | bot.ReplyKeyboardRemove | bot.ForceReply]
+  )
+
   private given captionEntitiesEncoder: Encoder[Vector[bot.MessageEntity]] = stelegram.OptionalVector.encoder
-  given encoder: Encoder.AsObject[SendSharedWidgetRequest] = ConfiguredEncoder.derived
+  given encoder: Encoder.AsObject[SendSharedWidgetRequest] =
+    ConfiguredEncoder.derived[Wire].contramapObject { value =>
+      Wire(
+        chatId = value.chatId,
+        widgetId = value.widgetId,
+        messageThreadId = value.messageThreadId,
+        chatData = value.chatData,
+        caption = value.caption.content,
+        parseMode = value.caption.formatting.parseMode,
+        captionEntities = value.caption.formatting.entities,
+        showCaptionAboveMedia = value.caption.above,
+        disableNotification = value.disableNotification,
+        protectContent = value.protectContent,
+        allowPaidBroadcast = value.allowPaidBroadcast,
+        messageEffectId = value.messageEffectId,
+        replyParameters = value.replyParameters,
+        replyMarkup = value.replyMarkup
+      )
+    }
   given method: BotMethod[SendSharedWidgetRequest, SendSharedWidgetResponse] =
     BotMethod(nt.BotMethodName("sendSharedWidget"))

@@ -13,12 +13,43 @@ import stelegram.types as nt
 final case class ChecklistTask(
   id: nt.ChecklistTaskId,
   text: nt.Text,
-  textEntities: Vector[MessageEntity] = Vector.empty,
-  completedByUser: Option[User] = None,
-  completedByChat: Option[Chat] = None,
-  completionDate: Option[nt.CompletionDate] = None
+  textEntities: Vector[bot.MessageEntity] = Vector.empty,
+  completionDate: Option[nt.CompletionDate] = None,
+  completedBy: ChecklistTask.CompletedBy = ChecklistTask.CompletedBy.Nobody
 )
 
 object ChecklistTask:
+  enum CompletedBy:
+    case Nobody
+    case User(completedByUser: bot.User)
+    case Chat(completedByChat: bot.Chat)
+
+  private final case class Wire(
+    id: nt.ChecklistTaskId,
+    text: nt.Text,
+    textEntities: Vector[bot.MessageEntity],
+    completedByUser: Option[bot.User],
+    completedByChat: Option[bot.Chat],
+    completionDate: Option[nt.CompletionDate]
+  )
+
+  private def readCompletedBy(w: Wire): Either[String, CompletedBy] =
+    (w.completedByUser, w.completedByChat) match
+      case (None, None) => Right(CompletedBy.Nobody)
+      case (Some(completedByUser), None) => Right(CompletedBy.User(completedByUser))
+      case (None, Some(completedByChat)) => Right(CompletedBy.Chat(completedByChat))
+      case _ => Left("Invalid ChecklistTask.completedBy combination")
+
   private given textEntitiesDecoder: Decoder[Vector[MessageEntity]] = stelegram.OptionalVector.decoder
-  given decoder: Decoder[ChecklistTask] = ConfiguredDecoder.derived
+  given decoder: Decoder[ChecklistTask] =
+    ConfiguredDecoder.derived[Wire].emap { w =>
+      for
+        completedBy <- readCompletedBy(w)
+      yield ChecklistTask(
+        w.id,
+        w.text,
+        w.textEntities,
+        w.completionDate,
+        completedBy
+      )
+    }

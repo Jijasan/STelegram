@@ -13,28 +13,81 @@ import stelegram.types as nt
 final case class Poll(
   id: nt.PollId,
   question: nt.Question,
-  questionEntities: Vector[MessageEntity] = Vector.empty,
-  options: Vector[PollOption],
+  options: Vector[bot.PollOption],
   totalVoterCount: nt.TotalVoterCount,
   isClosed: nt.IsClosed,
   isAnonymous: nt.IsAnonymous,
-  `type`: nt.Type,
   allowsMultipleAnswers: nt.AllowsMultipleAnswers,
   allowsRevoting: nt.AllowsRevoting,
   membersOnly: nt.MembersOnly,
+  kind: Poll.Kind,
+  questionEntities: Vector[bot.MessageEntity] = Vector.empty,
   countryCodes: Vector[nt.CountryCodes] = Vector.empty,
-  correctOptionIds: Option[Vector[nt.CorrectOptionIds]] = None,
-  explanation: Option[nt.Explanation] = None,
-  explanationEntities: Vector[MessageEntity] = Vector.empty,
-  explanationMedia: Option[PollMedia] = None,
   openPeriod: Option[nt.OpenPeriod] = None,
   closeDate: Option[nt.CloseDate] = None,
   description: Option[nt.Description] = None,
-  descriptionEntities: Vector[MessageEntity] = Vector.empty,
-  media: Option[PollMedia] = None
+  descriptionEntities: Vector[bot.MessageEntity] = Vector.empty,
+  media: Option[bot.PollMedia] = None
 )
 
 object Poll:
+  enum Kind:
+    case Regular
+    case Quiz(correctOptionIds: Option[Vector[nt.CorrectOptionIds]] = None, explanation: Option[nt.Explanation] = None, explanationEntities: Vector[bot.MessageEntity] = Vector.empty, explanationMedia: Option[bot.PollMedia] = None)
+
+  private final case class Wire(
+    id: nt.PollId,
+    question: nt.Question,
+    questionEntities: Vector[bot.MessageEntity],
+    options: Vector[bot.PollOption],
+    totalVoterCount: nt.TotalVoterCount,
+    isClosed: nt.IsClosed,
+    isAnonymous: nt.IsAnonymous,
+    `type`: nt.Type,
+    allowsMultipleAnswers: nt.AllowsMultipleAnswers,
+    allowsRevoting: nt.AllowsRevoting,
+    membersOnly: nt.MembersOnly,
+    countryCodes: Vector[nt.CountryCodes],
+    correctOptionIds: Option[Vector[nt.CorrectOptionIds]],
+    explanation: Option[nt.Explanation],
+    explanationEntities: Vector[bot.MessageEntity],
+    explanationMedia: Option[bot.PollMedia],
+    openPeriod: Option[nt.OpenPeriod],
+    closeDate: Option[nt.CloseDate],
+    description: Option[nt.Description],
+    descriptionEntities: Vector[bot.MessageEntity],
+    media: Option[bot.PollMedia]
+  )
+
+  private def readKind(w: Wire): Either[String, Kind] =
+    (w.`type`.value, w.correctOptionIds, w.explanation, w.explanationEntities, w.explanationMedia) match
+      case ("regular", None, None, Vector(), None) => Right(Kind.Regular)
+      case ("quiz", correctOptionIds, explanation, explanationEntities, explanationMedia) => Right(Kind.Quiz(correctOptionIds, explanation, explanationEntities, explanationMedia))
+      case _ => Left("Invalid Poll.kind combination")
+
   private given questionEntitiesDecoder: Decoder[Vector[MessageEntity]] = stelegram.OptionalVector.decoder
   private given countryCodesDecoder: Decoder[Vector[nt.CountryCodes]] = stelegram.OptionalVector.decoder
-  given decoder: Decoder[Poll] = ConfiguredDecoder.derived
+  given decoder: Decoder[Poll] =
+    ConfiguredDecoder.derived[Wire].emap { w =>
+      for
+        kind <- readKind(w)
+      yield Poll(
+        w.id,
+        w.question,
+        w.options,
+        w.totalVoterCount,
+        w.isClosed,
+        w.isAnonymous,
+        w.allowsMultipleAnswers,
+        w.allowsRevoting,
+        w.membersOnly,
+        kind,
+        w.questionEntities,
+        w.countryCodes,
+        w.openPeriod,
+        w.closeDate,
+        w.description,
+        w.descriptionEntities,
+        w.media
+      )
+    }

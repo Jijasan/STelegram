@@ -11,15 +11,50 @@ import stelegram.types as nt
 
 /** [Telegram Bot API · ChatMemberUpdated](https://core.telegram.org/bots/api#chatmemberupdated) */
 final case class ChatMemberUpdated(
-  chat: Chat,
-  from: User,
+  chat: bot.Chat,
+  from: bot.User,
   date: nt.Date,
-  oldChatMember: ChatMember,
-  newChatMember: ChatMember,
-  inviteLink: Option[ChatInviteLink] = None,
-  viaJoinRequest: Option[nt.ViaJoinRequest] = None,
-  viaChatFolderInviteLink: Option[nt.ViaChatFolderInviteLink] = None
+  oldChatMember: bot.ChatMember,
+  newChatMember: bot.ChatMember,
+  joinedVia: ChatMemberUpdated.JoinedVia = ChatMemberUpdated.JoinedVia.Unspecified
 )
 
 object ChatMemberUpdated:
-  given decoder: Decoder[ChatMemberUpdated] = ConfiguredDecoder.derived
+  enum JoinedVia:
+    case Unspecified
+    case Invite(inviteLink: bot.ChatInviteLink)
+    case Request
+    case Folder
+
+  private final case class Wire(
+    chat: bot.Chat,
+    from: bot.User,
+    date: nt.Date,
+    oldChatMember: bot.ChatMember,
+    newChatMember: bot.ChatMember,
+    inviteLink: Option[bot.ChatInviteLink],
+    viaJoinRequest: Option[nt.ViaJoinRequest],
+    viaChatFolderInviteLink: Option[nt.ViaChatFolderInviteLink]
+  )
+
+  private def readJoinedVia(w: Wire): Either[String, JoinedVia] =
+    (w.inviteLink, w.viaJoinRequest.map(_.value), w.viaChatFolderInviteLink.map(_.value)) match
+      case (None, None, None) => Right(JoinedVia.Unspecified)
+      case (Some(inviteLink), None, None) => Right(JoinedVia.Invite(inviteLink))
+      case (None, Some(true), None) => Right(JoinedVia.Request)
+      case (None, None, Some(true)) => Right(JoinedVia.Folder)
+      case _ => Left("Invalid ChatMemberUpdated.joinedVia combination")
+
+  given decoder: Decoder[ChatMemberUpdated] =
+    ConfiguredDecoder.derived[Wire].emap { w =>
+      for
+        joinedVia <- readJoinedVia(w)
+      yield ChatMemberUpdated(
+        w.chat,
+        w.from,
+        w.date,
+        w.oldChatMember,
+        w.newChatMember,
+        joinedVia
+      )
+    }

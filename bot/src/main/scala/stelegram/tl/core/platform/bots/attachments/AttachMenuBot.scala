@@ -16,12 +16,18 @@ object AttachMenuBot:
     inactive: nt.Inactive = nt.Inactive(false),
     hasSettings: nt.HasSettings = nt.HasSettings(false),
     requestWriteAccess: nt.RequestWriteAccess = nt.RequestWriteAccess(false),
-    showInAttachMenu: nt.ShowInAttachMenu = nt.ShowInAttachMenu(false),
+    menu: AttachMenuBot.Menu = AttachMenuBot.Menu.Absent,
     showInSideMenu: nt.ShowInSideMenu = nt.ShowInSideMenu(false),
     sideMenuDisclaimerNeeded: nt.SideMenuDisclaimerNeeded = nt.SideMenuDisclaimerNeeded(false),
     botId: nt.BotId,
     shortName: nt.ShortName,
-    peerTypes: Option[Vector[tl.AttachMenuPeerType]] = None,
     icons: Vector[tl.AttachMenuBotIcon]
   ) extends stelegram.tl.core.platform.bots.attachments.AttachMenuBot:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-653423106)
+
+  object AttachMenuBot:
+
+    /** flags.3 controls show_in_attach_menu, peer_types. */
+    enum Menu:
+      case Absent
+      case Present(peerTypes: Vector[tl.AttachMenuPeerType])

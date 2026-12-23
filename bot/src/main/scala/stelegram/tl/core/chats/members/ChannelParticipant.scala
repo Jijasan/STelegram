@@ -42,15 +42,21 @@ object ChannelParticipant:
   /** [Telegram TL constructor · channelParticipantAdmin](https://core.telegram.org/constructor/channelParticipantAdmin) */
   final case class ChannelParticipantAdmin(
     canEdit: nt.CanEdit = nt.CanEdit(false),
-    self: nt.Self = nt.Self(false),
+    selfInvite: ChannelParticipantAdmin.SelfInvite = ChannelParticipantAdmin.SelfInvite.Absent,
     userId: nt.UserId,
-    inviterId: Option[nt.InviterId] = None,
     promotedBy: nt.PromotedBy,
     date: nt.DateInt,
     adminRights: tl.ChatAdminRights,
     rank: Option[nt.Rank] = None
   ) extends stelegram.tl.core.chats.members.ChannelParticipant:
     val constructorId: nt.ConstructorId = nt.ConstructorId(885242707)
+
+  object ChannelParticipantAdmin:
+
+    /** flags.1 controls self, inviter_id. */
+    enum SelfInvite:
+      case Absent
+      case Present(inviterId: nt.InviterId)
 
   /** [Telegram TL constructor · channelParticipantBanned](https://core.telegram.org/constructor/channelParticipantBanned) */
   final case class ChannelParticipantBanned(

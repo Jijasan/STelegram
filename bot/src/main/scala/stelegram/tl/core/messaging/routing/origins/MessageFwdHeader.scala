@@ -20,11 +20,17 @@ object MessageFwdHeader:
     date: nt.DateInt,
     channelPost: Option[nt.ChannelPost] = None,
     postAuthor: Option[nt.PostAuthor] = None,
-    savedFromPeer: Option[tl.Peer] = None,
-    savedFromMsgId: Option[nt.SavedFromMsgId] = None,
+    savedSource: MessageFwdHeader.SavedSource = MessageFwdHeader.SavedSource.Absent,
     savedFromId: Option[tl.Peer] = None,
     savedFromName: Option[nt.SavedFromName] = None,
     savedDate: Option[nt.SavedDate] = None,
     psaType: Option[nt.PsaType] = None
   ) extends stelegram.tl.core.messaging.routing.origins.MessageFwdHeader:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1313731771)
+
+  object MessageFwdHeader:
+
+    /** flags.4 controls saved_from_peer, saved_from_msg_id. */
+    enum SavedSource:
+      case Absent
+      case Present(savedFromPeer: tl.Peer, savedFromMsgId: nt.SavedFromMsgId)

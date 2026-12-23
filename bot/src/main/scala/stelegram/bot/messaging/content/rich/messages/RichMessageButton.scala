@@ -12,19 +12,83 @@ import stelegram.types as nt
 
 /** [Telegram Bot API · RichMessageButton](https://core.telegram.org/bots/api#richmessagebutton) */
 final case class RichMessageButton(
-  text: RichText,
-  style: Option[nt.Style] = None,
-  url: Option[nt.Url] = None,
-  callbackData: Option[nt.CallbackData] = None,
-  webApp: Option[WebAppInfo] = None,
-  loginUrl: Option[LoginUrl] = None,
-  switchInlineQuery: Option[nt.SwitchInlineQuery] = None,
-  switchInlineQueryCurrentChat: Option[nt.SwitchInlineQueryCurrentChat] = None,
-  switchInlineQueryChosenChat: Option[SwitchInlineQueryChosenChat] = None,
-  copyText: Option[CopyTextButton] = None,
-  disabled: Option[DisabledButton] = None
+  text: bot.RichText,
+  action: RichMessageButton.Action,
+  style: Option[nt.Style] = None
 )
 
 object RichMessageButton:
-  given encoder: Encoder.AsObject[RichMessageButton] = ConfiguredEncoder.derived
-  given decoder: Decoder[RichMessageButton] = ConfiguredDecoder.derived
+  enum Action:
+    case Url(url: nt.Url)
+    case CallbackData(callbackData: nt.CallbackData)
+    case WebApp(webApp: bot.WebAppInfo)
+    case LoginUrl(loginUrl: bot.LoginUrl)
+    case SwitchInlineQuery(switchInlineQuery: nt.SwitchInlineQuery)
+    case SwitchInlineQueryCurrentChat(switchInlineQueryCurrentChat: nt.SwitchInlineQueryCurrentChat)
+    case SwitchInlineQueryChosenChat(switchInlineQueryChosenChat: bot.SwitchInlineQueryChosenChat)
+    case CopyText(copyText: bot.CopyTextButton)
+    case Disabled(disabled: bot.DisabledButton)
+
+  private final case class Wire(
+    text: bot.RichText,
+    style: Option[nt.Style],
+    url: Option[nt.Url],
+    callbackData: Option[nt.CallbackData],
+    webApp: Option[bot.WebAppInfo],
+    loginUrl: Option[bot.LoginUrl],
+    switchInlineQuery: Option[nt.SwitchInlineQuery],
+    switchInlineQueryCurrentChat: Option[nt.SwitchInlineQueryCurrentChat],
+    switchInlineQueryChosenChat: Option[bot.SwitchInlineQueryChosenChat],
+    copyText: Option[bot.CopyTextButton],
+    disabled: Option[bot.DisabledButton]
+  )
+
+  private def readAction(w: Wire): Either[String, Action] =
+    (w.url, w.callbackData, w.webApp, w.loginUrl, w.switchInlineQuery, w.switchInlineQueryCurrentChat, w.switchInlineQueryChosenChat, w.copyText, w.disabled) match
+      case (Some(url), None, None, None, None, None, None, None, None) => Right(Action.Url(url))
+      case (None, Some(callbackData), None, None, None, None, None, None, None) => Right(Action.CallbackData(callbackData))
+      case (None, None, Some(webApp), None, None, None, None, None, None) => Right(Action.WebApp(webApp))
+      case (None, None, None, Some(loginUrl), None, None, None, None, None) => Right(Action.LoginUrl(loginUrl))
+      case (None, None, None, None, Some(switchInlineQuery), None, None, None, None) => Right(Action.SwitchInlineQuery(switchInlineQuery))
+      case (None, None, None, None, None, Some(switchInlineQueryCurrentChat), None, None, None) => Right(Action.SwitchInlineQueryCurrentChat(switchInlineQueryCurrentChat))
+      case (None, None, None, None, None, None, Some(switchInlineQueryChosenChat), None, None) => Right(Action.SwitchInlineQueryChosenChat(switchInlineQueryChosenChat))
+      case (None, None, None, None, None, None, None, Some(copyText), None) => Right(Action.CopyText(copyText))
+      case (None, None, None, None, None, None, None, None, Some(disabled)) => Right(Action.Disabled(disabled))
+      case _ => Left("Invalid RichMessageButton.action combination")
+
+  given encoder: Encoder.AsObject[RichMessageButton] =
+    ConfiguredEncoder.derived[Wire].contramapObject { value =>
+      val (url, callbackData, webApp, loginUrl, switchInlineQuery, switchInlineQueryCurrentChat, switchInlineQueryChosenChat, copyText, disabled) = value.action match
+        case Action.Url(url) => (Some(url), None, None, None, None, None, None, None, None)
+        case Action.CallbackData(callbackData) => (None, Some(callbackData), None, None, None, None, None, None, None)
+        case Action.WebApp(webApp) => (None, None, Some(webApp), None, None, None, None, None, None)
+        case Action.LoginUrl(loginUrl) => (None, None, None, Some(loginUrl), None, None, None, None, None)
+        case Action.SwitchInlineQuery(switchInlineQuery) => (None, None, None, None, Some(switchInlineQuery), None, None, None, None)
+        case Action.SwitchInlineQueryCurrentChat(switchInlineQueryCurrentChat) => (None, None, None, None, None, Some(switchInlineQueryCurrentChat), None, None, None)
+        case Action.SwitchInlineQueryChosenChat(switchInlineQueryChosenChat) => (None, None, None, None, None, None, Some(switchInlineQueryChosenChat), None, None)
+        case Action.CopyText(copyText) => (None, None, None, None, None, None, None, Some(copyText), None)
+        case Action.Disabled(disabled) => (None, None, None, None, None, None, None, None, Some(disabled))
+      Wire(
+        text = value.text,
+        style = value.style,
+        url = url,
+        callbackData = callbackData,
+        webApp = webApp,
+        loginUrl = loginUrl,
+        switchInlineQuery = switchInlineQuery,
+        switchInlineQueryCurrentChat = switchInlineQueryCurrentChat,
+        switchInlineQueryChosenChat = switchInlineQueryChosenChat,
+        copyText = copyText,
+        disabled = disabled
+      )
+    }
+  given decoder: Decoder[RichMessageButton] =
+    ConfiguredDecoder.derived[Wire].emap { w =>
+      for
+        action <- readAction(w)
+      yield RichMessageButton(
+        w.text,
+        action,
+        w.style
+      )
+    }

@@ -11,11 +11,34 @@ import stelegram.types as nt
 
 /** [Telegram Bot API · SuggestedPostPaid](https://core.telegram.org/bots/api#suggestedpostpaid) */
 final case class SuggestedPostPaid(
-  suggestedPostMessage: Option[MessageContent] = None,
-  currency: nt.Currency,
-  amount: Option[nt.Amount] = None,
-  starAmount: Option[StarAmount] = None
+  kind: SuggestedPostPaid.Kind,
+  suggestedPostMessage: Option[bot.MessageContent] = None
 )
 
 object SuggestedPostPaid:
-  given decoder: Decoder[SuggestedPostPaid] = ConfiguredDecoder.derived
+  enum Kind:
+    case XTR(starAmount: bot.StarAmount)
+    case TON(amount: nt.Amount)
+
+  private final case class Wire(
+    suggestedPostMessage: Option[bot.MessageContent],
+    currency: nt.Currency,
+    amount: Option[nt.Amount],
+    starAmount: Option[bot.StarAmount]
+  )
+
+  private def readKind(w: Wire): Either[String, Kind] =
+    (w.currency.value, w.starAmount, w.amount) match
+      case ("XTR", Some(starAmount), None) => Right(Kind.XTR(starAmount))
+      case ("TON", None, Some(amount)) => Right(Kind.TON(amount))
+      case _ => Left("Invalid SuggestedPostPaid.kind combination")
+
+  given decoder: Decoder[SuggestedPostPaid] =
+    ConfiguredDecoder.derived[Wire].emap { w =>
+      for
+        kind <- readKind(w)
+      yield SuggestedPostPaid(
+        kind,
+        w.suggestedPostMessage
+      )
+    }

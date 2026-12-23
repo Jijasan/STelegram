@@ -9,15 +9,20 @@ import stelegram.types as nt
 /** [Telegram Mini Apps · WebAppInitData](https://core.telegram.org/bots/webapps#webappinitdata) */
 final case class WebAppInitData(
   queryId: Option[nt.QueryId] = None,
-  chatJoinRequestQueryId: Option[nt.ChatJoinRequestQueryId] = None,
   user: Option[WebAppUser] = None,
-  receiver: Option[WebAppUser] = None,
-  chat: Option[WebAppChat] = None,
-  chatType: Option[LaunchChatType] = None,
-  chatInstance: Option[nt.ChatInstance] = None,
   startParam: Option[nt.StartParam] = None,
   canSendAfter: Option[nt.CanSendAfter] = None,
   authDate: nt.AuthDate,
   hash: nt.Hash,
-  signature: nt.SignatureString
+  signature: nt.SignatureString,
+  launch: WebAppInitData.Launch = WebAppInitData.Launch.Unspecified
 )
+
+object WebAppInitData:
+  enum Launch:
+    case Unspecified
+    case PrivateMenu(receiver: WebAppUser)
+    case ChatMenu(chat: WebAppChat)
+    case JoinRequest(queryId: nt.ChatJoinRequestQueryId, chat: Option[WebAppChat] = None)
+    case Direct(chatType: LaunchChatType, chatInstance: Option[nt.ChatInstance] = None)
+    case DirectInstance(chatInstance: nt.ChatInstance)

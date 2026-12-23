@@ -12,9 +12,13 @@ final case class WebhookInfo(
   hasCustomCertificate: nt.HasCustomCertificate,
   pendingUpdateCount: nt.PendingUpdateCount,
   ipAddress: Option[nt.IpAddress] = None,
-  lastErrorDate: Option[nt.LastErrorDate] = None,
-  lastErrorMessage: Option[nt.LastErrorMessage] = None,
   lastSynchronizationErrorDate: Option[nt.LastSynchronizationErrorDate] = None,
   maxConnections: Option[nt.MaxConnections] = None,
-  allowedUpdates: Option[Vector[nt.AllowedUpdates]] = None
+  allowedUpdates: Option[Vector[nt.AllowedUpdates]] = None,
+  lastError: WebhookInfo.LastError = WebhookInfo.LastError.NoError
 )
+
+object WebhookInfo:
+  enum LastError:
+    case NoError
+    case Failed(lastErrorDate: nt.LastErrorDate, lastErrorMessage: nt.LastErrorMessage)

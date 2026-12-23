@@ -25,10 +25,8 @@ object PeerSettings:
     businessBotPaused: nt.BusinessBotPaused = nt.BusinessBotPaused(false),
     businessBotCanReply: nt.BusinessBotCanReply = nt.BusinessBotCanReply(false),
     geoDistance: Option[nt.GeoDistance] = None,
-    requestChatTitle: Option[nt.RequestChatTitle] = None,
-    requestChatDate: Option[nt.RequestChatDate] = None,
-    businessBotId: Option[nt.BusinessBotId] = None,
-    businessBotManageUrl: Option[nt.BusinessBotManageUrl] = None,
+    chatRequest: PeerSettings.ChatRequest = PeerSettings.ChatRequest.Absent,
+    businessBot: PeerSettings.BusinessBot = PeerSettings.BusinessBot.Absent,
     chargePaidMessageStars: Option[nt.ChargePaidMessageStars] = None,
     registrationMonth: Option[nt.RegistrationMonth] = None,
     phoneCountry: Option[nt.PhoneCountry] = None,
@@ -36,3 +34,15 @@ object PeerSettings:
     photoChangeDate: Option[nt.PhotoChangeDate] = None
   ) extends stelegram.tl.core.chats.groups.peers.PeerSettings:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-193510921)
+
+  object PeerSettings:
+
+    /** flags.9 controls request_chat_title, request_chat_date. */
+    enum ChatRequest:
+      case Absent
+      case Present(requestChatTitle: nt.RequestChatTitle, requestChatDate: nt.RequestChatDate)
+
+    /** flags.13 controls business_bot_id, business_bot_manage_url. */
+    enum BusinessBot:
+      case Absent
+      case Present(businessBotId: nt.BusinessBotId, businessBotManageUrl: nt.BusinessBotManageUrl)

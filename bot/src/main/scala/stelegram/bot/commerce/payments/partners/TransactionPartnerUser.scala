@@ -8,14 +8,15 @@ import stelegram.types as nt
 
 /** [Telegram Bot API · TransactionPartnerUser](https://core.telegram.org/bots/api#transactionpartneruser) */
 final case class TransactionPartnerUser(
-  `type`: "user" = "user",
-  transactionType: nt.TransactionType,
-  user: User,
-  affiliate: Option[AffiliateInfo] = None,
-  invoicePayload: Option[nt.InvoicePayload] = None,
-  subscriptionPeriod: Option[nt.SubscriptionPeriod] = None,
-  paidMedia: Vector[PaidMedia] = Vector.empty,
-  paidMediaPayload: Option[nt.PaidMediaPayload] = None,
-  gift: Option[Gift] = None,
-  premiumSubscriptionDuration: Option[nt.PremiumSubscriptionDuration] = None
+  user: bot.User,
+  kind: TransactionPartnerUser.Kind,
+  `type`: "user" = "user"
 )
+
+object TransactionPartnerUser:
+  enum Kind:
+    case InvoicePayment(invoicePayload: Option[nt.InvoicePayload] = None, subscriptionPeriod: Option[nt.SubscriptionPeriod] = None, affiliate: Option[bot.AffiliateInfo] = None)
+    case PaidMediaPayment(paidMedia: Vector[bot.PaidMedia] = Vector.empty, paidMediaPayload: Option[nt.PaidMediaPayload] = None, affiliate: Option[bot.AffiliateInfo] = None)
+    case GiftPurchase(gift: Option[bot.Gift] = None)
+    case PremiumPurchase(premiumSubscriptionDuration: Option[nt.PremiumSubscriptionDuration] = None)
+    case BusinessAccountTransfer

@@ -5,6 +5,7 @@ Scala 3 library for Telegram bots. Uses Cats Effect, http4s and Circe.
 - [api](api/) provides 29 independent Tagless Final services for Telegram’s [Available methods](https://core.telegram.org/bots/api#available-methods) and `getUpdates`.
 - [polling](polling/) runs bots with long polling. Try the [echo bot](#run-the-echo-bot) or the [interactive lunch bot](#run-the-lunch-bot).
 - [bot](bot/) and [mini-app](mini-app/) contain generated Bot API, TL and Mini Apps [models](docs/models.md).
+- The [optional field audit](docs/option-audit.md) lists the original declarations, enum replacements and deferred constraints.
 
 ## Run the echo bot
 

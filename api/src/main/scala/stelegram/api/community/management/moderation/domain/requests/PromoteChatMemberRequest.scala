@@ -24,16 +24,67 @@ final case class PromoteChatMemberRequest(
   canPostStories: Option[nt.CanPostStories] = None,
   canEditStories: Option[nt.CanEditStories] = None,
   canDeleteStories: Option[nt.CanDeleteStories] = None,
-  canPostMessages: Option[nt.CanPostMessages] = None,
-  canEditMessages: Option[nt.CanEditMessages] = None,
-  canPinMessages: Option[nt.CanPinMessages] = None,
-  canManageTopics: Option[nt.CanManageTopics] = None,
-  canManageDirectMessages: Option[nt.CanManageDirectMessages] = None,
-  canManageTags: Option[nt.CanManageTags] = None,
-  canSendWelcomeMessages: Option[nt.CanSendWelcomeMessages] = None
+  canSendWelcomeMessages: Option[nt.CanSendWelcomeMessages] = None,
+  scope: PromoteChatMemberRequest.Scope = PromoteChatMemberRequest.Scope.Common
 )
 
 object PromoteChatMemberRequest:
-  given encoder: Encoder.AsObject[PromoteChatMemberRequest] = ConfiguredEncoder.derived
+  enum Scope:
+    case Common
+    case Channel(canPostMessages: Option[nt.CanPostMessages] = None, canEditMessages: Option[nt.CanEditMessages] = None, canManageDirectMessages: Option[nt.CanManageDirectMessages] = None)
+    case Group(canPinMessages: Option[nt.CanPinMessages] = None, canManageTopics: Option[nt.CanManageTopics] = None, canManageTags: Option[nt.CanManageTags] = None)
+
+  private final case class Wire(
+    chatId: nt.ChatId | nt.ChatIdString,
+    userId: nt.UserId,
+    isAnonymous: Option[nt.IsAnonymous],
+    canManageChat: Option[nt.CanManageChat],
+    canDeleteMessages: Option[nt.CanDeleteMessages],
+    canManageVideoChats: Option[nt.CanManageVideoChats],
+    canRestrictMembers: Option[nt.CanRestrictMembers],
+    canPromoteMembers: Option[nt.CanPromoteMembers],
+    canChangeInfo: Option[nt.CanChangeInfo],
+    canInviteUsers: Option[nt.CanInviteUsers],
+    canPostStories: Option[nt.CanPostStories],
+    canEditStories: Option[nt.CanEditStories],
+    canDeleteStories: Option[nt.CanDeleteStories],
+    canPostMessages: Option[nt.CanPostMessages],
+    canEditMessages: Option[nt.CanEditMessages],
+    canPinMessages: Option[nt.CanPinMessages],
+    canManageTopics: Option[nt.CanManageTopics],
+    canManageDirectMessages: Option[nt.CanManageDirectMessages],
+    canManageTags: Option[nt.CanManageTags],
+    canSendWelcomeMessages: Option[nt.CanSendWelcomeMessages]
+  )
+
+  given encoder: Encoder.AsObject[PromoteChatMemberRequest] =
+    ConfiguredEncoder.derived[Wire].contramapObject { value =>
+      val (canPostMessages, canEditMessages, canManageDirectMessages, canPinMessages, canManageTopics, canManageTags) = value.scope match
+        case Scope.Common => (None, None, None, None, None, None)
+        case Scope.Channel(canPostMessages, canEditMessages, canManageDirectMessages) => (canPostMessages, canEditMessages, canManageDirectMessages, None, None, None)
+        case Scope.Group(canPinMessages, canManageTopics, canManageTags) => (None, None, None, canPinMessages, canManageTopics, canManageTags)
+      Wire(
+        chatId = value.chatId,
+        userId = value.userId,
+        isAnonymous = value.isAnonymous,
+        canManageChat = value.canManageChat,
+        canDeleteMessages = value.canDeleteMessages,
+        canManageVideoChats = value.canManageVideoChats,
+        canRestrictMembers = value.canRestrictMembers,
+        canPromoteMembers = value.canPromoteMembers,
+        canChangeInfo = value.canChangeInfo,
+        canInviteUsers = value.canInviteUsers,
+        canPostStories = value.canPostStories,
+        canEditStories = value.canEditStories,
+        canDeleteStories = value.canDeleteStories,
+        canPostMessages = canPostMessages,
+        canEditMessages = canEditMessages,
+        canPinMessages = canPinMessages,
+        canManageTopics = canManageTopics,
+        canManageDirectMessages = canManageDirectMessages,
+        canManageTags = canManageTags,
+        canSendWelcomeMessages = value.canSendWelcomeMessages
+      )
+    }
   given method: BotMethod[PromoteChatMemberRequest, PromoteChatMemberResponse] =
     BotMethod(nt.BotMethodName("promoteChatMember"))

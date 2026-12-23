@@ -16,14 +16,42 @@ final case class SendMessageDraftRequest(
   draftId: nt.DraftId,
   messageThreadId: Option[nt.MessageThreadId] = None,
   text: Option[nt.Text] = None,
-  parseMode: Option[nt.ParseMode] = None,
-  entities: Vector[bot.MessageEntity] = Vector.empty,
-  canStop: Option[nt.CanStop] = None,
-  keepOnStop: Option[nt.KeepOnStop] = None
+  format: bot.TextFormat[nt.ParseMode] = bot.TextFormat.Plain,
+  stop: SendMessageDraftRequest.Stop = SendMessageDraftRequest.Stop.Hidden
 )
 
 object SendMessageDraftRequest:
+  enum Stop:
+    case Hidden
+    case Enabled(keepOnStop: Option[nt.KeepOnStop] = None)
+
+  private final case class Wire(
+    chatId: nt.ChatId,
+    draftId: nt.DraftId,
+    messageThreadId: Option[nt.MessageThreadId],
+    text: Option[nt.Text],
+    parseMode: Option[nt.ParseMode],
+    entities: Vector[bot.MessageEntity],
+    canStop: Option[nt.CanStop],
+    keepOnStop: Option[nt.KeepOnStop]
+  )
+
   private given entitiesEncoder: Encoder[Vector[bot.MessageEntity]] = stelegram.OptionalVector.encoder
-  given encoder: Encoder.AsObject[SendMessageDraftRequest] = ConfiguredEncoder.derived
+  given encoder: Encoder.AsObject[SendMessageDraftRequest] =
+    ConfiguredEncoder.derived[Wire].contramapObject { value =>
+      val (canStop, keepOnStop) = value.stop match
+        case Stop.Hidden => (None, None)
+        case Stop.Enabled(keepOnStop) => (Some(nt.CanStop(true)), keepOnStop)
+      Wire(
+        chatId = value.chatId,
+        draftId = value.draftId,
+        messageThreadId = value.messageThreadId,
+        text = value.text,
+        parseMode = value.format.parseMode,
+        entities = value.format.entities,
+        canStop = canStop,
+        keepOnStop = keepOnStop
+      )
+    }
   given method: BotMethod[SendMessageDraftRequest, SendMessageDraftResponse] =
     BotMethod(nt.BotMethodName("sendMessageDraft"))

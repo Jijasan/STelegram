@@ -16,15 +16,35 @@ final case class EditStoryRequest(
   storyId: nt.StoryId,
   content: bot.InputStoryContent,
   caption: Option[nt.Caption] = None,
-  parseMode: Option[nt.ParseMode] = None,
-  captionEntities: Vector[bot.MessageEntity] = Vector.empty,
   areas: Vector[bot.StoryArea] = Vector.empty,
-  attachments: Map[nt.AttachmentName, bot.InputFile] = Map.empty
+  attachments: Map[nt.AttachmentName, bot.InputFile] = Map.empty,
+  captionFormat: bot.TextFormat[nt.ParseMode] = bot.TextFormat.Plain
 )
 
 object EditStoryRequest:
+  private final case class Wire(
+    businessConnectionId: nt.BusinessConnectionId,
+    storyId: nt.StoryId,
+    content: bot.InputStoryContent,
+    caption: Option[nt.Caption],
+    parseMode: Option[nt.ParseMode],
+    captionEntities: Vector[bot.MessageEntity],
+    areas: Vector[bot.StoryArea]
+  )
+
   private given captionEntitiesEncoder: Encoder[Vector[bot.MessageEntity]] = stelegram.OptionalVector.encoder
   private given areasEncoder: Encoder[Vector[bot.StoryArea]] = stelegram.OptionalVector.encoder
-  given encoder: Encoder.AsObject[EditStoryRequest] = ConfiguredEncoder.derived[EditStoryRequest].mapJsonObject(_.remove("attachments"))
+  given encoder: Encoder.AsObject[EditStoryRequest] =
+    ConfiguredEncoder.derived[Wire].contramapObject { value =>
+      Wire(
+        businessConnectionId = value.businessConnectionId,
+        storyId = value.storyId,
+        content = value.content,
+        caption = value.caption,
+        parseMode = value.captionFormat.parseMode,
+        captionEntities = value.captionFormat.entities,
+        areas = value.areas
+      )
+    }
   given method: BotMethod[EditStoryRequest, EditStoryResponse] =
     BotMethod(nt.BotMethodName("editStory"), r => r.attachments)

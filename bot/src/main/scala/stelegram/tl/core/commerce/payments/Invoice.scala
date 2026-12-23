@@ -24,9 +24,15 @@ object Invoice:
     recurring: nt.Recurring = nt.Recurring(false),
     currency: nt.Currency,
     prices: Vector[tl.LabeledPrice],
-    maxTipAmount: Option[nt.MaxTipAmount] = None,
-    suggestedTipAmounts: Option[Vector[nt.SuggestedTipAmounts]] = None,
+    tips: Invoice.Tips = Invoice.Tips.Absent,
     termsUrl: Option[nt.TermsUrl] = None,
     subscriptionPeriod: Option[nt.SubscriptionPeriodInt] = None
   ) extends stelegram.tl.core.commerce.payments.Invoice:
     val constructorId: nt.ConstructorId = nt.ConstructorId(77522308)
+
+  object Invoice:
+
+    /** flags.8 controls max_tip_amount, suggested_tip_amounts. */
+    enum Tips:
+      case Absent
+      case Present(maxTipAmount: nt.MaxTipAmount, suggestedTipAmounts: Vector[nt.SuggestedTipAmounts])

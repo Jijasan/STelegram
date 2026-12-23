@@ -66,7 +66,7 @@ final case class PollDraft private[polls] (
         isAnonymous = Option.unless(anonymous)(nt.IsAnonymous(false)),
         allowsMultipleAnswers = Option.when(multiple)(nt.AllowsMultipleAnswers(true)),
         shuffleOptions = Option.when(shuffled)(nt.ShuffleOptions(true)),
-        openPeriod = period,
+        deadline = period.fold[SendPollRequest.Deadline](SendPollRequest.Deadline.Open)(SendPollRequest.Deadline.After(_)),
         replyMarkup = markup
       )
       result <- mode match
@@ -76,5 +76,5 @@ final case class PollDraft private[polls] (
             _ <- check(ids.nonEmpty, "A quiz needs at least one .correct answer")
             _ <- explanation.traverse_(e => check(size(e.value) <= 200 && e.value.count(_ == '\n') <= 2,
               "Quiz explanation allows up to 200 characters and two line breaks"))
-          yield request.copy(`type` = Some(nt.Type("quiz")), correctOptionIds = Some(ids), explanation = explanation)
+          yield request.copy(kind = SendPollRequest.Kind.Quiz(ids, explanation))
     yield result

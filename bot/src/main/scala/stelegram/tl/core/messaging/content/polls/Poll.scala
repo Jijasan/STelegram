@@ -13,6 +13,7 @@ object Poll:
 
   /** [Telegram TL constructor · poll](https://core.telegram.org/constructor/poll) */
   final case class Poll(
+    deadline: Poll.Deadline = Poll.Deadline.Open,
     id: nt.PollIdLong,
     closed: nt.Closed = nt.Closed(false),
     publicVoters: nt.PublicVoters = nt.PublicVoters(false),
@@ -26,9 +27,14 @@ object Poll:
     subscribersOnly: nt.SubscribersOnly = nt.SubscribersOnly(false),
     question: tl.TextWithEntities,
     answers: Vector[tl.PollAnswer],
-    closePeriod: Option[nt.ClosePeriod] = None,
-    closeDate: Option[nt.CloseDateInt] = None,
     countriesIso2: Option[Vector[nt.CountriesIso2]] = None,
     hash: nt.HashLong
   ) extends stelegram.tl.core.messaging.content.polls.Poll:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1771164225)
+
+  object Poll:
+
+    enum Deadline:
+      case Open
+      case After(closePeriod: nt.ClosePeriod)
+      case At(closeDate: nt.CloseDateInt)

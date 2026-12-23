@@ -12,11 +12,25 @@ import stelegram.types as nt
 /** [Telegram Bot API · InputPollOption](https://core.telegram.org/bots/api#inputpolloption) */
 final case class InputPollOption(
   text: nt.Text,
-  textParseMode: Option[nt.TextParseMode] = None,
-  textEntities: Vector[MessageEntity] = Vector.empty,
-  media: Option[InputPollOptionMedia] = None
+  media: Option[bot.InputPollOptionMedia] = None,
+  textFormat: bot.TextFormat[nt.TextParseMode] = bot.TextFormat.Plain
 )
 
 object InputPollOption:
+  private final case class Wire(
+    text: nt.Text,
+    textParseMode: Option[nt.TextParseMode],
+    textEntities: Vector[bot.MessageEntity],
+    media: Option[bot.InputPollOptionMedia]
+  )
+
   private given textEntitiesEncoder: Encoder[Vector[MessageEntity]] = stelegram.OptionalVector.encoder
-  given encoder: Encoder.AsObject[InputPollOption] = ConfiguredEncoder.derived
+  given encoder: Encoder.AsObject[InputPollOption] =
+    ConfiguredEncoder.derived[Wire].contramapObject { value =>
+      Wire(
+        text = value.text,
+        textParseMode = value.textFormat.parseMode,
+        textEntities = value.textFormat.entities,
+        media = value.media
+      )
+    }

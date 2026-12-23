@@ -12,11 +12,43 @@ Scala exports keep short imports such as `stelegram.bot.MessageContent`,
 Scaladoc lists the defining packages.
 
 - `stelegram.bot` models [Bot API 10.5](https://core.telegram.org/bots/api). Scala fields use lowerCamelCase. Circe reads and writes Telegram’s snake_case keys. Integers use `Long`, arrays use `Vector`, optional scalars use `Option`, and fixed tags use singleton types.
-- `stelegram.tl` models [client API layer 225](https://core.telegram.org/schema?layer=225). Each result type groups constructors in its companion. Namespaces such as `stelegram.tl.messages` follow TL. Constructor IDs use signed 32-bit integers. Flag-only fields use booleans, conditional values use `Option`, and generic vectors use Scala `Vector`.
+- `stelegram.tl` models [client API layer 225](https://core.telegram.org/schema?layer=225). Each result type groups constructors in its companion. Namespaces such as `stelegram.tl.messages` follow TL. Constructor IDs use signed 32-bit integers. A repeated flag becomes one enum with `Absent` and `Present` cases. Independent fields keep their boolean markers or optional values.
 
 - `stelegram.miniapp` models [Telegram Mini Apps](https://core.telegram.org/bots/webapps).
   Models represent WebApp state, parameters, and event payloads. Objects with
   only JavaScript methods are empty records. No JavaScript bridge is required.
+
+## Choosing an alternative
+
+The [optional field audit](option-audit.md) lists the changed constructors and remaining independent fields.
+Use named arguments when migrating. A missing required choice now fails at compile time.
+
+```scala
+import stelegram.{bot, types as nt}
+import stelegram.api.text.domain.requests.SendMessageRequest
+
+val button = bot.InlineKeyboardButton(
+  nt.Text("Open"),
+  bot.InlineKeyboardButton.Action.CallbackData(nt.CallbackData("open"))
+)
+val request = SendMessageRequest(
+  nt.Text("<b>Welcome</b>"),
+  chatId = Some(nt.ChatId(42)),
+  topic = bot.DeliveryTopic.Forum(nt.MessageThreadId(3)),
+  format = bot.TextFormat.Parsed(nt.ParseMode("HTML")),
+  replyMarkup = Some(bot.InlineKeyboardMarkup(Vector(Vector(button))))
+)
+
+def handle(query: bot.CallbackQuery): Option[nt.Data] =
+  query.payload match
+    case bot.CallbackQuery.Payload.Data(value) => Some(value)
+    case bot.CallbackQuery.Payload.GameShortName(_) => None
+```
+
+The standard HTTP interpreter checks the destination when it sends a completed draft.
+The existing `message.reply` and `chat.sendMessage` syntax supplies the chat ID.
+Private codecs convert these choices to Telegram's flat keys, including
+`callback_data`, `message_thread_id` and `parse_mode`.
 
 ## Reply keyboard buttons
 

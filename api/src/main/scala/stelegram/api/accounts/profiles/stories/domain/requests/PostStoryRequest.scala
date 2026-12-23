@@ -16,17 +16,41 @@ final case class PostStoryRequest(
   content: bot.InputStoryContent,
   activePeriod: nt.ActivePeriod,
   caption: Option[nt.Caption] = None,
-  parseMode: Option[nt.ParseMode] = None,
-  captionEntities: Vector[bot.MessageEntity] = Vector.empty,
   areas: Vector[bot.StoryArea] = Vector.empty,
   postToChatPage: Option[nt.PostToChatPage] = None,
   protectContent: Option[nt.ProtectContent] = None,
-  attachments: Map[nt.AttachmentName, bot.InputFile] = Map.empty
+  attachments: Map[nt.AttachmentName, bot.InputFile] = Map.empty,
+  captionFormat: bot.TextFormat[nt.ParseMode] = bot.TextFormat.Plain
 )
 
 object PostStoryRequest:
+  private final case class Wire(
+    businessConnectionId: nt.BusinessConnectionId,
+    content: bot.InputStoryContent,
+    activePeriod: nt.ActivePeriod,
+    caption: Option[nt.Caption],
+    parseMode: Option[nt.ParseMode],
+    captionEntities: Vector[bot.MessageEntity],
+    areas: Vector[bot.StoryArea],
+    postToChatPage: Option[nt.PostToChatPage],
+    protectContent: Option[nt.ProtectContent]
+  )
+
   private given captionEntitiesEncoder: Encoder[Vector[bot.MessageEntity]] = stelegram.OptionalVector.encoder
   private given areasEncoder: Encoder[Vector[bot.StoryArea]] = stelegram.OptionalVector.encoder
-  given encoder: Encoder.AsObject[PostStoryRequest] = ConfiguredEncoder.derived[PostStoryRequest].mapJsonObject(_.remove("attachments"))
+  given encoder: Encoder.AsObject[PostStoryRequest] =
+    ConfiguredEncoder.derived[Wire].contramapObject { value =>
+      Wire(
+        businessConnectionId = value.businessConnectionId,
+        content = value.content,
+        activePeriod = value.activePeriod,
+        caption = value.caption,
+        parseMode = value.captionFormat.parseMode,
+        captionEntities = value.captionFormat.entities,
+        areas = value.areas,
+        postToChatPage = value.postToChatPage,
+        protectContent = value.protectContent
+      )
+    }
   given method: BotMethod[PostStoryRequest, PostStoryResponse] =
     BotMethod(nt.BotMethodName("postStory"), r => r.attachments)

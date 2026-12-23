@@ -21,15 +21,15 @@ class SyntaxSuite extends CatsEffectSuite:
       (method.name.value, method.encoder(request).deepDropNullValues)
 
   private val sender = bot.User(nt.UserId(8), nt.IsBot(false), nt.FirstName("Sam"))
-  private val chat = bot.Chat(nt.ChatId(-101), nt.Type("supergroup"))
+  private val chat = bot.Chat(nt.ChatId(-101), bot.Chat.Kind.Supergroup())
 
   test("styled interpolators and + preserve UTF-16 offsets and accept typed substitutions") {
     val name = nt.Text("🌍")
     val greeting = tg"Hello, " + bold"$name!" + italic" Welcome"
     assertEquals(greeting.text, nt.Text("Hello, 🌍! Welcome"))
     assertEquals(greeting.entities, Vector(
-      bot.MessageEntity(nt.Type("bold"), nt.Offset(7), nt.Length(3)),
-      bot.MessageEntity(nt.Type("italic"), nt.Offset(10), nt.Length(8))
+      bot.MessageEntity(nt.Offset(7), nt.Length(3), bot.MessageEntity.Kind.Bold),
+      bot.MessageEntity(nt.Offset(10), nt.Length(8), bot.MessageEntity.Kind.Italic)
     ))
     assertEquals(tg"Hello, " + bold"World!", tg"Hello, ${nt.Text("World!").bold}")
     assert(!typeChecks("""bold"${"untyped"}" """))
@@ -73,8 +73,8 @@ class SyntaxSuite extends CatsEffectSuite:
     val formatted = tg"👋 $inner\n${nt.Text("*plain*")}!"
     assertEquals(formatted.text, nt.Text("👋 A🌍 docs\n*plain*!"))
     assertEquals(formatted.entities, Vector(
-      bot.MessageEntity(nt.Type("bold"), nt.Offset(3), nt.Length(3)),
-      bot.MessageEntity(nt.Type("text_link"), nt.Offset(7), nt.Length(4), url = Some(url))
+      bot.MessageEntity(nt.Offset(3), nt.Length(3), bot.MessageEntity.Kind.Bold),
+      bot.MessageEntity(nt.Offset(7), nt.Length(4), bot.MessageEntity.Kind.TextLink(url))
     ))
     assertEquals(tg"${nt.Text("").italic}plain".toRequest, SendMessageRequest(nt.Text("plain")))
     assert(!typeChecks("""tg"${"untyped"}" """))
@@ -87,8 +87,8 @@ class SyntaxSuite extends CatsEffectSuite:
     val formatted = tg"$name$code"
     assertEquals(formatted.entities.map(_.length.value), Vector(3L, 2L))
     assertEquals(formatted.entities.last.offset, nt.Offset(4))
-    assertEquals(formatted.entities.head.user, Some(sender))
-    assertEquals(formatted.entities.last.language, Some(nt.Language("scala")))
+    assertEquals(formatted.entities.head.kind, bot.MessageEntity.Kind.TextMention(sender))
+    assertEquals(formatted.entities.last.kind, bot.MessageEntity.Kind.Pre(Some(nt.Language("scala"))))
     val fields = chat.sendMessage(formatted)._2
     assertEquals(fields.hcursor.downField("entities").focus, Some(formatted.entities.asJson.deepDropNullValues))
     assertEquals(message.reply(formatted)._2.hcursor.downField("entities").focus, Some(formatted.entities.asJson.deepDropNullValues))
@@ -114,7 +114,8 @@ class SyntaxSuite extends CatsEffectSuite:
     val request = SendMessageRequest(
       nt.Text("ok"), chatId = Some(nt.ChatId(99)), disableNotification = Some(nt.DisableNotification(true)),
       replyParameters = Some(bot.ReplyParameters(
-        chatId = Some(nt.ChatId(99)), messageId = Some(nt.MessageId(10)), quote = Some(nt.Quote("Hi"))
+        bot.ReplyParameters.Target.Message(nt.MessageId(10), Some(nt.ChatId(99))),
+        quotation = bot.ReplyParameters.Quotation.Text(nt.Quote("Hi"))
       ))
     )
     assertEquals(topic.reply(request), ("sendMessage", Json.obj(
@@ -175,7 +176,8 @@ class SyntaxSuite extends CatsEffectSuite:
 
   test("callback queries can be acknowledged with or without text") {
     given QueriesService[Capture] = QueriesService(api)
-    val query = bot.CallbackQuery(nt.CallbackQueryId("id"), sender, chatInstance = nt.ChatInstance("chat"))
+    val query = bot.CallbackQuery(nt.CallbackQueryId("id"), sender, nt.ChatInstance("chat"),
+      bot.CallbackQuery.Origin.Inline(nt.InlineMessageId("inline")), bot.CallbackQuery.Payload.Data(nt.Data("hello")))
     val target = Json.obj("callback_query_id" -> "id".asJson)
     assertEquals(query.answer, ("answerCallbackQuery", target))
     assertEquals(query.answer(nt.Text("Done")), ("answerCallbackQuery", target.deepMerge(Json.obj("text" -> "Done".asJson))))

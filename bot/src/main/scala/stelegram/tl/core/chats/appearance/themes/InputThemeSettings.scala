@@ -18,7 +18,13 @@ object InputThemeSettings:
     accentColor: nt.AccentColor,
     outboxAccentColor: Option[nt.OutboxAccentColor] = None,
     messageColors: Option[Vector[nt.MessageColors]] = None,
-    wallpaper: Option[tl.InputWallPaper] = None,
-    wallpaperSettings: Option[tl.WallPaperSettings] = None
+    wallpaperInfo: InputThemeSettings.WallpaperInfo = InputThemeSettings.WallpaperInfo.Absent
   ) extends stelegram.tl.core.chats.appearance.themes.InputThemeSettings:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1881255857)
+
+  object InputThemeSettings:
+
+    /** flags.1 controls wallpaper, wallpaper_settings. */
+    enum WallpaperInfo:
+      case Absent
+      case Present(wallpaper: tl.InputWallPaper, wallpaperSettings: tl.WallPaperSettings)

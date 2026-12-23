@@ -15,17 +15,43 @@ final case class SendMediaGroupRequest(
   chatId: nt.ChatId | nt.ChatIdString,
   media: Vector[bot.InputMediaAudio | bot.InputMediaDocument | bot.InputMediaLivePhoto | bot.InputMediaPhoto | bot.InputMediaVideo],
   businessConnectionId: Option[nt.BusinessConnectionId] = None,
-  messageThreadId: Option[nt.MessageThreadId] = None,
-  directMessagesTopicId: Option[nt.TopicId] = None,
   disableNotification: Option[nt.DisableNotification] = None,
   protectContent: Option[nt.ProtectContent] = None,
   allowPaidBroadcast: Option[nt.AllowPaidBroadcast] = None,
   messageEffectId: Option[nt.EffectId] = None,
   replyParameters: Option[bot.ReplyParameters] = None,
-  attachments: Map[nt.AttachmentName, bot.InputFile] = Map.empty
+  attachments: Map[nt.AttachmentName, bot.InputFile] = Map.empty,
+  topic: bot.DeliveryTopic = bot.DeliveryTopic.Default
 )
 
 object SendMediaGroupRequest:
-  given encoder: Encoder.AsObject[SendMediaGroupRequest] = ConfiguredEncoder.derived[SendMediaGroupRequest].mapJsonObject(_.remove("attachments"))
+  private final case class Wire(
+    chatId: nt.ChatId | nt.ChatIdString,
+    media: Vector[bot.InputMediaAudio | bot.InputMediaDocument | bot.InputMediaLivePhoto | bot.InputMediaPhoto | bot.InputMediaVideo],
+    businessConnectionId: Option[nt.BusinessConnectionId],
+    messageThreadId: Option[nt.MessageThreadId],
+    directMessagesTopicId: Option[nt.TopicId],
+    disableNotification: Option[nt.DisableNotification],
+    protectContent: Option[nt.ProtectContent],
+    allowPaidBroadcast: Option[nt.AllowPaidBroadcast],
+    messageEffectId: Option[nt.EffectId],
+    replyParameters: Option[bot.ReplyParameters]
+  )
+
+  given encoder: Encoder.AsObject[SendMediaGroupRequest] =
+    ConfiguredEncoder.derived[Wire].contramapObject { value =>
+      Wire(
+        chatId = value.chatId,
+        media = value.media,
+        businessConnectionId = value.businessConnectionId,
+        messageThreadId = value.topic.threadId,
+        directMessagesTopicId = value.topic.directId,
+        disableNotification = value.disableNotification,
+        protectContent = value.protectContent,
+        allowPaidBroadcast = value.allowPaidBroadcast,
+        messageEffectId = value.messageEffectId,
+        replyParameters = value.replyParameters
+      )
+    }
   given method: BotMethod[SendMediaGroupRequest, SendMediaGroupResponse] =
     BotMethod(nt.BotMethodName("sendMediaGroup"), r => r.attachments)

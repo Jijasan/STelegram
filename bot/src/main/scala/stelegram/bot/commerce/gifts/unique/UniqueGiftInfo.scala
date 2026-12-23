@@ -11,18 +11,72 @@ import stelegram.types as nt
 
 /** [Telegram Bot API · UniqueGiftInfo](https://core.telegram.org/bots/api#uniquegiftinfo) */
 final case class UniqueGiftInfo(
-  gift: UniqueGift,
-  origin: nt.Origin,
+  gift: bot.UniqueGift,
+  kind: UniqueGiftInfo.Kind,
   text: Option[nt.Text] = None,
-  entities: Vector[MessageEntity] = Vector.empty,
+  entities: Vector[bot.MessageEntity] = Vector.empty,
   isPrivate: Option[true] = None,
-  lastResaleCurrency: Option[nt.LastResaleCurrency] = None,
-  lastResaleAmount: Option[nt.LastResaleAmount] = None,
-  ownedGiftId: Option[nt.OwnedGiftId] = None,
-  transferStarCount: Option[nt.TransferStarCount] = None,
-  nextTransferDate: Option[nt.NextTransferDate] = None
+  ownership: UniqueGiftInfo.Ownership = UniqueGiftInfo.Ownership.Unspecified
 )
 
 object UniqueGiftInfo:
+  enum Kind:
+    case Upgrade
+    case Transfer
+    case Resale(lastResaleCurrency: nt.LastResaleCurrency, lastResaleAmount: nt.LastResaleAmount)
+    case GiftedUpgrade
+    case Offer
+    case Blockchain
+    case Craft
+
+  enum Ownership:
+    case Unspecified
+    case Owned(ownedGiftId: nt.OwnedGiftId)
+    case Transferable(ownedGiftId: nt.OwnedGiftId, transferStarCount: nt.TransferStarCount, nextTransferDate: Option[nt.NextTransferDate] = None)
+
+  private final case class Wire(
+    gift: bot.UniqueGift,
+    origin: nt.Origin,
+    text: Option[nt.Text],
+    entities: Vector[bot.MessageEntity],
+    isPrivate: Option[true],
+    lastResaleCurrency: Option[nt.LastResaleCurrency],
+    lastResaleAmount: Option[nt.LastResaleAmount],
+    ownedGiftId: Option[nt.OwnedGiftId],
+    transferStarCount: Option[nt.TransferStarCount],
+    nextTransferDate: Option[nt.NextTransferDate]
+  )
+
+  private def readKind(w: Wire): Either[String, Kind] =
+    (w.origin.value, w.lastResaleCurrency, w.lastResaleAmount) match
+      case ("upgrade", None, None) => Right(Kind.Upgrade)
+      case ("transfer", None, None) => Right(Kind.Transfer)
+      case ("resale", Some(lastResaleCurrency), Some(lastResaleAmount)) => Right(Kind.Resale(lastResaleCurrency, lastResaleAmount))
+      case ("gifted_upgrade", None, None) => Right(Kind.GiftedUpgrade)
+      case ("offer", None, None) => Right(Kind.Offer)
+      case ("blockchain", None, None) => Right(Kind.Blockchain)
+      case ("craft", None, None) => Right(Kind.Craft)
+      case _ => Left("Invalid UniqueGiftInfo.kind combination")
+
+  private def readOwnership(w: Wire): Either[String, Ownership] =
+    (w.ownedGiftId, w.transferStarCount, w.nextTransferDate) match
+      case (None, None, None) => Right(Ownership.Unspecified)
+      case (Some(ownedGiftId), None, None) => Right(Ownership.Owned(ownedGiftId))
+      case (Some(ownedGiftId), Some(transferStarCount), nextTransferDate) => Right(Ownership.Transferable(ownedGiftId, transferStarCount, nextTransferDate))
+      case _ => Left("Invalid UniqueGiftInfo.ownership combination")
+
   private given entitiesDecoder: Decoder[Vector[MessageEntity]] = stelegram.OptionalVector.decoder
-  given decoder: Decoder[UniqueGiftInfo] = ConfiguredDecoder.derived
+  given decoder: Decoder[UniqueGiftInfo] =
+    ConfiguredDecoder.derived[Wire].emap { w =>
+      for
+        kind <- readKind(w)
+        ownership <- readOwnership(w)
+      yield UniqueGiftInfo(
+        w.gift,
+        kind,
+        w.text,
+        w.entities,
+        w.isPrivate,
+        ownership
+      )
+    }

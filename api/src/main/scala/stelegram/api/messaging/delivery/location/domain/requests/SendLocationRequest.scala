@@ -16,23 +16,71 @@ final case class SendLocationRequest(
   longitude: nt.Longitude,
   businessConnectionId: Option[nt.BusinessConnectionId] = None,
   chatId: Option[nt.ChatId | nt.ChatIdString] = None,
-  messageThreadId: Option[nt.MessageThreadId] = None,
-  directMessagesTopicId: Option[nt.TopicId] = None,
   ephemeralMessageParameters: Option[bot.EphemeralMessageParameters] = None,
   horizontalAccuracy: Option[nt.HorizontalAccuracy] = None,
-  livePeriod: Option[nt.LivePeriod] = None,
-  heading: Option[nt.Heading] = None,
-  proximityAlertRadius: Option[nt.ProximityAlertRadius] = None,
   disableNotification: Option[nt.DisableNotification] = None,
   protectContent: Option[nt.ProtectContent] = None,
   allowPaidBroadcast: Option[nt.AllowPaidBroadcast] = None,
   messageEffectId: Option[nt.EffectId] = None,
   suggestedPostParameters: Option[bot.SuggestedPostParameters] = None,
   replyParameters: Option[bot.ReplyParameters] = None,
-  replyMarkup: Option[bot.InlineKeyboardMarkup | bot.ReplyKeyboardMarkup | bot.ReplyKeyboardRemove | bot.ForceReply] = None
+  replyMarkup: Option[bot.InlineKeyboardMarkup | bot.ReplyKeyboardMarkup | bot.ReplyKeyboardRemove | bot.ForceReply] = None,
+  topic: bot.DeliveryTopic = bot.DeliveryTopic.Default,
+  tracking: SendLocationRequest.Tracking = SendLocationRequest.Tracking.Static
 )
 
 object SendLocationRequest:
-  given encoder: Encoder.AsObject[SendLocationRequest] = ConfiguredEncoder.derived
+  enum Tracking:
+    case Static
+    case Live(livePeriod: nt.LivePeriod, heading: Option[nt.Heading] = None, proximityAlertRadius: Option[nt.ProximityAlertRadius] = None)
+
+  private final case class Wire(
+    latitude: nt.Latitude,
+    longitude: nt.Longitude,
+    businessConnectionId: Option[nt.BusinessConnectionId],
+    chatId: Option[nt.ChatId | nt.ChatIdString],
+    messageThreadId: Option[nt.MessageThreadId],
+    directMessagesTopicId: Option[nt.TopicId],
+    ephemeralMessageParameters: Option[bot.EphemeralMessageParameters],
+    horizontalAccuracy: Option[nt.HorizontalAccuracy],
+    livePeriod: Option[nt.LivePeriod],
+    heading: Option[nt.Heading],
+    proximityAlertRadius: Option[nt.ProximityAlertRadius],
+    disableNotification: Option[nt.DisableNotification],
+    protectContent: Option[nt.ProtectContent],
+    allowPaidBroadcast: Option[nt.AllowPaidBroadcast],
+    messageEffectId: Option[nt.EffectId],
+    suggestedPostParameters: Option[bot.SuggestedPostParameters],
+    replyParameters: Option[bot.ReplyParameters],
+    replyMarkup: Option[bot.InlineKeyboardMarkup | bot.ReplyKeyboardMarkup | bot.ReplyKeyboardRemove | bot.ForceReply]
+  )
+
+  given encoder: Encoder.AsObject[SendLocationRequest] =
+    ConfiguredEncoder.derived[Wire].contramapObject { value =>
+      val (livePeriod, heading, proximityAlertRadius) = value.tracking match
+        case Tracking.Static => (None, None, None)
+        case Tracking.Live(livePeriod, heading, proximityAlertRadius) => (Some(livePeriod), heading, proximityAlertRadius)
+      Wire(
+        latitude = value.latitude,
+        longitude = value.longitude,
+        businessConnectionId = value.businessConnectionId,
+        chatId = value.chatId,
+        messageThreadId = value.topic.threadId,
+        directMessagesTopicId = value.topic.directId,
+        ephemeralMessageParameters = value.ephemeralMessageParameters,
+        horizontalAccuracy = value.horizontalAccuracy,
+        livePeriod = livePeriod,
+        heading = heading,
+        proximityAlertRadius = proximityAlertRadius,
+        disableNotification = value.disableNotification,
+        protectContent = value.protectContent,
+        allowPaidBroadcast = value.allowPaidBroadcast,
+        messageEffectId = value.messageEffectId,
+        suggestedPostParameters = value.suggestedPostParameters,
+        replyParameters = value.replyParameters,
+        replyMarkup = value.replyMarkup
+      )
+    }
   given method: BotMethod[SendLocationRequest, SendLocationResponse] =
-    BotMethod(nt.BotMethodName("sendLocation"))
+    BotMethod(nt.BotMethodName("sendLocation"),
+      validate = r => BotMethod.destination(r.chatId, r.ephemeralMessageParameters, r.replyParameters))

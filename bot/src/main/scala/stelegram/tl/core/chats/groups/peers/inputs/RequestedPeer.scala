@@ -14,12 +14,18 @@ object RequestedPeer:
   /** [Telegram TL constructor · requestedPeerUser](https://core.telegram.org/constructor/requestedPeerUser) */
   final case class RequestedPeerUser(
     userId: nt.UserId,
-    firstName: Option[nt.FirstName] = None,
-    lastName: Option[nt.LastName] = None,
+    name: RequestedPeerUser.Name = RequestedPeerUser.Name.Absent,
     username: Option[nt.Username] = None,
     photo: Option[tl.Photo] = None
   ) extends stelegram.tl.core.chats.groups.peers.inputs.RequestedPeer:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-701500310)
+
+  object RequestedPeerUser:
+
+    /** flags.0 controls first_name, last_name. */
+    enum Name:
+      case Absent
+      case Present(firstName: nt.FirstName, lastName: nt.LastName)
 
   /** [Telegram TL constructor · requestedPeerChat](https://core.telegram.org/constructor/requestedPeerChat) */
   final case class RequestedPeerChat(

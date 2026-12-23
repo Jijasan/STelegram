@@ -11,14 +11,32 @@ import stelegram.types as nt
 
 /** [Telegram Bot API · InputMediaVoiceNote](https://core.telegram.org/bots/api#inputmediavoicenote) */
 final case class InputMediaVoiceNote(
-  `type`: "voice_note" = "voice_note",
   media: nt.Media,
+  `type`: "voice_note" = "voice_note",
   caption: Option[nt.Caption] = None,
-  parseMode: Option[nt.ParseMode] = None,
-  captionEntities: Vector[MessageEntity] = Vector.empty,
-  duration: Option[nt.Duration] = None
+  duration: Option[nt.Duration] = None,
+  captionFormat: bot.TextFormat[nt.ParseMode] = bot.TextFormat.Plain
 )
 
 object InputMediaVoiceNote:
+  private final case class Wire(
+    `type`: "voice_note",
+    media: nt.Media,
+    caption: Option[nt.Caption],
+    parseMode: Option[nt.ParseMode],
+    captionEntities: Vector[bot.MessageEntity],
+    duration: Option[nt.Duration]
+  )
+
   private given captionEntitiesEncoder: Encoder[Vector[MessageEntity]] = stelegram.OptionalVector.encoder
-  given encoder: Encoder.AsObject[InputMediaVoiceNote] = ConfiguredEncoder.derived
+  given encoder: Encoder.AsObject[InputMediaVoiceNote] =
+    ConfiguredEncoder.derived[Wire].contramapObject { value =>
+      Wire(
+        `type` = value.`type`,
+        media = value.media,
+        caption = value.caption,
+        parseMode = value.captionFormat.parseMode,
+        captionEntities = value.captionFormat.entities,
+        duration = value.duration
+      )
+    }

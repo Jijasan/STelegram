@@ -14,10 +14,34 @@ final case class InputLocationMessageContent(
   latitude: nt.Latitude,
   longitude: nt.Longitude,
   horizontalAccuracy: Option[nt.HorizontalAccuracy] = None,
-  livePeriod: Option[nt.LivePeriod] = None,
-  heading: Option[nt.Heading] = None,
-  proximityAlertRadius: Option[nt.ProximityAlertRadius] = None
+  tracking: InputLocationMessageContent.Tracking = InputLocationMessageContent.Tracking.Static
 )
 
 object InputLocationMessageContent:
-  given encoder: Encoder.AsObject[InputLocationMessageContent] = ConfiguredEncoder.derived
+  enum Tracking:
+    case Static
+    case Live(livePeriod: nt.LivePeriod, heading: Option[nt.Heading] = None, proximityAlertRadius: Option[nt.ProximityAlertRadius] = None)
+
+  private final case class Wire(
+    latitude: nt.Latitude,
+    longitude: nt.Longitude,
+    horizontalAccuracy: Option[nt.HorizontalAccuracy],
+    livePeriod: Option[nt.LivePeriod],
+    heading: Option[nt.Heading],
+    proximityAlertRadius: Option[nt.ProximityAlertRadius]
+  )
+
+  given encoder: Encoder.AsObject[InputLocationMessageContent] =
+    ConfiguredEncoder.derived[Wire].contramapObject { value =>
+      val (livePeriod, heading, proximityAlertRadius) = value.tracking match
+        case Tracking.Static => (None, None, None)
+        case Tracking.Live(livePeriod, heading, proximityAlertRadius) => (Some(livePeriod), heading, proximityAlertRadius)
+      Wire(
+        latitude = value.latitude,
+        longitude = value.longitude,
+        horizontalAccuracy = value.horizontalAccuracy,
+        livePeriod = livePeriod,
+        heading = heading,
+        proximityAlertRadius = proximityAlertRadius
+      )
+    }

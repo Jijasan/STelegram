@@ -13,14 +13,23 @@ object SecureValue:
 
   /** [Telegram TL constructor · secureValue](https://core.telegram.org/constructor/secureValue) */
   final case class SecureValue(
-    `type`: tl.SecureValueType,
-    data: Option[tl.SecureData] = None,
-    frontSide: Option[tl.SecureFile] = None,
-    reverseSide: Option[tl.SecureFile] = None,
-    selfie: Option[tl.SecureFile] = None,
-    translation: Option[Vector[tl.SecureFile]] = None,
-    files: Option[Vector[tl.SecureFile]] = None,
-    plainData: Option[tl.SecurePlainData] = None,
+    element: SecureValue.Element,
     hash: nt.HashBytes
   ) extends stelegram.tl.core.platform.identity.passport.SecureValue:
     val constructorId: nt.ConstructorId = nt.ConstructorId(411017418)
+
+  object SecureValue:
+
+    enum Element:
+      case PersonalDetails(data: tl.SecureData)
+      case Address(data: tl.SecureData)
+      case Passport(data: tl.SecureData, frontSide: tl.SecureFile, selfie: Option[tl.SecureFile] = None, translation: Option[Vector[tl.SecureFile]] = None)
+      case InternalPassport(data: tl.SecureData, frontSide: tl.SecureFile, selfie: Option[tl.SecureFile] = None, translation: Option[Vector[tl.SecureFile]] = None)
+      case IdentityCard(data: tl.SecureData, frontSide: tl.SecureFile, reverseSide: tl.SecureFile, selfie: Option[tl.SecureFile] = None, translation: Option[Vector[tl.SecureFile]] = None)
+      case DriverLicense(data: tl.SecureData, frontSide: tl.SecureFile, reverseSide: tl.SecureFile, selfie: Option[tl.SecureFile] = None, translation: Option[Vector[tl.SecureFile]] = None)
+      case UtilityBill(files: Vector[tl.SecureFile], translation: Option[Vector[tl.SecureFile]] = None)
+      case BankStatement(files: Vector[tl.SecureFile], translation: Option[Vector[tl.SecureFile]] = None)
+      case RentalAgreement(files: Vector[tl.SecureFile], translation: Option[Vector[tl.SecureFile]] = None)
+      case PassportRegistration(files: Vector[tl.SecureFile], translation: Option[Vector[tl.SecureFile]] = None)
+      case TemporaryRegistration(files: Vector[tl.SecureFile], translation: Option[Vector[tl.SecureFile]] = None)
+      case Plain(plainData: tl.SecurePlainData)

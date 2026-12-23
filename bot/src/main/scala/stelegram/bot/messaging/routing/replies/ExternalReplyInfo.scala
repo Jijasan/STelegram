@@ -11,35 +11,112 @@ import stelegram.types as nt
 
 /** [Telegram Bot API · ExternalReplyInfo](https://core.telegram.org/bots/api#externalreplyinfo) */
 final case class ExternalReplyInfo(
-  origin: MessageOrigin,
-  chat: Option[Chat] = None,
-  messageId: Option[nt.MessageId] = None,
-  linkPreviewOptions: Option[LinkPreviewOptions] = None,
-  animation: Option[Animation] = None,
-  audio: Option[Audio] = None,
-  document: Option[Document] = None,
-  livePhoto: Option[LivePhoto] = None,
-  paidMedia: Option[PaidMediaInfo] = None,
-  photo: Vector[PhotoSize] = Vector.empty,
-  sticker: Option[Sticker] = None,
-  story: Option[Story] = None,
-  video: Option[Video] = None,
-  videoNote: Option[VideoNote] = None,
-  voice: Option[Voice] = None,
-  widget: Option[Widget] = None,
-  hasMediaSpoiler: Option[true] = None,
-  checklist: Option[Checklist] = None,
-  contact: Option[Contact] = None,
-  dice: Option[Dice] = None,
-  game: Option[Game] = None,
-  giveaway: Option[Giveaway] = None,
-  giveawayWinners: Option[GiveawayWinners] = None,
-  invoice: Option[Invoice] = None,
-  location: Option[Location] = None,
-  poll: Option[Poll] = None,
-  venue: Option[Venue] = None
+  origin: bot.MessageOrigin,
+  content: ExternalReplyInfo.Content,
+  source: ExternalReplyInfo.Source = ExternalReplyInfo.Source.Unknown
 )
 
 object ExternalReplyInfo:
-  private given photoDecoder: Decoder[Vector[PhotoSize]] = stelegram.OptionalVector.decoder
-  given decoder: Decoder[ExternalReplyInfo] = ConfiguredDecoder.derived
+  enum Content:
+    case Text(linkPreviewOptions: Option[bot.LinkPreviewOptions] = None)
+    case Animation(animation: bot.Animation, document: Option[bot.Document] = None, hasMediaSpoiler: Option[true] = None)
+    case Audio(audio: bot.Audio)
+    case Document(document: bot.Document)
+    case LivePhoto(livePhoto: bot.LivePhoto, photo: Option[Vector[bot.PhotoSize]] = None, hasMediaSpoiler: Option[true] = None)
+    case PaidMedia(paidMedia: bot.PaidMediaInfo)
+    case Photo(photo: Vector[bot.PhotoSize], hasMediaSpoiler: Option[true] = None)
+    case Sticker(sticker: bot.Sticker)
+    case Story(story: bot.Story)
+    case Video(video: bot.Video, hasMediaSpoiler: Option[true] = None)
+    case VideoNote(videoNote: bot.VideoNote)
+    case Voice(voice: bot.Voice)
+    case Widget(widget: bot.Widget)
+    case Checklist(checklist: bot.Checklist)
+    case Contact(contact: bot.Contact)
+    case Dice(dice: bot.Dice)
+    case Game(game: bot.Game)
+    case Giveaway(giveaway: bot.Giveaway)
+    case GiveawayWinners(giveawayWinners: bot.GiveawayWinners)
+    case Invoice(invoice: bot.Invoice)
+    case Location(location: bot.Location)
+    case Poll(poll: bot.Poll)
+    case Venue(venue: bot.Venue, location: Option[bot.Location] = None)
+
+  enum Source:
+    case Unknown
+    case Known(chat: bot.Chat, messageId: Option[nt.MessageId] = None)
+
+  private final case class Wire(
+    origin: bot.MessageOrigin,
+    chat: Option[bot.Chat],
+    messageId: Option[nt.MessageId],
+    linkPreviewOptions: Option[bot.LinkPreviewOptions],
+    animation: Option[bot.Animation],
+    audio: Option[bot.Audio],
+    document: Option[bot.Document],
+    livePhoto: Option[bot.LivePhoto],
+    paidMedia: Option[bot.PaidMediaInfo],
+    photo: Option[Vector[bot.PhotoSize]],
+    sticker: Option[bot.Sticker],
+    story: Option[bot.Story],
+    video: Option[bot.Video],
+    videoNote: Option[bot.VideoNote],
+    voice: Option[bot.Voice],
+    widget: Option[bot.Widget],
+    hasMediaSpoiler: Option[true],
+    checklist: Option[bot.Checklist],
+    contact: Option[bot.Contact],
+    dice: Option[bot.Dice],
+    game: Option[bot.Game],
+    giveaway: Option[bot.Giveaway],
+    giveawayWinners: Option[bot.GiveawayWinners],
+    invoice: Option[bot.Invoice],
+    location: Option[bot.Location],
+    poll: Option[bot.Poll],
+    venue: Option[bot.Venue]
+  )
+
+  private def readContent(w: Wire): Either[String, Content] =
+    ((w.linkPreviewOptions, w.animation, w.document, w.hasMediaSpoiler, w.audio, w.livePhoto, w.photo, w.paidMedia, w.sticker, w.story, w.video, w.videoNote), (w.voice, w.widget, w.checklist, w.contact, w.dice, w.game, w.giveaway, w.giveawayWinners, w.invoice, w.location, w.poll, w.venue)) match
+      case ((linkPreviewOptions, None, None, None, None, None, None, None, None, None, None, None), (None, None, None, None, None, None, None, None, None, None, None, None)) => Right(Content.Text(linkPreviewOptions))
+      case ((None, Some(animation), document, hasMediaSpoiler, None, None, None, None, None, None, None, None), (None, None, None, None, None, None, None, None, None, None, None, None)) => Right(Content.Animation(animation, document, hasMediaSpoiler))
+      case ((None, None, None, None, Some(audio), None, None, None, None, None, None, None), (None, None, None, None, None, None, None, None, None, None, None, None)) => Right(Content.Audio(audio))
+      case ((None, None, Some(document), None, None, None, None, None, None, None, None, None), (None, None, None, None, None, None, None, None, None, None, None, None)) => Right(Content.Document(document))
+      case ((None, None, None, hasMediaSpoiler, None, Some(livePhoto), photo, None, None, None, None, None), (None, None, None, None, None, None, None, None, None, None, None, None)) => Right(Content.LivePhoto(livePhoto, photo, hasMediaSpoiler))
+      case ((None, None, None, None, None, None, None, Some(paidMedia), None, None, None, None), (None, None, None, None, None, None, None, None, None, None, None, None)) => Right(Content.PaidMedia(paidMedia))
+      case ((None, None, None, hasMediaSpoiler, None, None, Some(photo), None, None, None, None, None), (None, None, None, None, None, None, None, None, None, None, None, None)) => Right(Content.Photo(photo, hasMediaSpoiler))
+      case ((None, None, None, None, None, None, None, None, Some(sticker), None, None, None), (None, None, None, None, None, None, None, None, None, None, None, None)) => Right(Content.Sticker(sticker))
+      case ((None, None, None, None, None, None, None, None, None, Some(story), None, None), (None, None, None, None, None, None, None, None, None, None, None, None)) => Right(Content.Story(story))
+      case ((None, None, None, hasMediaSpoiler, None, None, None, None, None, None, Some(video), None), (None, None, None, None, None, None, None, None, None, None, None, None)) => Right(Content.Video(video, hasMediaSpoiler))
+      case ((None, None, None, None, None, None, None, None, None, None, None, Some(videoNote)), (None, None, None, None, None, None, None, None, None, None, None, None)) => Right(Content.VideoNote(videoNote))
+      case ((None, None, None, None, None, None, None, None, None, None, None, None), (Some(voice), None, None, None, None, None, None, None, None, None, None, None)) => Right(Content.Voice(voice))
+      case ((None, None, None, None, None, None, None, None, None, None, None, None), (None, Some(widget), None, None, None, None, None, None, None, None, None, None)) => Right(Content.Widget(widget))
+      case ((None, None, None, None, None, None, None, None, None, None, None, None), (None, None, Some(checklist), None, None, None, None, None, None, None, None, None)) => Right(Content.Checklist(checklist))
+      case ((None, None, None, None, None, None, None, None, None, None, None, None), (None, None, None, Some(contact), None, None, None, None, None, None, None, None)) => Right(Content.Contact(contact))
+      case ((None, None, None, None, None, None, None, None, None, None, None, None), (None, None, None, None, Some(dice), None, None, None, None, None, None, None)) => Right(Content.Dice(dice))
+      case ((None, None, None, None, None, None, None, None, None, None, None, None), (None, None, None, None, None, Some(game), None, None, None, None, None, None)) => Right(Content.Game(game))
+      case ((None, None, None, None, None, None, None, None, None, None, None, None), (None, None, None, None, None, None, Some(giveaway), None, None, None, None, None)) => Right(Content.Giveaway(giveaway))
+      case ((None, None, None, None, None, None, None, None, None, None, None, None), (None, None, None, None, None, None, None, Some(giveawayWinners), None, None, None, None)) => Right(Content.GiveawayWinners(giveawayWinners))
+      case ((None, None, None, None, None, None, None, None, None, None, None, None), (None, None, None, None, None, None, None, None, Some(invoice), None, None, None)) => Right(Content.Invoice(invoice))
+      case ((None, None, None, None, None, None, None, None, None, None, None, None), (None, None, None, None, None, None, None, None, None, Some(location), None, None)) => Right(Content.Location(location))
+      case ((None, None, None, None, None, None, None, None, None, None, None, None), (None, None, None, None, None, None, None, None, None, None, Some(poll), None)) => Right(Content.Poll(poll))
+      case ((None, None, None, None, None, None, None, None, None, None, None, None), (None, None, None, None, None, None, None, None, None, location, None, Some(venue))) => Right(Content.Venue(venue, location))
+      case _ => Left("Invalid ExternalReplyInfo.content combination")
+
+  private def readSource(w: Wire): Either[String, Source] =
+    (w.chat, w.messageId) match
+      case (None, None) => Right(Source.Unknown)
+      case (Some(chat), messageId) => Right(Source.Known(chat, messageId))
+      case _ => Left("Invalid ExternalReplyInfo.source combination")
+
+  given decoder: Decoder[ExternalReplyInfo] =
+    ConfiguredDecoder.derived[Wire].emap { w =>
+      for
+        content <- readContent(w)
+        source <- readSource(w)
+      yield ExternalReplyInfo(
+        w.origin,
+        content,
+        source
+      )
+    }

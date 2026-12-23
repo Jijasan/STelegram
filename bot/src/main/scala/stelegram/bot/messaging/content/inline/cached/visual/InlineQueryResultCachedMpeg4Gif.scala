@@ -11,18 +11,42 @@ import stelegram.types as nt
 
 /** [Telegram Bot API · InlineQueryResultCachedMpeg4Gif](https://core.telegram.org/bots/api#inlinequeryresultcachedmpeg4gif) */
 final case class InlineQueryResultCachedMpeg4Gif(
-  `type`: "mpeg4_gif" = "mpeg4_gif",
   id: nt.InlineQueryResultCachedMpeg4GifId,
   mpeg4FileId: nt.Mpeg4FileId,
+  `type`: "mpeg4_gif" = "mpeg4_gif",
   title: Option[nt.Title] = None,
-  caption: Option[nt.Caption] = None,
-  parseMode: Option[nt.ParseMode] = None,
-  captionEntities: Vector[MessageEntity] = Vector.empty,
-  showCaptionAboveMedia: Option[nt.ShowCaptionAboveMedia] = None,
-  replyMarkup: Option[InlineKeyboardMarkup] = None,
-  inputMessageContent: Option[InputMessageContent] = None
+  replyMarkup: Option[bot.InlineKeyboardMarkup] = None,
+  inputMessageContent: Option[bot.InputMessageContent] = None,
+  caption: bot.InputCaption = bot.InputCaption.Omitted
 )
 
 object InlineQueryResultCachedMpeg4Gif:
+  private final case class Wire(
+    `type`: "mpeg4_gif",
+    id: nt.InlineQueryResultCachedMpeg4GifId,
+    mpeg4FileId: nt.Mpeg4FileId,
+    title: Option[nt.Title],
+    caption: Option[nt.Caption],
+    parseMode: Option[nt.ParseMode],
+    captionEntities: Vector[bot.MessageEntity],
+    showCaptionAboveMedia: Option[nt.ShowCaptionAboveMedia],
+    replyMarkup: Option[bot.InlineKeyboardMarkup],
+    inputMessageContent: Option[bot.InputMessageContent]
+  )
+
   private given captionEntitiesEncoder: Encoder[Vector[MessageEntity]] = stelegram.OptionalVector.encoder
-  given encoder: Encoder.AsObject[InlineQueryResultCachedMpeg4Gif] = ConfiguredEncoder.derived
+  given encoder: Encoder.AsObject[InlineQueryResultCachedMpeg4Gif] =
+    ConfiguredEncoder.derived[Wire].contramapObject { value =>
+      Wire(
+        `type` = value.`type`,
+        id = value.id,
+        mpeg4FileId = value.mpeg4FileId,
+        title = value.title,
+        caption = value.caption.content,
+        parseMode = value.caption.formatting.parseMode,
+        captionEntities = value.caption.formatting.entities,
+        showCaptionAboveMedia = value.caption.above,
+        replyMarkup = value.replyMarkup,
+        inputMessageContent = value.inputMessageContent
+      )
+    }

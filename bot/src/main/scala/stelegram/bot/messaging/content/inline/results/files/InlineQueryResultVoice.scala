@@ -11,18 +11,44 @@ import stelegram.types as nt
 
 /** [Telegram Bot API · InlineQueryResultVoice](https://core.telegram.org/bots/api#inlinequeryresultvoice) */
 final case class InlineQueryResultVoice(
-  `type`: "voice" = "voice",
   id: nt.InlineQueryResultVoiceId,
   voiceUrl: nt.VoiceUrl,
   title: nt.Title,
+  `type`: "voice" = "voice",
   caption: Option[nt.Caption] = None,
-  parseMode: Option[nt.ParseMode] = None,
-  captionEntities: Vector[MessageEntity] = Vector.empty,
   voiceDuration: Option[nt.VoiceDuration] = None,
-  replyMarkup: Option[InlineKeyboardMarkup] = None,
-  inputMessageContent: Option[InputMessageContent] = None
+  replyMarkup: Option[bot.InlineKeyboardMarkup] = None,
+  inputMessageContent: Option[bot.InputMessageContent] = None,
+  captionFormat: bot.TextFormat[nt.ParseMode] = bot.TextFormat.Plain
 )
 
 object InlineQueryResultVoice:
+  private final case class Wire(
+    `type`: "voice",
+    id: nt.InlineQueryResultVoiceId,
+    voiceUrl: nt.VoiceUrl,
+    title: nt.Title,
+    caption: Option[nt.Caption],
+    parseMode: Option[nt.ParseMode],
+    captionEntities: Vector[bot.MessageEntity],
+    voiceDuration: Option[nt.VoiceDuration],
+    replyMarkup: Option[bot.InlineKeyboardMarkup],
+    inputMessageContent: Option[bot.InputMessageContent]
+  )
+
   private given captionEntitiesEncoder: Encoder[Vector[MessageEntity]] = stelegram.OptionalVector.encoder
-  given encoder: Encoder.AsObject[InlineQueryResultVoice] = ConfiguredEncoder.derived
+  given encoder: Encoder.AsObject[InlineQueryResultVoice] =
+    ConfiguredEncoder.derived[Wire].contramapObject { value =>
+      Wire(
+        `type` = value.`type`,
+        id = value.id,
+        voiceUrl = value.voiceUrl,
+        title = value.title,
+        caption = value.caption,
+        parseMode = value.captionFormat.parseMode,
+        captionEntities = value.captionFormat.entities,
+        voiceDuration = value.voiceDuration,
+        replyMarkup = value.replyMarkup,
+        inputMessageContent = value.inputMessageContent
+      )
+    }

@@ -11,18 +11,75 @@ import stelegram.types as nt
 
 /** [Telegram Bot API · EncryptedPassportElement](https://core.telegram.org/bots/api#encryptedpassportelement) */
 final case class EncryptedPassportElement(
-  `type`: nt.Type,
-  data: Option[nt.Data] = None,
-  phoneNumber: Option[nt.PhoneNumber] = None,
-  email: Option[nt.Email] = None,
-  files: Vector[PassportFile] = Vector.empty,
-  frontSide: Option[PassportFile] = None,
-  reverseSide: Option[PassportFile] = None,
-  selfie: Option[PassportFile] = None,
-  translation: Vector[PassportFile] = Vector.empty,
-  hash: nt.Hash
+  hash: nt.Hash,
+  kind: EncryptedPassportElement.Kind
 )
 
 object EncryptedPassportElement:
+  enum Kind:
+    case PersonalDetails(data: nt.Data)
+    case Passport(data: nt.Data, frontSide: bot.PassportFile, selfie: Option[bot.PassportFile] = None, translation: Vector[bot.PassportFile] = Vector.empty)
+    case InternalPassport(data: nt.Data, frontSide: bot.PassportFile, selfie: Option[bot.PassportFile] = None, translation: Vector[bot.PassportFile] = Vector.empty)
+    case DriverLicense(
+      data: nt.Data,
+      frontSide: bot.PassportFile,
+      selfie: Option[bot.PassportFile] = None,
+      translation: Vector[bot.PassportFile] = Vector.empty,
+      reverseSide: bot.PassportFile
+    )
+    case IdentityCard(
+      data: nt.Data,
+      frontSide: bot.PassportFile,
+      selfie: Option[bot.PassportFile] = None,
+      translation: Vector[bot.PassportFile] = Vector.empty,
+      reverseSide: bot.PassportFile
+    )
+    case Address(data: nt.Data)
+    case UtilityBill(files: Vector[bot.PassportFile], translation: Vector[bot.PassportFile] = Vector.empty)
+    case BankStatement(files: Vector[bot.PassportFile], translation: Vector[bot.PassportFile] = Vector.empty)
+    case RentalAgreement(files: Vector[bot.PassportFile], translation: Vector[bot.PassportFile] = Vector.empty)
+    case PassportRegistration(files: Vector[bot.PassportFile], translation: Vector[bot.PassportFile] = Vector.empty)
+    case TemporaryRegistration(files: Vector[bot.PassportFile], translation: Vector[bot.PassportFile] = Vector.empty)
+    case PhoneNumber(phoneNumber: nt.PhoneNumber)
+    case Email(email: nt.Email)
+
+  private final case class Wire(
+    `type`: nt.Type,
+    data: Option[nt.Data],
+    phoneNumber: Option[nt.PhoneNumber],
+    email: Option[nt.Email],
+    files: Vector[bot.PassportFile],
+    frontSide: Option[bot.PassportFile],
+    reverseSide: Option[bot.PassportFile],
+    selfie: Option[bot.PassportFile],
+    translation: Vector[bot.PassportFile],
+    hash: nt.Hash
+  )
+
+  private def readKind(w: Wire): Either[String, Kind] =
+    (w.`type`.value, w.data, w.frontSide, w.selfie, w.translation, w.reverseSide, w.files, w.phoneNumber, w.email) match
+      case ("personal_details", Some(data), None, None, Vector(), None, Vector(), None, None) => Right(Kind.PersonalDetails(data))
+      case ("passport", Some(data), Some(frontSide), selfie, translation, None, Vector(), None, None) => Right(Kind.Passport(data, frontSide, selfie, translation))
+      case ("internal_passport", Some(data), Some(frontSide), selfie, translation, None, Vector(), None, None) => Right(Kind.InternalPassport(data, frontSide, selfie, translation))
+      case ("driver_license", Some(data), Some(frontSide), selfie, translation, Some(reverseSide), Vector(), None, None) => Right(Kind.DriverLicense(data, frontSide, selfie, translation, reverseSide))
+      case ("identity_card", Some(data), Some(frontSide), selfie, translation, Some(reverseSide), Vector(), None, None) => Right(Kind.IdentityCard(data, frontSide, selfie, translation, reverseSide))
+      case ("address", Some(data), None, None, Vector(), None, Vector(), None, None) => Right(Kind.Address(data))
+      case ("utility_bill", None, None, None, translation, None, files, None, None) => Right(Kind.UtilityBill(files, translation))
+      case ("bank_statement", None, None, None, translation, None, files, None, None) => Right(Kind.BankStatement(files, translation))
+      case ("rental_agreement", None, None, None, translation, None, files, None, None) => Right(Kind.RentalAgreement(files, translation))
+      case ("passport_registration", None, None, None, translation, None, files, None, None) => Right(Kind.PassportRegistration(files, translation))
+      case ("temporary_registration", None, None, None, translation, None, files, None, None) => Right(Kind.TemporaryRegistration(files, translation))
+      case ("phone_number", None, None, None, Vector(), None, Vector(), Some(phoneNumber), None) => Right(Kind.PhoneNumber(phoneNumber))
+      case ("email", None, None, None, Vector(), None, Vector(), None, Some(email)) => Right(Kind.Email(email))
+      case _ => Left("Invalid EncryptedPassportElement.kind combination")
+
   private given filesDecoder: Decoder[Vector[PassportFile]] = stelegram.OptionalVector.decoder
-  given decoder: Decoder[EncryptedPassportElement] = ConfiguredDecoder.derived
+  given decoder: Decoder[EncryptedPassportElement] =
+    ConfiguredDecoder.derived[Wire].emap { w =>
+      for
+        kind <- readKind(w)
+      yield EncryptedPassportElement(
+        w.hash,
+        kind
+      )
+    }

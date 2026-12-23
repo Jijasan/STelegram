@@ -87,7 +87,13 @@ object InputFileLocation:
     call: tl.InputGroupCall,
     timeMs: nt.TimeMs,
     scale: nt.ScaleInt,
-    videoChannel: Option[nt.VideoChannel] = None,
-    videoQuality: Option[nt.VideoQuality] = None
+    video: InputGroupCallStream.Video = InputGroupCallStream.Video.Absent
   ) extends stelegram.tl.core.media.assets.files.InputFileLocation:
     val constructorId: nt.ConstructorId = nt.ConstructorId(93890858)
+
+  object InputGroupCallStream:
+
+    /** flags.0 controls video_channel, video_quality. */
+    enum Video:
+      case Absent
+      case Present(videoChannel: nt.VideoChannel, videoQuality: nt.VideoQuality)

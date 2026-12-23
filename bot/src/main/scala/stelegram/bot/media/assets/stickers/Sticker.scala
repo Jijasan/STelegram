@@ -13,20 +13,74 @@ import stelegram.types as nt
 final case class Sticker(
   fileId: nt.FileId,
   fileUniqueId: nt.FileUniqueId,
-  `type`: nt.Type,
   width: nt.Width,
   height: nt.Height,
-  isAnimated: nt.IsAnimated,
-  isVideo: nt.IsVideo,
-  thumbnail: Option[PhotoSize] = None,
+  kind: Sticker.Kind,
+  format: Sticker.Format,
+  thumbnail: Option[bot.PhotoSize] = None,
   emoji: Option[nt.Emoji] = None,
   setName: Option[nt.SetName] = None,
-  premiumAnimation: Option[File] = None,
-  maskPosition: Option[MaskPosition] = None,
-  customEmojiId: Option[nt.CustomEmojiId] = None,
-  needsRepainting: Option[true] = None,
   fileSize: Option[nt.FileSize] = None
 )
 
 object Sticker:
-  given decoder: Decoder[Sticker] = ConfiguredDecoder.derived
+  enum Kind:
+    case Regular(premiumAnimation: Option[bot.File] = None)
+    case Mask(maskPosition: Option[bot.MaskPosition] = None)
+    case CustomEmoji(customEmojiId: Option[nt.CustomEmojiId] = None, needsRepainting: Option[true] = None)
+
+  enum Format:
+    case Static
+    case Animated
+    case Video
+
+  private final case class Wire(
+    fileId: nt.FileId,
+    fileUniqueId: nt.FileUniqueId,
+    `type`: nt.Type,
+    width: nt.Width,
+    height: nt.Height,
+    isAnimated: nt.IsAnimated,
+    isVideo: nt.IsVideo,
+    thumbnail: Option[bot.PhotoSize],
+    emoji: Option[nt.Emoji],
+    setName: Option[nt.SetName],
+    premiumAnimation: Option[bot.File],
+    maskPosition: Option[bot.MaskPosition],
+    customEmojiId: Option[nt.CustomEmojiId],
+    needsRepainting: Option[true],
+    fileSize: Option[nt.FileSize]
+  )
+
+  private def readKind(w: Wire): Either[String, Kind] =
+    (w.`type`.value, w.premiumAnimation, w.maskPosition, w.customEmojiId, w.needsRepainting) match
+      case ("regular", premiumAnimation, None, None, None) => Right(Kind.Regular(premiumAnimation))
+      case ("mask", None, maskPosition, None, None) => Right(Kind.Mask(maskPosition))
+      case ("custom_emoji", None, None, customEmojiId, needsRepainting) => Right(Kind.CustomEmoji(customEmojiId, needsRepainting))
+      case _ => Left("Invalid Sticker.kind combination")
+
+  private def readFormat(w: Wire): Either[String, Format] =
+    (w.isAnimated.value, w.isVideo.value) match
+      case (false, false) => Right(Format.Static)
+      case (true, false) => Right(Format.Animated)
+      case (false, true) => Right(Format.Video)
+      case _ => Left("Invalid Sticker.format combination")
+
+  given decoder: Decoder[Sticker] =
+    ConfiguredDecoder.derived[Wire].emap { w =>
+      for
+        kind <- readKind(w)
+        format <- readFormat(w)
+      yield Sticker(
+        w.fileId,
+        w.fileUniqueId,
+        w.width,
+        w.height,
+        kind,
+        format,
+        w.thumbnail,
+        w.emoji,
+        w.setName,
+        w.fileSize
+      )
+    }

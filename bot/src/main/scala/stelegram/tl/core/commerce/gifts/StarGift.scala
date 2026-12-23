@@ -13,36 +13,53 @@ object StarGift:
 
   /** [Telegram TL constructor · starGift](https://core.telegram.org/constructor/starGift) */
   final case class StarGift(
-    limited: nt.Limited = nt.Limited(false),
-    soldOut: nt.SoldOut = nt.SoldOut(false),
+    supply: StarGift.Supply = StarGift.Supply.Absent,
+    salePeriod: StarGift.SalePeriod = StarGift.SalePeriod.Absent,
     birthday: nt.Birthday = nt.Birthday(false),
     requirePremium: nt.RequirePremium = nt.RequirePremium(false),
-    limitedPerUser: nt.LimitedPerUser = nt.LimitedPerUser(false),
+    userLimit: StarGift.UserLimit = StarGift.UserLimit.Absent,
     peerColorAvailable: nt.PeerColorAvailable = nt.PeerColorAvailable(false),
-    auction: nt.Auction = nt.Auction(false),
+    auctionInfo: StarGift.AuctionInfo = StarGift.AuctionInfo.Absent,
     id: nt.StarGiftId,
     sticker: tl.Document,
     stars: nt.Stars,
-    availabilityRemains: Option[nt.AvailabilityRemains] = None,
-    availabilityTotal: Option[nt.AvailabilityTotal] = None,
-    availabilityResale: Option[nt.AvailabilityResale] = None,
+    resale: StarGift.Resale = StarGift.Resale.Absent,
     convertStars: nt.ConvertStars,
-    firstSaleDate: Option[nt.FirstSaleDate] = None,
-    lastSaleDate: Option[nt.LastSaleDate] = None,
     upgradeStars: Option[nt.UpgradeStars] = None,
-    resellMinStars: Option[nt.ResellMinStars] = None,
     title: Option[nt.Title] = None,
     releasedBy: Option[tl.Peer] = None,
-    perUserTotal: Option[nt.PerUserTotal] = None,
-    perUserRemains: Option[nt.PerUserRemains] = None,
     lockedUntilDate: Option[nt.LockedUntilDate] = None,
-    auctionSlug: Option[nt.AuctionSlug] = None,
-    giftsPerRound: Option[nt.GiftsPerRound] = None,
-    auctionStartDate: Option[nt.AuctionStartDate] = None,
     upgradeVariants: Option[nt.UpgradeVariants] = None,
     background: Option[tl.StarGiftBackground] = None
   ) extends stelegram.tl.core.commerce.gifts.StarGift:
     val constructorId: nt.ConstructorId = nt.ConstructorId(825922887)
+
+  object StarGift:
+
+    /** flags.0 controls limited, availability_remains, availability_total. */
+    enum Supply:
+      case Absent
+      case Present(availabilityRemains: nt.AvailabilityRemains, availabilityTotal: nt.AvailabilityTotal)
+
+    /** flags.1 controls sold_out, first_sale_date, last_sale_date. */
+    enum SalePeriod:
+      case Absent
+      case Present(firstSaleDate: nt.FirstSaleDate, lastSaleDate: nt.LastSaleDate)
+
+    /** flags.8 controls limited_per_user, per_user_total, per_user_remains. */
+    enum UserLimit:
+      case Absent
+      case Present(perUserTotal: nt.PerUserTotal, perUserRemains: nt.PerUserRemains)
+
+    /** flags.11 controls auction, auction_slug, gifts_per_round, auction_start_date. */
+    enum AuctionInfo:
+      case Absent
+      case Present(auctionSlug: nt.AuctionSlug, giftsPerRound: nt.GiftsPerRound, auctionStartDate: nt.AuctionStartDate)
+
+    /** flags.4 controls availability_resale, resell_min_stars. */
+    enum Resale:
+      case Absent
+      case Present(availabilityResale: nt.AvailabilityResale, resellMinStars: nt.ResellMinStars)
 
   /** [Telegram TL constructor · starGiftUnique](https://core.telegram.org/constructor/starGiftUnique) */
   final case class StarGiftUnique(
@@ -65,9 +82,7 @@ object StarGift:
     giftAddress: Option[nt.GiftAddress] = None,
     resellAmount: Option[Vector[tl.StarsAmount]] = None,
     releasedBy: Option[tl.Peer] = None,
-    valueAmount: Option[nt.ValueAmount] = None,
-    valueCurrency: Option[nt.ValueCurrency] = None,
-    valueUsdAmount: Option[nt.ValueUsdAmount] = None,
+    valuation: StarGiftUnique.Valuation = StarGiftUnique.Valuation.Absent,
     themePeer: Option[tl.Peer] = None,
     peerColor: Option[tl.PeerColor] = None,
     hostId: Option[tl.Peer] = None,
@@ -75,3 +90,10 @@ object StarGift:
     craftChancePermille: Option[nt.CraftChancePermille] = None
   ) extends stelegram.tl.core.commerce.gifts.StarGift:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-2047825459)
+
+  object StarGiftUnique:
+
+    /** flags.8 controls value_amount, value_currency, value_usd_amount. */
+    enum Valuation:
+      case Absent
+      case Present(valueAmount: nt.ValueAmount, valueCurrency: nt.ValueCurrency, valueUsdAmount: nt.ValueUsdAmount)

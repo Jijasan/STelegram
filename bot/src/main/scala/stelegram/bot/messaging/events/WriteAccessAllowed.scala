@@ -11,11 +11,38 @@ import stelegram.types as nt
 
 /** [Telegram Bot API · WriteAccessAllowed](https://core.telegram.org/bots/api#writeaccessallowed) */
 final case class WriteAccessAllowed(
-  fromRequest: Option[nt.FromRequest] = None,
-  webAppName: Option[nt.WebAppName] = None,
-  fromAttachmentMenu: Option[nt.FromAttachmentMenu] = None,
-  inviter: Option[User] = None
+  reason: WriteAccessAllowed.Reason = WriteAccessAllowed.Reason.Unspecified
 )
 
 object WriteAccessAllowed:
-  given decoder: Decoder[WriteAccessAllowed] = ConfiguredDecoder.derived
+  enum Reason:
+    case Unspecified
+    case Request
+    case WebApp(webAppName: nt.WebAppName)
+    case AttachmentMenu
+    case Invitation(inviter: bot.User)
+
+  private final case class Wire(
+    fromRequest: Option[nt.FromRequest],
+    webAppName: Option[nt.WebAppName],
+    fromAttachmentMenu: Option[nt.FromAttachmentMenu],
+    inviter: Option[bot.User]
+  )
+
+  private def readReason(w: Wire): Either[String, Reason] =
+    (w.fromRequest.map(_.value), w.webAppName, w.fromAttachmentMenu.map(_.value), w.inviter) match
+      case (None, None, None, None) => Right(Reason.Unspecified)
+      case (Some(true), None, None, None) => Right(Reason.Request)
+      case (None, Some(webAppName), None, None) => Right(Reason.WebApp(webAppName))
+      case (None, None, Some(true), None) => Right(Reason.AttachmentMenu)
+      case (None, None, None, Some(inviter)) => Right(Reason.Invitation(inviter))
+      case _ => Left("Invalid WriteAccessAllowed.reason combination")
+
+  given decoder: Decoder[WriteAccessAllowed] =
+    ConfiguredDecoder.derived[Wire].emap { w =>
+      for
+        reason <- readReason(w)
+      yield WriteAccessAllowed(
+        reason
+      )
+    }

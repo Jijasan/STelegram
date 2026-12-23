@@ -11,17 +11,49 @@ import stelegram.types as nt
 
 /** [Telegram Bot API · InlineQueryResultArticle](https://core.telegram.org/bots/api#inlinequeryresultarticle) */
 final case class InlineQueryResultArticle(
-  `type`: "article" = "article",
   id: nt.InlineQueryResultArticleId,
   title: nt.Title,
-  inputMessageContent: InputMessageContent,
-  replyMarkup: Option[InlineKeyboardMarkup] = None,
+  inputMessageContent: bot.InputMessageContent,
+  `type`: "article" = "article",
+  replyMarkup: Option[bot.InlineKeyboardMarkup] = None,
   url: Option[nt.Url] = None,
   description: Option[nt.Description] = None,
-  thumbnailUrl: Option[nt.ThumbnailUrl] = None,
-  thumbnailWidth: Option[nt.ThumbnailWidth] = None,
-  thumbnailHeight: Option[nt.ThumbnailHeight] = None
+  thumbnail: InlineQueryResultArticle.Thumbnail = InlineQueryResultArticle.Thumbnail.Omitted
 )
 
 object InlineQueryResultArticle:
-  given encoder: Encoder.AsObject[InlineQueryResultArticle] = ConfiguredEncoder.derived
+  enum Thumbnail:
+    case Omitted
+    case Image(thumbnailUrl: nt.ThumbnailUrl, thumbnailWidth: Option[nt.ThumbnailWidth] = None, thumbnailHeight: Option[nt.ThumbnailHeight] = None)
+
+  private final case class Wire(
+    `type`: "article",
+    id: nt.InlineQueryResultArticleId,
+    title: nt.Title,
+    inputMessageContent: bot.InputMessageContent,
+    replyMarkup: Option[bot.InlineKeyboardMarkup],
+    url: Option[nt.Url],
+    description: Option[nt.Description],
+    thumbnailUrl: Option[nt.ThumbnailUrl],
+    thumbnailWidth: Option[nt.ThumbnailWidth],
+    thumbnailHeight: Option[nt.ThumbnailHeight]
+  )
+
+  given encoder: Encoder.AsObject[InlineQueryResultArticle] =
+    ConfiguredEncoder.derived[Wire].contramapObject { value =>
+      val (thumbnailUrl, thumbnailWidth, thumbnailHeight) = value.thumbnail match
+        case Thumbnail.Omitted => (None, None, None)
+        case Thumbnail.Image(thumbnailUrl, thumbnailWidth, thumbnailHeight) => (Some(thumbnailUrl), thumbnailWidth, thumbnailHeight)
+      Wire(
+        `type` = value.`type`,
+        id = value.id,
+        title = value.title,
+        inputMessageContent = value.inputMessageContent,
+        replyMarkup = value.replyMarkup,
+        url = value.url,
+        description = value.description,
+        thumbnailUrl = thumbnailUrl,
+        thumbnailWidth = thumbnailWidth,
+        thumbnailHeight = thumbnailHeight
+      )
+    }

@@ -19,15 +19,19 @@ object UrlAuthResult:
     isApp: nt.IsApp = nt.IsApp(false),
     bot: tl.User,
     domain: nt.Domain,
-    browser: Option[nt.Browser] = None,
-    platform: Option[nt.Platform] = None,
-    ip: Option[nt.Ip] = None,
-    region: Option[nt.Region] = None,
+    requester: UrlAuthResultRequest.Requester = UrlAuthResultRequest.Requester.Absent,
     matchCodes: Option[Vector[nt.MatchCodes]] = None,
     userIdHint: Option[nt.UserIdHint] = None,
     verifiedAppName: Option[nt.VerifiedAppName] = None
   ) extends stelegram.tl.core.platform.identity.security.authorization.UrlAuthResult:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1020666860)
+
+  object UrlAuthResultRequest:
+
+    /** flags.2 controls browser, platform, ip, region. */
+    enum Requester:
+      case Absent
+      case Present(browser: nt.Browser, platform: nt.Platform, ip: nt.Ip, region: nt.Region)
 
   /** [Telegram TL constructor · urlAuthResultAccepted](https://core.telegram.org/constructor/urlAuthResultAccepted) */
   final case class UrlAuthResultAccepted(

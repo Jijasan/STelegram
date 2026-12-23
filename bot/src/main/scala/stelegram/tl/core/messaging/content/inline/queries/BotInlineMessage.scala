@@ -32,13 +32,17 @@ object BotInlineMessage:
 
   /** [Telegram TL constructor · botInlineMessageMediaGeo](https://core.telegram.org/constructor/botInlineMessageMediaGeo) */
   final case class BotInlineMessageMediaGeo(
+    tracking: BotInlineMessageMediaGeo.Tracking = BotInlineMessageMediaGeo.Tracking.Static,
     geo: tl.GeoPoint,
-    heading: Option[nt.HeadingInt] = None,
-    period: Option[nt.Period] = None,
-    proximityNotificationRadius: Option[nt.ProximityNotificationRadius] = None,
     replyMarkup: Option[tl.ReplyMarkup] = None
   ) extends stelegram.tl.core.messaging.content.inline.queries.BotInlineMessage:
     val constructorId: nt.ConstructorId = nt.ConstructorId(85477117)
+
+  object BotInlineMessageMediaGeo:
+
+    enum Tracking:
+      case Static
+      case Live(period: nt.Period, heading: Option[nt.HeadingInt] = None, proximityNotificationRadius: Option[nt.ProximityNotificationRadius] = None)
 
   /** [Telegram TL constructor · botInlineMessageMediaVenue](https://core.telegram.org/constructor/botInlineMessageMediaVenue) */
   final case class BotInlineMessageMediaVenue(

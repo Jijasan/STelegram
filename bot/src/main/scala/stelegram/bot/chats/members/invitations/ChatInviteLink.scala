@@ -12,17 +12,65 @@ import stelegram.types as nt
 /** [Telegram Bot API · ChatInviteLink](https://core.telegram.org/bots/api#chatinvitelink) */
 final case class ChatInviteLink(
   inviteLink: nt.InviteLink,
-  creator: User,
-  createsJoinRequest: nt.CreatesJoinRequest,
+  creator: bot.User,
   isPrimary: nt.IsPrimary,
   isRevoked: nt.IsRevoked,
+  admission: ChatInviteLink.Admission,
   name: Option[nt.Name] = None,
   expireDate: Option[nt.ExpireDate] = None,
-  memberLimit: Option[nt.MemberLimit] = None,
   pendingJoinRequestCount: Option[nt.PendingJoinRequestCount] = None,
-  subscriptionPeriod: Option[nt.SubscriptionPeriod] = None,
-  subscriptionPrice: Option[nt.SubscriptionPrice] = None
+  subscription: ChatInviteLink.Subscription = ChatInviteLink.Subscription.Free
 )
 
 object ChatInviteLink:
-  given decoder: Decoder[ChatInviteLink] = ConfiguredDecoder.derived
+  enum Subscription:
+    case Free
+    case Paid(subscriptionPeriod: nt.SubscriptionPeriod, subscriptionPrice: nt.SubscriptionPrice)
+
+  enum Admission:
+    case Direct(memberLimit: Option[nt.MemberLimit] = None)
+    case Approval
+
+  private final case class Wire(
+    inviteLink: nt.InviteLink,
+    creator: bot.User,
+    createsJoinRequest: nt.CreatesJoinRequest,
+    isPrimary: nt.IsPrimary,
+    isRevoked: nt.IsRevoked,
+    name: Option[nt.Name],
+    expireDate: Option[nt.ExpireDate],
+    memberLimit: Option[nt.MemberLimit],
+    pendingJoinRequestCount: Option[nt.PendingJoinRequestCount],
+    subscriptionPeriod: Option[nt.SubscriptionPeriod],
+    subscriptionPrice: Option[nt.SubscriptionPrice]
+  )
+
+  private def readSubscription(w: Wire): Either[String, Subscription] =
+    (w.subscriptionPeriod, w.subscriptionPrice) match
+      case (None, None) => Right(Subscription.Free)
+      case (Some(subscriptionPeriod), Some(subscriptionPrice)) => Right(Subscription.Paid(subscriptionPeriod, subscriptionPrice))
+      case _ => Left("Invalid ChatInviteLink.subscription combination")
+
+  private def readAdmission(w: Wire): Either[String, Admission] =
+    (w.createsJoinRequest.value, w.memberLimit) match
+      case (false, memberLimit) => Right(Admission.Direct(memberLimit))
+      case (true, None) => Right(Admission.Approval)
+      case _ => Left("Invalid ChatInviteLink.admission combination")
+
+  given decoder: Decoder[ChatInviteLink] =
+    ConfiguredDecoder.derived[Wire].emap { w =>
+      for
+        subscription <- readSubscription(w)
+        admission <- readAdmission(w)
+      yield ChatInviteLink(
+        w.inviteLink,
+        w.creator,
+        w.isPrimary,
+        w.isRevoked,
+        admission,
+        w.name,
+        w.expireDate,
+        w.pendingJoinRequestCount,
+        subscription
+      )
+    }

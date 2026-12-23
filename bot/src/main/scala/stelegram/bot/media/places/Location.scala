@@ -15,11 +15,51 @@ final case class Location(
   latitude: nt.Latitude,
   longitude: nt.Longitude,
   horizontalAccuracy: Option[nt.HorizontalAccuracy] = None,
-  livePeriod: Option[nt.LivePeriod] = None,
-  heading: Option[nt.Heading] = None,
-  proximityAlertRadius: Option[nt.ProximityAlertRadius] = None
+  tracking: Location.Tracking = Location.Tracking.Static
 )
 
 object Location:
-  given encoder: Encoder.AsObject[Location] = ConfiguredEncoder.derived
-  given decoder: Decoder[Location] = ConfiguredDecoder.derived
+  enum Tracking:
+    case Static
+    case Live(livePeriod: nt.LivePeriod, heading: Option[nt.Heading] = None, proximityAlertRadius: Option[nt.ProximityAlertRadius] = None)
+
+  private final case class Wire(
+    latitude: nt.Latitude,
+    longitude: nt.Longitude,
+    horizontalAccuracy: Option[nt.HorizontalAccuracy],
+    livePeriod: Option[nt.LivePeriod],
+    heading: Option[nt.Heading],
+    proximityAlertRadius: Option[nt.ProximityAlertRadius]
+  )
+
+  private def readTracking(w: Wire): Either[String, Tracking] =
+    (w.livePeriod, w.heading, w.proximityAlertRadius) match
+      case (None, None, None) => Right(Tracking.Static)
+      case (Some(livePeriod), heading, proximityAlertRadius) => Right(Tracking.Live(livePeriod, heading, proximityAlertRadius))
+      case _ => Left("Invalid Location.tracking combination")
+
+  given encoder: Encoder.AsObject[Location] =
+    ConfiguredEncoder.derived[Wire].contramapObject { value =>
+      val (livePeriod, heading, proximityAlertRadius) = value.tracking match
+        case Tracking.Static => (None, None, None)
+        case Tracking.Live(livePeriod, heading, proximityAlertRadius) => (Some(livePeriod), heading, proximityAlertRadius)
+      Wire(
+        latitude = value.latitude,
+        longitude = value.longitude,
+        horizontalAccuracy = value.horizontalAccuracy,
+        livePeriod = livePeriod,
+        heading = heading,
+        proximityAlertRadius = proximityAlertRadius
+      )
+    }
+  given decoder: Decoder[Location] =
+    ConfiguredDecoder.derived[Wire].emap { w =>
+      for
+        tracking <- readTracking(w)
+      yield Location(
+        w.latitude,
+        w.longitude,
+        w.horizontalAccuracy,
+        tracking
+      )
+    }

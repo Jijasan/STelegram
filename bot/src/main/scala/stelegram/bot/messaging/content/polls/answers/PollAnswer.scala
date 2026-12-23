@@ -12,11 +12,38 @@ import stelegram.types as nt
 /** [Telegram Bot API · PollAnswer](https://core.telegram.org/bots/api#pollanswer) */
 final case class PollAnswer(
   pollId: nt.PollId,
-  voterChat: Option[Chat] = None,
-  user: Option[User] = None,
   optionIds: Vector[nt.OptionIds],
-  optionPersistentIds: Vector[nt.OptionPersistentIds]
+  optionPersistentIds: Vector[nt.OptionPersistentIds],
+  voter: PollAnswer.Voter
 )
 
 object PollAnswer:
-  given decoder: Decoder[PollAnswer] = ConfiguredDecoder.derived
+  enum Voter:
+    case User(user: bot.User)
+    case Chat(voterChat: bot.Chat)
+
+  private final case class Wire(
+    pollId: nt.PollId,
+    voterChat: Option[bot.Chat],
+    user: Option[bot.User],
+    optionIds: Vector[nt.OptionIds],
+    optionPersistentIds: Vector[nt.OptionPersistentIds]
+  )
+
+  private def readVoter(w: Wire): Either[String, Voter] =
+    (w.user, w.voterChat) match
+      case (Some(user), None) => Right(Voter.User(user))
+      case (None, Some(voterChat)) => Right(Voter.Chat(voterChat))
+      case _ => Left("Invalid PollAnswer.voter combination")
+
+  given decoder: Decoder[PollAnswer] =
+    ConfiguredDecoder.derived[Wire].emap { w =>
+      for
+        voter <- readVoter(w)
+      yield PollAnswer(
+        w.pollId,
+        w.optionIds,
+        w.optionPersistentIds,
+        voter
+      )
+    }

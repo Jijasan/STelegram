@@ -20,7 +20,13 @@ object CodeSettings:
     allowFirebase: nt.AllowFirebase = nt.AllowFirebase(false),
     unknownNumber: nt.UnknownNumber = nt.UnknownNumber(false),
     logoutTokens: Option[Vector[nt.LogoutTokens]] = None,
-    token: Option[nt.Token] = None,
-    appSandbox: Option[nt.AppSandbox] = None
+    device: CodeSettings.Device = CodeSettings.Device.Absent
   ) extends stelegram.tl.core.platform.common.settings.CodeSettings:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1390068360)
+
+  object CodeSettings:
+
+    /** flags.8 controls token, app_sandbox. */
+    enum Device:
+      case Absent
+      case Present(token: nt.Token, appSandbox: nt.AppSandbox)

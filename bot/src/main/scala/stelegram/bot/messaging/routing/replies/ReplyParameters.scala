@@ -11,20 +11,67 @@ import stelegram.types as nt
 
 /** [Telegram Bot API · ReplyParameters](https://core.telegram.org/bots/api#replyparameters) */
 final case class ReplyParameters(
-  messageId: Option[nt.MessageId] = None,
-  chatId: Option[nt.ChatId | nt.ChatIdString] = None,
-  ephemeralMessageId: Option[nt.EphemeralMessageId] = None,
+  target: ReplyParameters.Target,
   allowSendingWithoutReply: Option[nt.AllowSendingWithoutReply] = None,
-  quote: Option[nt.Quote] = None,
-  quoteParseMode: Option[nt.QuoteParseMode] = None,
-  quoteEntities: Vector[MessageEntity] = Vector.empty,
-  quoteRichTexts: Vector[RichText] = Vector.empty,
-  quotePosition: Option[nt.QuotePosition] = None,
-  checklistTaskId: Option[nt.ChecklistTaskId] = None,
-  pollOptionId: Option[nt.PollOptionId] = None
+  quotation: ReplyParameters.Quotation = ReplyParameters.Quotation.Omitted,
+  part: ReplyParameters.Part = ReplyParameters.Part.Whole
 )
 
 object ReplyParameters:
+  enum Target:
+    case Message(messageId: nt.MessageId, chatId: Option[nt.ChatId | nt.ChatIdString] = None)
+    case Ephemeral(ephemeralMessageId: nt.EphemeralMessageId)
+
+  enum Quotation:
+    case Omitted
+    case Text(quote: nt.Quote, quoteFormat: bot.TextFormat[nt.QuoteParseMode] = bot.TextFormat.Plain, quotePosition: Option[nt.QuotePosition] = None)
+    case Rich(quoteRichTexts: Vector[bot.RichText], quotePosition: Option[nt.QuotePosition] = None)
+
+  enum Part:
+    case ChecklistTaskId(checklistTaskId: nt.ChecklistTaskId)
+    case PollOptionId(pollOptionId: nt.PollOptionId)
+    case Whole
+
+  private final case class Wire(
+    messageId: Option[nt.MessageId],
+    chatId: Option[nt.ChatId | nt.ChatIdString],
+    ephemeralMessageId: Option[nt.EphemeralMessageId],
+    allowSendingWithoutReply: Option[nt.AllowSendingWithoutReply],
+    quote: Option[nt.Quote],
+    quoteParseMode: Option[nt.QuoteParseMode],
+    quoteEntities: Vector[bot.MessageEntity],
+    quoteRichTexts: Vector[bot.RichText],
+    quotePosition: Option[nt.QuotePosition],
+    checklistTaskId: Option[nt.ChecklistTaskId],
+    pollOptionId: Option[nt.PollOptionId]
+  )
+
   private given quoteEntitiesEncoder: Encoder[Vector[MessageEntity]] = stelegram.OptionalVector.encoder
   private given quoteRichTextsEncoder: Encoder[Vector[RichText]] = stelegram.OptionalVector.encoder
-  given encoder: Encoder.AsObject[ReplyParameters] = ConfiguredEncoder.derived
+  given encoder: Encoder.AsObject[ReplyParameters] =
+    ConfiguredEncoder.derived[Wire].contramapObject { value =>
+      val (messageId, chatId, ephemeralMessageId) = value.target match
+        case Target.Message(messageId, chatId) => (Some(messageId), chatId, None)
+        case Target.Ephemeral(ephemeralMessageId) => (None, None, Some(ephemeralMessageId))
+      val (quote, quoteFormat, quotePosition, quoteRichTexts) = value.quotation match
+        case Quotation.Omitted => (None, bot.TextFormat.Plain, None, Vector.empty)
+        case Quotation.Text(quote, quoteFormat, quotePosition) => (Some(quote), quoteFormat, quotePosition, Vector.empty)
+        case Quotation.Rich(quoteRichTexts, quotePosition) => (None, bot.TextFormat.Plain, quotePosition, quoteRichTexts)
+      val (checklistTaskId, pollOptionId) = value.part match
+        case Part.ChecklistTaskId(checklistTaskId) => (Some(checklistTaskId), None)
+        case Part.PollOptionId(pollOptionId) => (None, Some(pollOptionId))
+        case Part.Whole => (None, None)
+      Wire(
+        messageId = messageId,
+        chatId = chatId,
+        ephemeralMessageId = ephemeralMessageId,
+        allowSendingWithoutReply = value.allowSendingWithoutReply,
+        quote = quote,
+        quoteParseMode = quoteFormat.parseMode,
+        quoteEntities = quoteFormat.entities,
+        quoteRichTexts = quoteRichTexts,
+        quotePosition = quotePosition,
+        checklistTaskId = checklistTaskId,
+        pollOptionId = pollOptionId
+      )
+    }

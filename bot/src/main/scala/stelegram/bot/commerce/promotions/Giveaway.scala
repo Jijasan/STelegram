@@ -11,17 +11,52 @@ import stelegram.types as nt
 
 /** [Telegram Bot API · Giveaway](https://core.telegram.org/bots/api#giveaway) */
 final case class Giveaway(
-  chats: Vector[Chat],
+  chats: Vector[bot.Chat],
   winnersSelectionDate: nt.WinnersSelectionDate,
   winnerCount: nt.WinnerCount,
+  prize: Giveaway.Prize,
   onlyNewMembers: Option[true] = None,
   hasPublicWinners: Option[true] = None,
   prizeDescription: Option[nt.PrizeDescription] = None,
-  countryCodes: Vector[nt.CountryCodes] = Vector.empty,
-  prizeStarCount: Option[nt.PrizeStarCount] = None,
-  premiumSubscriptionMonthCount: Option[nt.PremiumSubscriptionMonthCount] = None
+  countryCodes: Vector[nt.CountryCodes] = Vector.empty
 )
 
 object Giveaway:
+  enum Prize:
+    case Stars(prizeStarCount: nt.PrizeStarCount)
+    case Premium(premiumSubscriptionMonthCount: nt.PremiumSubscriptionMonthCount)
+
+  private final case class Wire(
+    chats: Vector[bot.Chat],
+    winnersSelectionDate: nt.WinnersSelectionDate,
+    winnerCount: nt.WinnerCount,
+    onlyNewMembers: Option[true],
+    hasPublicWinners: Option[true],
+    prizeDescription: Option[nt.PrizeDescription],
+    countryCodes: Vector[nt.CountryCodes],
+    prizeStarCount: Option[nt.PrizeStarCount],
+    premiumSubscriptionMonthCount: Option[nt.PremiumSubscriptionMonthCount]
+  )
+
+  private def readPrize(w: Wire): Either[String, Prize] =
+    (w.prizeStarCount, w.premiumSubscriptionMonthCount) match
+      case (Some(prizeStarCount), None) => Right(Prize.Stars(prizeStarCount))
+      case (None, Some(premiumSubscriptionMonthCount)) => Right(Prize.Premium(premiumSubscriptionMonthCount))
+      case _ => Left("Invalid Giveaway.prize combination")
+
   private given countryCodesDecoder: Decoder[Vector[nt.CountryCodes]] = stelegram.OptionalVector.decoder
-  given decoder: Decoder[Giveaway] = ConfiguredDecoder.derived
+  given decoder: Decoder[Giveaway] =
+    ConfiguredDecoder.derived[Wire].emap { w =>
+      for
+        prize <- readPrize(w)
+      yield Giveaway(
+        w.chats,
+        w.winnersSelectionDate,
+        w.winnerCount,
+        prize,
+        w.onlyNewMembers,
+        w.hasPublicWinners,
+        w.prizeDescription,
+        w.countryCodes
+      )
+    }

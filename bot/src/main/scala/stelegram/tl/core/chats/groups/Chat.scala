@@ -51,7 +51,7 @@ object Chat:
     broadcast: nt.Broadcast = nt.Broadcast(false),
     verified: nt.Verified = nt.Verified(false),
     megagroup: nt.Megagroup = nt.Megagroup(false),
-    restricted: nt.Restricted = nt.Restricted(false),
+    restrictions: Channel.Restrictions = Channel.Restrictions.Absent,
     signatures: nt.Signatures = nt.Signatures(false),
     min: nt.Min = nt.Min(false),
     scam: nt.Scam = nt.Scam(false),
@@ -80,7 +80,6 @@ object Chat:
     username: Option[nt.Username] = None,
     photo: tl.ChatPhoto,
     date: nt.DateInt,
-    restrictionReason: Option[Vector[tl.RestrictionReason]] = None,
     adminRights: Option[tl.ChatAdminRights] = None,
     bannedRights: Option[tl.ChatBannedRights] = None,
     defaultBannedRights: Option[tl.ChatBannedRights] = None,
@@ -97,6 +96,13 @@ object Chat:
     linkedMonoforumId: Option[nt.LinkedMonoforumId] = None
   ) extends stelegram.tl.core.chats.groups.Chat:
     val constructorId: nt.ConstructorId = nt.ConstructorId(473084188)
+
+  object Channel:
+
+    /** flags.9 controls restricted, restriction_reason. */
+    enum Restrictions:
+      case Absent
+      case Present(restrictionReason: Vector[tl.RestrictionReason])
 
   /** [Telegram TL constructor · channelForbidden](https://core.telegram.org/constructor/channelForbidden) */
   final case class ChannelForbidden(

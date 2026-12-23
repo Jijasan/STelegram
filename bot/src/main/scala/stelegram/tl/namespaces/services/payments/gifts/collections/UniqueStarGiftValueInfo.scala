@@ -19,12 +19,22 @@ object UniqueStarGiftValueInfo:
     initialSaleDate: nt.InitialSaleDate,
     initialSaleStars: nt.InitialSaleStars,
     initialSalePrice: nt.InitialSalePrice,
-    lastSaleDate: Option[nt.LastSaleDate] = None,
-    lastSalePrice: Option[nt.LastSalePrice] = None,
+    lastSale: UniqueStarGiftValueInfo.LastSale = UniqueStarGiftValueInfo.LastSale.Absent,
     floorPrice: Option[nt.FloorPrice] = None,
     averagePrice: Option[nt.AveragePrice] = None,
     listedCount: Option[nt.ListedCount] = None,
-    fragmentListedCount: Option[nt.FragmentListedCount] = None,
-    fragmentListedUrl: Option[nt.FragmentListedUrl] = None
+    listing: UniqueStarGiftValueInfo.Listing = UniqueStarGiftValueInfo.Listing.Absent
   ) extends stelegram.tl.namespaces.services.payments.gifts.collections.UniqueStarGiftValueInfo:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1362093126)
+
+  object UniqueStarGiftValueInfo:
+
+    /** flags.0 controls last_sale_date, last_sale_price. */
+    enum LastSale:
+      case Absent
+      case Present(lastSaleDate: nt.LastSaleDate, lastSalePrice: nt.LastSalePrice)
+
+    /** flags.5 controls fragment_listed_count, fragment_listed_url. */
+    enum Listing:
+      case Absent
+      case Present(fragmentListedCount: nt.FragmentListedCount, fragmentListedUrl: nt.FragmentListedUrl)

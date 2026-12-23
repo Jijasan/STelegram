@@ -11,12 +11,37 @@ import stelegram.types as nt
 
 /** [Telegram Bot API · InputRichBlockListItem](https://core.telegram.org/bots/api#inputrichblocklistitem) */
 final case class InputRichBlockListItem(
-  blocks: Vector[InputRichBlock],
-  hasCheckbox: Option[true] = None,
-  isChecked: Option[true] = None,
+  blocks: Vector[bot.InputRichBlock],
   value: Option[nt.Value] = None,
-  `type`: Option[nt.Type] = None
+  `type`: Option[nt.Type] = None,
+  checkbox: InputRichBlockListItem.Checkbox = InputRichBlockListItem.Checkbox.Absent
 )
 
 object InputRichBlockListItem:
-  given encoder: Encoder.AsObject[InputRichBlockListItem] = ConfiguredEncoder.derived
+  enum Checkbox:
+    case Absent
+    case Unchecked
+    case Checked
+
+  private final case class Wire(
+    blocks: Vector[bot.InputRichBlock],
+    hasCheckbox: Option[true],
+    isChecked: Option[true],
+    value: Option[nt.Value],
+    `type`: Option[nt.Type]
+  )
+
+  given encoder: Encoder.AsObject[InputRichBlockListItem] =
+    ConfiguredEncoder.derived[Wire].contramapObject { value =>
+      val (hasCheckbox, isChecked) = value.checkbox match
+        case Checkbox.Absent => (None, None)
+        case Checkbox.Unchecked => (Some[true](true), None)
+        case Checkbox.Checked => (Some[true](true), Some[true](true))
+      Wire(
+        blocks = value.blocks,
+        hasCheckbox = hasCheckbox,
+        isChecked = isChecked,
+        value = value.value,
+        `type` = value.`type`
+      )
+    }

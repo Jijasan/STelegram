@@ -13,12 +13,18 @@ object MessageReplies:
 
   /** [Telegram TL constructor · messageReplies](https://core.telegram.org/constructor/messageReplies) */
   final case class MessageReplies(
-    comments: nt.Comments = nt.Comments(false),
+    commentThread: MessageReplies.CommentThread = MessageReplies.CommentThread.Absent,
     replies: nt.Replies,
     repliesPts: nt.RepliesPts,
     recentRepliers: Option[Vector[tl.Peer]] = None,
-    channelId: Option[nt.ChannelId] = None,
     maxId: Option[nt.MaxId] = None,
     readMaxId: Option[nt.ReadMaxId] = None
   ) extends stelegram.tl.core.messaging.messages.MessageReplies:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-2083123262)
+
+  object MessageReplies:
+
+    /** flags.0 controls comments, channel_id. */
+    enum CommentThread:
+      case Absent
+      case Present(channelId: nt.ChannelId)

@@ -55,10 +55,15 @@ object Config:
     captionLengthMax: nt.CaptionLengthMax,
     messageLengthMax: nt.MessageLengthMax,
     webfileDcId: nt.WebfileDcId,
-    suggestedLangCode: Option[nt.SuggestedLangCode] = None,
-    langPackVersion: Option[nt.LangPackVersion] = None,
-    baseLangPackVersion: Option[nt.BaseLangPackVersion] = None,
+    languagePack: Config.LanguagePack = Config.LanguagePack.Absent,
     reactionsDefault: Option[tl.Reaction] = None,
     autologinToken: Option[nt.AutologinToken] = None
   ) extends stelegram.tl.core.platform.common.network.Config:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-870702050)
+
+  object Config:
+
+    /** flags.2 controls suggested_lang_code, lang_pack_version, base_lang_pack_version. */
+    enum LanguagePack:
+      case Absent
+      case Present(suggestedLangCode: nt.SuggestedLangCode, langPackVersion: nt.LangPackVersion, baseLangPackVersion: nt.BaseLangPackVersion)

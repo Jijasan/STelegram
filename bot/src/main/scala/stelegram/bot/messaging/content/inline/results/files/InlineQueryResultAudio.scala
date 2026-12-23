@@ -11,19 +11,47 @@ import stelegram.types as nt
 
 /** [Telegram Bot API · InlineQueryResultAudio](https://core.telegram.org/bots/api#inlinequeryresultaudio) */
 final case class InlineQueryResultAudio(
-  `type`: "audio" = "audio",
   id: nt.InlineQueryResultAudioId,
   audioUrl: nt.AudioUrl,
   title: nt.Title,
+  `type`: "audio" = "audio",
   caption: Option[nt.Caption] = None,
-  parseMode: Option[nt.ParseMode] = None,
-  captionEntities: Vector[MessageEntity] = Vector.empty,
   performer: Option[nt.Performer] = None,
   audioDuration: Option[nt.AudioDuration] = None,
-  replyMarkup: Option[InlineKeyboardMarkup] = None,
-  inputMessageContent: Option[InputMessageContent] = None
+  replyMarkup: Option[bot.InlineKeyboardMarkup] = None,
+  inputMessageContent: Option[bot.InputMessageContent] = None,
+  captionFormat: bot.TextFormat[nt.ParseMode] = bot.TextFormat.Plain
 )
 
 object InlineQueryResultAudio:
+  private final case class Wire(
+    `type`: "audio",
+    id: nt.InlineQueryResultAudioId,
+    audioUrl: nt.AudioUrl,
+    title: nt.Title,
+    caption: Option[nt.Caption],
+    parseMode: Option[nt.ParseMode],
+    captionEntities: Vector[bot.MessageEntity],
+    performer: Option[nt.Performer],
+    audioDuration: Option[nt.AudioDuration],
+    replyMarkup: Option[bot.InlineKeyboardMarkup],
+    inputMessageContent: Option[bot.InputMessageContent]
+  )
+
   private given captionEntitiesEncoder: Encoder[Vector[MessageEntity]] = stelegram.OptionalVector.encoder
-  given encoder: Encoder.AsObject[InlineQueryResultAudio] = ConfiguredEncoder.derived
+  given encoder: Encoder.AsObject[InlineQueryResultAudio] =
+    ConfiguredEncoder.derived[Wire].contramapObject { value =>
+      Wire(
+        `type` = value.`type`,
+        id = value.id,
+        audioUrl = value.audioUrl,
+        title = value.title,
+        caption = value.caption,
+        parseMode = value.captionFormat.parseMode,
+        captionEntities = value.captionFormat.entities,
+        performer = value.performer,
+        audioDuration = value.audioDuration,
+        replyMarkup = value.replyMarkup,
+        inputMessageContent = value.inputMessageContent
+      )
+    }

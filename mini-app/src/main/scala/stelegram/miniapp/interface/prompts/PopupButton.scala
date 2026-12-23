@@ -7,8 +7,16 @@ package interface.prompts
 import stelegram.types as nt
 
 /** [Telegram Mini Apps · PopupButton](https://core.telegram.org/bots/webapps#popupbutton) */
-final case class PopupButton(
-  id: Option[nt.PopupButtonId] = None,
-  `type`: Option[PopupButtonType] = None,
-  text: Option[nt.Text] = None
-)
+final case class PopupButton(kind: PopupButton.Kind, id: Option[nt.PopupButtonId] = None):
+  def `type`: PopupButtonType = kind match
+    case PopupButton.Kind.Default(_) => "default"
+    case PopupButton.Kind.Destructive(_) => "destructive"
+    case PopupButton.Kind.Ok => "ok"
+    case PopupButton.Kind.Close => "close"
+    case PopupButton.Kind.Cancel => "cancel"
+
+object PopupButton:
+  enum Kind:
+    case Default(text: nt.Text)
+    case Destructive(text: nt.Text)
+    case Ok, Close, Cancel

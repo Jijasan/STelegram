@@ -13,8 +13,8 @@ class InteractionSyntaxSuite extends CatsEffectSuite:
   private enum Vote derives CallbackCodec:
     case Yes, No
 
-  private val chat = bot.Chat(nt.ChatId(-101), nt.Type("supergroup"))
-  private val privateChat = bot.Chat(nt.ChatId(8), nt.Type("private"))
+  private val chat = bot.Chat(nt.ChatId(-101), bot.Chat.Kind.Supergroup())
+  private val privateChat = bot.Chat(nt.ChatId(8), bot.Chat.Kind.Private())
   private val message = bot.MessageContent(
     Identity.Regular(nt.MessageId(7)), date = nt.Date(42), chat = chat,
     business = Business.Connected(nt.BusinessConnectionId("biz")),
@@ -68,7 +68,9 @@ class InteractionSyntaxSuite extends CatsEffectSuite:
   test("clipboard buttons count characters and reply keyboards can be removed") {
     val value = nt.Text("🌍" * 256)
     val copy = keyboard.row(yes.copyText(value)).build
-    assertEquals(copy.toOption.flatMap(_.inlineKeyboard.head.head.copyText).map(_.text), Some(value))
+    assertEquals(copy.toOption.map(_.inlineKeyboard.head.head.action).collect {
+      case bot.InlineKeyboardButton.Action.CopyText(button) => button.text
+    }, Some(value))
     assert(keyboard.row(yes.copyText(nt.Text(""))).build.isLeft)
     assert(keyboard.row(yes.copyText(nt.Text("x" * 257))).build.isLeft)
     capture(privateChat.sendMessage[IO](no, replyKeyboard.remove).void).map { calls =>

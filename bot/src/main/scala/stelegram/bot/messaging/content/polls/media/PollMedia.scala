@@ -10,18 +10,56 @@ import stelegram.TelegramJson.given
 
 /** [Telegram Bot API · PollMedia](https://core.telegram.org/bots/api#pollmedia) */
 final case class PollMedia(
-  animation: Option[Animation] = None,
-  audio: Option[Audio] = None,
-  document: Option[Document] = None,
-  link: Option[Link] = None,
-  livePhoto: Option[LivePhoto] = None,
-  location: Option[Location] = None,
-  photo: Vector[PhotoSize] = Vector.empty,
-  sticker: Option[Sticker] = None,
-  venue: Option[Venue] = None,
-  video: Option[Video] = None
+  content: PollMedia.Content = PollMedia.Content.Empty
 )
 
 object PollMedia:
-  private given photoDecoder: Decoder[Vector[PhotoSize]] = stelegram.OptionalVector.decoder
-  given decoder: Decoder[PollMedia] = ConfiguredDecoder.derived
+  enum Content:
+    case Animation(animation: bot.Animation)
+    case Audio(audio: bot.Audio)
+    case Document(document: bot.Document)
+    case Link(link: bot.Link)
+    case LivePhoto(livePhoto: bot.LivePhoto)
+    case Location(location: bot.Location)
+    case Photo(photo: Vector[bot.PhotoSize])
+    case Sticker(sticker: bot.Sticker)
+    case Venue(venue: bot.Venue)
+    case Video(video: bot.Video)
+    case Empty
+
+  private final case class Wire(
+    animation: Option[bot.Animation],
+    audio: Option[bot.Audio],
+    document: Option[bot.Document],
+    link: Option[bot.Link],
+    livePhoto: Option[bot.LivePhoto],
+    location: Option[bot.Location],
+    photo: Option[Vector[bot.PhotoSize]],
+    sticker: Option[bot.Sticker],
+    venue: Option[bot.Venue],
+    video: Option[bot.Video]
+  )
+
+  private def readContent(w: Wire): Either[String, Content] =
+    (w.animation, w.audio, w.document, w.link, w.livePhoto, w.location, w.photo, w.sticker, w.venue, w.video) match
+      case (Some(animation), None, None, None, None, None, None, None, None, None) => Right(Content.Animation(animation))
+      case (None, Some(audio), None, None, None, None, None, None, None, None) => Right(Content.Audio(audio))
+      case (None, None, Some(document), None, None, None, None, None, None, None) => Right(Content.Document(document))
+      case (None, None, None, Some(link), None, None, None, None, None, None) => Right(Content.Link(link))
+      case (None, None, None, None, Some(livePhoto), None, None, None, None, None) => Right(Content.LivePhoto(livePhoto))
+      case (None, None, None, None, None, Some(location), None, None, None, None) => Right(Content.Location(location))
+      case (None, None, None, None, None, None, Some(photo), None, None, None) => Right(Content.Photo(photo))
+      case (None, None, None, None, None, None, None, Some(sticker), None, None) => Right(Content.Sticker(sticker))
+      case (None, None, None, None, None, None, None, None, Some(venue), None) => Right(Content.Venue(venue))
+      case (None, None, None, None, None, None, None, None, None, Some(video)) => Right(Content.Video(video))
+      case (None, None, None, None, None, None, None, None, None, None) => Right(Content.Empty)
+      case _ => Left("Invalid PollMedia.content combination")
+
+  given decoder: Decoder[PollMedia] =
+    ConfiguredDecoder.derived[Wire].emap { w =>
+      for
+        content <- readContent(w)
+      yield PollMedia(
+        content
+      )
+    }

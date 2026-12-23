@@ -15,7 +15,13 @@ object TranscribedAudio:
     pending: nt.Pending = nt.Pending(false),
     transcriptionId: nt.TranscriptionId,
     text: nt.Text,
-    trialRemainsNum: Option[nt.TrialRemainsNum] = None,
-    trialRemainsUntilDate: Option[nt.TrialRemainsUntilDate] = None
+    trial: TranscribedAudio.Trial = TranscribedAudio.Trial.Absent
   ) extends stelegram.tl.namespaces.conversations.messages.media.web.TranscribedAudio:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-809903785)
+
+  object TranscribedAudio:
+
+    /** flags.1 controls trial_remains_num, trial_remains_until_date. */
+    enum Trial:
+      case Absent
+      case Present(trialRemainsNum: nt.TrialRemainsNum, trialRemainsUntilDate: nt.TrialRemainsUntilDate)

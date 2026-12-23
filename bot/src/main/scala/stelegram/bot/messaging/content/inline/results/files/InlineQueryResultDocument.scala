@@ -11,22 +11,61 @@ import stelegram.types as nt
 
 /** [Telegram Bot API · InlineQueryResultDocument](https://core.telegram.org/bots/api#inlinequeryresultdocument) */
 final case class InlineQueryResultDocument(
-  `type`: "document" = "document",
   id: nt.InlineQueryResultDocumentId,
   title: nt.Title,
-  caption: Option[nt.Caption] = None,
-  parseMode: Option[nt.ParseMode] = None,
-  captionEntities: Vector[MessageEntity] = Vector.empty,
   documentUrl: nt.DocumentUrl,
   mimeType: nt.MimeType,
+  `type`: "document" = "document",
+  caption: Option[nt.Caption] = None,
   description: Option[nt.Description] = None,
-  replyMarkup: Option[InlineKeyboardMarkup] = None,
-  inputMessageContent: Option[InputMessageContent] = None,
-  thumbnailUrl: Option[nt.ThumbnailUrl] = None,
-  thumbnailWidth: Option[nt.ThumbnailWidth] = None,
-  thumbnailHeight: Option[nt.ThumbnailHeight] = None
+  replyMarkup: Option[bot.InlineKeyboardMarkup] = None,
+  inputMessageContent: Option[bot.InputMessageContent] = None,
+  captionFormat: bot.TextFormat[nt.ParseMode] = bot.TextFormat.Plain,
+  thumbnail: InlineQueryResultDocument.Thumbnail = InlineQueryResultDocument.Thumbnail.Omitted
 )
 
 object InlineQueryResultDocument:
+  enum Thumbnail:
+    case Omitted
+    case Image(thumbnailUrl: nt.ThumbnailUrl, thumbnailWidth: Option[nt.ThumbnailWidth] = None, thumbnailHeight: Option[nt.ThumbnailHeight] = None)
+
+  private final case class Wire(
+    `type`: "document",
+    id: nt.InlineQueryResultDocumentId,
+    title: nt.Title,
+    caption: Option[nt.Caption],
+    parseMode: Option[nt.ParseMode],
+    captionEntities: Vector[bot.MessageEntity],
+    documentUrl: nt.DocumentUrl,
+    mimeType: nt.MimeType,
+    description: Option[nt.Description],
+    replyMarkup: Option[bot.InlineKeyboardMarkup],
+    inputMessageContent: Option[bot.InputMessageContent],
+    thumbnailUrl: Option[nt.ThumbnailUrl],
+    thumbnailWidth: Option[nt.ThumbnailWidth],
+    thumbnailHeight: Option[nt.ThumbnailHeight]
+  )
+
   private given captionEntitiesEncoder: Encoder[Vector[MessageEntity]] = stelegram.OptionalVector.encoder
-  given encoder: Encoder.AsObject[InlineQueryResultDocument] = ConfiguredEncoder.derived
+  given encoder: Encoder.AsObject[InlineQueryResultDocument] =
+    ConfiguredEncoder.derived[Wire].contramapObject { value =>
+      val (thumbnailUrl, thumbnailWidth, thumbnailHeight) = value.thumbnail match
+        case Thumbnail.Omitted => (None, None, None)
+        case Thumbnail.Image(thumbnailUrl, thumbnailWidth, thumbnailHeight) => (Some(thumbnailUrl), thumbnailWidth, thumbnailHeight)
+      Wire(
+        `type` = value.`type`,
+        id = value.id,
+        title = value.title,
+        caption = value.caption,
+        parseMode = value.captionFormat.parseMode,
+        captionEntities = value.captionFormat.entities,
+        documentUrl = value.documentUrl,
+        mimeType = value.mimeType,
+        description = value.description,
+        replyMarkup = value.replyMarkup,
+        inputMessageContent = value.inputMessageContent,
+        thumbnailUrl = thumbnailUrl,
+        thumbnailWidth = thumbnailWidth,
+        thumbnailHeight = thumbnailHeight
+      )
+    }

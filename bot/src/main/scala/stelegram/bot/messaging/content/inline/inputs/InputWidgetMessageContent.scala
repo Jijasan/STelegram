@@ -16,14 +16,40 @@ final case class InputWidgetMessageContent(
   height: Option[nt.Height] = None,
   publicData: Option[nt.PublicData] = None,
   chatData: Option[nt.ChatData] = None,
-  caption: Option[nt.Caption] = None,
-  parseMode: Option[nt.ParseMode] = None,
-  captionEntities: Vector[MessageEntity] = Vector.empty,
-  showCaptionAboveMedia: Option[nt.ShowCaptionAboveMedia] = None,
   allowQueries: Option[nt.AllowQueries] = None,
-  isShared: Option[nt.IsShared] = None
+  isShared: Option[nt.IsShared] = None,
+  caption: bot.InputCaption = bot.InputCaption.Omitted
 )
 
 object InputWidgetMessageContent:
+  private final case class Wire(
+    html: nt.Html,
+    width: Option[nt.Width],
+    height: Option[nt.Height],
+    publicData: Option[nt.PublicData],
+    chatData: Option[nt.ChatData],
+    caption: Option[nt.Caption],
+    parseMode: Option[nt.ParseMode],
+    captionEntities: Vector[bot.MessageEntity],
+    showCaptionAboveMedia: Option[nt.ShowCaptionAboveMedia],
+    allowQueries: Option[nt.AllowQueries],
+    isShared: Option[nt.IsShared]
+  )
+
   private given captionEntitiesEncoder: Encoder[Vector[MessageEntity]] = stelegram.OptionalVector.encoder
-  given encoder: Encoder.AsObject[InputWidgetMessageContent] = ConfiguredEncoder.derived
+  given encoder: Encoder.AsObject[InputWidgetMessageContent] =
+    ConfiguredEncoder.derived[Wire].contramapObject { value =>
+      Wire(
+        html = value.html,
+        width = value.width,
+        height = value.height,
+        publicData = value.publicData,
+        chatData = value.chatData,
+        caption = value.caption.content,
+        parseMode = value.caption.formatting.parseMode,
+        captionEntities = value.caption.formatting.entities,
+        showCaptionAboveMedia = value.caption.above,
+        allowQueries = value.allowQueries,
+        isShared = value.isShared
+      )
+    }

@@ -11,14 +11,13 @@ import stelegram.types as nt
 
 /** [Telegram Bot API · GiveawayWinners](https://core.telegram.org/bots/api#giveawaywinners) */
 final case class GiveawayWinners(
-  chat: Chat,
+  chat: bot.Chat,
   giveawayMessageId: nt.GiveawayMessageId,
   winnersSelectionDate: nt.WinnersSelectionDate,
   winnerCount: nt.WinnerCount,
-  winners: Vector[User],
+  winners: Vector[bot.User],
+  prize: GiveawayWinners.Prize,
   additionalChatCount: Option[nt.AdditionalChatCount] = None,
-  prizeStarCount: Option[nt.PrizeStarCount] = None,
-  premiumSubscriptionMonthCount: Option[nt.PremiumSubscriptionMonthCount] = None,
   unclaimedPrizeCount: Option[nt.UnclaimedPrizeCount] = None,
   onlyNewMembers: Option[true] = None,
   wasRefunded: Option[true] = None,
@@ -26,4 +25,46 @@ final case class GiveawayWinners(
 )
 
 object GiveawayWinners:
-  given decoder: Decoder[GiveawayWinners] = ConfiguredDecoder.derived
+  enum Prize:
+    case Stars(prizeStarCount: nt.PrizeStarCount)
+    case Premium(premiumSubscriptionMonthCount: nt.PremiumSubscriptionMonthCount)
+
+  private final case class Wire(
+    chat: bot.Chat,
+    giveawayMessageId: nt.GiveawayMessageId,
+    winnersSelectionDate: nt.WinnersSelectionDate,
+    winnerCount: nt.WinnerCount,
+    winners: Vector[bot.User],
+    additionalChatCount: Option[nt.AdditionalChatCount],
+    prizeStarCount: Option[nt.PrizeStarCount],
+    premiumSubscriptionMonthCount: Option[nt.PremiumSubscriptionMonthCount],
+    unclaimedPrizeCount: Option[nt.UnclaimedPrizeCount],
+    onlyNewMembers: Option[true],
+    wasRefunded: Option[true],
+    prizeDescription: Option[nt.PrizeDescription]
+  )
+
+  private def readPrize(w: Wire): Either[String, Prize] =
+    (w.prizeStarCount, w.premiumSubscriptionMonthCount) match
+      case (Some(prizeStarCount), None) => Right(Prize.Stars(prizeStarCount))
+      case (None, Some(premiumSubscriptionMonthCount)) => Right(Prize.Premium(premiumSubscriptionMonthCount))
+      case _ => Left("Invalid GiveawayWinners.prize combination")
+
+  given decoder: Decoder[GiveawayWinners] =
+    ConfiguredDecoder.derived[Wire].emap { w =>
+      for
+        prize <- readPrize(w)
+      yield GiveawayWinners(
+        w.chat,
+        w.giveawayMessageId,
+        w.winnersSelectionDate,
+        w.winnerCount,
+        w.winners,
+        prize,
+        w.additionalChatCount,
+        w.unclaimedPrizeCount,
+        w.onlyNewMembers,
+        w.wasRefunded,
+        w.prizeDescription
+      )
+    }

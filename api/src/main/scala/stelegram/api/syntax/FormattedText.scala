@@ -3,7 +3,8 @@ package stelegram.api.syntax
 import cats.Monoid
 import cats.syntax.all.*
 import stelegram.api.messaging.delivery.text.domain.requests.SendMessageRequest
-import stelegram.bot.{MessageEntity, User}
+import stelegram.bot.{MessageEntity, TextFormat, User}
+import stelegram.bot.MessageEntity.Kind
 import stelegram.types.{Option as _, Seq as _, *}
 
 /** Literal Telegram text with UTF-16 entity ranges. No markup parsing or escaping required. */
@@ -11,7 +12,7 @@ final case class FormattedText(text: Text, entities: Vector[MessageEntity] = Vec
   def +(other: FormattedText): FormattedText = this |+| other
 
   def toRequest: SendMessageRequest =
-    SendMessageRequest(text, entities = entities)
+    SendMessageRequest(text, format = if entities.isEmpty then TextFormat.Plain else TextFormat.Entities(entities))
 
 object FormattedText:
   given Monoid[FormattedText] with
@@ -22,27 +23,27 @@ object FormattedText:
       FormattedText(Text(left.text.value + right.text.value), left.entities ++ shifted)
 
 extension (text: Text)
-  private def entity(kind: String, configure: MessageEntity => MessageEntity = identity): FormattedText =
+  private def entity(kind: Kind): FormattedText =
     val length = text.value.lastIndexWhere(c => !c.isWhitespace) + 1
-    val span = MessageEntity(Type(kind), Offset(0), Length(length))
-    FormattedText(text, Option.when(length > 0)(configure(span)).toVector)
+    val span = MessageEntity(Offset(0), Length(length), kind)
+    FormattedText(text, Option.when(length > 0)(span).toVector)
 
-  def bold: FormattedText = text.entity("bold")
-  def italic: FormattedText = text.entity("italic")
-  def underline: FormattedText = text.entity("underline")
-  def strikethrough: FormattedText = text.entity("strikethrough")
-  def spoiler: FormattedText = text.entity("spoiler")
-  def blockquote: FormattedText = text.entity("blockquote")
-  def expandableBlockquote: FormattedText = text.entity("expandable_blockquote")
-  def code: FormattedText = text.entity("code")
-  def pre: FormattedText = text.entity("pre")
-  def pre(language: Language): FormattedText = text.entity("pre", _.copy(language = Some(language)))
-  def link(url: Url): FormattedText = text.entity("text_link", _.copy(url = Some(url)))
-  def mention(user: User): FormattedText = text.entity("text_mention", _.copy(user = Some(user)))
+  def bold: FormattedText = text.entity(Kind.Bold)
+  def italic: FormattedText = text.entity(Kind.Italic)
+  def underline: FormattedText = text.entity(Kind.Underline)
+  def strikethrough: FormattedText = text.entity(Kind.Strikethrough)
+  def spoiler: FormattedText = text.entity(Kind.Spoiler)
+  def blockquote: FormattedText = text.entity(Kind.Blockquote)
+  def expandableBlockquote: FormattedText = text.entity(Kind.ExpandableBlockquote)
+  def code: FormattedText = text.entity(Kind.Code)
+  def pre: FormattedText = text.entity(Kind.Pre())
+  def pre(language: Language): FormattedText = text.entity(Kind.Pre(Some(language)))
+  def link(url: Url): FormattedText = text.entity(Kind.TextLink(url))
+  def mention(user: User): FormattedText = text.entity(Kind.TextMention(user))
   def customEmoji(id: CustomEmojiId): FormattedText =
-    text.entity("custom_emoji", _.copy(customEmojiId = Some(id)))
+    text.entity(Kind.CustomEmoji(id))
   def dateTime(time: UnixTime, format: Option[DateTimeFormat] = None): FormattedText =
-    text.entity("date_time", _.copy(unixTime = Some(time), dateTimeFormat = format))
+    text.entity(Kind.DateTime(time, format))
 
 extension (context: StringContext)
   private def literal(args: Seq[Text]): Text = Text(context.s(args.map(_.value)*))

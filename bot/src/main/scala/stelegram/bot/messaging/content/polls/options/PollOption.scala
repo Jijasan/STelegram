@@ -13,14 +13,47 @@ import stelegram.types as nt
 final case class PollOption(
   persistentId: nt.PersistentId,
   text: nt.Text,
-  textEntities: Vector[MessageEntity] = Vector.empty,
-  media: Option[PollMedia] = None,
   voterCount: nt.VoterCount,
-  addedByUser: Option[User] = None,
-  addedByChat: Option[Chat] = None,
-  additionDate: Option[nt.AdditionDate] = None
+  textEntities: Vector[bot.MessageEntity] = Vector.empty,
+  media: Option[bot.PollMedia] = None,
+  origin: PollOption.Origin = PollOption.Origin.Original
 )
 
 object PollOption:
+  enum Origin:
+    case Original
+    case User(addedByUser: bot.User, additionDate: nt.AdditionDate)
+    case Chat(addedByChat: bot.Chat, additionDate: nt.AdditionDate)
+
+  private final case class Wire(
+    persistentId: nt.PersistentId,
+    text: nt.Text,
+    textEntities: Vector[bot.MessageEntity],
+    media: Option[bot.PollMedia],
+    voterCount: nt.VoterCount,
+    addedByUser: Option[bot.User],
+    addedByChat: Option[bot.Chat],
+    additionDate: Option[nt.AdditionDate]
+  )
+
+  private def readOrigin(w: Wire): Either[String, Origin] =
+    (w.addedByUser, w.additionDate, w.addedByChat) match
+      case (None, None, None) => Right(Origin.Original)
+      case (Some(addedByUser), Some(additionDate), None) => Right(Origin.User(addedByUser, additionDate))
+      case (None, Some(additionDate), Some(addedByChat)) => Right(Origin.Chat(addedByChat, additionDate))
+      case _ => Left("Invalid PollOption.origin combination")
+
   private given textEntitiesDecoder: Decoder[Vector[MessageEntity]] = stelegram.OptionalVector.decoder
-  given decoder: Decoder[PollOption] = ConfiguredDecoder.derived
+  given decoder: Decoder[PollOption] =
+    ConfiguredDecoder.derived[Wire].emap { w =>
+      for
+        origin <- readOrigin(w)
+      yield PollOption(
+        w.persistentId,
+        w.text,
+        w.voterCount,
+        w.textEntities,
+        w.media,
+        origin
+      )
+    }

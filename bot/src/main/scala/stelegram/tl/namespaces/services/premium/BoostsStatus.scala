@@ -12,7 +12,7 @@ object BoostsStatus:
 
   /** [Telegram TL constructor · premium.boostsStatus](https://core.telegram.org/constructor/premium.boostsStatus) */
   final case class BoostsStatus(
-    myBoost: nt.MyBoost = nt.MyBoost(false),
+    currentBoost: BoostsStatus.CurrentBoost = BoostsStatus.CurrentBoost.Absent,
     level: nt.LevelInt,
     currentLevelBoosts: nt.CurrentLevelBoosts,
     boosts: nt.Boosts,
@@ -20,7 +20,13 @@ object BoostsStatus:
     nextLevelBoosts: Option[nt.NextLevelBoosts] = None,
     premiumAudience: Option[tl.StatsPercentValue] = None,
     boostUrl: nt.BoostUrl,
-    prepaidGiveaways: Option[Vector[tl.PrepaidGiveaway]] = None,
-    myBoostSlots: Option[Vector[nt.MyBoostSlots]] = None
+    prepaidGiveaways: Option[Vector[tl.PrepaidGiveaway]] = None
   ) extends stelegram.tl.namespaces.services.premium.BoostsStatus:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1230586490)
+
+  object BoostsStatus:
+
+    /** flags.2 controls my_boost, my_boost_slots. */
+    enum CurrentBoost:
+      case Absent
+      case Present(myBoostSlots: Vector[nt.MyBoostSlots])

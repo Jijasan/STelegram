@@ -11,14 +11,45 @@ import stelegram.types as nt
 
 /** [Telegram Bot API · MessageReactionUpdated](https://core.telegram.org/bots/api#messagereactionupdated) */
 final case class MessageReactionUpdated(
-  chat: Chat,
+  chat: bot.Chat,
   messageId: nt.MessageId,
-  user: Option[User] = None,
-  actorChat: Option[Chat] = None,
   date: nt.Date,
-  oldReaction: Vector[ReactionType],
-  newReaction: Vector[ReactionType]
+  oldReaction: Vector[bot.ReactionType],
+  newReaction: Vector[bot.ReactionType],
+  actor: MessageReactionUpdated.Actor
 )
 
 object MessageReactionUpdated:
-  given decoder: Decoder[MessageReactionUpdated] = ConfiguredDecoder.derived
+  enum Actor:
+    case User(user: bot.User)
+    case Chat(actorChat: bot.Chat)
+
+  private final case class Wire(
+    chat: bot.Chat,
+    messageId: nt.MessageId,
+    user: Option[bot.User],
+    actorChat: Option[bot.Chat],
+    date: nt.Date,
+    oldReaction: Vector[bot.ReactionType],
+    newReaction: Vector[bot.ReactionType]
+  )
+
+  private def readActor(w: Wire): Either[String, Actor] =
+    (w.user, w.actorChat) match
+      case (Some(user), None) => Right(Actor.User(user))
+      case (None, Some(actorChat)) => Right(Actor.Chat(actorChat))
+      case _ => Left("Invalid MessageReactionUpdated.actor combination")
+
+  given decoder: Decoder[MessageReactionUpdated] =
+    ConfiguredDecoder.derived[Wire].emap { w =>
+      for
+        actor <- readActor(w)
+      yield MessageReactionUpdated(
+        w.chat,
+        w.messageId,
+        w.date,
+        w.oldReaction,
+        w.newReaction,
+        actor
+      )
+    }

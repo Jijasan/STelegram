@@ -39,10 +39,8 @@ object WebPage:
     title: Option[nt.Title] = None,
     description: Option[nt.Description] = None,
     photo: Option[tl.Photo] = None,
-    embedUrl: Option[nt.EmbedUrl] = None,
-    embedType: Option[nt.EmbedType] = None,
-    embedWidth: Option[nt.EmbedWidth] = None,
-    embedHeight: Option[nt.EmbedHeight] = None,
+    embed: WebPage.Embed = WebPage.Embed.Absent,
+    embedSize: WebPage.EmbedSize = WebPage.EmbedSize.Absent,
     duration: Option[nt.DurationInt] = None,
     author: Option[nt.Author] = None,
     document: Option[tl.Document] = None,
@@ -50,6 +48,18 @@ object WebPage:
     attributes: Option[Vector[tl.WebPageAttribute]] = None
   ) extends stelegram.tl.core.media.assets.files.web.WebPage:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-392411726)
+
+  object WebPage:
+
+    /** flags.5 controls embed_url, embed_type. */
+    enum Embed:
+      case Absent
+      case Present(embedUrl: nt.EmbedUrl, embedType: nt.EmbedType)
+
+    /** flags.6 controls embed_width, embed_height. */
+    enum EmbedSize:
+      case Absent
+      case Present(embedWidth: nt.EmbedWidth, embedHeight: nt.EmbedHeight)
 
   /** [Telegram TL constructor · webPageNotModified](https://core.telegram.org/constructor/webPageNotModified) */
   final case class WebPageNotModified(

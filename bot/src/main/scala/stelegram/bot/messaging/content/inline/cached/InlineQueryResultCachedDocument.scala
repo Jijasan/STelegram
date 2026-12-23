@@ -11,18 +11,44 @@ import stelegram.types as nt
 
 /** [Telegram Bot API · InlineQueryResultCachedDocument](https://core.telegram.org/bots/api#inlinequeryresultcacheddocument) */
 final case class InlineQueryResultCachedDocument(
-  `type`: "document" = "document",
   id: nt.InlineQueryResultCachedDocumentId,
   title: nt.Title,
   documentFileId: nt.DocumentFileId,
+  `type`: "document" = "document",
   description: Option[nt.Description] = None,
   caption: Option[nt.Caption] = None,
-  parseMode: Option[nt.ParseMode] = None,
-  captionEntities: Vector[MessageEntity] = Vector.empty,
-  replyMarkup: Option[InlineKeyboardMarkup] = None,
-  inputMessageContent: Option[InputMessageContent] = None
+  replyMarkup: Option[bot.InlineKeyboardMarkup] = None,
+  inputMessageContent: Option[bot.InputMessageContent] = None,
+  captionFormat: bot.TextFormat[nt.ParseMode] = bot.TextFormat.Plain
 )
 
 object InlineQueryResultCachedDocument:
+  private final case class Wire(
+    `type`: "document",
+    id: nt.InlineQueryResultCachedDocumentId,
+    title: nt.Title,
+    documentFileId: nt.DocumentFileId,
+    description: Option[nt.Description],
+    caption: Option[nt.Caption],
+    parseMode: Option[nt.ParseMode],
+    captionEntities: Vector[bot.MessageEntity],
+    replyMarkup: Option[bot.InlineKeyboardMarkup],
+    inputMessageContent: Option[bot.InputMessageContent]
+  )
+
   private given captionEntitiesEncoder: Encoder[Vector[MessageEntity]] = stelegram.OptionalVector.encoder
-  given encoder: Encoder.AsObject[InlineQueryResultCachedDocument] = ConfiguredEncoder.derived
+  given encoder: Encoder.AsObject[InlineQueryResultCachedDocument] =
+    ConfiguredEncoder.derived[Wire].contramapObject { value =>
+      Wire(
+        `type` = value.`type`,
+        id = value.id,
+        title = value.title,
+        documentFileId = value.documentFileId,
+        description = value.description,
+        caption = value.caption,
+        parseMode = value.captionFormat.parseMode,
+        captionEntities = value.captionFormat.entities,
+        replyMarkup = value.replyMarkup,
+        inputMessageContent = value.inputMessageContent
+      )
+    }

@@ -14,8 +14,6 @@ import stelegram.types as nt
 final case class SendDiceRequest(
   chatId: nt.ChatId | nt.ChatIdString,
   businessConnectionId: Option[nt.BusinessConnectionId] = None,
-  messageThreadId: Option[nt.MessageThreadId] = None,
-  directMessagesTopicId: Option[nt.TopicId] = None,
   emoji: Option[nt.Emoji] = None,
   disableNotification: Option[nt.DisableNotification] = None,
   protectContent: Option[nt.ProtectContent] = None,
@@ -23,10 +21,42 @@ final case class SendDiceRequest(
   messageEffectId: Option[nt.EffectId] = None,
   suggestedPostParameters: Option[bot.SuggestedPostParameters] = None,
   replyParameters: Option[bot.ReplyParameters] = None,
-  replyMarkup: Option[bot.InlineKeyboardMarkup | bot.ReplyKeyboardMarkup | bot.ReplyKeyboardRemove | bot.ForceReply] = None
+  replyMarkup: Option[bot.InlineKeyboardMarkup | bot.ReplyKeyboardMarkup | bot.ReplyKeyboardRemove | bot.ForceReply] = None,
+  topic: bot.DeliveryTopic = bot.DeliveryTopic.Default
 )
 
 object SendDiceRequest:
-  given encoder: Encoder.AsObject[SendDiceRequest] = ConfiguredEncoder.derived
+  private final case class Wire(
+    chatId: nt.ChatId | nt.ChatIdString,
+    businessConnectionId: Option[nt.BusinessConnectionId],
+    messageThreadId: Option[nt.MessageThreadId],
+    directMessagesTopicId: Option[nt.TopicId],
+    emoji: Option[nt.Emoji],
+    disableNotification: Option[nt.DisableNotification],
+    protectContent: Option[nt.ProtectContent],
+    allowPaidBroadcast: Option[nt.AllowPaidBroadcast],
+    messageEffectId: Option[nt.EffectId],
+    suggestedPostParameters: Option[bot.SuggestedPostParameters],
+    replyParameters: Option[bot.ReplyParameters],
+    replyMarkup: Option[bot.InlineKeyboardMarkup | bot.ReplyKeyboardMarkup | bot.ReplyKeyboardRemove | bot.ForceReply]
+  )
+
+  given encoder: Encoder.AsObject[SendDiceRequest] =
+    ConfiguredEncoder.derived[Wire].contramapObject { value =>
+      Wire(
+        chatId = value.chatId,
+        businessConnectionId = value.businessConnectionId,
+        messageThreadId = value.topic.threadId,
+        directMessagesTopicId = value.topic.directId,
+        emoji = value.emoji,
+        disableNotification = value.disableNotification,
+        protectContent = value.protectContent,
+        allowPaidBroadcast = value.allowPaidBroadcast,
+        messageEffectId = value.messageEffectId,
+        suggestedPostParameters = value.suggestedPostParameters,
+        replyParameters = value.replyParameters,
+        replyMarkup = value.replyMarkup
+      )
+    }
   given method: BotMethod[SendDiceRequest, SendDiceResponse] =
     BotMethod(nt.BotMethodName("sendDice"))

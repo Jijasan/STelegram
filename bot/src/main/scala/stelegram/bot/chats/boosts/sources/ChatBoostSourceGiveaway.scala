@@ -11,12 +11,41 @@ import stelegram.types as nt
 
 /** [Telegram Bot API · ChatBoostSourceGiveaway](https://core.telegram.org/bots/api#chatboostsourcegiveaway) */
 final case class ChatBoostSourceGiveaway(
-  source: "giveaway" = "giveaway",
   giveawayMessageId: nt.GiveawayMessageId,
-  user: Option[User] = None,
-  prizeStarCount: Option[nt.PrizeStarCount] = None,
-  isUnclaimed: Option[true] = None
+  source: "giveaway" = "giveaway",
+  prize: ChatBoostSourceGiveaway.Prize = ChatBoostSourceGiveaway.Prize.Pending
 )
 
 object ChatBoostSourceGiveaway:
-  given decoder: Decoder[ChatBoostSourceGiveaway] = ConfiguredDecoder.derived
+  enum Prize:
+    case Pending
+    case Winner(user: bot.User)
+    case Unclaimed
+    case Stars(prizeStarCount: nt.PrizeStarCount, isUnclaimed: Option[true] = None)
+
+  private final case class Wire(
+    source: "giveaway",
+    giveawayMessageId: nt.GiveawayMessageId,
+    user: Option[bot.User],
+    prizeStarCount: Option[nt.PrizeStarCount],
+    isUnclaimed: Option[true]
+  )
+
+  private def readPrize(w: Wire): Either[String, Prize] =
+    (w.user, w.isUnclaimed, w.prizeStarCount) match
+      case (None, None, None) => Right(Prize.Pending)
+      case (Some(user), None, None) => Right(Prize.Winner(user))
+      case (None, Some(true), None) => Right(Prize.Unclaimed)
+      case (None, isUnclaimed, Some(prizeStarCount)) => Right(Prize.Stars(prizeStarCount, isUnclaimed))
+      case _ => Left("Invalid ChatBoostSourceGiveaway.prize combination")
+
+  given decoder: Decoder[ChatBoostSourceGiveaway] =
+    ConfiguredDecoder.derived[Wire].emap { w =>
+      for
+        prize <- readPrize(w)
+      yield ChatBoostSourceGiveaway(
+        w.giveawayMessageId,
+        w.source,
+        prize
+      )
+    }

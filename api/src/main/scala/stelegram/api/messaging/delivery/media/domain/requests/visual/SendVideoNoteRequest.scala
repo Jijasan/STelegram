@@ -15,8 +15,6 @@ final case class SendVideoNoteRequest(
   videoNote: bot.InputFile | nt.Media,
   businessConnectionId: Option[nt.BusinessConnectionId] = None,
   chatId: Option[nt.ChatId | nt.ChatIdString] = None,
-  messageThreadId: Option[nt.MessageThreadId] = None,
-  directMessagesTopicId: Option[nt.TopicId] = None,
   ephemeralMessageParameters: Option[bot.EphemeralMessageParameters] = None,
   duration: Option[nt.Duration] = None,
   length: Option[nt.Length] = None,
@@ -27,13 +25,54 @@ final case class SendVideoNoteRequest(
   messageEffectId: Option[nt.EffectId] = None,
   suggestedPostParameters: Option[bot.SuggestedPostParameters] = None,
   replyParameters: Option[bot.ReplyParameters] = None,
-  replyMarkup: Option[bot.InlineKeyboardMarkup | bot.ReplyKeyboardMarkup | bot.ReplyKeyboardRemove | bot.ForceReply] = None
+  replyMarkup: Option[bot.InlineKeyboardMarkup | bot.ReplyKeyboardMarkup | bot.ReplyKeyboardRemove | bot.ForceReply] = None,
+  topic: bot.DeliveryTopic = bot.DeliveryTopic.Default
 )
 
 object SendVideoNoteRequest:
-  given encoder: Encoder.AsObject[SendVideoNoteRequest] = ConfiguredEncoder.derived
+  private final case class Wire(
+    videoNote: bot.InputFile | nt.Media,
+    businessConnectionId: Option[nt.BusinessConnectionId],
+    chatId: Option[nt.ChatId | nt.ChatIdString],
+    messageThreadId: Option[nt.MessageThreadId],
+    directMessagesTopicId: Option[nt.TopicId],
+    ephemeralMessageParameters: Option[bot.EphemeralMessageParameters],
+    duration: Option[nt.Duration],
+    length: Option[nt.Length],
+    thumbnail: Option[bot.InputFile | nt.Media],
+    disableNotification: Option[nt.DisableNotification],
+    protectContent: Option[nt.ProtectContent],
+    allowPaidBroadcast: Option[nt.AllowPaidBroadcast],
+    messageEffectId: Option[nt.EffectId],
+    suggestedPostParameters: Option[bot.SuggestedPostParameters],
+    replyParameters: Option[bot.ReplyParameters],
+    replyMarkup: Option[bot.InlineKeyboardMarkup | bot.ReplyKeyboardMarkup | bot.ReplyKeyboardRemove | bot.ForceReply]
+  )
+
+  given encoder: Encoder.AsObject[SendVideoNoteRequest] =
+    ConfiguredEncoder.derived[Wire].contramapObject { value =>
+      Wire(
+        videoNote = value.videoNote,
+        businessConnectionId = value.businessConnectionId,
+        chatId = value.chatId,
+        messageThreadId = value.topic.threadId,
+        directMessagesTopicId = value.topic.directId,
+        ephemeralMessageParameters = value.ephemeralMessageParameters,
+        duration = value.duration,
+        length = value.length,
+        thumbnail = value.thumbnail,
+        disableNotification = value.disableNotification,
+        protectContent = value.protectContent,
+        allowPaidBroadcast = value.allowPaidBroadcast,
+        messageEffectId = value.messageEffectId,
+        suggestedPostParameters = value.suggestedPostParameters,
+        replyParameters = value.replyParameters,
+        replyMarkup = value.replyMarkup
+      )
+    }
   given method: BotMethod[SendVideoNoteRequest, SendVideoNoteResponse] =
     BotMethod(nt.BotMethodName("sendVideoNote"), r => BotMethod.uploads(
       nt.AttachmentName("video_note") -> Some(r.videoNote),
       nt.AttachmentName("thumbnail") -> r.thumbnail
-    ))
+    ),
+      validate = r => BotMethod.destination(r.chatId, r.ephemeralMessageParameters, r.replyParameters))

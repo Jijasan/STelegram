@@ -13,6 +13,8 @@ object MessageReplyHeader:
 
   /** [Telegram TL constructor · messageReplyHeader](https://core.telegram.org/constructor/messageReplyHeader) */
   final case class MessageReplyHeader(
+    part: MessageReplyHeader.Part = MessageReplyHeader.Part.Whole,
+    quotation: MessageReplyHeader.Quotation = MessageReplyHeader.Quotation.Absent,
     replyToScheduled: nt.ReplyToScheduled = nt.ReplyToScheduled(false),
     forumTopic: nt.ForumTopic = nt.ForumTopic(false),
     quote: nt.QuoteBoolean = nt.QuoteBoolean(false),
@@ -21,14 +23,20 @@ object MessageReplyHeader:
     replyToPeerId: Option[tl.Peer] = None,
     replyFrom: Option[tl.MessageFwdHeader] = None,
     replyMedia: Option[tl.MessageMedia] = None,
-    replyToTopId: Option[nt.ReplyToTopId] = None,
-    quoteText: Option[nt.QuoteText] = None,
-    quoteEntities: Option[Vector[tl.MessageEntity]] = None,
-    quoteOffset: Option[nt.QuoteOffset] = None,
-    todoItemId: Option[nt.TodoItemId] = None,
-    pollOption: Option[nt.PollOption] = None
+    replyToTopId: Option[nt.ReplyToTopId] = None
   ) extends stelegram.tl.core.messaging.routing.replies.MessageReplyHeader:
     val constructorId: nt.ConstructorId = nt.ConstructorId(462937446)
+
+  object MessageReplyHeader:
+
+    enum Part:
+      case Whole
+      case Task(todoItemId: nt.TodoItemId)
+      case Poll(pollOption: nt.PollOption)
+
+    enum Quotation:
+      case Absent
+      case Text(quoteText: nt.QuoteText, quoteEntities: Option[Vector[tl.MessageEntity]] = None, quoteOffset: Option[nt.QuoteOffset] = None)
 
   /** [Telegram TL constructor · messageReplyStoryHeader](https://core.telegram.org/constructor/messageReplyStoryHeader) */
   final case class MessageReplyStoryHeader(

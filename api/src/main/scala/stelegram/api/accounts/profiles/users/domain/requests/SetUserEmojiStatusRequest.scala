@@ -12,11 +12,30 @@ import stelegram.types as nt
 /** Parameters for [setUserEmojiStatus](https://core.telegram.org/bots/api#setuseremojistatus). */
 final case class SetUserEmojiStatusRequest(
   userId: nt.UserId,
-  emojiStatusCustomEmojiId: Option[nt.EmojiStatusCustomEmojiId] = None,
-  emojiStatusExpirationDate: Option[nt.EmojiStatusExpirationDate] = None
+  emojiStatus: SetUserEmojiStatusRequest.EmojiStatus = SetUserEmojiStatusRequest.EmojiStatus.Unset
 )
 
 object SetUserEmojiStatusRequest:
-  given encoder: Encoder.AsObject[SetUserEmojiStatusRequest] = ConfiguredEncoder.derived
+  enum EmojiStatus:
+    case Unset
+    case Custom(emojiStatusCustomEmojiId: nt.EmojiStatusCustomEmojiId, emojiStatusExpirationDate: Option[nt.EmojiStatusExpirationDate] = None)
+
+  private final case class Wire(
+    userId: nt.UserId,
+    emojiStatusCustomEmojiId: Option[nt.EmojiStatusCustomEmojiId],
+    emojiStatusExpirationDate: Option[nt.EmojiStatusExpirationDate]
+  )
+
+  given encoder: Encoder.AsObject[SetUserEmojiStatusRequest] =
+    ConfiguredEncoder.derived[Wire].contramapObject { value =>
+      val (emojiStatusCustomEmojiId, emojiStatusExpirationDate) = value.emojiStatus match
+        case EmojiStatus.Unset => (None, None)
+        case EmojiStatus.Custom(emojiStatusCustomEmojiId, emojiStatusExpirationDate) => (Some(emojiStatusCustomEmojiId), emojiStatusExpirationDate)
+      Wire(
+        userId = value.userId,
+        emojiStatusCustomEmojiId = emojiStatusCustomEmojiId,
+        emojiStatusExpirationDate = emojiStatusExpirationDate
+      )
+    }
   given method: BotMethod[SetUserEmojiStatusRequest, SetUserEmojiStatusResponse] =
     BotMethod(nt.BotMethodName("setUserEmojiStatus"))

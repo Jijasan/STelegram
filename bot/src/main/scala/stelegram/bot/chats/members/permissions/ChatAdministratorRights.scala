@@ -23,15 +23,88 @@ final case class ChatAdministratorRights(
   canPostStories: nt.CanPostStories,
   canEditStories: nt.CanEditStories,
   canDeleteStories: nt.CanDeleteStories,
-  canPostMessages: Option[nt.CanPostMessages] = None,
-  canEditMessages: Option[nt.CanEditMessages] = None,
-  canPinMessages: Option[nt.CanPinMessages] = None,
-  canManageTopics: Option[nt.CanManageTopics] = None,
-  canManageDirectMessages: Option[nt.CanManageDirectMessages] = None,
-  canManageTags: Option[nt.CanManageTags] = None,
-  canSendWelcomeMessages: nt.CanSendWelcomeMessages
+  canSendWelcomeMessages: nt.CanSendWelcomeMessages,
+  scope: ChatAdministratorRights.Scope = ChatAdministratorRights.Scope.Common
 )
 
 object ChatAdministratorRights:
-  given encoder: Encoder.AsObject[ChatAdministratorRights] = ConfiguredEncoder.derived
-  given decoder: Decoder[ChatAdministratorRights] = ConfiguredDecoder.derived
+  enum Scope:
+    case Common
+    case Channel(canPostMessages: Option[nt.CanPostMessages] = None, canEditMessages: Option[nt.CanEditMessages] = None, canManageDirectMessages: Option[nt.CanManageDirectMessages] = None)
+    case Group(canPinMessages: Option[nt.CanPinMessages] = None, canManageTopics: Option[nt.CanManageTopics] = None, canManageTags: Option[nt.CanManageTags] = None)
+
+  private final case class Wire(
+    isAnonymous: nt.IsAnonymous,
+    canManageChat: nt.CanManageChat,
+    canDeleteMessages: nt.CanDeleteMessages,
+    canManageVideoChats: nt.CanManageVideoChats,
+    canRestrictMembers: nt.CanRestrictMembers,
+    canPromoteMembers: nt.CanPromoteMembers,
+    canChangeInfo: nt.CanChangeInfo,
+    canInviteUsers: nt.CanInviteUsers,
+    canPostStories: nt.CanPostStories,
+    canEditStories: nt.CanEditStories,
+    canDeleteStories: nt.CanDeleteStories,
+    canPostMessages: Option[nt.CanPostMessages],
+    canEditMessages: Option[nt.CanEditMessages],
+    canPinMessages: Option[nt.CanPinMessages],
+    canManageTopics: Option[nt.CanManageTopics],
+    canManageDirectMessages: Option[nt.CanManageDirectMessages],
+    canManageTags: Option[nt.CanManageTags],
+    canSendWelcomeMessages: nt.CanSendWelcomeMessages
+  )
+
+  private def readScope(w: Wire): Either[String, Scope] =
+    (w.canPostMessages, w.canEditMessages, w.canManageDirectMessages, w.canPinMessages, w.canManageTopics, w.canManageTags) match
+      case (None, None, None, None, None, None) => Right(Scope.Common)
+      case (canPostMessages, canEditMessages, canManageDirectMessages, None, None, None) => Right(Scope.Channel(canPostMessages, canEditMessages, canManageDirectMessages))
+      case (None, None, None, canPinMessages, canManageTopics, canManageTags) => Right(Scope.Group(canPinMessages, canManageTopics, canManageTags))
+      case _ => Left("Invalid ChatAdministratorRights.scope combination")
+
+  given encoder: Encoder.AsObject[ChatAdministratorRights] =
+    ConfiguredEncoder.derived[Wire].contramapObject { value =>
+      val (canPostMessages, canEditMessages, canManageDirectMessages, canPinMessages, canManageTopics, canManageTags) = value.scope match
+        case Scope.Common => (None, None, None, None, None, None)
+        case Scope.Channel(canPostMessages, canEditMessages, canManageDirectMessages) => (canPostMessages, canEditMessages, canManageDirectMessages, None, None, None)
+        case Scope.Group(canPinMessages, canManageTopics, canManageTags) => (None, None, None, canPinMessages, canManageTopics, canManageTags)
+      Wire(
+        isAnonymous = value.isAnonymous,
+        canManageChat = value.canManageChat,
+        canDeleteMessages = value.canDeleteMessages,
+        canManageVideoChats = value.canManageVideoChats,
+        canRestrictMembers = value.canRestrictMembers,
+        canPromoteMembers = value.canPromoteMembers,
+        canChangeInfo = value.canChangeInfo,
+        canInviteUsers = value.canInviteUsers,
+        canPostStories = value.canPostStories,
+        canEditStories = value.canEditStories,
+        canDeleteStories = value.canDeleteStories,
+        canPostMessages = canPostMessages,
+        canEditMessages = canEditMessages,
+        canPinMessages = canPinMessages,
+        canManageTopics = canManageTopics,
+        canManageDirectMessages = canManageDirectMessages,
+        canManageTags = canManageTags,
+        canSendWelcomeMessages = value.canSendWelcomeMessages
+      )
+    }
+  given decoder: Decoder[ChatAdministratorRights] =
+    ConfiguredDecoder.derived[Wire].emap { w =>
+      for
+        scope <- readScope(w)
+      yield ChatAdministratorRights(
+        w.isAnonymous,
+        w.canManageChat,
+        w.canDeleteMessages,
+        w.canManageVideoChats,
+        w.canRestrictMembers,
+        w.canPromoteMembers,
+        w.canChangeInfo,
+        w.canInviteUsers,
+        w.canPostStories,
+        w.canEditStories,
+        w.canDeleteStories,
+        w.canSendWelcomeMessages,
+        scope
+      )
+    }

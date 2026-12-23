@@ -10,8 +10,12 @@ import stelegram.types as nt
 final case class StarTransaction(
   id: nt.StarTransactionId,
   amount: nt.Amount,
-  nanostarAmount: Option[nt.NanostarAmount] = None,
   date: nt.Date,
-  source: Option[TransactionPartner] = None,
-  receiver: Option[TransactionPartner] = None
+  direction: StarTransaction.Direction,
+  nanostarAmount: Option[nt.NanostarAmount] = None
 )
+
+object StarTransaction:
+  enum Direction:
+    case Incoming(source: bot.TransactionPartner)
+    case Outgoing(receiver: bot.TransactionPartner)

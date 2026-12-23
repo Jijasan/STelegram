@@ -16,24 +16,61 @@ final case class SendPaidMediaRequest(
   starCount: nt.StarCount,
   media: Vector[bot.InputPaidMedia],
   businessConnectionId: Option[nt.BusinessConnectionId] = None,
-  messageThreadId: Option[nt.MessageThreadId] = None,
-  directMessagesTopicId: Option[nt.TopicId] = None,
   payload: Option[nt.Payload] = None,
-  caption: Option[nt.Caption] = None,
-  parseMode: Option[nt.ParseMode] = None,
-  captionEntities: Vector[bot.MessageEntity] = Vector.empty,
-  showCaptionAboveMedia: Option[nt.ShowCaptionAboveMedia] = None,
   disableNotification: Option[nt.DisableNotification] = None,
   protectContent: Option[nt.ProtectContent] = None,
   allowPaidBroadcast: Option[nt.AllowPaidBroadcast] = None,
   suggestedPostParameters: Option[bot.SuggestedPostParameters] = None,
   replyParameters: Option[bot.ReplyParameters] = None,
   replyMarkup: Option[bot.InlineKeyboardMarkup | bot.ReplyKeyboardMarkup | bot.ReplyKeyboardRemove | bot.ForceReply] = None,
-  attachments: Map[nt.AttachmentName, bot.InputFile] = Map.empty
+  attachments: Map[nt.AttachmentName, bot.InputFile] = Map.empty,
+  topic: bot.DeliveryTopic = bot.DeliveryTopic.Default,
+  caption: bot.InputCaption = bot.InputCaption.Omitted
 )
 
 object SendPaidMediaRequest:
+  private final case class Wire(
+    chatId: nt.ChatId | nt.ChatIdString,
+    starCount: nt.StarCount,
+    media: Vector[bot.InputPaidMedia],
+    businessConnectionId: Option[nt.BusinessConnectionId],
+    messageThreadId: Option[nt.MessageThreadId],
+    directMessagesTopicId: Option[nt.TopicId],
+    payload: Option[nt.Payload],
+    caption: Option[nt.Caption],
+    parseMode: Option[nt.ParseMode],
+    captionEntities: Vector[bot.MessageEntity],
+    showCaptionAboveMedia: Option[nt.ShowCaptionAboveMedia],
+    disableNotification: Option[nt.DisableNotification],
+    protectContent: Option[nt.ProtectContent],
+    allowPaidBroadcast: Option[nt.AllowPaidBroadcast],
+    suggestedPostParameters: Option[bot.SuggestedPostParameters],
+    replyParameters: Option[bot.ReplyParameters],
+    replyMarkup: Option[bot.InlineKeyboardMarkup | bot.ReplyKeyboardMarkup | bot.ReplyKeyboardRemove | bot.ForceReply]
+  )
+
   private given captionEntitiesEncoder: Encoder[Vector[bot.MessageEntity]] = stelegram.OptionalVector.encoder
-  given encoder: Encoder.AsObject[SendPaidMediaRequest] = ConfiguredEncoder.derived[SendPaidMediaRequest].mapJsonObject(_.remove("attachments"))
+  given encoder: Encoder.AsObject[SendPaidMediaRequest] =
+    ConfiguredEncoder.derived[Wire].contramapObject { value =>
+      Wire(
+        chatId = value.chatId,
+        starCount = value.starCount,
+        media = value.media,
+        businessConnectionId = value.businessConnectionId,
+        messageThreadId = value.topic.threadId,
+        directMessagesTopicId = value.topic.directId,
+        payload = value.payload,
+        caption = value.caption.content,
+        parseMode = value.caption.formatting.parseMode,
+        captionEntities = value.caption.formatting.entities,
+        showCaptionAboveMedia = value.caption.above,
+        disableNotification = value.disableNotification,
+        protectContent = value.protectContent,
+        allowPaidBroadcast = value.allowPaidBroadcast,
+        suggestedPostParameters = value.suggestedPostParameters,
+        replyParameters = value.replyParameters,
+        replyMarkup = value.replyMarkup
+      )
+    }
   given method: BotMethod[SendPaidMediaRequest, SendPaidMediaResponse] =
     BotMethod(nt.BotMethodName("sendPaidMedia"), r => r.attachments)

@@ -13,16 +13,42 @@ import stelegram.types as nt
 /** Parameters for [sendGift](https://core.telegram.org/bots/api#sendgift). */
 final case class SendGiftRequest(
   giftId: nt.GiftId,
-  userId: Option[nt.UserId] = None,
-  chatId: Option[nt.ChatId | nt.ChatIdString] = None,
+  recipient: SendGiftRequest.Recipient,
   payForUpgrade: Option[nt.PayForUpgrade] = None,
   text: Option[nt.Text] = None,
-  textParseMode: Option[nt.ParseMode] = None,
-  textEntities: Vector[bot.MessageEntity] = Vector.empty
+  textFormat: bot.TextFormat[nt.ParseMode] = bot.TextFormat.Plain
 )
 
 object SendGiftRequest:
+  enum Recipient:
+    case User(userId: nt.UserId)
+    case Chat(chatId: nt.ChatId | nt.ChatIdString)
+
+  private final case class Wire(
+    giftId: nt.GiftId,
+    userId: Option[nt.UserId],
+    chatId: Option[nt.ChatId | nt.ChatIdString],
+    payForUpgrade: Option[nt.PayForUpgrade],
+    text: Option[nt.Text],
+    textParseMode: Option[nt.ParseMode],
+    textEntities: Vector[bot.MessageEntity]
+  )
+
   private given textEntitiesEncoder: Encoder[Vector[bot.MessageEntity]] = stelegram.OptionalVector.encoder
-  given encoder: Encoder.AsObject[SendGiftRequest] = ConfiguredEncoder.derived
+  given encoder: Encoder.AsObject[SendGiftRequest] =
+    ConfiguredEncoder.derived[Wire].contramapObject { value =>
+      val (userId, chatId) = value.recipient match
+        case Recipient.User(userId) => (Some(userId), None)
+        case Recipient.Chat(chatId) => (None, Some(chatId))
+      Wire(
+        giftId = value.giftId,
+        userId = userId,
+        chatId = chatId,
+        payForUpgrade = value.payForUpgrade,
+        text = value.text,
+        textParseMode = value.textFormat.parseMode,
+        textEntities = value.textFormat.entities
+      )
+    }
   given method: BotMethod[SendGiftRequest, SendGiftResponse] =
     BotMethod(nt.BotMethodName("sendGift"))

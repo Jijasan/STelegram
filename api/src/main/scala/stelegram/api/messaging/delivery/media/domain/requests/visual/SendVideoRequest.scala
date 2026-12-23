@@ -15,8 +15,6 @@ final case class SendVideoRequest(
   video: bot.InputFile | nt.Media,
   businessConnectionId: Option[nt.BusinessConnectionId] = None,
   chatId: Option[nt.ChatId | nt.ChatIdString] = None,
-  messageThreadId: Option[nt.MessageThreadId] = None,
-  directMessagesTopicId: Option[nt.TopicId] = None,
   ephemeralMessageParameters: Option[bot.EphemeralMessageParameters] = None,
   duration: Option[nt.Duration] = None,
   width: Option[nt.Width] = None,
@@ -24,10 +22,6 @@ final case class SendVideoRequest(
   thumbnail: Option[bot.InputFile | nt.Media] = None,
   cover: Option[bot.InputFile | nt.Media] = None,
   startTimestamp: Option[nt.StartTimestamp] = None,
-  caption: Option[nt.Caption] = None,
-  parseMode: Option[nt.ParseMode] = None,
-  captionEntities: Vector[bot.MessageEntity] = Vector.empty,
-  showCaptionAboveMedia: Option[nt.ShowCaptionAboveMedia] = None,
   hasSpoiler: Option[nt.HasSpoiler] = None,
   supportsStreaming: Option[nt.SupportsStreaming] = None,
   disableNotification: Option[nt.DisableNotification] = None,
@@ -36,15 +30,75 @@ final case class SendVideoRequest(
   messageEffectId: Option[nt.EffectId] = None,
   suggestedPostParameters: Option[bot.SuggestedPostParameters] = None,
   replyParameters: Option[bot.ReplyParameters] = None,
-  replyMarkup: Option[bot.InlineKeyboardMarkup | bot.ReplyKeyboardMarkup | bot.ReplyKeyboardRemove | bot.ForceReply] = None
+  replyMarkup: Option[bot.InlineKeyboardMarkup | bot.ReplyKeyboardMarkup | bot.ReplyKeyboardRemove | bot.ForceReply] = None,
+  topic: bot.DeliveryTopic = bot.DeliveryTopic.Default,
+  caption: bot.InputCaption = bot.InputCaption.Omitted
 )
 
 object SendVideoRequest:
+  private final case class Wire(
+    video: bot.InputFile | nt.Media,
+    businessConnectionId: Option[nt.BusinessConnectionId],
+    chatId: Option[nt.ChatId | nt.ChatIdString],
+    messageThreadId: Option[nt.MessageThreadId],
+    directMessagesTopicId: Option[nt.TopicId],
+    ephemeralMessageParameters: Option[bot.EphemeralMessageParameters],
+    duration: Option[nt.Duration],
+    width: Option[nt.Width],
+    height: Option[nt.Height],
+    thumbnail: Option[bot.InputFile | nt.Media],
+    cover: Option[bot.InputFile | nt.Media],
+    startTimestamp: Option[nt.StartTimestamp],
+    caption: Option[nt.Caption],
+    parseMode: Option[nt.ParseMode],
+    captionEntities: Vector[bot.MessageEntity],
+    showCaptionAboveMedia: Option[nt.ShowCaptionAboveMedia],
+    hasSpoiler: Option[nt.HasSpoiler],
+    supportsStreaming: Option[nt.SupportsStreaming],
+    disableNotification: Option[nt.DisableNotification],
+    protectContent: Option[nt.ProtectContent],
+    allowPaidBroadcast: Option[nt.AllowPaidBroadcast],
+    messageEffectId: Option[nt.EffectId],
+    suggestedPostParameters: Option[bot.SuggestedPostParameters],
+    replyParameters: Option[bot.ReplyParameters],
+    replyMarkup: Option[bot.InlineKeyboardMarkup | bot.ReplyKeyboardMarkup | bot.ReplyKeyboardRemove | bot.ForceReply]
+  )
+
   private given captionEntitiesEncoder: Encoder[Vector[bot.MessageEntity]] = stelegram.OptionalVector.encoder
-  given encoder: Encoder.AsObject[SendVideoRequest] = ConfiguredEncoder.derived
+  given encoder: Encoder.AsObject[SendVideoRequest] =
+    ConfiguredEncoder.derived[Wire].contramapObject { value =>
+      Wire(
+        video = value.video,
+        businessConnectionId = value.businessConnectionId,
+        chatId = value.chatId,
+        messageThreadId = value.topic.threadId,
+        directMessagesTopicId = value.topic.directId,
+        ephemeralMessageParameters = value.ephemeralMessageParameters,
+        duration = value.duration,
+        width = value.width,
+        height = value.height,
+        thumbnail = value.thumbnail,
+        cover = value.cover,
+        startTimestamp = value.startTimestamp,
+        caption = value.caption.content,
+        parseMode = value.caption.formatting.parseMode,
+        captionEntities = value.caption.formatting.entities,
+        showCaptionAboveMedia = value.caption.above,
+        hasSpoiler = value.hasSpoiler,
+        supportsStreaming = value.supportsStreaming,
+        disableNotification = value.disableNotification,
+        protectContent = value.protectContent,
+        allowPaidBroadcast = value.allowPaidBroadcast,
+        messageEffectId = value.messageEffectId,
+        suggestedPostParameters = value.suggestedPostParameters,
+        replyParameters = value.replyParameters,
+        replyMarkup = value.replyMarkup
+      )
+    }
   given method: BotMethod[SendVideoRequest, SendVideoResponse] =
     BotMethod(nt.BotMethodName("sendVideo"), r => BotMethod.uploads(
       nt.AttachmentName("video") -> Some(r.video),
       nt.AttachmentName("thumbnail") -> r.thumbnail,
       nt.AttachmentName("cover") -> r.cover
-    ))
+    ),
+      validate = r => BotMethod.destination(r.chatId, r.ephemeralMessageParameters, r.replyParameters))

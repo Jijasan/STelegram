@@ -14,12 +14,26 @@ import stelegram.types as nt
 final case class VerifyUserRequest(
   userId: nt.UserId,
   customDescription: Option[nt.CustomDescription] = None,
-  customDescriptionParseMode: Option[nt.ParseMode] = None,
-  customDescriptionEntities: Vector[bot.MessageEntity] = Vector.empty
+  customDescriptionFormat: bot.TextFormat[nt.ParseMode] = bot.TextFormat.Plain
 )
 
 object VerifyUserRequest:
+  private final case class Wire(
+    userId: nt.UserId,
+    customDescription: Option[nt.CustomDescription],
+    customDescriptionParseMode: Option[nt.ParseMode],
+    customDescriptionEntities: Vector[bot.MessageEntity]
+  )
+
   private given customDescriptionEntitiesEncoder: Encoder[Vector[bot.MessageEntity]] = stelegram.OptionalVector.encoder
-  given encoder: Encoder.AsObject[VerifyUserRequest] = ConfiguredEncoder.derived
+  given encoder: Encoder.AsObject[VerifyUserRequest] =
+    ConfiguredEncoder.derived[Wire].contramapObject { value =>
+      Wire(
+        userId = value.userId,
+        customDescription = value.customDescription,
+        customDescriptionParseMode = value.customDescriptionFormat.parseMode,
+        customDescriptionEntities = value.customDescriptionFormat.entities
+      )
+    }
   given method: BotMethod[VerifyUserRequest, VerifyUserResponse] =
     BotMethod(nt.BotMethodName("verifyUser"))

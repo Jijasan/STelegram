@@ -13,13 +13,22 @@ object InputSecureValue:
 
   /** [Telegram TL constructor · inputSecureValue](https://core.telegram.org/constructor/inputSecureValue) */
   final case class InputSecureValue(
-    `type`: tl.SecureValueType,
-    data: Option[tl.SecureData] = None,
-    frontSide: Option[tl.InputSecureFile] = None,
-    reverseSide: Option[tl.InputSecureFile] = None,
-    selfie: Option[tl.InputSecureFile] = None,
-    translation: Option[Vector[tl.InputSecureFile]] = None,
-    files: Option[Vector[tl.InputSecureFile]] = None,
-    plainData: Option[tl.SecurePlainData] = None
+    element: InputSecureValue.Element
   ) extends stelegram.tl.core.platform.identity.passport.InputSecureValue:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-618540889)
+
+  object InputSecureValue:
+
+    enum Element:
+      case PersonalDetails(data: tl.SecureData)
+      case Address(data: tl.SecureData)
+      case Passport(data: tl.SecureData, frontSide: tl.InputSecureFile, selfie: Option[tl.InputSecureFile] = None, translation: Option[Vector[tl.InputSecureFile]] = None)
+      case InternalPassport(data: tl.SecureData, frontSide: tl.InputSecureFile, selfie: Option[tl.InputSecureFile] = None, translation: Option[Vector[tl.InputSecureFile]] = None)
+      case IdentityCard(data: tl.SecureData, frontSide: tl.InputSecureFile, reverseSide: tl.InputSecureFile, selfie: Option[tl.InputSecureFile] = None, translation: Option[Vector[tl.InputSecureFile]] = None)
+      case DriverLicense(data: tl.SecureData, frontSide: tl.InputSecureFile, reverseSide: tl.InputSecureFile, selfie: Option[tl.InputSecureFile] = None, translation: Option[Vector[tl.InputSecureFile]] = None)
+      case UtilityBill(files: Vector[tl.InputSecureFile], translation: Option[Vector[tl.InputSecureFile]] = None)
+      case BankStatement(files: Vector[tl.InputSecureFile], translation: Option[Vector[tl.InputSecureFile]] = None)
+      case RentalAgreement(files: Vector[tl.InputSecureFile], translation: Option[Vector[tl.InputSecureFile]] = None)
+      case PassportRegistration(files: Vector[tl.InputSecureFile], translation: Option[Vector[tl.InputSecureFile]] = None)
+      case TemporaryRegistration(files: Vector[tl.InputSecureFile], translation: Option[Vector[tl.InputSecureFile]] = None)
+      case Plain(plainData: tl.SecurePlainData)

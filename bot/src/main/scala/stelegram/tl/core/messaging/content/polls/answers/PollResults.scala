@@ -19,8 +19,14 @@ object PollResults:
     results: Option[Vector[tl.PollAnswerVoters]] = None,
     totalVoters: Option[nt.TotalVoters] = None,
     recentVoters: Option[Vector[tl.Peer]] = None,
-    solution: Option[nt.Solution] = None,
-    solutionEntities: Option[Vector[tl.MessageEntity]] = None,
+    explanation: PollResults.Explanation = PollResults.Explanation.Absent,
     solutionMedia: Option[tl.MessageMedia] = None
   ) extends stelegram.tl.core.messaging.content.polls.answers.PollResults:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1166298786)
+
+  object PollResults:
+
+    /** flags.4 controls solution, solution_entities. */
+    enum Explanation:
+      case Absent
+      case Present(solution: nt.Solution, solutionEntities: Vector[tl.MessageEntity])

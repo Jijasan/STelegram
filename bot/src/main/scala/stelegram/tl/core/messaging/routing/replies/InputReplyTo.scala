@@ -13,17 +13,25 @@ object InputReplyTo:
 
   /** [Telegram TL constructor · inputReplyToMessage](https://core.telegram.org/constructor/inputReplyToMessage) */
   final case class InputReplyToMessage(
+    part: InputReplyToMessage.Part = InputReplyToMessage.Part.Whole,
+    quotation: InputReplyToMessage.Quotation = InputReplyToMessage.Quotation.Absent,
     replyToMsgId: nt.ReplyToMsgId,
     topMsgId: Option[nt.TopMsgId] = None,
     replyToPeerId: Option[tl.InputPeer] = None,
-    quoteText: Option[nt.QuoteText] = None,
-    quoteEntities: Option[Vector[tl.MessageEntity]] = None,
-    quoteOffset: Option[nt.QuoteOffset] = None,
-    monoforumPeerId: Option[tl.InputPeer] = None,
-    todoItemId: Option[nt.TodoItemId] = None,
-    pollOption: Option[nt.PollOption] = None
+    monoforumPeerId: Option[tl.InputPeer] = None
   ) extends stelegram.tl.core.messaging.routing.replies.InputReplyTo:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1003796418)
+
+  object InputReplyToMessage:
+
+    enum Part:
+      case Whole
+      case Task(todoItemId: nt.TodoItemId)
+      case Poll(pollOption: nt.PollOption)
+
+    enum Quotation:
+      case Absent
+      case Text(quoteText: nt.QuoteText, quoteEntities: Option[Vector[tl.MessageEntity]] = None, quoteOffset: Option[nt.QuoteOffset] = None)
 
   /** [Telegram TL constructor · inputReplyToStory](https://core.telegram.org/constructor/inputReplyToStory) */
   final case class InputReplyToStory(

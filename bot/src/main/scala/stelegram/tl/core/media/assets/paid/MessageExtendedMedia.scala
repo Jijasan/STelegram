@@ -13,12 +13,18 @@ object MessageExtendedMedia:
 
   /** [Telegram TL constructor · messageExtendedMediaPreview](https://core.telegram.org/constructor/messageExtendedMediaPreview) */
   final case class MessageExtendedMediaPreview(
-    w: Option[nt.W] = None,
-    h: Option[nt.H] = None,
+    size: MessageExtendedMediaPreview.Size = MessageExtendedMediaPreview.Size.Absent,
     thumb: Option[tl.PhotoSize] = None,
     videoDuration: Option[nt.VideoDurationInt] = None
   ) extends stelegram.tl.core.media.assets.paid.MessageExtendedMedia:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1386050360)
+
+  object MessageExtendedMediaPreview:
+
+    /** flags.0 controls w, h. */
+    enum Size:
+      case Absent
+      case Present(w: nt.W, h: nt.H)
 
   /** [Telegram TL constructor · messageExtendedMedia](https://core.telegram.org/constructor/messageExtendedMedia) */
   final case class MessageExtendedMedia(

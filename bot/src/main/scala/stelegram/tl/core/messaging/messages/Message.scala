@@ -51,8 +51,7 @@ object Message:
     media: Option[tl.MessageMedia] = None,
     replyMarkup: Option[tl.ReplyMarkup] = None,
     entities: Option[Vector[tl.MessageEntity]] = None,
-    views: Option[nt.Views] = None,
-    forwards: Option[nt.Forwards] = None,
+    statistics: Message.Statistics = Message.Statistics.Absent,
     replies: Option[tl.MessageReplies] = None,
     editDate: Option[nt.EditDateInt] = None,
     postAuthor: Option[nt.PostAuthor] = None,
@@ -70,6 +69,13 @@ object Message:
     summaryFromLanguage: Option[nt.SummaryFromLanguage] = None
   ) extends stelegram.tl.core.messaging.messages.Message:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1779470549)
+
+  object Message:
+
+    /** flags.10 controls views, forwards. */
+    enum Statistics:
+      case Absent
+      case Present(views: nt.Views, forwards: nt.Forwards)
 
   /** [Telegram TL constructor · messageService](https://core.telegram.org/constructor/messageService) */
   final case class MessageService(

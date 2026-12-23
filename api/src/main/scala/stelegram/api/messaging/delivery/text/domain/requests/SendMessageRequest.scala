@@ -15,11 +15,7 @@ final case class SendMessageRequest(
   text: nt.Text,
   businessConnectionId: Option[nt.BusinessConnectionId] = None,
   chatId: Option[nt.ChatId | nt.ChatIdString] = None,
-  messageThreadId: Option[nt.MessageThreadId] = None,
-  directMessagesTopicId: Option[nt.TopicId] = None,
   ephemeralMessageParameters: Option[bot.EphemeralMessageParameters] = None,
-  parseMode: Option[nt.ParseMode] = None,
-  entities: Vector[bot.MessageEntity] = Vector.empty,
   linkPreviewOptions: Option[bot.LinkPreviewOptions] = None,
   disableNotification: Option[nt.DisableNotification] = None,
   protectContent: Option[nt.ProtectContent] = None,
@@ -27,11 +23,53 @@ final case class SendMessageRequest(
   messageEffectId: Option[nt.EffectId] = None,
   suggestedPostParameters: Option[bot.SuggestedPostParameters] = None,
   replyParameters: Option[bot.ReplyParameters] = None,
-  replyMarkup: Option[bot.InlineKeyboardMarkup | bot.ReplyKeyboardMarkup | bot.ReplyKeyboardRemove | bot.ForceReply] = None
+  replyMarkup: Option[bot.InlineKeyboardMarkup | bot.ReplyKeyboardMarkup | bot.ReplyKeyboardRemove | bot.ForceReply] = None,
+  topic: bot.DeliveryTopic = bot.DeliveryTopic.Default,
+  format: bot.TextFormat[nt.ParseMode] = bot.TextFormat.Plain
 )
 
 object SendMessageRequest:
+  private final case class Wire(
+    text: nt.Text,
+    businessConnectionId: Option[nt.BusinessConnectionId],
+    chatId: Option[nt.ChatId | nt.ChatIdString],
+    messageThreadId: Option[nt.MessageThreadId],
+    directMessagesTopicId: Option[nt.TopicId],
+    ephemeralMessageParameters: Option[bot.EphemeralMessageParameters],
+    parseMode: Option[nt.ParseMode],
+    entities: Vector[bot.MessageEntity],
+    linkPreviewOptions: Option[bot.LinkPreviewOptions],
+    disableNotification: Option[nt.DisableNotification],
+    protectContent: Option[nt.ProtectContent],
+    allowPaidBroadcast: Option[nt.AllowPaidBroadcast],
+    messageEffectId: Option[nt.EffectId],
+    suggestedPostParameters: Option[bot.SuggestedPostParameters],
+    replyParameters: Option[bot.ReplyParameters],
+    replyMarkup: Option[bot.InlineKeyboardMarkup | bot.ReplyKeyboardMarkup | bot.ReplyKeyboardRemove | bot.ForceReply]
+  )
+
   private given entitiesEncoder: Encoder[Vector[bot.MessageEntity]] = stelegram.OptionalVector.encoder
-  given encoder: Encoder.AsObject[SendMessageRequest] = ConfiguredEncoder.derived
+  given encoder: Encoder.AsObject[SendMessageRequest] =
+    ConfiguredEncoder.derived[Wire].contramapObject { value =>
+      Wire(
+        text = value.text,
+        businessConnectionId = value.businessConnectionId,
+        chatId = value.chatId,
+        messageThreadId = value.topic.threadId,
+        directMessagesTopicId = value.topic.directId,
+        ephemeralMessageParameters = value.ephemeralMessageParameters,
+        parseMode = value.format.parseMode,
+        entities = value.format.entities,
+        linkPreviewOptions = value.linkPreviewOptions,
+        disableNotification = value.disableNotification,
+        protectContent = value.protectContent,
+        allowPaidBroadcast = value.allowPaidBroadcast,
+        messageEffectId = value.messageEffectId,
+        suggestedPostParameters = value.suggestedPostParameters,
+        replyParameters = value.replyParameters,
+        replyMarkup = value.replyMarkup
+      )
+    }
   given method: BotMethod[SendMessageRequest, SendMessageResponse] =
-    BotMethod(nt.BotMethodName("sendMessage"))
+    BotMethod(nt.BotMethodName("sendMessage"),
+      validate = r => BotMethod.destination(r.chatId, r.ephemeralMessageParameters, r.replyParameters))

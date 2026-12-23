@@ -15,10 +15,16 @@ object ResaleStarGifts:
     count: nt.Count,
     gifts: Vector[tl.StarGift],
     nextOffset: Option[nt.NextOffset] = None,
-    attributes: Option[Vector[tl.StarGiftAttribute]] = None,
-    attributesHash: Option[nt.AttributesHash] = None,
+    attributesInfo: ResaleStarGifts.AttributesInfo = ResaleStarGifts.AttributesInfo.Absent,
     chats: Vector[tl.Chat],
     counters: Option[Vector[tl.StarGiftAttributeCounter]] = None,
     users: Vector[tl.User]
   ) extends stelegram.tl.namespaces.services.payments.gifts.collections.ResaleStarGifts:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1803939105)
+
+  object ResaleStarGifts:
+
+    /** flags.1 controls attributes, attributes_hash. */
+    enum AttributesInfo:
+      case Absent
+      case Present(attributes: Vector[tl.StarGiftAttribute], attributesHash: nt.AttributesHash)

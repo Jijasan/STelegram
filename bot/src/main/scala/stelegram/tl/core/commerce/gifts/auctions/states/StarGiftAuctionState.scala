@@ -38,7 +38,13 @@ object StarGiftAuctionState:
     endDate: nt.EndDate,
     averagePrice: nt.AveragePrice,
     listedCount: Option[nt.ListedCount] = None,
-    fragmentListedCount: Option[nt.FragmentListedCount] = None,
-    fragmentListedUrl: Option[nt.FragmentListedUrl] = None
+    listing: StarGiftAuctionStateFinished.Listing = StarGiftAuctionStateFinished.Listing.Absent
   ) extends stelegram.tl.core.commerce.gifts.auctions.states.StarGiftAuctionState:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1758614593)
+
+  object StarGiftAuctionStateFinished:
+
+    /** flags.1 controls fragment_listed_count, fragment_listed_url. */
+    enum Listing:
+      case Absent
+      case Present(fragmentListedCount: nt.FragmentListedCount, fragmentListedUrl: nt.FragmentListedUrl)

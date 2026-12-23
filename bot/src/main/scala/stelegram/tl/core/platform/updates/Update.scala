@@ -74,13 +74,17 @@ object Update:
 
   /** [Telegram TL constructor · updateNewAuthorization](https://core.telegram.org/constructor/updateNewAuthorization) */
   final case class UpdateNewAuthorization(
-    unconfirmed: nt.Unconfirmed = nt.Unconfirmed(false),
-    hash: nt.HashLong,
-    date: Option[nt.DateInt] = None,
-    device: Option[nt.Device] = None,
-    location: Option[nt.Location] = None
+    confirmation: UpdateNewAuthorization.Confirmation = UpdateNewAuthorization.Confirmation.Absent,
+    hash: nt.HashLong
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1991136273)
+
+  object UpdateNewAuthorization:
+
+    /** flags.0 controls unconfirmed, date, device, location. */
+    enum Confirmation:
+      case Absent
+      case Present(date: nt.DateInt, device: nt.Device, location: nt.Location)
 
   /** [Telegram TL constructor · updateNewEncryptedMessage](https://core.telegram.org/constructor/updateNewEncryptedMessage) */
   final case class UpdateNewEncryptedMessage(
@@ -318,15 +322,20 @@ object Update:
 
   /** [Telegram TL constructor · updateBotCallbackQuery](https://core.telegram.org/constructor/updateBotCallbackQuery) */
   final case class UpdateBotCallbackQuery(
+    payload: UpdateBotCallbackQuery.Payload,
     queryId: nt.QueryIdLong,
     userId: nt.UserId,
     peer: tl.Peer,
     msgId: nt.MsgId,
-    chatInstance: nt.ChatInstanceLong,
-    data: Option[nt.DataBytes] = None,
-    gameShortName: Option[nt.GameShortName] = None
+    chatInstance: nt.ChatInstanceLong
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1177566067)
+
+  object UpdateBotCallbackQuery:
+
+    enum Payload:
+      case Data(data: nt.DataBytes)
+      case Game(gameShortName: nt.GameShortName)
 
   /** [Telegram TL constructor · updateEditMessage](https://core.telegram.org/constructor/updateEditMessage) */
   final case class UpdateEditMessage(
@@ -338,14 +347,19 @@ object Update:
 
   /** [Telegram TL constructor · updateInlineBotCallbackQuery](https://core.telegram.org/constructor/updateInlineBotCallbackQuery) */
   final case class UpdateInlineBotCallbackQuery(
+    payload: UpdateInlineBotCallbackQuery.Payload,
     queryId: nt.QueryIdLong,
     userId: nt.UserId,
     msgId: tl.InputBotInlineMessageID,
-    chatInstance: nt.ChatInstanceLong,
-    data: Option[nt.DataBytes] = None,
-    gameShortName: Option[nt.GameShortName] = None
+    chatInstance: nt.ChatInstanceLong
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1763610706)
+
+  object UpdateInlineBotCallbackQuery:
+
+    enum Payload:
+      case Data(data: nt.DataBytes)
+      case Game(gameShortName: nt.GameShortName)
 
   /** [Telegram TL constructor · updateReadChannelOutbox](https://core.telegram.org/constructor/updateReadChannelOutbox) */
   final case class UpdateReadChannelOutbox(
@@ -490,14 +504,20 @@ object Update:
 
   /** [Telegram TL constructor · updateMessagePoll](https://core.telegram.org/constructor/updateMessagePoll) */
   final case class UpdateMessagePoll(
-    peer: Option[tl.Peer] = None,
-    msgId: Option[nt.MsgId] = None,
+    source: UpdateMessagePoll.Source = UpdateMessagePoll.Source.Absent,
     topMsgId: Option[nt.TopMsgId] = None,
     pollId: nt.PollIdLong,
     poll: Option[tl.Poll] = None,
     results: tl.PollResults
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-699641301)
+
+  object UpdateMessagePoll:
+
+    /** flags.1 controls peer, msg_id. */
+    enum Source:
+      case Absent
+      case Present(peer: tl.Peer, msgId: nt.MsgId)
 
   /** [Telegram TL constructor · updateChatDefaultBannedRights](https://core.telegram.org/constructor/updateChatDefaultBannedRights) */
   final case class UpdateChatDefaultBannedRights(
@@ -606,10 +626,16 @@ object Update:
     channelId: nt.ChannelId,
     topMsgId: nt.TopMsgId,
     readMaxId: nt.ReadMaxId,
-    broadcastId: Option[nt.BroadcastId] = None,
-    broadcastPost: Option[nt.BroadcastPost] = None
+    broadcast: UpdateReadChannelDiscussionInbox.Broadcast = UpdateReadChannelDiscussionInbox.Broadcast.Absent
   ) extends stelegram.tl.core.platform.updates.Update:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-693004986)
+
+  object UpdateReadChannelDiscussionInbox:
+
+    /** flags.0 controls broadcast_id, broadcast_post. */
+    enum Broadcast:
+      case Absent
+      case Present(broadcastId: nt.BroadcastId, broadcastPost: nt.BroadcastPost)
 
   /** [Telegram TL constructor · updateReadChannelDiscussionOutbox](https://core.telegram.org/constructor/updateReadChannelDiscussionOutbox) */
   final case class UpdateReadChannelDiscussionOutbox(

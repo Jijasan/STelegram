@@ -11,24 +11,60 @@ import stelegram.types as nt
 
 /** [Telegram Bot API · InlineQueryResultVideo](https://core.telegram.org/bots/api#inlinequeryresultvideo) */
 final case class InlineQueryResultVideo(
-  `type`: "video" = "video",
   id: nt.InlineQueryResultVideoId,
   videoUrl: nt.VideoUrl,
   mimeType: nt.MimeType,
   thumbnailUrl: nt.ThumbnailUrl,
   title: nt.Title,
-  caption: Option[nt.Caption] = None,
-  parseMode: Option[nt.ParseMode] = None,
-  captionEntities: Vector[MessageEntity] = Vector.empty,
-  showCaptionAboveMedia: Option[nt.ShowCaptionAboveMedia] = None,
+  `type`: "video" = "video",
   videoWidth: Option[nt.VideoWidth] = None,
   videoHeight: Option[nt.VideoHeight] = None,
   videoDuration: Option[nt.VideoDuration] = None,
   description: Option[nt.Description] = None,
-  replyMarkup: Option[InlineKeyboardMarkup] = None,
-  inputMessageContent: Option[InputMessageContent] = None
+  replyMarkup: Option[bot.InlineKeyboardMarkup] = None,
+  inputMessageContent: Option[bot.InputMessageContent] = None,
+  caption: bot.InputCaption = bot.InputCaption.Omitted
 )
 
 object InlineQueryResultVideo:
+  private final case class Wire(
+    `type`: "video",
+    id: nt.InlineQueryResultVideoId,
+    videoUrl: nt.VideoUrl,
+    mimeType: nt.MimeType,
+    thumbnailUrl: nt.ThumbnailUrl,
+    title: nt.Title,
+    caption: Option[nt.Caption],
+    parseMode: Option[nt.ParseMode],
+    captionEntities: Vector[bot.MessageEntity],
+    showCaptionAboveMedia: Option[nt.ShowCaptionAboveMedia],
+    videoWidth: Option[nt.VideoWidth],
+    videoHeight: Option[nt.VideoHeight],
+    videoDuration: Option[nt.VideoDuration],
+    description: Option[nt.Description],
+    replyMarkup: Option[bot.InlineKeyboardMarkup],
+    inputMessageContent: Option[bot.InputMessageContent]
+  )
+
   private given captionEntitiesEncoder: Encoder[Vector[MessageEntity]] = stelegram.OptionalVector.encoder
-  given encoder: Encoder.AsObject[InlineQueryResultVideo] = ConfiguredEncoder.derived
+  given encoder: Encoder.AsObject[InlineQueryResultVideo] =
+    ConfiguredEncoder.derived[Wire].contramapObject { value =>
+      Wire(
+        `type` = value.`type`,
+        id = value.id,
+        videoUrl = value.videoUrl,
+        mimeType = value.mimeType,
+        thumbnailUrl = value.thumbnailUrl,
+        title = value.title,
+        caption = value.caption.content,
+        parseMode = value.caption.formatting.parseMode,
+        captionEntities = value.caption.formatting.entities,
+        showCaptionAboveMedia = value.caption.above,
+        videoWidth = value.videoWidth,
+        videoHeight = value.videoHeight,
+        videoDuration = value.videoDuration,
+        description = value.description,
+        replyMarkup = value.replyMarkup,
+        inputMessageContent = value.inputMessageContent
+      )
+    }

@@ -16,10 +16,16 @@ object PollAnswer:
     text: tl.TextWithEntities,
     option: nt.Option,
     media: Option[tl.MessageMedia] = None,
-    addedBy: Option[tl.Peer] = None,
-    date: Option[nt.DateInt] = None
+    author: PollAnswer.Author = PollAnswer.Author.Absent
   ) extends stelegram.tl.core.messaging.content.polls.answers.PollAnswer:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1266514026)
+
+  object PollAnswer:
+
+    /** flags.1 controls added_by, date. */
+    enum Author:
+      case Absent
+      case Present(addedBy: tl.Peer, date: nt.DateInt)
 
   /** [Telegram TL constructor · inputPollAnswer](https://core.telegram.org/constructor/inputPollAnswer) */
   final case class InputPollAnswer(

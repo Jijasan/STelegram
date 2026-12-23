@@ -17,10 +17,7 @@ final case class SendPollRequest(
   options: Vector[bot.InputPollOption],
   businessConnectionId: Option[nt.BusinessConnectionId] = None,
   messageThreadId: Option[nt.MessageThreadId] = None,
-  questionParseMode: Option[nt.ParseMode] = None,
-  questionEntities: Vector[bot.MessageEntity] = Vector.empty,
   isAnonymous: Option[nt.IsAnonymous] = None,
-  `type`: Option[nt.Type] = None,
   allowsMultipleAnswers: Option[nt.AllowsMultipleAnswers] = None,
   allowsRevoting: Option[nt.AllowsRevoting] = None,
   shuffleOptions: Option[nt.ShuffleOptions] = None,
@@ -28,17 +25,8 @@ final case class SendPollRequest(
   hideResultsUntilCloses: Option[nt.HideResultsUntilCloses] = None,
   membersOnly: Option[nt.MembersOnly] = None,
   countryCodes: Vector[nt.CountryCodes] = Vector.empty,
-  correctOptionIds: Option[Vector[nt.CorrectOptionIds]] = None,
-  explanation: Option[nt.Explanation] = None,
-  explanationParseMode: Option[nt.ParseMode] = None,
-  explanationEntities: Vector[bot.MessageEntity] = Vector.empty,
-  explanationMedia: Option[bot.InputPollMedia] = None,
-  openPeriod: Option[nt.OpenPeriod] = None,
-  closeDate: Option[nt.CloseDate] = None,
   isClosed: Option[nt.IsClosed] = None,
   description: Option[nt.Description] = None,
-  descriptionParseMode: Option[nt.ParseMode] = None,
-  descriptionEntities: Vector[bot.MessageEntity] = Vector.empty,
   media: Option[bot.InputPollMedia] = None,
   disableNotification: Option[nt.DisableNotification] = None,
   protectContent: Option[nt.ProtectContent] = None,
@@ -46,12 +34,107 @@ final case class SendPollRequest(
   messageEffectId: Option[nt.EffectId] = None,
   replyParameters: Option[bot.ReplyParameters] = None,
   replyMarkup: Option[bot.InlineKeyboardMarkup | bot.ReplyKeyboardMarkup | bot.ReplyKeyboardRemove | bot.ForceReply] = None,
-  attachments: Map[nt.AttachmentName, bot.InputFile] = Map.empty
+  attachments: Map[nt.AttachmentName, bot.InputFile] = Map.empty,
+  questionFormat: bot.TextFormat[nt.ParseMode] = bot.TextFormat.Plain,
+  descriptionFormat: bot.TextFormat[nt.ParseMode] = bot.TextFormat.Plain,
+  kind: SendPollRequest.Kind = SendPollRequest.Kind.Regular,
+  deadline: SendPollRequest.Deadline = SendPollRequest.Deadline.Open
 )
 
 object SendPollRequest:
+  enum Kind:
+    case Regular
+    case Quiz(correctOptionIds: Vector[nt.CorrectOptionIds], explanation: Option[nt.Explanation] = None, explanationFormat: bot.TextFormat[nt.ParseMode] = bot.TextFormat.Plain, explanationMedia: Option[bot.InputPollMedia] = None)
+
+  enum Deadline:
+    case Open
+    case After(openPeriod: nt.OpenPeriod)
+    case At(closeDate: nt.CloseDate)
+
+  private final case class Wire(
+    chatId: nt.ChatId | nt.ChatIdString,
+    question: nt.Question,
+    options: Vector[bot.InputPollOption],
+    businessConnectionId: Option[nt.BusinessConnectionId],
+    messageThreadId: Option[nt.MessageThreadId],
+    questionParseMode: Option[nt.ParseMode],
+    questionEntities: Vector[bot.MessageEntity],
+    isAnonymous: Option[nt.IsAnonymous],
+    `type`: Option[nt.Type],
+    allowsMultipleAnswers: Option[nt.AllowsMultipleAnswers],
+    allowsRevoting: Option[nt.AllowsRevoting],
+    shuffleOptions: Option[nt.ShuffleOptions],
+    allowAddingOptions: Option[nt.AllowAddingOptions],
+    hideResultsUntilCloses: Option[nt.HideResultsUntilCloses],
+    membersOnly: Option[nt.MembersOnly],
+    countryCodes: Vector[nt.CountryCodes],
+    correctOptionIds: Option[Vector[nt.CorrectOptionIds]],
+    explanation: Option[nt.Explanation],
+    explanationParseMode: Option[nt.ParseMode],
+    explanationEntities: Vector[bot.MessageEntity],
+    explanationMedia: Option[bot.InputPollMedia],
+    openPeriod: Option[nt.OpenPeriod],
+    closeDate: Option[nt.CloseDate],
+    isClosed: Option[nt.IsClosed],
+    description: Option[nt.Description],
+    descriptionParseMode: Option[nt.ParseMode],
+    descriptionEntities: Vector[bot.MessageEntity],
+    media: Option[bot.InputPollMedia],
+    disableNotification: Option[nt.DisableNotification],
+    protectContent: Option[nt.ProtectContent],
+    allowPaidBroadcast: Option[nt.AllowPaidBroadcast],
+    messageEffectId: Option[nt.EffectId],
+    replyParameters: Option[bot.ReplyParameters],
+    replyMarkup: Option[bot.InlineKeyboardMarkup | bot.ReplyKeyboardMarkup | bot.ReplyKeyboardRemove | bot.ForceReply]
+  )
+
   private given questionEntitiesEncoder: Encoder[Vector[bot.MessageEntity]] = stelegram.OptionalVector.encoder
   private given countryCodesEncoder: Encoder[Vector[nt.CountryCodes]] = stelegram.OptionalVector.encoder
-  given encoder: Encoder.AsObject[SendPollRequest] = ConfiguredEncoder.derived[SendPollRequest].mapJsonObject(_.remove("attachments"))
+  given encoder: Encoder.AsObject[SendPollRequest] =
+    ConfiguredEncoder.derived[Wire].contramapObject { value =>
+      val (tag, correctOptionIds, explanation, explanationFormat, explanationMedia) = value.kind match
+        case Kind.Regular => (None, None, None, bot.TextFormat.Plain, None)
+        case Kind.Quiz(correctOptionIds, explanation, explanationFormat, explanationMedia) => (Some(nt.Type("quiz")), Some(correctOptionIds), explanation, explanationFormat, explanationMedia)
+      val (openPeriod, closeDate) = value.deadline match
+        case Deadline.Open => (None, None)
+        case Deadline.After(openPeriod) => (Some(openPeriod), None)
+        case Deadline.At(closeDate) => (None, Some(closeDate))
+      Wire(
+        chatId = value.chatId,
+        question = value.question,
+        options = value.options,
+        businessConnectionId = value.businessConnectionId,
+        messageThreadId = value.messageThreadId,
+        questionParseMode = value.questionFormat.parseMode,
+        questionEntities = value.questionFormat.entities,
+        isAnonymous = value.isAnonymous,
+        `type` = tag,
+        allowsMultipleAnswers = value.allowsMultipleAnswers,
+        allowsRevoting = value.allowsRevoting,
+        shuffleOptions = value.shuffleOptions,
+        allowAddingOptions = value.allowAddingOptions,
+        hideResultsUntilCloses = value.hideResultsUntilCloses,
+        membersOnly = value.membersOnly,
+        countryCodes = value.countryCodes,
+        correctOptionIds = correctOptionIds,
+        explanation = explanation,
+        explanationParseMode = explanationFormat.parseMode,
+        explanationEntities = explanationFormat.entities,
+        explanationMedia = explanationMedia,
+        openPeriod = openPeriod,
+        closeDate = closeDate,
+        isClosed = value.isClosed,
+        description = value.description,
+        descriptionParseMode = value.descriptionFormat.parseMode,
+        descriptionEntities = value.descriptionFormat.entities,
+        media = value.media,
+        disableNotification = value.disableNotification,
+        protectContent = value.protectContent,
+        allowPaidBroadcast = value.allowPaidBroadcast,
+        messageEffectId = value.messageEffectId,
+        replyParameters = value.replyParameters,
+        replyMarkup = value.replyMarkup
+      )
+    }
   given method: BotMethod[SendPollRequest, SendPollResponse] =
     BotMethod(nt.BotMethodName("sendPoll"), r => r.attachments)

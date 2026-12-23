@@ -33,7 +33,11 @@ object EventSelector:
 
     /** Unmatched data (including game callbacks) falls through to the next handler. */
     def decode[A: CallbackCodec as codec]: EventSelector[(CallbackQuery, A)] =
-      queries.mapFilter(query => query.data.flatMap(codec.decode).tupleLeft(query))
+      queries.mapFilter { query =>
+        query.payload match
+          case CallbackQuery.Payload.Data(value) => codec.decode(value).tupleLeft(query)
+          case CallbackQuery.Payload.GameShortName(_) => None
+      }
 
   def apply[A](select: PartialFunction[UpdateEvent, A]): EventSelector[A] =
     new EventSelector(_.event.collect(select))

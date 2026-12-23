@@ -136,12 +136,18 @@ object MessageAction:
 
   /** [Telegram TL constructor · messageActionBotAllowed](https://core.telegram.org/constructor/messageActionBotAllowed) */
   final case class MessageActionBotAllowed(
-    attachMenu: nt.AttachMenu = nt.AttachMenu(false),
-    fromRequest: nt.FromRequest = nt.FromRequest(false),
-    domain: Option[nt.Domain] = None,
-    app: Option[tl.BotApp] = None
+    reason: MessageActionBotAllowed.Reason = MessageActionBotAllowed.Reason.Unspecified
   ) extends stelegram.tl.core.messaging.events.MessageAction:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-988359047)
+
+  object MessageActionBotAllowed:
+
+    enum Reason:
+      case Unspecified
+      case AttachmentMenu
+      case Request
+      case Login(domain: nt.Domain)
+      case MiniApp(app: tl.BotApp)
 
   /** [Telegram TL constructor · messageActionSecureValuesSentMe](https://core.telegram.org/constructor/messageActionSecureValuesSentMe) */
   final case class MessageActionSecureValuesSentMe(
@@ -224,11 +230,17 @@ object MessageAction:
     currency: nt.Currency,
     amount: nt.Amount,
     days: nt.Days,
-    cryptoCurrency: Option[nt.CryptoCurrency] = None,
-    cryptoAmount: Option[nt.CryptoAmount] = None,
+    cryptoPayment: MessageActionGiftPremium.CryptoPayment = MessageActionGiftPremium.CryptoPayment.Absent,
     message: Option[tl.TextWithEntities] = None
   ) extends stelegram.tl.core.messaging.events.MessageAction:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1223234306)
+
+  object MessageActionGiftPremium:
+
+    /** flags.0 controls crypto_currency, crypto_amount. */
+    enum CryptoPayment:
+      case Absent
+      case Present(cryptoCurrency: nt.CryptoCurrency, cryptoAmount: nt.CryptoAmount)
 
   /** [Telegram TL constructor · messageActionTopicCreate](https://core.telegram.org/constructor/messageActionTopicCreate) */
   final case class MessageActionTopicCreate(
@@ -276,13 +288,23 @@ object MessageAction:
     boostPeer: Option[tl.Peer] = None,
     days: nt.Days,
     slug: nt.Slug,
-    currency: Option[nt.Currency] = None,
-    amount: Option[nt.Amount] = None,
-    cryptoCurrency: Option[nt.CryptoCurrency] = None,
-    cryptoAmount: Option[nt.CryptoAmount] = None,
+    payment: MessageActionGiftCode.Payment = MessageActionGiftCode.Payment.Absent,
+    cryptoPayment: MessageActionGiftCode.CryptoPayment = MessageActionGiftCode.CryptoPayment.Absent,
     message: Option[tl.TextWithEntities] = None
   ) extends stelegram.tl.core.messaging.events.MessageAction:
     val constructorId: nt.ConstructorId = nt.ConstructorId(834962247)
+
+  object MessageActionGiftCode:
+
+    /** flags.2 controls currency, amount. */
+    enum Payment:
+      case Absent
+      case Present(currency: nt.Currency, amount: nt.Amount)
+
+    /** flags.3 controls crypto_currency, crypto_amount. */
+    enum CryptoPayment:
+      case Absent
+      case Present(cryptoCurrency: nt.CryptoCurrency, cryptoAmount: nt.CryptoAmount)
 
   /** [Telegram TL constructor · messageActionGiveawayLaunch](https://core.telegram.org/constructor/messageActionGiveawayLaunch) */
   final case class MessageActionGiveawayLaunch(
@@ -326,11 +348,17 @@ object MessageAction:
     currency: nt.Currency,
     amount: nt.Amount,
     stars: nt.Stars,
-    cryptoCurrency: Option[nt.CryptoCurrency] = None,
-    cryptoAmount: Option[nt.CryptoAmount] = None,
+    cryptoPayment: MessageActionGiftStars.CryptoPayment = MessageActionGiftStars.CryptoPayment.Absent,
     transactionId: Option[nt.TransactionId] = None
   ) extends stelegram.tl.core.messaging.events.MessageAction:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1171632161)
+
+  object MessageActionGiftStars:
+
+    /** flags.0 controls crypto_currency, crypto_amount. */
+    enum CryptoPayment:
+      case Absent
+      case Present(cryptoCurrency: nt.CryptoCurrency, cryptoAmount: nt.CryptoAmount)
 
   /** [Telegram TL constructor · messageActionPrizeStars](https://core.telegram.org/constructor/messageActionPrizeStars) */
   final case class MessageActionPrizeStars(
@@ -347,7 +375,7 @@ object MessageAction:
     nameHidden: nt.NameHidden = nt.NameHidden(false),
     saved: nt.Saved = nt.Saved(false),
     converted: nt.Converted = nt.Converted(false),
-    upgraded: nt.Upgraded = nt.Upgraded(false),
+    upgrade: MessageActionStarGift.Upgrade = MessageActionStarGift.Upgrade.Absent,
     refunded: nt.Refunded = nt.Refunded(false),
     canUpgrade: nt.CanUpgrade = nt.CanUpgrade(false),
     prepaidUpgrade: nt.PrepaidUpgrade = nt.PrepaidUpgrade(false),
@@ -356,17 +384,27 @@ object MessageAction:
     gift: tl.StarGift,
     message: Option[tl.TextWithEntities] = None,
     convertStars: Option[nt.ConvertStars] = None,
-    upgradeMsgId: Option[nt.UpgradeMsgId] = None,
     upgradeStars: Option[nt.UpgradeStars] = None,
     fromId: Option[tl.Peer] = None,
-    peer: Option[tl.Peer] = None,
-    savedId: Option[nt.SavedId] = None,
+    savedGift: MessageActionStarGift.SavedGift = MessageActionStarGift.SavedGift.Absent,
     prepaidUpgradeHash: Option[nt.PrepaidUpgradeHash] = None,
     giftMsgId: Option[nt.GiftMsgId] = None,
     toId: Option[tl.Peer] = None,
     giftNum: Option[nt.GiftNum] = None
   ) extends stelegram.tl.core.messaging.events.MessageAction:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-366202413)
+
+  object MessageActionStarGift:
+
+    /** flags.5 controls upgraded, upgrade_msg_id. */
+    enum Upgrade:
+      case Absent
+      case Present(upgradeMsgId: nt.UpgradeMsgId)
+
+    /** flags.12 controls peer, saved_id. */
+    enum SavedGift:
+      case Absent
+      case Present(peer: tl.Peer, savedId: nt.SavedId)
 
   /** [Telegram TL constructor · messageActionStarGiftUnique](https://core.telegram.org/constructor/messageActionStarGiftUnique) */
   final case class MessageActionStarGiftUnique(
@@ -382,8 +420,7 @@ object MessageAction:
     canExportAt: Option[nt.CanExportAt] = None,
     transferStars: Option[nt.TransferStars] = None,
     fromId: Option[tl.Peer] = None,
-    peer: Option[tl.Peer] = None,
-    savedId: Option[nt.SavedId] = None,
+    savedGift: MessageActionStarGiftUnique.SavedGift = MessageActionStarGiftUnique.SavedGift.Absent,
     resaleAmount: Option[tl.StarsAmount] = None,
     canTransferAt: Option[nt.CanTransferAt] = None,
     canResellAt: Option[nt.CanResellAt] = None,
@@ -391,6 +428,13 @@ object MessageAction:
     canCraftAt: Option[nt.CanCraftAt] = None
   ) extends stelegram.tl.core.messaging.events.MessageAction:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-423422686)
+
+  object MessageActionStarGiftUnique:
+
+    /** flags.7 controls peer, saved_id. */
+    enum SavedGift:
+      case Absent
+      case Present(peer: tl.Peer, savedId: nt.SavedId)
 
   /** [Telegram TL constructor · messageActionPaidMessagesRefunded](https://core.telegram.org/constructor/messageActionPaidMessagesRefunded) */
   final case class MessageActionPaidMessagesRefunded(
@@ -408,14 +452,20 @@ object MessageAction:
 
   /** [Telegram TL constructor · messageActionConferenceCall](https://core.telegram.org/constructor/messageActionConferenceCall) */
   final case class MessageActionConferenceCall(
-    missed: nt.Missed = nt.Missed(false),
-    active: nt.Active = nt.Active(false),
+    participation: MessageActionConferenceCall.Participation = MessageActionConferenceCall.Participation.Unspecified,
     video: nt.VideoBoolean = nt.VideoBoolean(false),
     callId: nt.CallId,
-    duration: Option[nt.DurationInt] = None,
     otherParticipants: Option[Vector[tl.Peer]] = None
   ) extends stelegram.tl.core.messaging.events.MessageAction:
     val constructorId: nt.ConstructorId = nt.ConstructorId(805187450)
+
+  object MessageActionConferenceCall:
+
+    enum Participation:
+      case Unspecified
+      case Active
+      case Missed
+      case Left(duration: nt.DurationInt)
 
   /** [Telegram TL constructor · messageActionTodoCompletions](https://core.telegram.org/constructor/messageActionTodoCompletions) */
   final case class MessageActionTodoCompletions(
@@ -432,13 +482,18 @@ object MessageAction:
 
   /** [Telegram TL constructor · messageActionSuggestedPostApproval](https://core.telegram.org/constructor/messageActionSuggestedPostApproval) */
   final case class MessageActionSuggestedPostApproval(
-    rejected: nt.Rejected = nt.Rejected(false),
-    balanceTooLow: nt.BalanceTooLow = nt.BalanceTooLow(false),
-    rejectComment: Option[nt.RejectComment] = None,
+    decision: MessageActionSuggestedPostApproval.Decision,
     scheduleDate: Option[nt.ScheduleDate] = None,
     price: Option[tl.StarsAmount] = None
   ) extends stelegram.tl.core.messaging.events.MessageAction:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-293988970)
+
+  object MessageActionSuggestedPostApproval:
+
+    enum Decision:
+      case Approved
+      case InsufficientBalance
+      case Rejected(rejectComment: Option[nt.RejectComment] = None)
 
   /** [Telegram TL constructor · messageActionSuggestedPostSuccess](https://core.telegram.org/constructor/messageActionSuggestedPostSuccess) */
   final case class MessageActionSuggestedPostSuccess(

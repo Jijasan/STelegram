@@ -33,7 +33,13 @@ object InputWebFileLocation:
   final case class InputWebFileAudioAlbumThumbLocation(
     small: nt.Small = nt.Small(false),
     document: Option[tl.InputDocument] = None,
-    title: Option[nt.Title] = None,
-    performer: Option[nt.Performer] = None
+    album: InputWebFileAudioAlbumThumbLocation.Album = InputWebFileAudioAlbumThumbLocation.Album.Absent
   ) extends stelegram.tl.core.media.assets.files.web.InputWebFileLocation:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-193992412)
+
+  object InputWebFileAudioAlbumThumbLocation:
+
+    /** flags.1 controls title, performer. */
+    enum Album:
+      case Absent
+      case Present(title: nt.Title, performer: nt.Performer)

@@ -11,22 +11,64 @@ import stelegram.types as nt
 
 /** [Telegram Bot API · InlineQueryResultVenue](https://core.telegram.org/bots/api#inlinequeryresultvenue) */
 final case class InlineQueryResultVenue(
-  `type`: "venue" = "venue",
   id: nt.InlineQueryResultVenueId,
   latitude: nt.Latitude,
   longitude: nt.Longitude,
   title: nt.Title,
   address: nt.Address,
+  `type`: "venue" = "venue",
   foursquareId: Option[nt.FoursquareId] = None,
   foursquareType: Option[nt.FoursquareType] = None,
   googlePlaceId: Option[nt.GooglePlaceId] = None,
   googlePlaceType: Option[nt.GooglePlaceType] = None,
-  replyMarkup: Option[InlineKeyboardMarkup] = None,
-  inputMessageContent: Option[InputMessageContent] = None,
-  thumbnailUrl: Option[nt.ThumbnailUrl] = None,
-  thumbnailWidth: Option[nt.ThumbnailWidth] = None,
-  thumbnailHeight: Option[nt.ThumbnailHeight] = None
+  replyMarkup: Option[bot.InlineKeyboardMarkup] = None,
+  inputMessageContent: Option[bot.InputMessageContent] = None,
+  thumbnail: InlineQueryResultVenue.Thumbnail = InlineQueryResultVenue.Thumbnail.Omitted
 )
 
 object InlineQueryResultVenue:
-  given encoder: Encoder.AsObject[InlineQueryResultVenue] = ConfiguredEncoder.derived
+  enum Thumbnail:
+    case Omitted
+    case Image(thumbnailUrl: nt.ThumbnailUrl, thumbnailWidth: Option[nt.ThumbnailWidth] = None, thumbnailHeight: Option[nt.ThumbnailHeight] = None)
+
+  private final case class Wire(
+    `type`: "venue",
+    id: nt.InlineQueryResultVenueId,
+    latitude: nt.Latitude,
+    longitude: nt.Longitude,
+    title: nt.Title,
+    address: nt.Address,
+    foursquareId: Option[nt.FoursquareId],
+    foursquareType: Option[nt.FoursquareType],
+    googlePlaceId: Option[nt.GooglePlaceId],
+    googlePlaceType: Option[nt.GooglePlaceType],
+    replyMarkup: Option[bot.InlineKeyboardMarkup],
+    inputMessageContent: Option[bot.InputMessageContent],
+    thumbnailUrl: Option[nt.ThumbnailUrl],
+    thumbnailWidth: Option[nt.ThumbnailWidth],
+    thumbnailHeight: Option[nt.ThumbnailHeight]
+  )
+
+  given encoder: Encoder.AsObject[InlineQueryResultVenue] =
+    ConfiguredEncoder.derived[Wire].contramapObject { value =>
+      val (thumbnailUrl, thumbnailWidth, thumbnailHeight) = value.thumbnail match
+        case Thumbnail.Omitted => (None, None, None)
+        case Thumbnail.Image(thumbnailUrl, thumbnailWidth, thumbnailHeight) => (Some(thumbnailUrl), thumbnailWidth, thumbnailHeight)
+      Wire(
+        `type` = value.`type`,
+        id = value.id,
+        latitude = value.latitude,
+        longitude = value.longitude,
+        title = value.title,
+        address = value.address,
+        foursquareId = value.foursquareId,
+        foursquareType = value.foursquareType,
+        googlePlaceId = value.googlePlaceId,
+        googlePlaceType = value.googlePlaceType,
+        replyMarkup = value.replyMarkup,
+        inputMessageContent = value.inputMessageContent,
+        thumbnailUrl = thumbnailUrl,
+        thumbnailWidth = thumbnailWidth,
+        thumbnailHeight = thumbnailHeight
+      )
+    }

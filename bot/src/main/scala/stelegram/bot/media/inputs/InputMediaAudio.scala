@@ -12,20 +12,44 @@ import stelegram.types as nt
 
 /** [Telegram Bot API · InputMediaAudio](https://core.telegram.org/bots/api#inputmediaaudio) */
 final case class InputMediaAudio(
-  `type`: "audio" = "audio",
   media: nt.Media,
+  `type`: "audio" = "audio",
   thumbnail: Option[nt.Thumbnail] = None,
   caption: Option[nt.Caption] = None,
-  parseMode: Option[nt.ParseMode] = None,
-  captionEntities: Vector[MessageEntity] = Vector.empty,
   duration: Option[nt.Duration] = None,
   performer: Option[nt.Performer] = None,
-  title: Option[nt.Title] = None
+  title: Option[nt.Title] = None,
+  captionFormat: bot.TextFormat[nt.ParseMode] = bot.TextFormat.Plain
 )
 
 object InputMediaAudio:
+  private final case class Wire(
+    `type`: "audio",
+    media: nt.Media,
+    thumbnail: Option[nt.Thumbnail],
+    caption: Option[nt.Caption],
+    parseMode: Option[nt.ParseMode],
+    captionEntities: Vector[bot.MessageEntity],
+    duration: Option[nt.Duration],
+    performer: Option[nt.Performer],
+    title: Option[nt.Title]
+  )
+
   private given captionEntitiesEncoder: Encoder[Vector[MessageEntity]] = stelegram.OptionalVector.encoder
-  given encoder: Encoder.AsObject[InputMediaAudio] = ConfiguredEncoder.derived
+  given encoder: Encoder.AsObject[InputMediaAudio] =
+    ConfiguredEncoder.derived[Wire].contramapObject { value =>
+      Wire(
+        `type` = value.`type`,
+        media = value.media,
+        thumbnail = value.thumbnail,
+        caption = value.caption,
+        parseMode = value.captionFormat.parseMode,
+        captionEntities = value.captionFormat.entities,
+        duration = value.duration,
+        performer = value.performer,
+        title = value.title
+      )
+    }
 
   given mediaEncoder: Encoder[InputMediaAudio | InputMediaDocument | InputMediaLivePhoto | InputMediaPhoto | InputMediaVideo] = Encoder.instance {
     case item: InputMediaAudio => item.asJson

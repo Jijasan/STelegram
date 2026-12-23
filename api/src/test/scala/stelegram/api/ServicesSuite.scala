@@ -88,15 +88,36 @@ class ServicesSuite extends CatsEffectSuite:
     assertEquals(envelope.as[GetChatMemberCountResponse], Right(GetChatMemberCountResponse(nt.ChatMemberCount(42L))))
   }
 
+  test("incomplete drafts and ephemeral replies with no recipient never reach HTTP") {
+    val draft = SendMessageRequest(nt.Text("hello"))
+    val reply = draft.copy(chatId = Some(nt.ChatId(5)), replyParameters = Some(bot.ReplyParameters(
+      bot.ReplyParameters.Target.Ephemeral(nt.EphemeralMessageId(4))
+    )))
+    val callback = draft.copy(ephemeralMessageParameters = Some(bot.EphemeralMessageParameters(
+      bot.EphemeralMessageParameters.Target.Callback(nt.CallbackQueryId("q"))
+    )))
+    for
+      sent <- Ref.of[IO, Int](0)
+      service = TextService(stub(message)(_ => sent.update(_ + 1)))
+      missingChat <- service.sendMessage(draft).attempt
+      missingUser <- service.sendMessage(reply).attempt
+      _ <- service.sendMessage(callback)
+      count <- sent.get
+    yield
+      assert(missingChat.left.exists(_.isInstanceOf[IllegalArgumentException]))
+      assert(missingUser.left.exists(_.isInstanceOf[IllegalArgumentException]))
+      assertEquals(count, 1)
+  }
+
   test("snake_case wire keys keep digits, literal tags and arbitrary field values intact") {
     val gif = bot.InlineQueryResultCachedMpeg4Gif(
       id = nt.InlineQueryResultCachedMpeg4GifId("camelCase"),
       mpeg4FileId = nt.Mpeg4FileId("f_4"),
-      showCaptionAboveMedia = Some(nt.ShowCaptionAboveMedia(true))
+      caption = bot.InputCaption.Above(nt.Caption("Hi"), bot.TextFormat.Parsed(nt.ParseMode("HTML")))
     )
     assertEquals(gif.asJson.deepDropNullValues, Json.obj(
       "type" -> "mpeg4_gif".asJson, "id" -> "camelCase".asJson, "mpeg4_file_id" -> "f_4".asJson,
-      "show_caption_above_media" -> Json.True
+      "caption" -> "Hi".asJson, "parse_mode" -> "HTML".asJson, "show_caption_above_media" -> Json.True
     ))
   }
 
@@ -130,7 +151,7 @@ class ServicesSuite extends CatsEffectSuite:
   }
 
   test("message transformation preserves nested content, chat events and reply markup") {
-    val button = bot.InlineKeyboardButton(nt.Text("Open"), callbackData = Some(nt.CallbackData("open")))
+    val button = bot.InlineKeyboardButton(nt.Text("Open"), bot.InlineKeyboardButton.Action.CallbackData(nt.CallbackData("open")))
     val markup = bot.InlineKeyboardMarkup(Vector(Vector(button)))
     val pinned = message.deepMerge(Json.obj("text" -> "Welcome".asJson, "reply_markup" -> markup.asJson))
     val event = message.deepMerge(Json.obj("message_id" -> 20.asJson, "pinned_message" -> pinned))
@@ -144,7 +165,7 @@ class ServicesSuite extends CatsEffectSuite:
   }
 
   test("chat transformation preserves settings and rejects missing required fields") {
-    val profile = chat.deepMerge(Json.obj("accent_color_id" -> 2.asJson, "max_reaction_count" -> 3.asJson))
+    val profile = chat.deepMerge(Json.obj("type" -> "supergroup".asJson, "accent_color_id" -> 2.asJson, "max_reaction_count" -> 3.asJson))
     val gifts = bot.AcceptedGiftTypes(
       nt.UnlimitedGifts(true), nt.LimitedGifts(false), nt.UniqueGifts(true),
       nt.PremiumSubscription(false), nt.GiftsFromChannels(true)
@@ -153,7 +174,7 @@ class ServicesSuite extends CatsEffectSuite:
     val decoded = info.as[bot.ChatFullInfo].fold(error => fail(error.getMessage), identity)
     assertEquals(decoded.id, nt.ChatFullInfoId(5000000000L))
     assertEquals(decoded.acceptedGiftTypes, gifts)
-    assertEquals(decoded.slowModeDelay, Some(nt.SlowModeDelay(30)))
+    assertEquals(decoded.kind, bot.ChatFullInfo.Kind.Supergroup(slowModeDelay = Some(nt.SlowModeDelay(30))))
     assertEquals(decoded.availableReactions, None)
     val restricted = info.deepMerge(Json.obj("available_reactions" -> Json.arr()))
     assertEquals(restricted.as[bot.ChatFullInfo].map(_.availableReactions), Right(Some(Vector.empty)))
@@ -166,7 +187,7 @@ class ServicesSuite extends CatsEffectSuite:
       chatId = Some(nt.ChatIdString("@destination")),
       disableNotification = Some(nt.DisableNotification(false)),
       replyMarkup = Some(bot.InlineKeyboardMarkup(Vector(Vector(
-        bot.InlineKeyboardButton(nt.Text("go"), callbackData = Some(nt.CallbackData("go")))
+        bot.InlineKeyboardButton(nt.Text("go"), bot.InlineKeyboardButton.Action.CallbackData(nt.CallbackData("go")))
       ))))
     )
     val button = Json.obj("text" -> "go".asJson, "callback_data" -> "go".asJson)
@@ -181,7 +202,7 @@ class ServicesSuite extends CatsEffectSuite:
     jsonCall("sendMessage", params, result)(api => TextService(api).sendMessage(request)).map { response =>
       assertEquals(response.result.chat.id.value, 5000000000L)
       assertEquals(response.result.replyToMessage.map(_.messageId.value), Some(19L))
-      assertEquals(response.result.entities.map(_.`type`.value), Vector("bold"))
+      assertEquals(response.result.entities.map(_.kind), Vector(bot.MessageEntity.Kind.Bold))
     }
   }
 
@@ -207,7 +228,7 @@ class ServicesSuite extends CatsEffectSuite:
       text = nt.Text("reply"),
       chatId = Some(nt.ChatId(5)),
       replyParameters = Some(bot.ReplyParameters(
-        messageId = Some(nt.MessageId(7)), quoteRichTexts = Vector(rich)
+        bot.ReplyParameters.Target.Message(nt.MessageId(7)), quotation = bot.ReplyParameters.Quotation.Rich(Vector(rich))
       ))
     )
     val parts = Json.arr(Json.arr("Hello ".asJson, Json.obj("type" -> "bold".asJson, "text" -> "world".asJson)))

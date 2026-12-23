@@ -11,15 +11,35 @@ import stelegram.types as nt
 
 /** [Telegram Bot API · InputMediaDocument](https://core.telegram.org/bots/api#inputmediadocument) */
 final case class InputMediaDocument(
-  `type`: "document" = "document",
   media: nt.Media,
+  `type`: "document" = "document",
   thumbnail: Option[nt.Thumbnail] = None,
   caption: Option[nt.Caption] = None,
-  parseMode: Option[nt.ParseMode] = None,
-  captionEntities: Vector[MessageEntity] = Vector.empty,
-  disableContentTypeDetection: Option[nt.DisableContentTypeDetection] = None
+  disableContentTypeDetection: Option[nt.DisableContentTypeDetection] = None,
+  captionFormat: bot.TextFormat[nt.ParseMode] = bot.TextFormat.Plain
 )
 
 object InputMediaDocument:
+  private final case class Wire(
+    `type`: "document",
+    media: nt.Media,
+    thumbnail: Option[nt.Thumbnail],
+    caption: Option[nt.Caption],
+    parseMode: Option[nt.ParseMode],
+    captionEntities: Vector[bot.MessageEntity],
+    disableContentTypeDetection: Option[nt.DisableContentTypeDetection]
+  )
+
   private given captionEntitiesEncoder: Encoder[Vector[MessageEntity]] = stelegram.OptionalVector.encoder
-  given encoder: Encoder.AsObject[InputMediaDocument] = ConfiguredEncoder.derived
+  given encoder: Encoder.AsObject[InputMediaDocument] =
+    ConfiguredEncoder.derived[Wire].contramapObject { value =>
+      Wire(
+        `type` = value.`type`,
+        media = value.media,
+        thumbnail = value.thumbnail,
+        caption = value.caption,
+        parseMode = value.captionFormat.parseMode,
+        captionEntities = value.captionFormat.entities,
+        disableContentTypeDetection = value.disableContentTypeDetection
+      )
+    }

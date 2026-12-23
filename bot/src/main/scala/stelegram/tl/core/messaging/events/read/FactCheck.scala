@@ -14,8 +14,14 @@ object FactCheck:
   /** [Telegram TL constructor · factCheck](https://core.telegram.org/constructor/factCheck) */
   final case class FactCheck(
     needCheck: nt.NeedCheck = nt.NeedCheck(false),
-    country: Option[nt.Country] = None,
-    text: Option[tl.TextWithEntities] = None,
+    details: FactCheck.Details = FactCheck.Details.Absent,
     hash: nt.HashLong
   ) extends stelegram.tl.core.messaging.events.read.FactCheck:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1197736753)
+
+  object FactCheck:
+
+    /** flags.1 controls country, text. */
+    enum Details:
+      case Absent
+      case Present(country: nt.Country, text: tl.TextWithEntities)

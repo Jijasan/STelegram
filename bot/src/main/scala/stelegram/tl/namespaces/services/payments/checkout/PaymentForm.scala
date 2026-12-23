@@ -22,14 +22,20 @@ object PaymentForm:
     invoice: tl.Invoice,
     providerId: nt.ProviderId,
     url: nt.Url,
-    nativeProvider: Option[nt.NativeProvider] = None,
-    nativeParams: Option[tl.DataJSON] = None,
+    nativeProvider: PaymentForm.NativeProvider = PaymentForm.NativeProvider.Absent,
     additionalMethods: Option[Vector[tl.PaymentFormMethod]] = None,
     savedInfo: Option[tl.PaymentRequestedInfo] = None,
     savedCredentials: Option[Vector[tl.PaymentSavedCredentials]] = None,
     users: Vector[tl.User]
   ) extends stelegram.tl.namespaces.services.payments.checkout.PaymentForm:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1610250415)
+
+  object PaymentForm:
+
+    /** flags.4 controls native_provider, native_params. */
+    enum NativeProvider:
+      case Absent
+      case Present(nativeProvider: nt.NativeProvider, nativeParams: tl.DataJSON)
 
   /** [Telegram TL constructor · payments.paymentFormStars](https://core.telegram.org/constructor/payments.paymentFormStars) */
   final case class PaymentFormStars(

@@ -11,22 +11,54 @@ import stelegram.types as nt
 
 /** [Telegram Bot API · InputMediaVideo](https://core.telegram.org/bots/api#inputmediavideo) */
 final case class InputMediaVideo(
-  `type`: "video" = "video",
   media: nt.Media,
+  `type`: "video" = "video",
   thumbnail: Option[nt.Thumbnail] = None,
   cover: Option[nt.Cover] = None,
   startTimestamp: Option[nt.StartTimestamp] = None,
-  caption: Option[nt.Caption] = None,
-  parseMode: Option[nt.ParseMode] = None,
-  captionEntities: Vector[MessageEntity] = Vector.empty,
-  showCaptionAboveMedia: Option[nt.ShowCaptionAboveMedia] = None,
   width: Option[nt.Width] = None,
   height: Option[nt.Height] = None,
   duration: Option[nt.Duration] = None,
   supportsStreaming: Option[nt.SupportsStreaming] = None,
-  hasSpoiler: Option[nt.HasSpoiler] = None
+  hasSpoiler: Option[nt.HasSpoiler] = None,
+  caption: bot.InputCaption = bot.InputCaption.Omitted
 )
 
 object InputMediaVideo:
+  private final case class Wire(
+    `type`: "video",
+    media: nt.Media,
+    thumbnail: Option[nt.Thumbnail],
+    cover: Option[nt.Cover],
+    startTimestamp: Option[nt.StartTimestamp],
+    caption: Option[nt.Caption],
+    parseMode: Option[nt.ParseMode],
+    captionEntities: Vector[bot.MessageEntity],
+    showCaptionAboveMedia: Option[nt.ShowCaptionAboveMedia],
+    width: Option[nt.Width],
+    height: Option[nt.Height],
+    duration: Option[nt.Duration],
+    supportsStreaming: Option[nt.SupportsStreaming],
+    hasSpoiler: Option[nt.HasSpoiler]
+  )
+
   private given captionEntitiesEncoder: Encoder[Vector[MessageEntity]] = stelegram.OptionalVector.encoder
-  given encoder: Encoder.AsObject[InputMediaVideo] = ConfiguredEncoder.derived
+  given encoder: Encoder.AsObject[InputMediaVideo] =
+    ConfiguredEncoder.derived[Wire].contramapObject { value =>
+      Wire(
+        `type` = value.`type`,
+        media = value.media,
+        thumbnail = value.thumbnail,
+        cover = value.cover,
+        startTimestamp = value.startTimestamp,
+        caption = value.caption.content,
+        parseMode = value.caption.formatting.parseMode,
+        captionEntities = value.caption.formatting.entities,
+        showCaptionAboveMedia = value.caption.above,
+        width = value.width,
+        height = value.height,
+        duration = value.duration,
+        supportsStreaming = value.supportsStreaming,
+        hasSpoiler = value.hasSpoiler
+      )
+    }

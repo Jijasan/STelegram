@@ -12,14 +12,41 @@ import stelegram.types as nt
 /** [Telegram Bot API · Chat](https://core.telegram.org/bots/api#chat) */
 final case class Chat(
   id: nt.ChatId,
-  `type`: nt.Type,
-  title: Option[nt.Title] = None,
-  username: Option[nt.Username] = None,
-  firstName: Option[nt.FirstName] = None,
-  lastName: Option[nt.LastName] = None,
-  isForum: Option[true] = None,
-  isDirectMessages: Option[true] = None
+  kind: Chat.Kind
 )
 
 object Chat:
-  given decoder: Decoder[Chat] = ConfiguredDecoder.derived
+  enum Kind:
+    case Private(firstName: Option[nt.FirstName] = None, lastName: Option[nt.LastName] = None, username: Option[nt.Username] = None)
+    case Group(title: Option[nt.Title] = None)
+    case Supergroup(title: Option[nt.Title] = None, username: Option[nt.Username] = None, isForum: Option[true] = None, isDirectMessages: Option[true] = None)
+    case Channel(title: Option[nt.Title] = None, username: Option[nt.Username] = None)
+
+  private final case class Wire(
+    id: nt.ChatId,
+    `type`: nt.Type,
+    title: Option[nt.Title],
+    username: Option[nt.Username],
+    firstName: Option[nt.FirstName],
+    lastName: Option[nt.LastName],
+    isForum: Option[true],
+    isDirectMessages: Option[true]
+  )
+
+  private def readKind(w: Wire): Either[String, Kind] =
+    (w.`type`.value, w.firstName, w.lastName, w.username, w.title, w.isForum, w.isDirectMessages) match
+      case ("private", firstName, lastName, username, None, None, None) => Right(Kind.Private(firstName, lastName, username))
+      case ("group", None, None, None, title, None, None) => Right(Kind.Group(title))
+      case ("supergroup", None, None, username, title, isForum, isDirectMessages) => Right(Kind.Supergroup(title, username, isForum, isDirectMessages))
+      case ("channel", None, None, username, title, None, None) => Right(Kind.Channel(title, username))
+      case _ => Left("Invalid Chat.kind combination")
+
+  given decoder: Decoder[Chat] =
+    ConfiguredDecoder.derived[Wire].emap { w =>
+      for
+        kind <- readKind(w)
+      yield Chat(
+        w.id,
+        kind
+      )
+    }

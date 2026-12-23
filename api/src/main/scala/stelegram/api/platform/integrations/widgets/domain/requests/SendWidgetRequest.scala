@@ -19,10 +19,6 @@ final case class SendWidgetRequest(
   height: Option[nt.Height] = None,
   publicData: Option[nt.PublicData] = None,
   chatData: Option[nt.ChatData] = None,
-  caption: Option[nt.Caption] = None,
-  parseMode: Option[nt.ParseMode] = None,
-  captionEntities: Vector[bot.MessageEntity] = Vector.empty,
-  showCaptionAboveMedia: Option[nt.ShowCaptionAboveMedia] = None,
   allowQueries: Option[nt.AllowQueries] = None,
   isShared: Option[nt.IsShared] = None,
   disableNotification: Option[nt.DisableNotification] = None,
@@ -30,11 +26,57 @@ final case class SendWidgetRequest(
   allowPaidBroadcast: Option[nt.AllowPaidBroadcast] = None,
   messageEffectId: Option[nt.EffectId] = None,
   replyParameters: Option[bot.ReplyParameters] = None,
-  replyMarkup: Option[bot.InlineKeyboardMarkup | bot.ReplyKeyboardMarkup | bot.ReplyKeyboardRemove | bot.ForceReply] = None
+  replyMarkup: Option[bot.InlineKeyboardMarkup | bot.ReplyKeyboardMarkup | bot.ReplyKeyboardRemove | bot.ForceReply] = None,
+  caption: bot.InputCaption = bot.InputCaption.Omitted
 )
 
 object SendWidgetRequest:
+  private final case class Wire(
+    chatId: nt.ChatId | nt.ChatIdString,
+    html: nt.Html,
+    messageThreadId: Option[nt.MessageThreadId],
+    width: Option[nt.Width],
+    height: Option[nt.Height],
+    publicData: Option[nt.PublicData],
+    chatData: Option[nt.ChatData],
+    caption: Option[nt.Caption],
+    parseMode: Option[nt.ParseMode],
+    captionEntities: Vector[bot.MessageEntity],
+    showCaptionAboveMedia: Option[nt.ShowCaptionAboveMedia],
+    allowQueries: Option[nt.AllowQueries],
+    isShared: Option[nt.IsShared],
+    disableNotification: Option[nt.DisableNotification],
+    protectContent: Option[nt.ProtectContent],
+    allowPaidBroadcast: Option[nt.AllowPaidBroadcast],
+    messageEffectId: Option[nt.EffectId],
+    replyParameters: Option[bot.ReplyParameters],
+    replyMarkup: Option[bot.InlineKeyboardMarkup | bot.ReplyKeyboardMarkup | bot.ReplyKeyboardRemove | bot.ForceReply]
+  )
+
   private given captionEntitiesEncoder: Encoder[Vector[bot.MessageEntity]] = stelegram.OptionalVector.encoder
-  given encoder: Encoder.AsObject[SendWidgetRequest] = ConfiguredEncoder.derived
+  given encoder: Encoder.AsObject[SendWidgetRequest] =
+    ConfiguredEncoder.derived[Wire].contramapObject { value =>
+      Wire(
+        chatId = value.chatId,
+        html = value.html,
+        messageThreadId = value.messageThreadId,
+        width = value.width,
+        height = value.height,
+        publicData = value.publicData,
+        chatData = value.chatData,
+        caption = value.caption.content,
+        parseMode = value.caption.formatting.parseMode,
+        captionEntities = value.caption.formatting.entities,
+        showCaptionAboveMedia = value.caption.above,
+        allowQueries = value.allowQueries,
+        isShared = value.isShared,
+        disableNotification = value.disableNotification,
+        protectContent = value.protectContent,
+        allowPaidBroadcast = value.allowPaidBroadcast,
+        messageEffectId = value.messageEffectId,
+        replyParameters = value.replyParameters,
+        replyMarkup = value.replyMarkup
+      )
+    }
   given method: BotMethod[SendWidgetRequest, SendWidgetResponse] =
     BotMethod(nt.BotMethodName("sendWidget"))

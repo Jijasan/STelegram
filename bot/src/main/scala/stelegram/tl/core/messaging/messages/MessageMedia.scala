@@ -18,12 +18,18 @@ object MessageMedia:
   /** [Telegram TL constructor · messageMediaPhoto](https://core.telegram.org/constructor/messageMediaPhoto) */
   final case class MessageMediaPhoto(
     spoiler: nt.Spoiler = nt.Spoiler(false),
-    livePhoto: nt.LivePhoto = nt.LivePhoto(false),
+    livePhoto: MessageMediaPhoto.LivePhoto = MessageMediaPhoto.LivePhoto.Absent,
     photo: Option[tl.Photo] = None,
-    ttlSeconds: Option[nt.TtlSeconds] = None,
-    video: Option[tl.Document] = None
+    ttlSeconds: Option[nt.TtlSeconds] = None
   ) extends stelegram.tl.core.messaging.messages.MessageMedia:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-501814429)
+
+  object MessageMediaPhoto:
+
+    /** flags.4 controls live_photo, video. */
+    enum LivePhoto:
+      case Absent
+      case Present(video: tl.Document)
 
   /** [Telegram TL constructor · messageMediaGeo](https://core.telegram.org/constructor/messageMediaGeo) */
   final case class MessageMediaGeo(
@@ -138,20 +144,26 @@ object MessageMedia:
 
   /** [Telegram TL constructor · messageMediaGiveaway](https://core.telegram.org/constructor/messageMediaGiveaway) */
   final case class MessageMediaGiveaway(
+    prize: MessageMediaGiveaway.Prize,
     onlyNewSubscribers: nt.OnlyNewSubscribers = nt.OnlyNewSubscribers(false),
     winnersAreVisible: nt.WinnersAreVisible = nt.WinnersAreVisible(false),
     channels: Vector[nt.Channels],
     countriesIso2: Option[Vector[nt.CountriesIso2]] = None,
     prizeDescription: Option[nt.PrizeDescription] = None,
     quantity: nt.Quantity,
-    months: Option[nt.Months] = None,
-    stars: Option[nt.Stars] = None,
     untilDate: nt.UntilDateInt
   ) extends stelegram.tl.core.messaging.messages.MessageMedia:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1442366485)
 
+  object MessageMediaGiveaway:
+
+    enum Prize:
+      case Premium(months: nt.Months)
+      case Stars(stars: nt.Stars)
+
   /** [Telegram TL constructor · messageMediaGiveawayResults](https://core.telegram.org/constructor/messageMediaGiveawayResults) */
   final case class MessageMediaGiveawayResults(
+    prize: MessageMediaGiveawayResults.Prize,
     onlyNewSubscribers: nt.OnlyNewSubscribers = nt.OnlyNewSubscribers(false),
     refunded: nt.Refunded = nt.Refunded(false),
     channelId: nt.ChannelId,
@@ -160,12 +172,16 @@ object MessageMedia:
     winnersCount: nt.WinnersCount,
     unclaimedCount: nt.UnclaimedCount,
     winners: Vector[nt.Winners],
-    months: Option[nt.Months] = None,
-    stars: Option[nt.Stars] = None,
     prizeDescription: Option[nt.PrizeDescription] = None,
     untilDate: nt.UntilDateInt
   ) extends stelegram.tl.core.messaging.messages.MessageMedia:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-827703647)
+
+  object MessageMediaGiveawayResults:
+
+    enum Prize:
+      case Premium(months: nt.Months)
+      case Stars(stars: nt.Stars)
 
   /** [Telegram TL constructor · messageMediaPaidMedia](https://core.telegram.org/constructor/messageMediaPaidMedia) */
   final case class MessageMediaPaidMedia(

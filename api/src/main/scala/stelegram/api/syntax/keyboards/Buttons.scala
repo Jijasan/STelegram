@@ -17,32 +17,32 @@ object Buttons:
       val size = data.value.getBytes(StandardCharsets.UTF_8).length
       new InlineKey(Either.cond(
         size >= 1 && size <= 64,
-        bot.InlineKeyboardButton(label, callbackData = Some(data)),
+        bot.InlineKeyboardButton(label, bot.InlineKeyboardButton.Action.CallbackData(data)),
         new IllegalArgumentException(s"callback_data must be 1–64 UTF-8 bytes, got $size")
       ))
 
     def url(target: nt.Url): InlineKey =
-      new InlineKey(Right(bot.InlineKeyboardButton(label, url = Some(target))))
+      new InlineKey(Right(bot.InlineKeyboardButton(label, bot.InlineKeyboardButton.Action.Url(target))))
 
     def copyText(value: nt.Text): InlineKey =
       val length = value.value.codePointCount(0, value.value.length)
       new InlineKey(Either.cond(
         length >= 1 && length <= 256,
-        bot.InlineKeyboardButton(label, copyText = Some(bot.CopyTextButton(value))),
+        bot.InlineKeyboardButton(label, bot.InlineKeyboardButton.Action.CopyText(bot.CopyTextButton(value))),
         new IllegalArgumentException("Clipboard text must be 1–256 characters")
       ))
 
     def login(target: bot.LoginUrl): InlineKey =
-      new InlineKey(Right(bot.InlineKeyboardButton(label, loginUrl = Some(target))))
+      new InlineKey(Right(bot.InlineKeyboardButton(label, bot.InlineKeyboardButton.Action.LoginUrl(target))))
 
     def webApp(app: bot.WebAppInfo): InlineKey =
-      new InlineKey(Right(bot.InlineKeyboardButton(label, webApp = Some(app))))
+      new InlineKey(Right(bot.InlineKeyboardButton(label, bot.InlineKeyboardButton.Action.WebApp(app))))
 
     def switchInline(query: nt.SwitchInlineQuery): InlineKey =
-      new InlineKey(Right(bot.InlineKeyboardButton(label, switchInlineQuery = Some(query))))
+      new InlineKey(Right(bot.InlineKeyboardButton(label, bot.InlineKeyboardButton.Action.SwitchInlineQuery(query))))
 
     def switchInlineHere(query: nt.SwitchInlineQueryCurrentChat): InlineKey =
-      new InlineKey(Right(bot.InlineKeyboardButton(label, switchInlineQueryCurrentChat = Some(query))))
+      new InlineKey(Right(bot.InlineKeyboardButton(label, bot.InlineKeyboardButton.Action.SwitchInlineQueryCurrentChat(query))))
 
     def requestContact: bot.KeyboardButton = bot.KeyboardButton.RequestContact(label)
 

@@ -5,6 +5,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 
 import { posix } from 'node:path'
 import { botType, member, pascal, reachable, readMethods, vectorCodecs } from './method-schema.mjs'
 import { serviceArea, folderFor } from './layout.mjs'
+import { constrained } from './options/project.mjs'
 
 const html = readFileSync('target/api.html', 'utf8')
 const version = html.match(/Bot API \d+\.\d+/)[0]
@@ -27,7 +28,8 @@ const scalars = new Map(scalaSources('types', s =>
   [...s.matchAll(/opaque type (\w+) = ([^\n]+)/g)].map(([, name, base]) => [name, base])))
 const models = new Map(scalaSources('bot', (s, name) => {
   assert(s.includes(version), 'Regenerate Bot API models first')
-  const definition = s.split('\nobject ')[0]
+  const wire = s.match(/private final case class Wire\(\n([\s\S]+?)\n  \)/)
+  const definition = wire ? wire[1].replace(/^  /gm, '').replaceAll('bot.', '') : s.split('\nobject ')[0]
   const alias = definition.match(/^type \w+ = (\w+)$/m) ?? definition.match(/^export [\w.]+\{(\w+) as \w+\}$/m)
   if (alias) return [[name, { variants: [alias[1]] }]]
   if (definition.includes('enum ' + name + ':')) {
@@ -122,6 +124,16 @@ function methodSource(pkg, name, folder) {
     nested ? 'r.attachments' : ''
   ].filter(Boolean).join(' ++ ')
   const requestClass = 'final case class ' + request + args
+  const validation = fields.some(f => f.key === 'ephemeral_message_parameters')
+    ? ',\n      validate = r => BotMethod.destination(r.chatId, r.ephemeralMessageParameters, r.replyParameters)' : ''
+  const instances = [
+    ...vectorCodecs(fields, 'Encoder', scala),
+    '  given encoder: Encoder.AsObject[' + request + '] = ' + (nested
+      ? 'ConfiguredEncoder.derived[' + request + '].mapJsonObject(_.remove("attachments"))'
+      : 'ConfiguredEncoder.derived')
+  ]
+  const model = constrained(request, decl, instances) ??
+    [requestClass, '', 'object ' + request + ':', ...instances]
   const methodLink = '[' + name + '](https://core.telegram.org/bots/api#' + name.toLowerCase() + ')'
   emit(request, [
     'import io.circe.Encoder',
@@ -129,16 +141,11 @@ function methodSource(pkg, name, folder) {
     'import stelegram.TelegramJson.given',
     'import stelegram.api.BotMethod',
     'import stelegram.api.' + pkg + '.domain.responses.' + response,
-    ...(requestClass.includes('bot.') ? ['import stelegram.bot'] : []),
+    ...(model.some(line => line.includes('bot.')) ? ['import stelegram.bot'] : []),
     'import stelegram.types as nt', '',
-    '/** Parameters for ' + methodLink + '. */', requestClass, '',
-    'object ' + request + ':',
-    ...vectorCodecs(fields, 'Encoder', scala),
-    '  given encoder: Encoder.AsObject[' + request + '] = ' + (nested
-      ? 'ConfiguredEncoder.derived[' + request + '].mapJsonObject(_.remove("attachments"))'
-      : 'ConfiguredEncoder.derived'),
+    '/** Parameters for ' + methodLink + '. */', ...model,
     '  given method: BotMethod[' + request + ', ' + response + '] =',
-    '    BotMethod(nt.BotMethodName(' + q(name) + ')' + (getFiles ? ', r => ' + getFiles : '') + ')'
+    '    BotMethod(nt.BotMethodName(' + q(name) + ')' + (getFiles ? ', r => ' + getFiles : '') + validation + ')'
   ], pkg + '.domain.requests', folder)
 
   const resultType = result === 'true' ? 'true = true' : scala(result)

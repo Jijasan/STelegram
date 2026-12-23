@@ -22,7 +22,13 @@ object AvailableReaction:
     selectAnimation: tl.Document,
     activateAnimation: tl.Document,
     effectAnimation: tl.Document,
-    aroundAnimation: Option[tl.Document] = None,
-    centerIcon: Option[tl.Document] = None
+    effects: AvailableReaction.Effects = AvailableReaction.Effects.Absent
   ) extends stelegram.tl.core.messaging.reactions.AvailableReaction:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1065882623)
+
+  object AvailableReaction:
+
+    /** flags.1 controls around_animation, center_icon. */
+    enum Effects:
+      case Absent
+      case Present(aroundAnimation: tl.Document, centerIcon: tl.Document)

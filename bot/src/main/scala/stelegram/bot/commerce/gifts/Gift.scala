@@ -12,19 +12,71 @@ import stelegram.types as nt
 /** [Telegram Bot API · Gift](https://core.telegram.org/bots/api#gift) */
 final case class Gift(
   id: nt.GiftId,
-  sticker: Sticker,
+  sticker: bot.Sticker,
   starCount: nt.StarCount,
   upgradeStarCount: Option[nt.UpgradeStarCount] = None,
   isPremium: Option[true] = None,
   hasColors: Option[true] = None,
-  totalCount: Option[nt.TotalCount] = None,
-  remainingCount: Option[nt.RemainingCount] = None,
-  personalTotalCount: Option[nt.PersonalTotalCount] = None,
-  personalRemainingCount: Option[nt.PersonalRemainingCount] = None,
-  background: Option[GiftBackground] = None,
+  background: Option[bot.GiftBackground] = None,
   uniqueGiftVariantCount: Option[nt.UniqueGiftVariantCount] = None,
-  publisherChat: Option[Chat] = None
+  publisherChat: Option[bot.Chat] = None,
+  supply: Gift.Supply = Gift.Supply.Unlimited,
+  personalSupply: Gift.PersonalSupply = Gift.PersonalSupply.Unlimited
 )
 
 object Gift:
-  given decoder: Decoder[Gift] = ConfiguredDecoder.derived
+  enum Supply:
+    case Unlimited
+    case Limited(totalCount: nt.TotalCount, remainingCount: nt.RemainingCount)
+
+  enum PersonalSupply:
+    case Unlimited
+    case Limited(personalTotalCount: nt.PersonalTotalCount, personalRemainingCount: nt.PersonalRemainingCount)
+
+  private final case class Wire(
+    id: nt.GiftId,
+    sticker: bot.Sticker,
+    starCount: nt.StarCount,
+    upgradeStarCount: Option[nt.UpgradeStarCount],
+    isPremium: Option[true],
+    hasColors: Option[true],
+    totalCount: Option[nt.TotalCount],
+    remainingCount: Option[nt.RemainingCount],
+    personalTotalCount: Option[nt.PersonalTotalCount],
+    personalRemainingCount: Option[nt.PersonalRemainingCount],
+    background: Option[bot.GiftBackground],
+    uniqueGiftVariantCount: Option[nt.UniqueGiftVariantCount],
+    publisherChat: Option[bot.Chat]
+  )
+
+  private def readSupply(w: Wire): Either[String, Supply] =
+    (w.totalCount, w.remainingCount) match
+      case (None, None) => Right(Supply.Unlimited)
+      case (Some(totalCount), Some(remainingCount)) => Right(Supply.Limited(totalCount, remainingCount))
+      case _ => Left("Invalid Gift.supply combination")
+
+  private def readPersonalSupply(w: Wire): Either[String, PersonalSupply] =
+    (w.personalTotalCount, w.personalRemainingCount) match
+      case (None, None) => Right(PersonalSupply.Unlimited)
+      case (Some(personalTotalCount), Some(personalRemainingCount)) => Right(PersonalSupply.Limited(personalTotalCount, personalRemainingCount))
+      case _ => Left("Invalid Gift.personalSupply combination")
+
+  given decoder: Decoder[Gift] =
+    ConfiguredDecoder.derived[Wire].emap { w =>
+      for
+        supply <- readSupply(w)
+        personalSupply <- readPersonalSupply(w)
+      yield Gift(
+        w.id,
+        w.sticker,
+        w.starCount,
+        w.upgradeStarCount,
+        w.isPremium,
+        w.hasColors,
+        w.background,
+        w.uniqueGiftVariantCount,
+        w.publisherChat,
+        supply,
+        personalSupply
+      )
+    }

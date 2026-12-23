@@ -23,11 +23,11 @@ object User:
     contact: nt.Contact = nt.Contact(false),
     mutualContact: nt.MutualContact = nt.MutualContact(false),
     deleted: nt.Deleted = nt.Deleted(false),
-    bot: nt.Bot = nt.Bot(false),
+    botInfo: User.BotInfo = User.BotInfo.Absent,
     botChatHistory: nt.BotChatHistory = nt.BotChatHistory(false),
     botNochats: nt.BotNochats = nt.BotNochats(false),
     verified: nt.Verified = nt.Verified(false),
-    restricted: nt.Restricted = nt.Restricted(false),
+    restrictions: User.Restrictions = User.Restrictions.Absent,
     min: nt.Min = nt.Min(false),
     botInlineGeo: nt.BotInlineGeo = nt.BotInlineGeo(false),
     support: nt.Support = nt.Support(false),
@@ -56,8 +56,6 @@ object User:
     phone: Option[nt.Phone] = None,
     photo: Option[tl.UserProfilePhoto] = None,
     status: Option[tl.UserStatus] = None,
-    botInfoVersion: Option[nt.BotInfoVersion] = None,
-    restrictionReason: Option[Vector[tl.RestrictionReason]] = None,
     botInlinePlaceholder: Option[nt.BotInlinePlaceholder] = None,
     langCode: Option[nt.LangCode] = None,
     emojiStatus: Option[tl.EmojiStatus] = None,
@@ -70,3 +68,15 @@ object User:
     sendPaidMessagesStars: Option[nt.SendPaidMessagesStars] = None
   ) extends stelegram.tl.core.platform.identity.users.User:
     val constructorId: nt.ConstructorId = nt.ConstructorId(829899656)
+
+  object User:
+
+    /** flags.14 controls bot, bot_info_version. */
+    enum BotInfo:
+      case Absent
+      case Present(botInfoVersion: nt.BotInfoVersion)
+
+    /** flags.18 controls restricted, restriction_reason. */
+    enum Restrictions:
+      case Absent
+      case Present(restrictionReason: Vector[tl.RestrictionReason])

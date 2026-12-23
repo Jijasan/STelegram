@@ -29,12 +29,18 @@ object ChatFull:
     ttlPeriod: Option[nt.TtlPeriod] = None,
     groupcallDefaultJoinAs: Option[tl.Peer] = None,
     themeEmoticon: Option[nt.ThemeEmoticon] = None,
-    requestsPending: Option[nt.RequestsPending] = None,
-    recentRequesters: Option[Vector[nt.RecentRequesters]] = None,
+    joinRequests: ChatFull.JoinRequests = ChatFull.JoinRequests.Absent,
     availableReactions: Option[tl.ChatReactions] = None,
     reactionsLimit: Option[nt.ReactionsLimit] = None
   ) extends stelegram.tl.core.chats.groups.ChatFull:
     val constructorId: nt.ConstructorId = nt.ConstructorId(640893467)
+
+  object ChatFull:
+
+    /** flags.17 controls requests_pending, recent_requesters. */
+    enum JoinRequests:
+      case Absent
+      case Present(requestsPending: nt.RequestsPending, recentRequesters: Vector[nt.RecentRequesters])
 
   /** [Telegram TL constructor · channelFull](https://core.telegram.org/constructor/channelFull) */
   final case class ChannelFull(
@@ -63,8 +69,7 @@ object ChatFull:
     about: nt.About,
     participantsCount: Option[nt.ParticipantsCount] = None,
     adminsCount: Option[nt.AdminsCount] = None,
-    kickedCount: Option[nt.KickedCount] = None,
-    bannedCount: Option[nt.BannedCount] = None,
+    removals: ChannelFull.Removals = ChannelFull.Removals.Absent,
     onlineCount: Option[nt.OnlineCount] = None,
     readInboxMaxId: nt.ReadInboxMaxId,
     readOutboxMaxId: nt.ReadOutboxMaxId,
@@ -73,8 +78,7 @@ object ChatFull:
     notifySettings: tl.PeerNotifySettings,
     exportedInvite: Option[tl.ExportedChatInvite] = None,
     botInfo: Vector[tl.BotInfo],
-    migratedFromChatId: Option[nt.MigratedFromChatId] = None,
-    migratedFromMaxId: Option[nt.MigratedFromMaxId] = None,
+    migration: ChannelFull.Migration = ChannelFull.Migration.Absent,
     pinnedMsgId: Option[nt.PinnedMsgId] = None,
     stickerset: Option[tl.StickerSet] = None,
     availableMinId: Option[nt.AvailableMinId] = None,
@@ -90,8 +94,7 @@ object ChatFull:
     pendingSuggestions: Option[Vector[nt.PendingSuggestions]] = None,
     groupcallDefaultJoinAs: Option[tl.Peer] = None,
     themeEmoticon: Option[nt.ThemeEmoticon] = None,
-    requestsPending: Option[nt.RequestsPending] = None,
-    recentRequesters: Option[Vector[nt.RecentRequesters]] = None,
+    joinRequests: ChannelFull.JoinRequests = ChannelFull.JoinRequests.Absent,
     defaultSendAs: Option[tl.Peer] = None,
     availableReactions: Option[tl.ChatReactions] = None,
     reactionsLimit: Option[nt.ReactionsLimit] = None,
@@ -106,3 +109,20 @@ object ChatFull:
     mainTab: Option[tl.ProfileTab] = None
   ) extends stelegram.tl.core.chats.groups.ChatFull:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-455036259)
+
+  object ChannelFull:
+
+    /** flags.2 controls kicked_count, banned_count. */
+    enum Removals:
+      case Absent
+      case Present(kickedCount: nt.KickedCount, bannedCount: nt.BannedCount)
+
+    /** flags.4 controls migrated_from_chat_id, migrated_from_max_id. */
+    enum Migration:
+      case Absent
+      case Present(migratedFromChatId: nt.MigratedFromChatId, migratedFromMaxId: nt.MigratedFromMaxId)
+
+    /** flags.28 controls requests_pending, recent_requesters. */
+    enum JoinRequests:
+      case Absent
+      case Present(requestsPending: nt.RequestsPending, recentRequesters: Vector[nt.RecentRequesters])

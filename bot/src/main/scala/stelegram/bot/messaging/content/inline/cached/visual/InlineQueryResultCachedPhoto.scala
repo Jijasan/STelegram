@@ -11,19 +11,45 @@ import stelegram.types as nt
 
 /** [Telegram Bot API · InlineQueryResultCachedPhoto](https://core.telegram.org/bots/api#inlinequeryresultcachedphoto) */
 final case class InlineQueryResultCachedPhoto(
-  `type`: "photo" = "photo",
   id: nt.InlineQueryResultCachedPhotoId,
   photoFileId: nt.PhotoFileId,
+  `type`: "photo" = "photo",
   title: Option[nt.Title] = None,
   description: Option[nt.Description] = None,
-  caption: Option[nt.Caption] = None,
-  parseMode: Option[nt.ParseMode] = None,
-  captionEntities: Vector[MessageEntity] = Vector.empty,
-  showCaptionAboveMedia: Option[nt.ShowCaptionAboveMedia] = None,
-  replyMarkup: Option[InlineKeyboardMarkup] = None,
-  inputMessageContent: Option[InputMessageContent] = None
+  replyMarkup: Option[bot.InlineKeyboardMarkup] = None,
+  inputMessageContent: Option[bot.InputMessageContent] = None,
+  caption: bot.InputCaption = bot.InputCaption.Omitted
 )
 
 object InlineQueryResultCachedPhoto:
+  private final case class Wire(
+    `type`: "photo",
+    id: nt.InlineQueryResultCachedPhotoId,
+    photoFileId: nt.PhotoFileId,
+    title: Option[nt.Title],
+    description: Option[nt.Description],
+    caption: Option[nt.Caption],
+    parseMode: Option[nt.ParseMode],
+    captionEntities: Vector[bot.MessageEntity],
+    showCaptionAboveMedia: Option[nt.ShowCaptionAboveMedia],
+    replyMarkup: Option[bot.InlineKeyboardMarkup],
+    inputMessageContent: Option[bot.InputMessageContent]
+  )
+
   private given captionEntitiesEncoder: Encoder[Vector[MessageEntity]] = stelegram.OptionalVector.encoder
-  given encoder: Encoder.AsObject[InlineQueryResultCachedPhoto] = ConfiguredEncoder.derived
+  given encoder: Encoder.AsObject[InlineQueryResultCachedPhoto] =
+    ConfiguredEncoder.derived[Wire].contramapObject { value =>
+      Wire(
+        `type` = value.`type`,
+        id = value.id,
+        photoFileId = value.photoFileId,
+        title = value.title,
+        description = value.description,
+        caption = value.caption.content,
+        parseMode = value.caption.formatting.parseMode,
+        captionEntities = value.caption.formatting.entities,
+        showCaptionAboveMedia = value.caption.above,
+        replyMarkup = value.replyMarkup,
+        inputMessageContent = value.inputMessageContent
+      )
+    }

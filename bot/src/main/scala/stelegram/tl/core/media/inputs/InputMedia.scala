@@ -18,23 +18,35 @@ object InputMedia:
   /** [Telegram TL constructor · inputMediaUploadedPhoto](https://core.telegram.org/constructor/inputMediaUploadedPhoto) */
   final case class InputMediaUploadedPhoto(
     spoiler: nt.Spoiler = nt.Spoiler(false),
-    livePhoto: nt.LivePhoto = nt.LivePhoto(false),
+    livePhoto: InputMediaUploadedPhoto.LivePhoto = InputMediaUploadedPhoto.LivePhoto.Absent,
     file: tl.InputFile,
     stickers: Option[Vector[tl.InputDocument]] = None,
-    ttlSeconds: Option[nt.TtlSeconds] = None,
-    video: Option[tl.InputDocument] = None
+    ttlSeconds: Option[nt.TtlSeconds] = None
   ) extends stelegram.tl.core.media.inputs.InputMedia:
     val constructorId: nt.ConstructorId = nt.ConstructorId(2105767386)
+
+  object InputMediaUploadedPhoto:
+
+    /** flags.3 controls live_photo, video. */
+    enum LivePhoto:
+      case Absent
+      case Present(video: tl.InputDocument)
 
   /** [Telegram TL constructor · inputMediaPhoto](https://core.telegram.org/constructor/inputMediaPhoto) */
   final case class InputMediaPhoto(
     spoiler: nt.Spoiler = nt.Spoiler(false),
-    livePhoto: nt.LivePhoto = nt.LivePhoto(false),
+    livePhoto: InputMediaPhoto.LivePhoto = InputMediaPhoto.LivePhoto.Absent,
     id: tl.InputPhoto,
-    ttlSeconds: Option[nt.TtlSeconds] = None,
-    video: Option[tl.InputDocument] = None
+    ttlSeconds: Option[nt.TtlSeconds] = None
   ) extends stelegram.tl.core.media.inputs.InputMedia:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-475053004)
+
+  object InputMediaPhoto:
+
+    /** flags.2 controls live_photo, video. */
+    enum LivePhoto:
+      case Absent
+      case Present(video: tl.InputDocument)
 
   /** [Telegram TL constructor · inputMediaGeoPoint](https://core.telegram.org/constructor/inputMediaGeoPoint) */
   final case class InputMediaGeoPoint(
@@ -142,11 +154,17 @@ object InputMedia:
     poll: tl.Poll,
     correctAnswers: Option[Vector[nt.CorrectAnswers]] = None,
     attachedMedia: Option[tl.InputMedia] = None,
-    solution: Option[nt.Solution] = None,
-    solutionEntities: Option[Vector[tl.MessageEntity]] = None,
+    explanation: InputMediaPoll.Explanation = InputMediaPoll.Explanation.Absent,
     solutionMedia: Option[tl.InputMedia] = None
   ) extends stelegram.tl.core.media.inputs.InputMedia:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-2009448184)
+
+  object InputMediaPoll:
+
+    /** flags.1 controls solution, solution_entities. */
+    enum Explanation:
+      case Absent
+      case Present(solution: nt.Solution, solutionEntities: Vector[tl.MessageEntity])
 
   /** [Telegram TL constructor · inputMediaDice](https://core.telegram.org/constructor/inputMediaDice) */
   final case class InputMediaDice(

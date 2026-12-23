@@ -4,7 +4,7 @@ import io.circe.Json
 import io.circe.syntax.*
 import munit.CatsEffectSuite
 import scala.compiletime.testing.typeChecks
-import stelegram.bot.MessageContent
+import stelegram.bot.{MessageContent, MessageEntity}
 import stelegram.bot.MessageContent.*
 import stelegram.types as nt
 
@@ -56,7 +56,7 @@ class MessageContentSuite extends CatsEffectSuite:
     read(text).content match
       case Text(value, entities, Some(_)) =>
         assertEquals(value, nt.Text("Hi"))
-        assertEquals(entities.map(_.`type`.value), Vector("bold"))
+        assertEquals(entities.map(_.kind), Vector(MessageEntity.Kind.Bold))
       case other => fail(s"Wrong text payload $other")
     assert(read(drawing).content.isInstanceOf[Sticker])
     assert(decode(text.deepMerge(drawing)).isLeft)

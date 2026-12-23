@@ -11,17 +11,41 @@ import stelegram.types as nt
 
 /** [Telegram Bot API · InlineQueryResultCachedVoice](https://core.telegram.org/bots/api#inlinequeryresultcachedvoice) */
 final case class InlineQueryResultCachedVoice(
-  `type`: "voice" = "voice",
   id: nt.InlineQueryResultCachedVoiceId,
   voiceFileId: nt.VoiceFileId,
   title: nt.Title,
+  `type`: "voice" = "voice",
   caption: Option[nt.Caption] = None,
-  parseMode: Option[nt.ParseMode] = None,
-  captionEntities: Vector[MessageEntity] = Vector.empty,
-  replyMarkup: Option[InlineKeyboardMarkup] = None,
-  inputMessageContent: Option[InputMessageContent] = None
+  replyMarkup: Option[bot.InlineKeyboardMarkup] = None,
+  inputMessageContent: Option[bot.InputMessageContent] = None,
+  captionFormat: bot.TextFormat[nt.ParseMode] = bot.TextFormat.Plain
 )
 
 object InlineQueryResultCachedVoice:
+  private final case class Wire(
+    `type`: "voice",
+    id: nt.InlineQueryResultCachedVoiceId,
+    voiceFileId: nt.VoiceFileId,
+    title: nt.Title,
+    caption: Option[nt.Caption],
+    parseMode: Option[nt.ParseMode],
+    captionEntities: Vector[bot.MessageEntity],
+    replyMarkup: Option[bot.InlineKeyboardMarkup],
+    inputMessageContent: Option[bot.InputMessageContent]
+  )
+
   private given captionEntitiesEncoder: Encoder[Vector[MessageEntity]] = stelegram.OptionalVector.encoder
-  given encoder: Encoder.AsObject[InlineQueryResultCachedVoice] = ConfiguredEncoder.derived
+  given encoder: Encoder.AsObject[InlineQueryResultCachedVoice] =
+    ConfiguredEncoder.derived[Wire].contramapObject { value =>
+      Wire(
+        `type` = value.`type`,
+        id = value.id,
+        voiceFileId = value.voiceFileId,
+        title = value.title,
+        caption = value.caption,
+        parseMode = value.captionFormat.parseMode,
+        captionEntities = value.captionFormat.entities,
+        replyMarkup = value.replyMarkup,
+        inputMessageContent = value.inputMessageContent
+      )
+    }

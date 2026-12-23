@@ -12,13 +12,31 @@ import stelegram.types as nt
 /** [Telegram Bot API · InputChecklist](https://core.telegram.org/bots/api#inputchecklist) */
 final case class InputChecklist(
   title: nt.Title,
-  parseMode: Option[nt.ParseMode] = None,
-  titleEntities: Vector[MessageEntity] = Vector.empty,
-  tasks: Vector[InputChecklistTask],
+  tasks: Vector[bot.InputChecklistTask],
   othersCanAddTasks: Option[nt.OthersCanAddTasks] = None,
-  othersCanMarkTasksAsDone: Option[nt.OthersCanMarkTasksAsDone] = None
+  othersCanMarkTasksAsDone: Option[nt.OthersCanMarkTasksAsDone] = None,
+  titleFormat: bot.TextFormat[nt.ParseMode] = bot.TextFormat.Plain
 )
 
 object InputChecklist:
+  private final case class Wire(
+    title: nt.Title,
+    parseMode: Option[nt.ParseMode],
+    titleEntities: Vector[bot.MessageEntity],
+    tasks: Vector[bot.InputChecklistTask],
+    othersCanAddTasks: Option[nt.OthersCanAddTasks],
+    othersCanMarkTasksAsDone: Option[nt.OthersCanMarkTasksAsDone]
+  )
+
   private given titleEntitiesEncoder: Encoder[Vector[MessageEntity]] = stelegram.OptionalVector.encoder
-  given encoder: Encoder.AsObject[InputChecklist] = ConfiguredEncoder.derived
+  given encoder: Encoder.AsObject[InputChecklist] =
+    ConfiguredEncoder.derived[Wire].contramapObject { value =>
+      Wire(
+        title = value.title,
+        parseMode = value.titleFormat.parseMode,
+        titleEntities = value.titleFormat.entities,
+        tasks = value.tasks,
+        othersCanAddTasks = value.othersCanAddTasks,
+        othersCanMarkTasksAsDone = value.othersCanMarkTasksAsDone
+      )
+    }

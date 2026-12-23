@@ -12,10 +12,15 @@ object PasswordInputSettings:
 
   /** [Telegram TL constructor · account.passwordInputSettings](https://core.telegram.org/constructor/account.passwordInputSettings) */
   final case class PasswordInputSettings(
-    newAlgo: Option[tl.PasswordKdfAlgo] = None,
-    newPasswordHash: Option[nt.NewPasswordHash] = None,
-    hint: Option[nt.Hint] = None,
+    newPassword: PasswordInputSettings.NewPassword = PasswordInputSettings.NewPassword.Absent,
     email: Option[nt.Email] = None,
     newSecureSettings: Option[tl.SecureSecretSettings] = None
   ) extends stelegram.tl.namespaces.access.account.passwords.PasswordInputSettings:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1036572727)
+
+  object PasswordInputSettings:
+
+    /** flags.0 controls new_algo, new_password_hash, hint. */
+    enum NewPassword:
+      case Absent
+      case Present(newAlgo: tl.PasswordKdfAlgo, newPasswordHash: nt.NewPasswordHash, hint: nt.Hint)

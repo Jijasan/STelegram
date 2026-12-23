@@ -14,63 +14,155 @@ import stelegram.types as nt
 /** [Telegram Bot API · ChatFullInfo](https://core.telegram.org/bots/api#chatfullinfo) */
 final case class ChatFullInfo(
   id: nt.ChatFullInfoId,
-  `type`: nt.Type,
-  title: Option[nt.Title] = None,
-  username: Option[nt.Username] = None,
-  firstName: Option[nt.FirstName] = None,
-  lastName: Option[nt.LastName] = None,
-  isForum: Option[true] = None,
-  isDirectMessages: Option[true] = None,
   accentColorId: nt.AccentColorId,
   maxReactionCount: nt.MaxReactionCount,
-  photo: Option[ChatPhoto] = None,
-  activeUsernames: Vector[nt.ActiveUsernames] = Vector.empty,
-  birthdate: Option[Birthdate] = None,
-  businessIntro: Option[BusinessIntro] = None,
-  businessLocation: Option[BusinessLocation] = None,
-  businessOpeningHours: Option[BusinessOpeningHours] = None,
-  personalChat: Option[Chat] = None,
-  parentChat: Option[Chat] = None,
-  availableReactions: Option[Vector[ReactionType]] = None,
+  acceptedGiftTypes: bot.AcceptedGiftTypes,
+  kind: ChatFullInfo.Kind,
+  photo: Option[bot.ChatPhoto] = None,
+  availableReactions: Option[Vector[bot.ReactionType]] = None,
   backgroundCustomEmojiId: Option[nt.BackgroundCustomEmojiId] = None,
   profileAccentColorId: Option[nt.ProfileAccentColorId] = None,
   profileBackgroundCustomEmojiId: Option[nt.ProfileBackgroundCustomEmojiId] = None,
-  emojiStatusCustomEmojiId: Option[nt.EmojiStatusCustomEmojiId] = None,
-  emojiStatusExpirationDate: Option[nt.EmojiStatusExpirationDate] = None,
-  bio: Option[nt.Bio] = None,
-  hasPrivateForwards: Option[true] = None,
-  hasRestrictedVoiceAndVideoMessages: Option[true] = None,
-  joinToSendMessages: Option[true] = None,
-  joinByRequest: Option[true] = None,
-  description: Option[nt.Description] = None,
-  inviteLink: Option[nt.InviteLink] = None,
-  pinnedMessage: Option[MessageContent] = None,
-  permissions: Option[ChatPermissions] = None,
-  acceptedGiftTypes: AcceptedGiftTypes,
-  canSendPaidMedia: Option[true] = None,
-  slowModeDelay: Option[nt.SlowModeDelay] = None,
-  unrestrictBoostCount: Option[nt.UnrestrictBoostCount] = None,
+  pinnedMessage: Option[bot.MessageContent] = None,
   messageAutoDeleteTime: Option[nt.MessageAutoDeleteTime] = None,
-  hasAggressiveAntiSpamEnabled: Option[true] = None,
   hasHiddenMembers: Option[true] = None,
   hasProtectedContent: Option[true] = None,
   hasVisibleHistory: Option[true] = None,
-  stickerSetName: Option[nt.StickerSetName] = None,
   canSetStickerSet: Option[true] = None,
-  customEmojiStickerSetName: Option[nt.CustomEmojiStickerSetName] = None,
-  linkedChatId: Option[nt.LinkedChatId] = None,
-  location: Option[ChatLocation] = None,
-  rating: Option[UserRating] = None,
-  firstProfileAudio: Option[Audio] = None,
-  uniqueGiftColors: Option[UniqueGiftColors] = None,
+  uniqueGiftColors: Option[bot.UniqueGiftColors] = None,
   paidMessageStarCount: Option[nt.PaidMessageStarCount] = None,
-  guardBot: Option[User] = None,
-  community: Option[Community] = None,
-  tonWalletCard: Option[TonWalletCard] = None,
-  shareTheme: Option[ChatShareTheme] = None
+  guardBot: Option[bot.User] = None,
+  community: Option[bot.Community] = None,
+  shareTheme: Option[bot.ChatShareTheme] = None,
+  emojiStatus: ChatFullInfo.EmojiStatus = ChatFullInfo.EmojiStatus.Unset
 )
 
 object ChatFullInfo:
+  enum Kind:
+    case Private(
+      firstName: Option[nt.FirstName] = None,
+      lastName: Option[nt.LastName] = None,
+      username: Option[nt.Username] = None,
+      activeUsernames: Vector[nt.ActiveUsernames] = Vector.empty,
+      birthdate: Option[bot.Birthdate] = None,
+      businessIntro: Option[bot.BusinessIntro] = None,
+      businessLocation: Option[bot.BusinessLocation] = None,
+      businessOpeningHours: Option[bot.BusinessOpeningHours] = None,
+      personalChat: Option[bot.Chat] = None,
+      bio: Option[nt.Bio] = None,
+      hasPrivateForwards: Option[true] = None,
+      hasRestrictedVoiceAndVideoMessages: Option[true] = None,
+      rating: Option[bot.UserRating] = None,
+      firstProfileAudio: Option[bot.Audio] = None,
+      tonWalletCard: Option[bot.TonWalletCard] = None
+    )
+    case Group(title: Option[nt.Title] = None, description: Option[nt.Description] = None, inviteLink: Option[nt.InviteLink] = None, permissions: Option[bot.ChatPermissions] = None)
+    case Supergroup(
+      title: Option[nt.Title] = None,
+      username: Option[nt.Username] = None,
+      isForum: Option[true] = None,
+      isDirectMessages: Option[true] = None,
+      description: Option[nt.Description] = None,
+      inviteLink: Option[nt.InviteLink] = None,
+      activeUsernames: Vector[nt.ActiveUsernames] = Vector.empty,
+      linkedChatId: Option[nt.LinkedChatId] = None,
+      permissions: Option[bot.ChatPermissions] = None,
+      parentChat: Option[bot.Chat] = None,
+      joinToSendMessages: Option[true] = None,
+      joinByRequest: Option[true] = None,
+      slowModeDelay: Option[nt.SlowModeDelay] = None,
+      unrestrictBoostCount: Option[nt.UnrestrictBoostCount] = None,
+      hasAggressiveAntiSpamEnabled: Option[true] = None,
+      stickerSetName: Option[nt.StickerSetName] = None,
+      customEmojiStickerSetName: Option[nt.CustomEmojiStickerSetName] = None,
+      location: Option[bot.ChatLocation] = None
+    )
+    case Channel(
+      title: Option[nt.Title] = None,
+      username: Option[nt.Username] = None,
+      description: Option[nt.Description] = None,
+      inviteLink: Option[nt.InviteLink] = None,
+      activeUsernames: Vector[nt.ActiveUsernames] = Vector.empty,
+      linkedChatId: Option[nt.LinkedChatId] = None,
+      canSendPaidMedia: Option[true] = None
+    )
+
+  enum EmojiStatus:
+    case Unset
+    case Custom(emojiStatusCustomEmojiId: nt.EmojiStatusCustomEmojiId, emojiStatusExpirationDate: Option[nt.EmojiStatusExpirationDate] = None)
+
+  private final case class Wire(
+    id: nt.ChatFullInfoId,
+    `type`: nt.Type,
+    title: Option[nt.Title],
+    username: Option[nt.Username],
+    firstName: Option[nt.FirstName],
+    lastName: Option[nt.LastName],
+    isForum: Option[true],
+    isDirectMessages: Option[true],
+    accentColorId: nt.AccentColorId,
+    maxReactionCount: nt.MaxReactionCount,
+    photo: Option[bot.ChatPhoto],
+    activeUsernames: Vector[nt.ActiveUsernames],
+    birthdate: Option[bot.Birthdate],
+    businessIntro: Option[bot.BusinessIntro],
+    businessLocation: Option[bot.BusinessLocation],
+    businessOpeningHours: Option[bot.BusinessOpeningHours],
+    personalChat: Option[bot.Chat],
+    parentChat: Option[bot.Chat],
+    availableReactions: Option[Vector[bot.ReactionType]],
+    backgroundCustomEmojiId: Option[nt.BackgroundCustomEmojiId],
+    profileAccentColorId: Option[nt.ProfileAccentColorId],
+    profileBackgroundCustomEmojiId: Option[nt.ProfileBackgroundCustomEmojiId],
+    emojiStatusCustomEmojiId: Option[nt.EmojiStatusCustomEmojiId],
+    emojiStatusExpirationDate: Option[nt.EmojiStatusExpirationDate],
+    bio: Option[nt.Bio],
+    hasPrivateForwards: Option[true],
+    hasRestrictedVoiceAndVideoMessages: Option[true],
+    joinToSendMessages: Option[true],
+    joinByRequest: Option[true],
+    description: Option[nt.Description],
+    inviteLink: Option[nt.InviteLink],
+    pinnedMessage: Option[bot.MessageContent],
+    permissions: Option[bot.ChatPermissions],
+    acceptedGiftTypes: bot.AcceptedGiftTypes,
+    canSendPaidMedia: Option[true],
+    slowModeDelay: Option[nt.SlowModeDelay],
+    unrestrictBoostCount: Option[nt.UnrestrictBoostCount],
+    messageAutoDeleteTime: Option[nt.MessageAutoDeleteTime],
+    hasAggressiveAntiSpamEnabled: Option[true],
+    hasHiddenMembers: Option[true],
+    hasProtectedContent: Option[true],
+    hasVisibleHistory: Option[true],
+    stickerSetName: Option[nt.StickerSetName],
+    canSetStickerSet: Option[true],
+    customEmojiStickerSetName: Option[nt.CustomEmojiStickerSetName],
+    linkedChatId: Option[nt.LinkedChatId],
+    location: Option[bot.ChatLocation],
+    rating: Option[bot.UserRating],
+    firstProfileAudio: Option[bot.Audio],
+    uniqueGiftColors: Option[bot.UniqueGiftColors],
+    paidMessageStarCount: Option[nt.PaidMessageStarCount],
+    guardBot: Option[bot.User],
+    community: Option[bot.Community],
+    tonWalletCard: Option[bot.TonWalletCard],
+    shareTheme: Option[bot.ChatShareTheme]
+  )
+
+  private def readKind(w: Wire): Either[String, Kind] =
+    ((w.`type`.value, w.firstName, w.lastName, w.username, w.activeUsernames, w.birthdate, w.businessIntro, w.businessLocation, w.businessOpeningHours, w.personalChat, w.bio, w.hasPrivateForwards), ((w.hasRestrictedVoiceAndVideoMessages, w.rating, w.firstProfileAudio, w.tonWalletCard, w.title, w.description, w.inviteLink, w.permissions, w.isForum, w.isDirectMessages, w.linkedChatId, w.parentChat), (w.joinToSendMessages, w.joinByRequest, w.slowModeDelay, w.unrestrictBoostCount, w.hasAggressiveAntiSpamEnabled, w.stickerSetName, w.customEmojiStickerSetName, w.location, w.canSendPaidMedia))) match
+      case (("private", firstName, lastName, username, activeUsernames, birthdate, businessIntro, businessLocation, businessOpeningHours, personalChat, bio, hasPrivateForwards), ((hasRestrictedVoiceAndVideoMessages, rating, firstProfileAudio, tonWalletCard, None, None, None, None, None, None, None, None), (None, None, None, None, None, None, None, None, None))) => Right(Kind.Private(firstName, lastName, username, activeUsernames, birthdate, businessIntro, businessLocation, businessOpeningHours, personalChat, bio, hasPrivateForwards, hasRestrictedVoiceAndVideoMessages, rating, firstProfileAudio, tonWalletCard))
+      case (("group", None, None, None, Vector(), None, None, None, None, None, None, None), ((None, None, None, None, title, description, inviteLink, permissions, None, None, None, None), (None, None, None, None, None, None, None, None, None))) => Right(Kind.Group(title, description, inviteLink, permissions))
+      case (("supergroup", None, None, username, activeUsernames, None, None, None, None, None, None, None), ((None, None, None, None, title, description, inviteLink, permissions, isForum, isDirectMessages, linkedChatId, parentChat), (joinToSendMessages, joinByRequest, slowModeDelay, unrestrictBoostCount, hasAggressiveAntiSpamEnabled, stickerSetName, customEmojiStickerSetName, location, None))) => Right(Kind.Supergroup(title, username, isForum, isDirectMessages, description, inviteLink, activeUsernames, linkedChatId, permissions, parentChat, joinToSendMessages, joinByRequest, slowModeDelay, unrestrictBoostCount, hasAggressiveAntiSpamEnabled, stickerSetName, customEmojiStickerSetName, location))
+      case (("channel", None, None, username, activeUsernames, None, None, None, None, None, None, None), ((None, None, None, None, title, description, inviteLink, None, None, None, linkedChatId, None), (None, None, None, None, None, None, None, None, canSendPaidMedia))) => Right(Kind.Channel(title, username, description, inviteLink, activeUsernames, linkedChatId, canSendPaidMedia))
+      case _ => Left("Invalid ChatFullInfo.kind combination")
+
+  private def readEmojiStatus(w: Wire): Either[String, EmojiStatus] =
+    (w.emojiStatusCustomEmojiId, w.emojiStatusExpirationDate) match
+      case (None, None) => Right(EmojiStatus.Unset)
+      case (Some(emojiStatusCustomEmojiId), emojiStatusExpirationDate) => Right(EmojiStatus.Custom(emojiStatusCustomEmojiId, emojiStatusExpirationDate))
+      case _ => Left("Invalid ChatFullInfo.emojiStatus combination")
+
   private given activeUsernamesDecoder: Decoder[Vector[nt.ActiveUsernames]] = stelegram.OptionalVector.decoder
   private final case class Profile(
     id: nt.ChatFullInfoId,
@@ -133,12 +225,42 @@ object ChatFullInfo:
     shareTheme: Option[ChatShareTheme]
   )
 
-  given decoder: Decoder[ChatFullInfo] =
+  private lazy val wireDecoder: Decoder[Wire] =
     (
       ConfiguredDecoder.derived[Profile]: Decoder[Profile],
       ConfiguredDecoder.derived[Settings]: Decoder[Settings]
     ).mapN { (profile, settings) =>
-      profile.into[ChatFullInfo]
+      profile.into[Wire]
         .withFallback(settings)
         .transform
+    }
+  given decoder: Decoder[ChatFullInfo] =
+    wireDecoder.emap { w =>
+      for
+        kind <- readKind(w)
+        emojiStatus <- readEmojiStatus(w)
+      yield ChatFullInfo(
+        w.id,
+        w.accentColorId,
+        w.maxReactionCount,
+        w.acceptedGiftTypes,
+        kind,
+        w.photo,
+        w.availableReactions,
+        w.backgroundCustomEmojiId,
+        w.profileAccentColorId,
+        w.profileBackgroundCustomEmojiId,
+        w.pinnedMessage,
+        w.messageAutoDeleteTime,
+        w.hasHiddenMembers,
+        w.hasProtectedContent,
+        w.hasVisibleHistory,
+        w.canSetStickerSet,
+        w.uniqueGiftColors,
+        w.paidMessageStarCount,
+        w.guardBot,
+        w.community,
+        w.shareTheme,
+        emojiStatus
+      )
     }

@@ -12,13 +12,27 @@ import stelegram.types as nt
 /** [Telegram Bot API · InputTextMessageContent](https://core.telegram.org/bots/api#inputtextmessagecontent) */
 final case class InputTextMessageContent(
   messageText: nt.MessageText,
-  parseMode: Option[nt.ParseMode] = None,
-  entities: Vector[MessageEntity] = Vector.empty,
-  linkPreviewOptions: Option[LinkPreviewOptions] = None
+  linkPreviewOptions: Option[bot.LinkPreviewOptions] = None,
+  format: bot.TextFormat[nt.ParseMode] = bot.TextFormat.Plain
 )
 
 object InputTextMessageContent:
+  private final case class Wire(
+    messageText: nt.MessageText,
+    parseMode: Option[nt.ParseMode],
+    entities: Vector[bot.MessageEntity],
+    linkPreviewOptions: Option[bot.LinkPreviewOptions]
+  )
+
   export InputMessageContent.{encoder as inputMessageContentEncoder}
 
   private given entitiesEncoder: Encoder[Vector[MessageEntity]] = stelegram.OptionalVector.encoder
-  given encoder: Encoder.AsObject[InputTextMessageContent] = ConfiguredEncoder.derived
+  given encoder: Encoder.AsObject[InputTextMessageContent] =
+    ConfiguredEncoder.derived[Wire].contramapObject { value =>
+      Wire(
+        messageText = value.messageText,
+        parseMode = value.format.parseMode,
+        entities = value.format.entities,
+        linkPreviewOptions = value.linkPreviewOptions
+      )
+    }

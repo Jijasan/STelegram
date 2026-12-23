@@ -14,25 +14,82 @@ final case class InputInvoiceMessageContent(
   title: nt.Title,
   description: nt.Description,
   payload: nt.Payload,
-  providerToken: Option[nt.ProviderToken] = None,
   currency: nt.Currency,
-  prices: Vector[LabeledPrice],
-  maxTipAmount: Option[nt.MaxTipAmount] = None,
-  suggestedTipAmounts: Vector[nt.SuggestedTipAmounts] = Vector.empty,
+  prices: Vector[bot.LabeledPrice],
+  providerToken: Option[nt.ProviderToken] = None,
   providerData: Option[nt.ProviderData] = None,
-  photoUrl: Option[nt.PhotoUrl] = None,
-  photoSize: Option[nt.PhotoSize] = None,
-  photoWidth: Option[nt.PhotoWidth] = None,
-  photoHeight: Option[nt.PhotoHeight] = None,
   needName: Option[nt.NeedName] = None,
   needPhoneNumber: Option[nt.NeedPhoneNumber] = None,
   needEmail: Option[nt.NeedEmail] = None,
   needShippingAddress: Option[nt.NeedShippingAddress] = None,
   sendPhoneNumberToProvider: Option[nt.SendPhoneNumberToProvider] = None,
   sendEmailToProvider: Option[nt.SendEmailToProvider] = None,
-  isFlexible: Option[nt.IsFlexible] = None
+  isFlexible: Option[nt.IsFlexible] = None,
+  photo: InputInvoiceMessageContent.Photo = InputInvoiceMessageContent.Photo.Omitted,
+  tips: InputInvoiceMessageContent.Tips = InputInvoiceMessageContent.Tips.Disabled
 )
 
 object InputInvoiceMessageContent:
+  enum Photo:
+    case Omitted
+    case Image(photoUrl: nt.PhotoUrl, photoSize: Option[nt.PhotoSize] = None, photoWidth: Option[nt.PhotoWidth] = None, photoHeight: Option[nt.PhotoHeight] = None)
+
+  enum Tips:
+    case Disabled
+    case Enabled(maxTipAmount: nt.MaxTipAmount, suggestedTipAmounts: Vector[nt.SuggestedTipAmounts] = Vector.empty)
+
+  private final case class Wire(
+    title: nt.Title,
+    description: nt.Description,
+    payload: nt.Payload,
+    providerToken: Option[nt.ProviderToken],
+    currency: nt.Currency,
+    prices: Vector[bot.LabeledPrice],
+    maxTipAmount: Option[nt.MaxTipAmount],
+    suggestedTipAmounts: Vector[nt.SuggestedTipAmounts],
+    providerData: Option[nt.ProviderData],
+    photoUrl: Option[nt.PhotoUrl],
+    photoSize: Option[nt.PhotoSize],
+    photoWidth: Option[nt.PhotoWidth],
+    photoHeight: Option[nt.PhotoHeight],
+    needName: Option[nt.NeedName],
+    needPhoneNumber: Option[nt.NeedPhoneNumber],
+    needEmail: Option[nt.NeedEmail],
+    needShippingAddress: Option[nt.NeedShippingAddress],
+    sendPhoneNumberToProvider: Option[nt.SendPhoneNumberToProvider],
+    sendEmailToProvider: Option[nt.SendEmailToProvider],
+    isFlexible: Option[nt.IsFlexible]
+  )
+
   private given suggestedTipAmountsEncoder: Encoder[Vector[nt.SuggestedTipAmounts]] = stelegram.OptionalVector.encoder
-  given encoder: Encoder.AsObject[InputInvoiceMessageContent] = ConfiguredEncoder.derived
+  given encoder: Encoder.AsObject[InputInvoiceMessageContent] =
+    ConfiguredEncoder.derived[Wire].contramapObject { value =>
+      val (photoUrl, photoSize, photoWidth, photoHeight) = value.photo match
+        case Photo.Omitted => (None, None, None, None)
+        case Photo.Image(photoUrl, photoSize, photoWidth, photoHeight) => (Some(photoUrl), photoSize, photoWidth, photoHeight)
+      val (maxTipAmount, suggestedTipAmounts) = value.tips match
+        case Tips.Disabled => (None, Vector.empty)
+        case Tips.Enabled(maxTipAmount, suggestedTipAmounts) => (Some(maxTipAmount), suggestedTipAmounts)
+      Wire(
+        title = value.title,
+        description = value.description,
+        payload = value.payload,
+        providerToken = value.providerToken,
+        currency = value.currency,
+        prices = value.prices,
+        maxTipAmount = maxTipAmount,
+        suggestedTipAmounts = suggestedTipAmounts,
+        providerData = value.providerData,
+        photoUrl = photoUrl,
+        photoSize = photoSize,
+        photoWidth = photoWidth,
+        photoHeight = photoHeight,
+        needName = value.needName,
+        needPhoneNumber = value.needPhoneNumber,
+        needEmail = value.needEmail,
+        needShippingAddress = value.needShippingAddress,
+        sendPhoneNumberToProvider = value.sendPhoneNumberToProvider,
+        sendEmailToProvider = value.sendEmailToProvider,
+        isFlexible = value.isFlexible
+      )
+    }

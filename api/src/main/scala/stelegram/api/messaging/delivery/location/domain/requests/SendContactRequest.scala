@@ -16,8 +16,6 @@ final case class SendContactRequest(
   firstName: nt.FirstName,
   businessConnectionId: Option[nt.BusinessConnectionId] = None,
   chatId: Option[nt.ChatId | nt.ChatIdString] = None,
-  messageThreadId: Option[nt.MessageThreadId] = None,
-  directMessagesTopicId: Option[nt.TopicId] = None,
   ephemeralMessageParameters: Option[bot.EphemeralMessageParameters] = None,
   lastName: Option[nt.LastName] = None,
   vcard: Option[nt.Vcard] = None,
@@ -27,10 +25,51 @@ final case class SendContactRequest(
   messageEffectId: Option[nt.EffectId] = None,
   suggestedPostParameters: Option[bot.SuggestedPostParameters] = None,
   replyParameters: Option[bot.ReplyParameters] = None,
-  replyMarkup: Option[bot.InlineKeyboardMarkup | bot.ReplyKeyboardMarkup | bot.ReplyKeyboardRemove | bot.ForceReply] = None
+  replyMarkup: Option[bot.InlineKeyboardMarkup | bot.ReplyKeyboardMarkup | bot.ReplyKeyboardRemove | bot.ForceReply] = None,
+  topic: bot.DeliveryTopic = bot.DeliveryTopic.Default
 )
 
 object SendContactRequest:
-  given encoder: Encoder.AsObject[SendContactRequest] = ConfiguredEncoder.derived
+  private final case class Wire(
+    phoneNumber: nt.PhoneNumber,
+    firstName: nt.FirstName,
+    businessConnectionId: Option[nt.BusinessConnectionId],
+    chatId: Option[nt.ChatId | nt.ChatIdString],
+    messageThreadId: Option[nt.MessageThreadId],
+    directMessagesTopicId: Option[nt.TopicId],
+    ephemeralMessageParameters: Option[bot.EphemeralMessageParameters],
+    lastName: Option[nt.LastName],
+    vcard: Option[nt.Vcard],
+    disableNotification: Option[nt.DisableNotification],
+    protectContent: Option[nt.ProtectContent],
+    allowPaidBroadcast: Option[nt.AllowPaidBroadcast],
+    messageEffectId: Option[nt.EffectId],
+    suggestedPostParameters: Option[bot.SuggestedPostParameters],
+    replyParameters: Option[bot.ReplyParameters],
+    replyMarkup: Option[bot.InlineKeyboardMarkup | bot.ReplyKeyboardMarkup | bot.ReplyKeyboardRemove | bot.ForceReply]
+  )
+
+  given encoder: Encoder.AsObject[SendContactRequest] =
+    ConfiguredEncoder.derived[Wire].contramapObject { value =>
+      Wire(
+        phoneNumber = value.phoneNumber,
+        firstName = value.firstName,
+        businessConnectionId = value.businessConnectionId,
+        chatId = value.chatId,
+        messageThreadId = value.topic.threadId,
+        directMessagesTopicId = value.topic.directId,
+        ephemeralMessageParameters = value.ephemeralMessageParameters,
+        lastName = value.lastName,
+        vcard = value.vcard,
+        disableNotification = value.disableNotification,
+        protectContent = value.protectContent,
+        allowPaidBroadcast = value.allowPaidBroadcast,
+        messageEffectId = value.messageEffectId,
+        suggestedPostParameters = value.suggestedPostParameters,
+        replyParameters = value.replyParameters,
+        replyMarkup = value.replyMarkup
+      )
+    }
   given method: BotMethod[SendContactRequest, SendContactResponse] =
-    BotMethod(nt.BotMethodName("sendContact"))
+    BotMethod(nt.BotMethodName("sendContact"),
+      validate = r => BotMethod.destination(r.chatId, r.ephemeralMessageParameters, r.replyParameters))

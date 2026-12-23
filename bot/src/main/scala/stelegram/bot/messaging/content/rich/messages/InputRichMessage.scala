@@ -11,14 +11,39 @@ import stelegram.types as nt
 
 /** [Telegram Bot API · InputRichMessage](https://core.telegram.org/bots/api#inputrichmessage) */
 final case class InputRichMessage(
-  blocks: Option[Vector[InputRichBlock]] = None,
-  html: Option[nt.Html] = None,
-  markdown: Option[nt.Markdown] = None,
-  media: Vector[InputRichMessageMedia] = Vector.empty,
+  content: InputRichMessage.Content,
   isRtl: Option[nt.IsRtl] = None,
   skipEntityDetection: Option[nt.SkipEntityDetection] = None
 )
 
 object InputRichMessage:
+  enum Content:
+    case Blocks(blocks: Vector[bot.InputRichBlock])
+    case Html(html: nt.Html, media: Vector[bot.InputRichMessageMedia] = Vector.empty)
+    case Markdown(markdown: nt.Markdown, media: Vector[bot.InputRichMessageMedia] = Vector.empty)
+
+  private final case class Wire(
+    blocks: Option[Vector[bot.InputRichBlock]],
+    html: Option[nt.Html],
+    markdown: Option[nt.Markdown],
+    media: Vector[bot.InputRichMessageMedia],
+    isRtl: Option[nt.IsRtl],
+    skipEntityDetection: Option[nt.SkipEntityDetection]
+  )
+
   private given mediaEncoder: Encoder[Vector[InputRichMessageMedia]] = stelegram.OptionalVector.encoder
-  given encoder: Encoder.AsObject[InputRichMessage] = ConfiguredEncoder.derived
+  given encoder: Encoder.AsObject[InputRichMessage] =
+    ConfiguredEncoder.derived[Wire].contramapObject { value =>
+      val (blocks, html, media, markdown) = value.content match
+        case Content.Blocks(blocks) => (Some(blocks), None, Vector.empty, None)
+        case Content.Html(html, media) => (None, Some(html), media, None)
+        case Content.Markdown(markdown, media) => (None, None, media, Some(markdown))
+      Wire(
+        blocks = blocks,
+        html = html,
+        markdown = markdown,
+        media = media,
+        isRtl = value.isRtl,
+        skipEntityDetection = value.skipEntityDetection
+      )
+    }

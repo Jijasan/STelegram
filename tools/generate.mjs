@@ -5,6 +5,8 @@ import { miniApps } from '../mini-app/generate.mjs'
 import { botType, camel, emptyVector, member, readMethods } from './method-schema.mjs'
 import { botCodecs, codecImports } from './bot-codecs.mjs'
 import { keyboardButton, keyboardButtonPollType } from './keyboard-buttons.mjs'
+import { tlFields } from './options/tl.mjs'
+import { constrained } from './options/project.mjs'
 import { updates } from './updates/generate.mjs'
 import { messages } from './updates/message.mjs'
 import { family, folderFor, miniFamily, scalarDirectory, scalarFolders, tlFamily } from './layout.mjs'
@@ -174,8 +176,9 @@ function botApi() {
         const type = optional && !empty ? 'Option[' + t + ']' : t
         const value = botType(type) + (empty ? ' = Vector.empty' : optional ? ' = None' : constant ? ' = ' + t : '')
         const id = ident(member(strip(key)))
-        model.fields.push({ key: strip(key), id, type, emptyVector: empty })
-        return id + ': ' + value
+        const declaration = id + ': ' + value
+        model.fields.push({ key: strip(key), id, type, emptyVector: empty, declaration })
+        return declaration
       })
       if (name === 'Message') {
         model.message = messages(model.fields, fields, params)
@@ -207,10 +210,14 @@ function emitBotModels(models, version, codecs) {
     const custom = name === 'KeyboardButton' ? keyboardButton(fields, params)
       : name === 'KeyboardButtonPollType' ? keyboardButtonPollType(fields) : undefined
     const instances = custom ? [] : codecs.model(name)
+    const projected = !custom && !message && fields.length
+      ? constrained(name, fields.map(({ declaration }) => declaration
+        .replace(/(?<![.\w])\w+/g, n => models.has(n) || n === 'MessageContent' ? 'bot.' + n : n)), instances)
+      : undefined
     emit('bot', botType(name), reference,
       '/** [Telegram Bot API · ' + name + '](https://core.telegram.org/bots/api#' + name.toLowerCase() + ') */',
-      ...(custom ?? lines),
-      ...(instances.length ? ['', ...(name === 'RichText' || message ? [] : ['object ' + botType(name) + ':']), ...instances] : []))
+      ...(custom ?? projected ?? lines),
+      ...(!projected && instances.length ? ['', ...(name === 'RichText' || message ? [] : ['object ' + botType(name) + ':']), ...instances] : []))
   }
 }
 
@@ -260,18 +267,21 @@ function clientApi() {
     for (const c of cases) {
       const pred = c.predicate.split('.').pop()
       const variant = ident(pred[0].toUpperCase() + pred.slice(1))
-      const fields = c.params.filter(p => p.type !== '#').map(p => {
+      const members = c.params.filter(p => p.type !== '#').map(p => {
         const flag = p.type.match(/^\w+\.\d+\?(.+)$/)
         const t = fieldType(flag?.[1] === 'true' ? 'Bool' : flag?.[1] ?? p.type, type, p.name)
         const value = !flag ? t : flag[1] === 'true' ? t + ' = ' + t + '(false)' : 'Option[' + t + '] = None'
-        return ident(camel(p.name)) + ': ' + value
+        const id = ident(camel(p.name))
+        return { key: p.name, id, type: t, bit: flag && p.type.split('?')[0],
+          marker: flag?.[1] === 'true', declaration: id + ': ' + value }
       })
+      const { declarations: fields, companion } = tlFields(c.predicate, variant, members)
       const decl = fields.length ? 'final case class ' + variant + params(fields, '  ') : 'case object ' + variant
       lines.push('', '  /** [Telegram TL constructor · ' + c.predicate + '](https://core.telegram.org/constructor/' + c.predicate + ') */',
         '  ' + decl + ' extends stelegram.tl.' +
           (parts.length ? 'namespaces.' + tlFamily(parts[0]) : 'core.' + family(name)) +
           folderFor(pkg, name).replaceAll('/', '.') + '.' + name + ':',
-        '    ' + idValue(c.id))
+        '    ' + idValue(c.id), ...companion)
     }
     emit(pkg, name, reference, ...lines)
   }

@@ -99,10 +99,16 @@ object PageBlock:
   final case class PageBlockPhoto(
     photoId: nt.PhotoId,
     caption: tl.PageCaption,
-    url: Option[nt.Url] = None,
-    webpageId: Option[nt.WebPageId] = None
+    link: PageBlockPhoto.Link = PageBlockPhoto.Link.Absent
   ) extends stelegram.tl.core.messaging.content.rich.pages.PageBlock:
     val constructorId: nt.ConstructorId = nt.ConstructorId(391759200)
+
+  object PageBlockPhoto:
+
+    /** flags.0 controls url, webpage_id. */
+    enum Link:
+      case Absent
+      case Present(url: nt.Url, webpageId: nt.WebPageId)
 
   /** [Telegram TL constructor · pageBlockVideo](https://core.telegram.org/constructor/pageBlockVideo) */
   final case class PageBlockVideo(
@@ -126,11 +132,17 @@ object PageBlock:
     url: Option[nt.Url] = None,
     html: Option[nt.Html] = None,
     posterPhotoId: Option[nt.PosterPhotoId] = None,
-    w: Option[nt.W] = None,
-    h: Option[nt.H] = None,
+    size: PageBlockEmbed.Size = PageBlockEmbed.Size.Absent,
     caption: tl.PageCaption
   ) extends stelegram.tl.core.messaging.content.rich.pages.PageBlock:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1468953147)
+
+  object PageBlockEmbed:
+
+    /** flags.5 controls w, h. */
+    enum Size:
+      case Absent
+      case Present(w: nt.W, h: nt.H)
 
   /** [Telegram TL constructor · pageBlockEmbedPost](https://core.telegram.org/constructor/pageBlockEmbedPost) */
   final case class PageBlockEmbedPost(

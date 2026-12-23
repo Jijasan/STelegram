@@ -12,12 +12,43 @@ import stelegram.types as nt
 /** [Telegram Bot API · RichBlockListItem](https://core.telegram.org/bots/api#richblocklistitem) */
 final case class RichBlockListItem(
   label: nt.Label,
-  blocks: Vector[RichBlock],
-  hasCheckbox: Option[true] = None,
-  isChecked: Option[true] = None,
+  blocks: Vector[bot.RichBlock],
   value: Option[nt.Value] = None,
-  `type`: Option[nt.Type] = None
+  `type`: Option[nt.Type] = None,
+  checkbox: RichBlockListItem.Checkbox = RichBlockListItem.Checkbox.Absent
 )
 
 object RichBlockListItem:
-  given decoder: Decoder[RichBlockListItem] = ConfiguredDecoder.derived
+  enum Checkbox:
+    case Absent
+    case Unchecked
+    case Checked
+
+  private final case class Wire(
+    label: nt.Label,
+    blocks: Vector[bot.RichBlock],
+    hasCheckbox: Option[true],
+    isChecked: Option[true],
+    value: Option[nt.Value],
+    `type`: Option[nt.Type]
+  )
+
+  private def readCheckbox(w: Wire): Either[String, Checkbox] =
+    (w.hasCheckbox, w.isChecked) match
+      case (None, None) => Right(Checkbox.Absent)
+      case (Some(true), None) => Right(Checkbox.Unchecked)
+      case (Some(true), Some(true)) => Right(Checkbox.Checked)
+      case _ => Left("Invalid RichBlockListItem.checkbox combination")
+
+  given decoder: Decoder[RichBlockListItem] =
+    ConfiguredDecoder.derived[Wire].emap { w =>
+      for
+        checkbox <- readCheckbox(w)
+      yield RichBlockListItem(
+        w.label,
+        w.blocks,
+        w.value,
+        w.`type`,
+        checkbox
+      )
+    }

@@ -12,11 +12,30 @@ import stelegram.types as nt
 /** Parameters for [unpinChatMessage](https://core.telegram.org/bots/api#unpinchatmessage). */
 final case class UnpinChatMessageRequest(
   chatId: nt.ChatId | nt.ChatIdString,
-  businessConnectionId: Option[nt.BusinessConnectionId] = None,
-  messageId: Option[nt.MessageId] = None
+  target: UnpinChatMessageRequest.Target = UnpinChatMessageRequest.Target.Latest
 )
 
 object UnpinChatMessageRequest:
-  given encoder: Encoder.AsObject[UnpinChatMessageRequest] = ConfiguredEncoder.derived
+  enum Target:
+    case Latest
+    case Message(messageId: nt.MessageId, businessConnectionId: Option[nt.BusinessConnectionId] = None)
+
+  private final case class Wire(
+    chatId: nt.ChatId | nt.ChatIdString,
+    businessConnectionId: Option[nt.BusinessConnectionId],
+    messageId: Option[nt.MessageId]
+  )
+
+  given encoder: Encoder.AsObject[UnpinChatMessageRequest] =
+    ConfiguredEncoder.derived[Wire].contramapObject { value =>
+      val (messageId, businessConnectionId) = value.target match
+        case Target.Latest => (None, None)
+        case Target.Message(messageId, businessConnectionId) => (Some(messageId), businessConnectionId)
+      Wire(
+        chatId = value.chatId,
+        businessConnectionId = businessConnectionId,
+        messageId = messageId
+      )
+    }
   given method: BotMethod[UnpinChatMessageRequest, UnpinChatMessageResponse] =
     BotMethod(nt.BotMethodName("unpinChatMessage"))

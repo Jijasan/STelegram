@@ -11,21 +11,66 @@ import stelegram.types as nt
 
 /** [Telegram Bot API · InlineQueryResultLocation](https://core.telegram.org/bots/api#inlinequeryresultlocation) */
 final case class InlineQueryResultLocation(
-  `type`: "location" = "location",
   id: nt.InlineQueryResultLocationId,
   latitude: nt.Latitude,
   longitude: nt.Longitude,
   title: nt.Title,
+  `type`: "location" = "location",
   horizontalAccuracy: Option[nt.HorizontalAccuracy] = None,
-  livePeriod: Option[nt.LivePeriod] = None,
-  heading: Option[nt.Heading] = None,
-  proximityAlertRadius: Option[nt.ProximityAlertRadius] = None,
-  replyMarkup: Option[InlineKeyboardMarkup] = None,
-  inputMessageContent: Option[InputMessageContent] = None,
-  thumbnailUrl: Option[nt.ThumbnailUrl] = None,
-  thumbnailWidth: Option[nt.ThumbnailWidth] = None,
-  thumbnailHeight: Option[nt.ThumbnailHeight] = None
+  replyMarkup: Option[bot.InlineKeyboardMarkup] = None,
+  inputMessageContent: Option[bot.InputMessageContent] = None,
+  tracking: InlineQueryResultLocation.Tracking = InlineQueryResultLocation.Tracking.Static,
+  thumbnail: InlineQueryResultLocation.Thumbnail = InlineQueryResultLocation.Thumbnail.Omitted
 )
 
 object InlineQueryResultLocation:
-  given encoder: Encoder.AsObject[InlineQueryResultLocation] = ConfiguredEncoder.derived
+  enum Tracking:
+    case Static
+    case Live(livePeriod: nt.LivePeriod, heading: Option[nt.Heading] = None, proximityAlertRadius: Option[nt.ProximityAlertRadius] = None)
+
+  enum Thumbnail:
+    case Omitted
+    case Image(thumbnailUrl: nt.ThumbnailUrl, thumbnailWidth: Option[nt.ThumbnailWidth] = None, thumbnailHeight: Option[nt.ThumbnailHeight] = None)
+
+  private final case class Wire(
+    `type`: "location",
+    id: nt.InlineQueryResultLocationId,
+    latitude: nt.Latitude,
+    longitude: nt.Longitude,
+    title: nt.Title,
+    horizontalAccuracy: Option[nt.HorizontalAccuracy],
+    livePeriod: Option[nt.LivePeriod],
+    heading: Option[nt.Heading],
+    proximityAlertRadius: Option[nt.ProximityAlertRadius],
+    replyMarkup: Option[bot.InlineKeyboardMarkup],
+    inputMessageContent: Option[bot.InputMessageContent],
+    thumbnailUrl: Option[nt.ThumbnailUrl],
+    thumbnailWidth: Option[nt.ThumbnailWidth],
+    thumbnailHeight: Option[nt.ThumbnailHeight]
+  )
+
+  given encoder: Encoder.AsObject[InlineQueryResultLocation] =
+    ConfiguredEncoder.derived[Wire].contramapObject { value =>
+      val (livePeriod, heading, proximityAlertRadius) = value.tracking match
+        case Tracking.Static => (None, None, None)
+        case Tracking.Live(livePeriod, heading, proximityAlertRadius) => (Some(livePeriod), heading, proximityAlertRadius)
+      val (thumbnailUrl, thumbnailWidth, thumbnailHeight) = value.thumbnail match
+        case Thumbnail.Omitted => (None, None, None)
+        case Thumbnail.Image(thumbnailUrl, thumbnailWidth, thumbnailHeight) => (Some(thumbnailUrl), thumbnailWidth, thumbnailHeight)
+      Wire(
+        `type` = value.`type`,
+        id = value.id,
+        latitude = value.latitude,
+        longitude = value.longitude,
+        title = value.title,
+        horizontalAccuracy = value.horizontalAccuracy,
+        livePeriod = livePeriod,
+        heading = heading,
+        proximityAlertRadius = proximityAlertRadius,
+        replyMarkup = value.replyMarkup,
+        inputMessageContent = value.inputMessageContent,
+        thumbnailUrl = thumbnailUrl,
+        thumbnailWidth = thumbnailWidth,
+        thumbnailHeight = thumbnailHeight
+      )
+    }

@@ -14,10 +14,14 @@ object StarGiftAuctionUserState:
   /** [Telegram TL constructor · starGiftAuctionUserState](https://core.telegram.org/constructor/starGiftAuctionUserState) */
   final case class StarGiftAuctionUserState(
     returned: nt.Returned = nt.Returned(false),
-    bidAmount: Option[nt.BidAmount] = None,
-    bidDate: Option[nt.BidDate] = None,
-    minBidAmount: Option[nt.MinBidAmount] = None,
-    bidPeer: Option[tl.Peer] = None,
+    bid: StarGiftAuctionUserState.Bid = StarGiftAuctionUserState.Bid.Absent,
     acquiredCount: nt.AcquiredCount
   ) extends stelegram.tl.core.commerce.gifts.auctions.states.StarGiftAuctionUserState:
     val constructorId: nt.ConstructorId = nt.ConstructorId(787403204)
+
+  object StarGiftAuctionUserState:
+
+    /** flags.0 controls bid_amount, bid_date, min_bid_amount, bid_peer. */
+    enum Bid:
+      case Absent
+      case Present(bidAmount: nt.BidAmount, bidDate: nt.BidDate, minBidAmount: nt.MinBidAmount, bidPeer: tl.Peer)

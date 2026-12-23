@@ -12,17 +12,118 @@ import stelegram.types as nt
 
 /** [Telegram Bot API · MessageEntity](https://core.telegram.org/bots/api#messageentity) */
 final case class MessageEntity(
-  `type`: nt.Type,
   offset: nt.Offset,
   length: nt.Length,
-  url: Option[nt.Url] = None,
-  user: Option[User] = None,
-  language: Option[nt.Language] = None,
-  customEmojiId: Option[nt.CustomEmojiId] = None,
-  unixTime: Option[nt.UnixTime] = None,
-  dateTimeFormat: Option[nt.DateTimeFormat] = None
+  kind: MessageEntity.Kind
 )
 
 object MessageEntity:
-  given encoder: Encoder.AsObject[MessageEntity] = ConfiguredEncoder.derived
-  given decoder: Decoder[MessageEntity] = ConfiguredDecoder.derived
+  enum Kind:
+    case Mention
+    case Hashtag
+    case Cashtag
+    case BotCommand
+    case Url
+    case Email
+    case PhoneNumber
+    case BankCardNumber
+    case TonAddress
+    case Bold
+    case Italic
+    case Underline
+    case Strikethrough
+    case Spoiler
+    case Blockquote
+    case ExpandableBlockquote
+    case Code
+    case Pre(language: Option[nt.Language] = None)
+    case TextLink(url: nt.Url)
+    case TextMention(user: bot.User)
+    case CustomEmoji(customEmojiId: nt.CustomEmojiId)
+    case DateTime(unixTime: nt.UnixTime, dateTimeFormat: Option[nt.DateTimeFormat] = None)
+
+  private final case class Wire(
+    `type`: nt.Type,
+    offset: nt.Offset,
+    length: nt.Length,
+    url: Option[nt.Url],
+    user: Option[bot.User],
+    language: Option[nt.Language],
+    customEmojiId: Option[nt.CustomEmojiId],
+    unixTime: Option[nt.UnixTime],
+    dateTimeFormat: Option[nt.DateTimeFormat]
+  )
+
+  private def readKind(w: Wire): Either[String, Kind] =
+    (w.`type`.value, w.language, w.url, w.user, w.customEmojiId, w.unixTime, w.dateTimeFormat) match
+      case ("mention", None, None, None, None, None, None) => Right(Kind.Mention)
+      case ("hashtag", None, None, None, None, None, None) => Right(Kind.Hashtag)
+      case ("cashtag", None, None, None, None, None, None) => Right(Kind.Cashtag)
+      case ("bot_command", None, None, None, None, None, None) => Right(Kind.BotCommand)
+      case ("url", None, None, None, None, None, None) => Right(Kind.Url)
+      case ("email", None, None, None, None, None, None) => Right(Kind.Email)
+      case ("phone_number", None, None, None, None, None, None) => Right(Kind.PhoneNumber)
+      case ("bank_card_number", None, None, None, None, None, None) => Right(Kind.BankCardNumber)
+      case ("ton_address", None, None, None, None, None, None) => Right(Kind.TonAddress)
+      case ("bold", None, None, None, None, None, None) => Right(Kind.Bold)
+      case ("italic", None, None, None, None, None, None) => Right(Kind.Italic)
+      case ("underline", None, None, None, None, None, None) => Right(Kind.Underline)
+      case ("strikethrough", None, None, None, None, None, None) => Right(Kind.Strikethrough)
+      case ("spoiler", None, None, None, None, None, None) => Right(Kind.Spoiler)
+      case ("blockquote", None, None, None, None, None, None) => Right(Kind.Blockquote)
+      case ("expandable_blockquote", None, None, None, None, None, None) => Right(Kind.ExpandableBlockquote)
+      case ("code", None, None, None, None, None, None) => Right(Kind.Code)
+      case ("pre", language, None, None, None, None, None) => Right(Kind.Pre(language))
+      case ("text_link", None, Some(url), None, None, None, None) => Right(Kind.TextLink(url))
+      case ("text_mention", None, None, Some(user), None, None, None) => Right(Kind.TextMention(user))
+      case ("custom_emoji", None, None, None, Some(customEmojiId), None, None) => Right(Kind.CustomEmoji(customEmojiId))
+      case ("date_time", None, None, None, None, Some(unixTime), dateTimeFormat) => Right(Kind.DateTime(unixTime, dateTimeFormat))
+      case _ => Left("Invalid MessageEntity.kind combination")
+
+  given encoder: Encoder.AsObject[MessageEntity] =
+    ConfiguredEncoder.derived[Wire].contramapObject { value =>
+      val (tag, language, url, user, customEmojiId, unixTime, dateTimeFormat) = value.kind match
+        case Kind.Mention => (nt.Type("mention"), None, None, None, None, None, None)
+        case Kind.Hashtag => (nt.Type("hashtag"), None, None, None, None, None, None)
+        case Kind.Cashtag => (nt.Type("cashtag"), None, None, None, None, None, None)
+        case Kind.BotCommand => (nt.Type("bot_command"), None, None, None, None, None, None)
+        case Kind.Url => (nt.Type("url"), None, None, None, None, None, None)
+        case Kind.Email => (nt.Type("email"), None, None, None, None, None, None)
+        case Kind.PhoneNumber => (nt.Type("phone_number"), None, None, None, None, None, None)
+        case Kind.BankCardNumber => (nt.Type("bank_card_number"), None, None, None, None, None, None)
+        case Kind.TonAddress => (nt.Type("ton_address"), None, None, None, None, None, None)
+        case Kind.Bold => (nt.Type("bold"), None, None, None, None, None, None)
+        case Kind.Italic => (nt.Type("italic"), None, None, None, None, None, None)
+        case Kind.Underline => (nt.Type("underline"), None, None, None, None, None, None)
+        case Kind.Strikethrough => (nt.Type("strikethrough"), None, None, None, None, None, None)
+        case Kind.Spoiler => (nt.Type("spoiler"), None, None, None, None, None, None)
+        case Kind.Blockquote => (nt.Type("blockquote"), None, None, None, None, None, None)
+        case Kind.ExpandableBlockquote => (nt.Type("expandable_blockquote"), None, None, None, None, None, None)
+        case Kind.Code => (nt.Type("code"), None, None, None, None, None, None)
+        case Kind.Pre(language) => (nt.Type("pre"), language, None, None, None, None, None)
+        case Kind.TextLink(url) => (nt.Type("text_link"), None, Some(url), None, None, None, None)
+        case Kind.TextMention(user) => (nt.Type("text_mention"), None, None, Some(user), None, None, None)
+        case Kind.CustomEmoji(customEmojiId) => (nt.Type("custom_emoji"), None, None, None, Some(customEmojiId), None, None)
+        case Kind.DateTime(unixTime, dateTimeFormat) => (nt.Type("date_time"), None, None, None, None, Some(unixTime), dateTimeFormat)
+      Wire(
+        `type` = tag,
+        offset = value.offset,
+        length = value.length,
+        url = url,
+        user = user,
+        language = language,
+        customEmojiId = customEmojiId,
+        unixTime = unixTime,
+        dateTimeFormat = dateTimeFormat
+      )
+    }
+  given decoder: Decoder[MessageEntity] =
+    ConfiguredDecoder.derived[Wire].emap { w =>
+      for
+        kind <- readKind(w)
+      yield MessageEntity(
+        w.offset,
+        w.length,
+        kind
+      )
+    }

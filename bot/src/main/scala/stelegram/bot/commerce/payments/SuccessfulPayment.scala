@@ -14,14 +14,51 @@ final case class SuccessfulPayment(
   currency: nt.Currency,
   totalAmount: nt.TotalAmount,
   invoicePayload: nt.InvoicePayload,
-  subscriptionExpirationDate: Option[nt.SubscriptionExpirationDate] = None,
-  isRecurring: Option[true] = None,
-  isFirstRecurring: Option[true] = None,
-  shippingOptionId: Option[nt.ShippingOptionId] = None,
-  orderInfo: Option[OrderInfo] = None,
   telegramPaymentChargeId: nt.TelegramPaymentChargeId,
-  providerPaymentChargeId: nt.ProviderPaymentChargeId
+  providerPaymentChargeId: nt.ProviderPaymentChargeId,
+  shippingOptionId: Option[nt.ShippingOptionId] = None,
+  orderInfo: Option[bot.OrderInfo] = None,
+  recurrence: SuccessfulPayment.Recurrence = SuccessfulPayment.Recurrence.Single
 )
 
 object SuccessfulPayment:
-  given decoder: Decoder[SuccessfulPayment] = ConfiguredDecoder.derived
+  enum Recurrence:
+    case Single
+    case First(subscriptionExpirationDate: Option[nt.SubscriptionExpirationDate] = None)
+    case Renewal(subscriptionExpirationDate: Option[nt.SubscriptionExpirationDate] = None)
+
+  private final case class Wire(
+    currency: nt.Currency,
+    totalAmount: nt.TotalAmount,
+    invoicePayload: nt.InvoicePayload,
+    subscriptionExpirationDate: Option[nt.SubscriptionExpirationDate],
+    isRecurring: Option[true],
+    isFirstRecurring: Option[true],
+    shippingOptionId: Option[nt.ShippingOptionId],
+    orderInfo: Option[bot.OrderInfo],
+    telegramPaymentChargeId: nt.TelegramPaymentChargeId,
+    providerPaymentChargeId: nt.ProviderPaymentChargeId
+  )
+
+  private def readRecurrence(w: Wire): Either[String, Recurrence] =
+    (w.isRecurring, w.isFirstRecurring, w.subscriptionExpirationDate) match
+      case (None, None, None) => Right(Recurrence.Single)
+      case (Some(true), Some(true), subscriptionExpirationDate) => Right(Recurrence.First(subscriptionExpirationDate))
+      case (Some(true), None, subscriptionExpirationDate) => Right(Recurrence.Renewal(subscriptionExpirationDate))
+      case _ => Left("Invalid SuccessfulPayment.recurrence combination")
+
+  given decoder: Decoder[SuccessfulPayment] =
+    ConfiguredDecoder.derived[Wire].emap { w =>
+      for
+        recurrence <- readRecurrence(w)
+      yield SuccessfulPayment(
+        w.currency,
+        w.totalAmount,
+        w.invoicePayload,
+        w.telegramPaymentChargeId,
+        w.providerPaymentChargeId,
+        w.shippingOptionId,
+        w.orderInfo,
+        recurrence
+      )
+    }

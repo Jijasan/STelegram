@@ -17,7 +17,7 @@ class UpdateHandlerSuite extends CatsEffectSuite:
     case Yes, No
 
   private val update = bot.Update(types.UpdateId(1))
-  private val chat = bot.Chat(types.ChatId(2), types.Type("private"))
+  private val chat = bot.Chat(types.ChatId(2), bot.Chat.Kind.Private())
   private val message = bot.MessageContent(Identity.Regular(types.MessageId(1)), date = types.Date(1), chat = chat)
   private val photo = bot.PhotoSize(types.FileId("id"), types.FileUniqueId("unique"), types.Width(10), types.Height(10))
 
@@ -29,7 +29,8 @@ class UpdateHandlerSuite extends CatsEffectSuite:
 
   test("the first matching event handler wins, including partial functions") {
     val user = bot.User(types.UserId(42), types.IsBot(false), types.FirstName("Ada"))
-    val query = bot.CallbackQuery(types.CallbackQueryId("q"), user, chatInstance = types.ChatInstance("c"))
+    val query = bot.CallbackQuery(types.CallbackQueryId("q"), user, types.ChatInstance("c"),
+      bot.CallbackQuery.Origin.Inline(types.InlineMessageId("inline")), bot.CallbackQuery.Payload.Data(types.Data("hello")))
     val events = List(MessageReceived(message), MessageEdited(message), ChannelPost(message), CallbackQuery(query))
     for
       calls <- Ref.of[IO, Vector[String]](Vector.empty)
@@ -49,11 +50,12 @@ class UpdateHandlerSuite extends CatsEffectSuite:
 
   test("a typed callback preserves the query, with other tags, malformed data and games falling through") {
     val user = bot.User(types.UserId(42), types.IsBot(false), types.FirstName("Ada"))
-    val query = bot.CallbackQuery(types.CallbackQueryId("q"), user, chatInstance = types.ChatInstance("c"))
+    val query = bot.CallbackQuery(types.CallbackQueryId("q"), user, types.ChatInstance("c"),
+      bot.CallbackQuery.Origin.Inline(types.InlineMessageId("inline")), bot.CallbackQuery.Payload.Data(types.Data("hello")))
     val votes = UpdateHandler.onCallbackQuery.decode[Vote]
     val events = List("Vote:Yes", "Vote:No", "Other:Yes", "Vote:Maybe").map { payload =>
-      query.copy(data = Some(types.Data(payload)))
-    } :+ query.copy(gameShortName = Some(types.GameShortName("play")))
+      query.copy(payload = bot.CallbackQuery.Payload.Data(types.Data(payload)))
+    } :+ query.copy(payload = bot.CallbackQuery.Payload.GameShortName(types.GameShortName("play")))
     for
       calls <- Ref.of[IO, Vector[(bot.CallbackQuery, Option[Vote])]](Vector.empty)
       matches = votes[IO] { (q, vote) => calls.update(_ :+ (q -> Some(vote))) }
@@ -73,7 +75,9 @@ class UpdateHandlerSuite extends CatsEffectSuite:
     val page = Page(types.MessageId(42))
     val button = keyboard.row(types.Text("Next").callback(page)).build
     val codec = summon[CallbackCodec[Page]]
-    val decoded = button.toOption.flatMap(_.inlineKeyboard.head.head.callbackData).flatMap(tag => codec.decode(types.Data(tag.value)))
+    val decoded = button.toOption.map(_.inlineKeyboard.head.head.action).collect {
+      case bot.InlineKeyboardButton.Action.CallbackData(tag) => types.Data(tag.value)
+    }.flatMap(codec.decode)
     assertEquals(decoded, Some(page))
     assertEquals(codec.decode(types.Data("page:broken")), None)
     assertEquals(codec.decode(types.Data("42")), None)
@@ -146,7 +150,8 @@ class UpdateHandlerSuite extends CatsEffectSuite:
   test("selectors combine non-message payloads and project them to a shared type") {
     val ada = bot.User(types.UserId(1), types.IsBot(false), types.FirstName("Ada"))
     val bob = bot.User(types.UserId(2), types.IsBot(false), types.FirstName("Bob"))
-    val callback = bot.CallbackQuery(types.CallbackQueryId("q"), ada, chatInstance = types.ChatInstance("c"))
+    val callback = bot.CallbackQuery(types.CallbackQueryId("q"), ada, types.ChatInstance("c"),
+      bot.CallbackQuery.Origin.Inline(types.InlineMessageId("inline")), bot.CallbackQuery.Payload.Data(types.Data("hello")))
     val inlineQuery = bot.InlineQuery(types.InlineQueryId("i"), bob, types.Query("x"), types.OffsetString(""))
     val queries: EventSelector[bot.CallbackQuery | bot.InlineQuery] =
       UpdateHandler.onCallbackQuery | UpdateHandler.onInlineQuery
@@ -171,7 +176,7 @@ class UpdateHandlerSuite extends CatsEffectSuite:
     val author = bot.User(types.UserId(3), types.IsBot(false), types.FirstName("Ada"))
     val plain = received(bot.MessageContent.Text(types.Text("hi")), Some(author))
     val command = received(bot.MessageContent.Text(types.Text("/start arg"),
-      Vector(bot.MessageEntity(types.Type("bot_command"), types.Offset(0), types.Length(6)))), Some(author))
+      Vector(bot.MessageEntity(types.Offset(0), types.Length(6), bot.MessageEntity.Kind.BotCommand))), Some(author))
     val events = List(MessageReceived(command), BusinessMessage(command), BusinessMessage(plain),
       MessageReceived(plain), MessageEdited(plain), BusinessMessage(message))
     for
@@ -224,20 +229,20 @@ class UpdateHandlerSuite extends CatsEffectSuite:
   test("command routing keeps the source separate and rebases text formatting across the prefix and emoji") {
     val prefix = "/echo@MyBot \t\n"
     val body = "🌍 link /next  "
-    val link = bot.MessageEntity(types.Type("text_link"), types.Offset(3), types.Length(4), url = Some(types.Url("https://example.org")))
-    val next = bot.MessageEntity(types.Type("bot_command"), types.Offset(8), types.Length(5))
+    val link = bot.MessageEntity(types.Offset(3), types.Length(4), bot.MessageEntity.Kind.TextLink(types.Url("https://example.org")))
+    val next = bot.MessageEntity(types.Offset(8), types.Length(5), bot.MessageEntity.Kind.BotCommand)
     val original = bot.MessageContent(Identity.Regular(types.MessageId(2)), date = types.Date(1), chat = chat,
       conversation = Conversation.InChat(target = bot.MessageContent.ReplyTarget.Local(message)),
       content = bot.MessageContent.Text(types.Text(prefix + body), Vector(
-        bot.MessageEntity(types.Type("bold"), types.Offset(0), types.Length(prefix.length + 2)),
-        bot.MessageEntity(types.Type("bot_command"), types.Offset(0), types.Length(11)),
-        bot.MessageEntity(types.Type("italic"), types.Offset(1), types.Length(4)),
+        bot.MessageEntity(types.Offset(0), types.Length(prefix.length + 2), bot.MessageEntity.Kind.Bold),
+        bot.MessageEntity(types.Offset(0), types.Length(11), bot.MessageEntity.Kind.BotCommand),
+        bot.MessageEntity(types.Offset(1), types.Length(4), bot.MessageEntity.Kind.Italic),
         link.copy(offset = types.Offset(prefix.length + 3)),
         next.copy(offset = types.Offset(prefix.length + 8))
       ))
     )
     val expected = bot.MessageContent.Text(types.Text(body), Vector(
-      bot.MessageEntity(types.Type("bold"), types.Offset(0), types.Length(2)), link, next
+      bot.MessageEntity(types.Offset(0), types.Length(2), bot.MessageEntity.Kind.Bold), link, next
     ))
     val handler = UpdateHandler.command[IO](types.Command("echo"), Some(types.Username("mybot"))) { (source, args) =>
       IO {
@@ -252,15 +257,15 @@ class UpdateHandlerSuite extends CatsEffectSuite:
 
   test("caption commands retain media and rebase only the caption entities") {
     val caption = bot.MessageContent.Caption.Above(types.Caption("/save  📦"), Vector(
-      bot.MessageEntity(types.Type("bot_command"), types.Offset(0), types.Length(5)),
-      bot.MessageEntity(types.Type("bold"), types.Offset(7), types.Length(2))
+      bot.MessageEntity(types.Offset(0), types.Length(5), bot.MessageEntity.Kind.BotCommand),
+      bot.MessageEntity(types.Offset(7), types.Length(2), bot.MessageEntity.Kind.Bold)
     ))
     val image: bot.MessageContent.Photo = bot.MessageContent.Photo(Vector(photo), Some(caption), spoiler = bot.MessageContent.Spoiler.Hidden)
     val original = bot.MessageContent(Identity.Regular(types.MessageId(1)), date = types.Date(1), chat = chat,
       business = Business.Connected(types.BusinessConnectionId("business")),
       content = image
     )
-    val trimmed = bot.MessageContent.Caption.Above(types.Caption("📦"), Vector(bot.MessageEntity(types.Type("bold"), types.Offset(0), types.Length(2))))
+    val trimmed = bot.MessageContent.Caption.Above(types.Caption("📦"), Vector(bot.MessageEntity(types.Offset(0), types.Length(2), bot.MessageEntity.Kind.Bold)))
     val expected: bot.MessageContent.Data = image.copy(caption = Some(trimmed))
     val incoming = UpdateHandler.onMessage | UpdateHandler.onBusinessMessage
     val handler = incoming.command[IO](types.Command("save")) { (source: bot.MessageContent, args: bot.MessageContent.Data) =>
@@ -275,7 +280,7 @@ class UpdateHandlerSuite extends CatsEffectSuite:
   }
 
   test("commands without arguments still match and leave empty text or caption absent") {
-    val command = Vector(bot.MessageEntity(types.Type("bot_command"), types.Offset(0), types.Length(5)))
+    val command = Vector(bot.MessageEntity(types.Offset(0), types.Length(5), bot.MessageEntity.Kind.BotCommand))
     val image: bot.MessageContent.Photo = bot.MessageContent.Photo(Vector(photo))
     val inputs = List(
       received(bot.MessageContent.Text(types.Text("/help \t "), command)) -> bot.MessageContent.Empty,
@@ -290,7 +295,7 @@ class UpdateHandlerSuite extends CatsEffectSuite:
   }
 
   test("only the leading command runs, respecting bot usernames and preserving arguments") {
-    def entity(start: Long, length: Long) = bot.MessageEntity(types.Type("bot_command"), types.Offset(start), types.Length(length))
+    def entity(start: Long, length: Long) = bot.MessageEntity(types.Offset(start), types.Length(length), bot.MessageEntity.Kind.BotCommand)
     def text(body: String, commands: bot.MessageEntity*) =
       received(bot.MessageContent.Text(types.Text(body), commands.toVector))
     val messages = List(

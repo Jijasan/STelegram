@@ -7,6 +7,7 @@ import io.circe.derivation.ConfiguredEncoder
 import stelegram.TelegramJson.given
 import stelegram.api.BotMethod
 import stelegram.api.messaging.delivery.forwarding.domain.responses.ForwardMessagesResponse
+import stelegram.bot
 import stelegram.types as nt
 
 /** Parameters for [forwardMessages](https://core.telegram.org/bots/api#forwardmessages). */
@@ -14,13 +15,33 @@ final case class ForwardMessagesRequest(
   chatId: nt.ChatId | nt.ChatIdString,
   fromChatId: nt.ChatId | nt.ChatIdString,
   messageIds: Vector[nt.MessageId],
-  messageThreadId: Option[nt.MessageThreadId] = None,
-  directMessagesTopicId: Option[nt.TopicId] = None,
   disableNotification: Option[nt.DisableNotification] = None,
-  protectContent: Option[nt.ProtectContent] = None
+  protectContent: Option[nt.ProtectContent] = None,
+  topic: bot.DeliveryTopic = bot.DeliveryTopic.Default
 )
 
 object ForwardMessagesRequest:
-  given encoder: Encoder.AsObject[ForwardMessagesRequest] = ConfiguredEncoder.derived
+  private final case class Wire(
+    chatId: nt.ChatId | nt.ChatIdString,
+    fromChatId: nt.ChatId | nt.ChatIdString,
+    messageIds: Vector[nt.MessageId],
+    messageThreadId: Option[nt.MessageThreadId],
+    directMessagesTopicId: Option[nt.TopicId],
+    disableNotification: Option[nt.DisableNotification],
+    protectContent: Option[nt.ProtectContent]
+  )
+
+  given encoder: Encoder.AsObject[ForwardMessagesRequest] =
+    ConfiguredEncoder.derived[Wire].contramapObject { value =>
+      Wire(
+        chatId = value.chatId,
+        fromChatId = value.fromChatId,
+        messageIds = value.messageIds,
+        messageThreadId = value.topic.threadId,
+        directMessagesTopicId = value.topic.directId,
+        disableNotification = value.disableNotification,
+        protectContent = value.protectContent
+      )
+    }
   given method: BotMethod[ForwardMessagesRequest, ForwardMessagesResponse] =
     BotMethod(nt.BotMethodName("forwardMessages"))

@@ -16,12 +16,30 @@ final case class GiftPremiumSubscriptionRequest(
   monthCount: nt.PremiumSubscriptionMonthCount,
   starCount: nt.StarCount,
   text: Option[nt.Text] = None,
-  textParseMode: Option[nt.ParseMode] = None,
-  textEntities: Vector[bot.MessageEntity] = Vector.empty
+  textFormat: bot.TextFormat[nt.ParseMode] = bot.TextFormat.Plain
 )
 
 object GiftPremiumSubscriptionRequest:
+  private final case class Wire(
+    userId: nt.UserId,
+    monthCount: nt.PremiumSubscriptionMonthCount,
+    starCount: nt.StarCount,
+    text: Option[nt.Text],
+    textParseMode: Option[nt.ParseMode],
+    textEntities: Vector[bot.MessageEntity]
+  )
+
   private given textEntitiesEncoder: Encoder[Vector[bot.MessageEntity]] = stelegram.OptionalVector.encoder
-  given encoder: Encoder.AsObject[GiftPremiumSubscriptionRequest] = ConfiguredEncoder.derived
+  given encoder: Encoder.AsObject[GiftPremiumSubscriptionRequest] =
+    ConfiguredEncoder.derived[Wire].contramapObject { value =>
+      Wire(
+        userId = value.userId,
+        monthCount = value.monthCount,
+        starCount = value.starCount,
+        text = value.text,
+        textParseMode = value.textFormat.parseMode,
+        textEntities = value.textFormat.entities
+      )
+    }
   given method: BotMethod[GiftPremiumSubscriptionRequest, GiftPremiumSubscriptionResponse] =
     BotMethod(nt.BotMethodName("giftPremiumSubscription"))

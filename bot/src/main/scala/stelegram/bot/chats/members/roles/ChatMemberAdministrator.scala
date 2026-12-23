@@ -11,8 +11,7 @@ import stelegram.types as nt
 
 /** [Telegram Bot API · ChatMemberAdministrator](https://core.telegram.org/bots/api#chatmemberadministrator) */
 final case class ChatMemberAdministrator(
-  status: "administrator" = "administrator",
-  user: User,
+  user: bot.User,
   canBeEdited: nt.CanBeEdited,
   isAnonymous: nt.IsAnonymous,
   canManageChat: nt.CanManageChat,
@@ -25,15 +24,71 @@ final case class ChatMemberAdministrator(
   canPostStories: nt.CanPostStories,
   canEditStories: nt.CanEditStories,
   canDeleteStories: nt.CanDeleteStories,
-  canPostMessages: Option[nt.CanPostMessages] = None,
-  canEditMessages: Option[nt.CanEditMessages] = None,
-  canPinMessages: Option[nt.CanPinMessages] = None,
-  canManageTopics: Option[nt.CanManageTopics] = None,
-  canManageDirectMessages: Option[nt.CanManageDirectMessages] = None,
-  canManageTags: Option[nt.CanManageTags] = None,
   canSendWelcomeMessages: nt.CanSendWelcomeMessages,
-  customTitle: Option[nt.CustomTitle] = None
+  status: "administrator" = "administrator",
+  customTitle: Option[nt.CustomTitle] = None,
+  scope: ChatMemberAdministrator.Scope = ChatMemberAdministrator.Scope.Common
 )
 
 object ChatMemberAdministrator:
-  given decoder: Decoder[ChatMemberAdministrator] = ConfiguredDecoder.derived
+  enum Scope:
+    case Common
+    case Channel(canPostMessages: Option[nt.CanPostMessages] = None, canEditMessages: Option[nt.CanEditMessages] = None, canManageDirectMessages: Option[nt.CanManageDirectMessages] = None)
+    case Group(canPinMessages: Option[nt.CanPinMessages] = None, canManageTopics: Option[nt.CanManageTopics] = None, canManageTags: Option[nt.CanManageTags] = None)
+
+  private final case class Wire(
+    status: "administrator",
+    user: bot.User,
+    canBeEdited: nt.CanBeEdited,
+    isAnonymous: nt.IsAnonymous,
+    canManageChat: nt.CanManageChat,
+    canDeleteMessages: nt.CanDeleteMessages,
+    canManageVideoChats: nt.CanManageVideoChats,
+    canRestrictMembers: nt.CanRestrictMembers,
+    canPromoteMembers: nt.CanPromoteMembers,
+    canChangeInfo: nt.CanChangeInfo,
+    canInviteUsers: nt.CanInviteUsers,
+    canPostStories: nt.CanPostStories,
+    canEditStories: nt.CanEditStories,
+    canDeleteStories: nt.CanDeleteStories,
+    canPostMessages: Option[nt.CanPostMessages],
+    canEditMessages: Option[nt.CanEditMessages],
+    canPinMessages: Option[nt.CanPinMessages],
+    canManageTopics: Option[nt.CanManageTopics],
+    canManageDirectMessages: Option[nt.CanManageDirectMessages],
+    canManageTags: Option[nt.CanManageTags],
+    canSendWelcomeMessages: nt.CanSendWelcomeMessages,
+    customTitle: Option[nt.CustomTitle]
+  )
+
+  private def readScope(w: Wire): Either[String, Scope] =
+    (w.canPostMessages, w.canEditMessages, w.canManageDirectMessages, w.canPinMessages, w.canManageTopics, w.canManageTags) match
+      case (None, None, None, None, None, None) => Right(Scope.Common)
+      case (canPostMessages, canEditMessages, canManageDirectMessages, None, None, None) => Right(Scope.Channel(canPostMessages, canEditMessages, canManageDirectMessages))
+      case (None, None, None, canPinMessages, canManageTopics, canManageTags) => Right(Scope.Group(canPinMessages, canManageTopics, canManageTags))
+      case _ => Left("Invalid ChatMemberAdministrator.scope combination")
+
+  given decoder: Decoder[ChatMemberAdministrator] =
+    ConfiguredDecoder.derived[Wire].emap { w =>
+      for
+        scope <- readScope(w)
+      yield ChatMemberAdministrator(
+        w.user,
+        w.canBeEdited,
+        w.isAnonymous,
+        w.canManageChat,
+        w.canDeleteMessages,
+        w.canManageVideoChats,
+        w.canRestrictMembers,
+        w.canPromoteMembers,
+        w.canChangeInfo,
+        w.canInviteUsers,
+        w.canPostStories,
+        w.canEditStories,
+        w.canDeleteStories,
+        w.canSendWelcomeMessages,
+        w.status,
+        w.customTitle,
+        scope
+      )
+    }

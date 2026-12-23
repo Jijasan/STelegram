@@ -11,15 +11,33 @@ import stelegram.types as nt
 
 /** [Telegram Bot API · InputMediaPhoto](https://core.telegram.org/bots/api#inputmediaphoto) */
 final case class InputMediaPhoto(
-  `type`: "photo" = "photo",
   media: nt.Media,
-  caption: Option[nt.Caption] = None,
-  parseMode: Option[nt.ParseMode] = None,
-  captionEntities: Vector[MessageEntity] = Vector.empty,
-  showCaptionAboveMedia: Option[nt.ShowCaptionAboveMedia] = None,
-  hasSpoiler: Option[nt.HasSpoiler] = None
+  `type`: "photo" = "photo",
+  hasSpoiler: Option[nt.HasSpoiler] = None,
+  caption: bot.InputCaption = bot.InputCaption.Omitted
 )
 
 object InputMediaPhoto:
+  private final case class Wire(
+    `type`: "photo",
+    media: nt.Media,
+    caption: Option[nt.Caption],
+    parseMode: Option[nt.ParseMode],
+    captionEntities: Vector[bot.MessageEntity],
+    showCaptionAboveMedia: Option[nt.ShowCaptionAboveMedia],
+    hasSpoiler: Option[nt.HasSpoiler]
+  )
+
   private given captionEntitiesEncoder: Encoder[Vector[MessageEntity]] = stelegram.OptionalVector.encoder
-  given encoder: Encoder.AsObject[InputMediaPhoto] = ConfiguredEncoder.derived
+  given encoder: Encoder.AsObject[InputMediaPhoto] =
+    ConfiguredEncoder.derived[Wire].contramapObject { value =>
+      Wire(
+        `type` = value.`type`,
+        media = value.media,
+        caption = value.caption.content,
+        parseMode = value.caption.formatting.parseMode,
+        captionEntities = value.caption.formatting.entities,
+        showCaptionAboveMedia = value.caption.above,
+        hasSpoiler = value.hasSpoiler
+      )
+    }

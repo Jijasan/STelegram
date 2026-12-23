@@ -16,11 +16,17 @@ object WallPaperSettings:
     blur: nt.Blur = nt.Blur(false),
     motion: nt.Motion = nt.Motion(false),
     backgroundColor: Option[nt.BackgroundColorInt] = None,
-    secondBackgroundColor: Option[nt.SecondBackgroundColor] = None,
+    gradient: WallPaperSettings.Gradient = WallPaperSettings.Gradient.Absent,
     thirdBackgroundColor: Option[nt.ThirdBackgroundColor] = None,
     fourthBackgroundColor: Option[nt.FourthBackgroundColor] = None,
     intensity: Option[nt.IntensityInt] = None,
-    rotation: Option[nt.Rotation] = None,
     emoticon: Option[nt.Emoticon] = None
   ) extends stelegram.tl.core.media.assets.photos.wallpapers.WallPaperSettings:
     val constructorId: nt.ConstructorId = nt.ConstructorId(925826256)
+
+  object WallPaperSettings:
+
+    /** flags.4 controls second_background_color, rotation. */
+    enum Gradient:
+      case Absent
+      case Present(secondBackgroundColor: nt.SecondBackgroundColor, rotation: nt.Rotation)

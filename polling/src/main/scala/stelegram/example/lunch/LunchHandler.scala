@@ -49,7 +49,7 @@ object LunchHandler:
     message.reply[F](tg"Tap " + bold"Lunch menu" +
       tg" below. Telegram will send those words as a message. Sharing a phone or location is optional.", shortcuts).void
 
-  private val incoming = UpdateHandler.onMessage.filter(_.chat.`type`.value == "private")
+  private val incoming = UpdateHandler.onMessage.filter(_.chat.kind.isInstanceOf[bot.Chat.Kind.Private])
 
   def routes[F[_]: MonadThrow](open: Ref[BotF[F], PollReplies.Open])(using
     TextService[BotF[F]], QueriesService[BotF[F]], InteractiveService[BotF[F]]
@@ -83,8 +83,8 @@ object LunchHandler:
     // Decode the same enum used to build the buttons. Answering dismisses Telegram's spinner.
     val actions = UpdateHandler.onCallbackQuery.decode[LunchAction]
     actions[F] { (query, action) =>
-      query.message match
-        case Some(source: bot.MessageContent) if source.chat.`type`.value == "private" =>
+      query.origin match
+        case bot.CallbackQuery.Origin.Chat(source: bot.MessageContent) if source.chat.kind.isInstanceOf[bot.Chat.Kind.Private] =>
           query.answer(nt.Text(s"Received LunchAction.$action")) *> (action match
             case LunchAction.Vote => source.reply(lunch).flatMap(receipts.remember)
             case LunchAction.Quiz => source.chat.sendPoll(quiz).flatMap(receipts.remember)

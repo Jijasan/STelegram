@@ -18,8 +18,6 @@ final case class SendVenueRequest(
   address: nt.Address,
   businessConnectionId: Option[nt.BusinessConnectionId] = None,
   chatId: Option[nt.ChatId | nt.ChatIdString] = None,
-  messageThreadId: Option[nt.MessageThreadId] = None,
-  directMessagesTopicId: Option[nt.TopicId] = None,
   ephemeralMessageParameters: Option[bot.EphemeralMessageParameters] = None,
   foursquareId: Option[nt.FoursquareId] = None,
   foursquareType: Option[nt.FoursquareType] = None,
@@ -31,10 +29,59 @@ final case class SendVenueRequest(
   messageEffectId: Option[nt.EffectId] = None,
   suggestedPostParameters: Option[bot.SuggestedPostParameters] = None,
   replyParameters: Option[bot.ReplyParameters] = None,
-  replyMarkup: Option[bot.InlineKeyboardMarkup | bot.ReplyKeyboardMarkup | bot.ReplyKeyboardRemove | bot.ForceReply] = None
+  replyMarkup: Option[bot.InlineKeyboardMarkup | bot.ReplyKeyboardMarkup | bot.ReplyKeyboardRemove | bot.ForceReply] = None,
+  topic: bot.DeliveryTopic = bot.DeliveryTopic.Default
 )
 
 object SendVenueRequest:
-  given encoder: Encoder.AsObject[SendVenueRequest] = ConfiguredEncoder.derived
+  private final case class Wire(
+    latitude: nt.Latitude,
+    longitude: nt.Longitude,
+    title: nt.Title,
+    address: nt.Address,
+    businessConnectionId: Option[nt.BusinessConnectionId],
+    chatId: Option[nt.ChatId | nt.ChatIdString],
+    messageThreadId: Option[nt.MessageThreadId],
+    directMessagesTopicId: Option[nt.TopicId],
+    ephemeralMessageParameters: Option[bot.EphemeralMessageParameters],
+    foursquareId: Option[nt.FoursquareId],
+    foursquareType: Option[nt.FoursquareType],
+    googlePlaceId: Option[nt.GooglePlaceId],
+    googlePlaceType: Option[nt.GooglePlaceType],
+    disableNotification: Option[nt.DisableNotification],
+    protectContent: Option[nt.ProtectContent],
+    allowPaidBroadcast: Option[nt.AllowPaidBroadcast],
+    messageEffectId: Option[nt.EffectId],
+    suggestedPostParameters: Option[bot.SuggestedPostParameters],
+    replyParameters: Option[bot.ReplyParameters],
+    replyMarkup: Option[bot.InlineKeyboardMarkup | bot.ReplyKeyboardMarkup | bot.ReplyKeyboardRemove | bot.ForceReply]
+  )
+
+  given encoder: Encoder.AsObject[SendVenueRequest] =
+    ConfiguredEncoder.derived[Wire].contramapObject { value =>
+      Wire(
+        latitude = value.latitude,
+        longitude = value.longitude,
+        title = value.title,
+        address = value.address,
+        businessConnectionId = value.businessConnectionId,
+        chatId = value.chatId,
+        messageThreadId = value.topic.threadId,
+        directMessagesTopicId = value.topic.directId,
+        ephemeralMessageParameters = value.ephemeralMessageParameters,
+        foursquareId = value.foursquareId,
+        foursquareType = value.foursquareType,
+        googlePlaceId = value.googlePlaceId,
+        googlePlaceType = value.googlePlaceType,
+        disableNotification = value.disableNotification,
+        protectContent = value.protectContent,
+        allowPaidBroadcast = value.allowPaidBroadcast,
+        messageEffectId = value.messageEffectId,
+        suggestedPostParameters = value.suggestedPostParameters,
+        replyParameters = value.replyParameters,
+        replyMarkup = value.replyMarkup
+      )
+    }
   given method: BotMethod[SendVenueRequest, SendVenueResponse] =
-    BotMethod(nt.BotMethodName("sendVenue"))
+    BotMethod(nt.BotMethodName("sendVenue"),
+      validate = r => BotMethod.destination(r.chatId, r.ephemeralMessageParameters, r.replyParameters))

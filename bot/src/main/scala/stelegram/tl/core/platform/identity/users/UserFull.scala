@@ -57,19 +57,29 @@ object UserFull:
     businessAwayMessage: Option[tl.BusinessAwayMessage] = None,
     businessIntro: Option[tl.BusinessIntro] = None,
     birthday: Option[tl.Birthday] = None,
-    personalChannelId: Option[nt.PersonalChannelId] = None,
-    personalChannelMessage: Option[nt.PersonalChannelMessage] = None,
+    personalChannel: UserFull.PersonalChannel = UserFull.PersonalChannel.Absent,
     stargiftsCount: Option[nt.StargiftsCount] = None,
     starrefProgram: Option[tl.StarRefProgram] = None,
     botVerification: Option[tl.BotVerification] = None,
     sendPaidMessagesStars: Option[nt.SendPaidMessagesStars] = None,
     disallowedGifts: Option[tl.DisallowedGiftsSettings] = None,
     starsRating: Option[tl.StarsRating] = None,
-    starsMyPendingRating: Option[tl.StarsRating] = None,
-    starsMyPendingRatingDate: Option[nt.StarsMyPendingRatingDate] = None,
+    pendingRating: UserFull.PendingRating = UserFull.PendingRating.Absent,
     mainTab: Option[tl.ProfileTab] = None,
     savedMusic: Option[tl.Document] = None,
     note: Option[tl.TextWithEntities] = None,
     botManagerId: Option[nt.BotManagerId] = None
   ) extends stelegram.tl.core.platform.identity.users.UserFull:
     val constructorId: nt.ConstructorId = nt.ConstructorId(114026053)
+
+  object UserFull:
+
+    /** flags2.6 controls personal_channel_id, personal_channel_message. */
+    enum PersonalChannel:
+      case Absent
+      case Present(personalChannelId: nt.PersonalChannelId, personalChannelMessage: nt.PersonalChannelMessage)
+
+    /** flags2.18 controls stars_my_pending_rating, stars_my_pending_rating_date. */
+    enum PendingRating:
+      case Absent
+      case Present(starsMyPendingRating: tl.StarsRating, starsMyPendingRatingDate: nt.StarsMyPendingRatingDate)

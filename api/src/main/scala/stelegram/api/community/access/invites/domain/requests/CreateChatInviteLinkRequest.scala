@@ -14,11 +14,38 @@ final case class CreateChatInviteLinkRequest(
   chatId: nt.ChatId | nt.ChatIdString,
   name: Option[nt.Name] = None,
   expireDate: Option[nt.ExpireDate] = None,
-  memberLimit: Option[nt.MemberLimit] = None,
-  createsJoinRequest: Option[nt.CreatesJoinRequest] = None
+  admission: CreateChatInviteLinkRequest.Admission = CreateChatInviteLinkRequest.Admission.Direct
 )
 
 object CreateChatInviteLinkRequest:
-  given encoder: Encoder.AsObject[CreateChatInviteLinkRequest] = ConfiguredEncoder.derived
+  enum Admission:
+    case Direct
+    case Limited(memberLimit: nt.MemberLimit)
+    case Approval
+    case WithoutApproval(memberLimit: Option[nt.MemberLimit] = None)
+
+  private final case class Wire(
+    chatId: nt.ChatId | nt.ChatIdString,
+    name: Option[nt.Name],
+    expireDate: Option[nt.ExpireDate],
+    memberLimit: Option[nt.MemberLimit],
+    createsJoinRequest: Option[nt.CreatesJoinRequest]
+  )
+
+  given encoder: Encoder.AsObject[CreateChatInviteLinkRequest] =
+    ConfiguredEncoder.derived[Wire].contramapObject { value =>
+      val (memberLimit, createsJoinRequest) = value.admission match
+        case Admission.Direct => (None, None)
+        case Admission.Limited(memberLimit) => (Some(memberLimit), None)
+        case Admission.Approval => (None, Some(nt.CreatesJoinRequest(true)))
+        case Admission.WithoutApproval(memberLimit) => (memberLimit, Some(nt.CreatesJoinRequest(false)))
+      Wire(
+        chatId = value.chatId,
+        name = value.name,
+        expireDate = value.expireDate,
+        memberLimit = memberLimit,
+        createsJoinRequest = createsJoinRequest
+      )
+    }
   given method: BotMethod[CreateChatInviteLinkRequest, CreateChatInviteLinkResponse] =
     BotMethod(nt.BotMethodName("createChatInviteLink"))

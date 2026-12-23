@@ -11,18 +11,42 @@ import stelegram.types as nt
 
 /** [Telegram Bot API · InlineQueryResultCachedGif](https://core.telegram.org/bots/api#inlinequeryresultcachedgif) */
 final case class InlineQueryResultCachedGif(
-  `type`: "gif" = "gif",
   id: nt.InlineQueryResultCachedGifId,
   gifFileId: nt.GifFileId,
+  `type`: "gif" = "gif",
   title: Option[nt.Title] = None,
-  caption: Option[nt.Caption] = None,
-  parseMode: Option[nt.ParseMode] = None,
-  captionEntities: Vector[MessageEntity] = Vector.empty,
-  showCaptionAboveMedia: Option[nt.ShowCaptionAboveMedia] = None,
-  replyMarkup: Option[InlineKeyboardMarkup] = None,
-  inputMessageContent: Option[InputMessageContent] = None
+  replyMarkup: Option[bot.InlineKeyboardMarkup] = None,
+  inputMessageContent: Option[bot.InputMessageContent] = None,
+  caption: bot.InputCaption = bot.InputCaption.Omitted
 )
 
 object InlineQueryResultCachedGif:
+  private final case class Wire(
+    `type`: "gif",
+    id: nt.InlineQueryResultCachedGifId,
+    gifFileId: nt.GifFileId,
+    title: Option[nt.Title],
+    caption: Option[nt.Caption],
+    parseMode: Option[nt.ParseMode],
+    captionEntities: Vector[bot.MessageEntity],
+    showCaptionAboveMedia: Option[nt.ShowCaptionAboveMedia],
+    replyMarkup: Option[bot.InlineKeyboardMarkup],
+    inputMessageContent: Option[bot.InputMessageContent]
+  )
+
   private given captionEntitiesEncoder: Encoder[Vector[MessageEntity]] = stelegram.OptionalVector.encoder
-  given encoder: Encoder.AsObject[InlineQueryResultCachedGif] = ConfiguredEncoder.derived
+  given encoder: Encoder.AsObject[InlineQueryResultCachedGif] =
+    ConfiguredEncoder.derived[Wire].contramapObject { value =>
+      Wire(
+        `type` = value.`type`,
+        id = value.id,
+        gifFileId = value.gifFileId,
+        title = value.title,
+        caption = value.caption.content,
+        parseMode = value.caption.formatting.parseMode,
+        captionEntities = value.caption.formatting.entities,
+        showCaptionAboveMedia = value.caption.above,
+        replyMarkup = value.replyMarkup,
+        inputMessageContent = value.inputMessageContent
+      )
+    }

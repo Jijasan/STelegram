@@ -26,12 +26,18 @@ object BotInlineResult:
 
   /** [Telegram TL constructor · botInlineMediaResult](https://core.telegram.org/constructor/botInlineMediaResult) */
   final case class BotInlineMediaResult(
+    media: BotInlineMediaResult.Media = BotInlineMediaResult.Media.Other,
     id: nt.BotInlineResultId,
     `type`: nt.Type,
-    photo: Option[tl.Photo] = None,
-    document: Option[tl.Document] = None,
     title: Option[nt.Title] = None,
     description: Option[nt.Description] = None,
     sendMessage: tl.BotInlineMessage
   ) extends stelegram.tl.core.messaging.content.inline.queries.BotInlineResult:
     val constructorId: nt.ConstructorId = nt.ConstructorId(400266251)
+
+  object BotInlineMediaResult:
+
+    enum Media:
+      case Other
+      case Photo(photo: tl.Photo)
+      case Document(document: tl.Document)

@@ -12,13 +12,53 @@ import stelegram.types as nt
 /** [Telegram Bot API · CallbackQuery](https://core.telegram.org/bots/api#callbackquery) */
 final case class CallbackQuery(
   id: nt.CallbackQueryId,
-  from: User,
-  message: Option[MaybeInaccessibleMessage] = None,
-  inlineMessageId: Option[nt.InlineMessageId] = None,
+  from: bot.User,
   chatInstance: nt.ChatInstance,
-  data: Option[nt.Data] = None,
-  gameShortName: Option[nt.GameShortName] = None
+  origin: CallbackQuery.Origin,
+  payload: CallbackQuery.Payload
 )
 
 object CallbackQuery:
-  given decoder: Decoder[CallbackQuery] = ConfiguredDecoder.derived
+  enum Origin:
+    case Chat(message: bot.MaybeInaccessibleMessage)
+    case Inline(inlineMessageId: nt.InlineMessageId)
+
+  enum Payload:
+    case Data(data: nt.Data)
+    case GameShortName(gameShortName: nt.GameShortName)
+
+  private final case class Wire(
+    id: nt.CallbackQueryId,
+    from: bot.User,
+    message: Option[bot.MaybeInaccessibleMessage],
+    inlineMessageId: Option[nt.InlineMessageId],
+    chatInstance: nt.ChatInstance,
+    data: Option[nt.Data],
+    gameShortName: Option[nt.GameShortName]
+  )
+
+  private def readOrigin(w: Wire): Either[String, Origin] =
+    (w.message, w.inlineMessageId) match
+      case (Some(message), None) => Right(Origin.Chat(message))
+      case (None, Some(inlineMessageId)) => Right(Origin.Inline(inlineMessageId))
+      case _ => Left("Invalid CallbackQuery.origin combination")
+
+  private def readPayload(w: Wire): Either[String, Payload] =
+    (w.data, w.gameShortName) match
+      case (Some(data), None) => Right(Payload.Data(data))
+      case (None, Some(gameShortName)) => Right(Payload.GameShortName(gameShortName))
+      case _ => Left("Invalid CallbackQuery.payload combination")
+
+  given decoder: Decoder[CallbackQuery] =
+    ConfiguredDecoder.derived[Wire].emap { w =>
+      for
+        origin <- readOrigin(w)
+        payload <- readPayload(w)
+      yield CallbackQuery(
+        w.id,
+        w.from,
+        w.chatInstance,
+        origin,
+        payload
+      )
+    }

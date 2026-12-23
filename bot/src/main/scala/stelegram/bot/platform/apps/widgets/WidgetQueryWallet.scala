@@ -13,9 +13,34 @@ import stelegram.types as nt
 final case class WidgetQueryWallet(
   address: nt.Address,
   amount: nt.AmountString,
-  publicKey: Option[nt.PublicKey] = None,
-  stateInit: Option[nt.StateInit] = None
+  credentials: WidgetQueryWallet.Credentials = WidgetQueryWallet.Credentials.Unknown
 )
 
 object WidgetQueryWallet:
-  given decoder: Decoder[WidgetQueryWallet] = ConfiguredDecoder.derived
+  enum Credentials:
+    case Unknown
+    case Known(publicKey: nt.PublicKey, stateInit: nt.StateInit)
+
+  private final case class Wire(
+    address: nt.Address,
+    amount: nt.AmountString,
+    publicKey: Option[nt.PublicKey],
+    stateInit: Option[nt.StateInit]
+  )
+
+  private def readCredentials(w: Wire): Either[String, Credentials] =
+    (w.publicKey, w.stateInit) match
+      case (None, None) => Right(Credentials.Unknown)
+      case (Some(publicKey), Some(stateInit)) => Right(Credentials.Known(publicKey, stateInit))
+      case _ => Left("Invalid WidgetQueryWallet.credentials combination")
+
+  given decoder: Decoder[WidgetQueryWallet] =
+    ConfiguredDecoder.derived[Wire].emap { w =>
+      for
+        credentials <- readCredentials(w)
+      yield WidgetQueryWallet(
+        w.address,
+        w.amount,
+        credentials
+      )
+    }

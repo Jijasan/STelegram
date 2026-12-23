@@ -13,7 +13,7 @@ class KeyboardButtonSuite extends CatsEffectSuite:
   private val label = nt.Text("Pick")
   private val icon = nt.IconCustomEmojiId("42")
   private val users = KeyboardButtonRequestUsers(nt.RequestId(1), maxQuantity = Some(nt.MaxQuantity(2)))
-  private val chat = KeyboardButtonRequestChat(nt.RequestId(2), nt.ChatIsChannel(false))
+  private val chat = KeyboardButtonRequestChat(nt.RequestId(2), KeyboardButtonRequestChat.Kind.Group())
   private val managed = KeyboardButtonRequestManagedBot(nt.RequestId(3))
   private val app = WebAppInfo(nt.Url("https://example.org"))
 

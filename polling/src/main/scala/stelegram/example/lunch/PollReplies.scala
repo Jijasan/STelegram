@@ -24,7 +24,11 @@ final class PollReplies[F[_]: {Monad, TextService}](open: Ref[F, PollReplies.Ope
   // Only confirm the private chat owner's own vote, even if somebody forwarded the poll.
   val answers: UpdateHandler[F] = UpdateHandler.onPollAnswer[F] { answer =>
     open.get.flatMap { polls =>
-      polls.get(answer.pollId).filter(sent => answer.user.exists(_.id.value == sent.chat.id.value)).traverse_ { sent =>
+      polls.get(answer.pollId).filter { sent =>
+        answer.voter match
+          case bot.PollAnswer.Voter.User(user) => user.id.value == sent.chat.id.value
+          case bot.PollAnswer.Voter.Chat(_) => false
+      }.traverse_ { sent =>
         val selected = sent.options.collect {
           case option if answer.optionPersistentIds.exists(_.value == option.persistentId.value) => option.text.value
         }

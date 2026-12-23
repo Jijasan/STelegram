@@ -12,25 +12,51 @@ import stelegram.types as nt
 
 /** [Telegram Bot API · InputMediaAnimation](https://core.telegram.org/bots/api#inputmediaanimation) */
 final case class InputMediaAnimation(
-  `type`: "animation" = "animation",
   media: nt.Media,
+  `type`: "animation" = "animation",
   thumbnail: Option[nt.Thumbnail] = None,
-  caption: Option[nt.Caption] = None,
-  parseMode: Option[nt.ParseMode] = None,
-  captionEntities: Vector[MessageEntity] = Vector.empty,
-  showCaptionAboveMedia: Option[nt.ShowCaptionAboveMedia] = None,
   width: Option[nt.Width] = None,
   height: Option[nt.Height] = None,
   duration: Option[nt.Duration] = None,
-  hasSpoiler: Option[nt.HasSpoiler] = None
+  hasSpoiler: Option[nt.HasSpoiler] = None,
+  caption: bot.InputCaption = bot.InputCaption.Omitted
 )
 
 object InputMediaAnimation:
+  private final case class Wire(
+    `type`: "animation",
+    media: nt.Media,
+    thumbnail: Option[nt.Thumbnail],
+    caption: Option[nt.Caption],
+    parseMode: Option[nt.ParseMode],
+    captionEntities: Vector[bot.MessageEntity],
+    showCaptionAboveMedia: Option[nt.ShowCaptionAboveMedia],
+    width: Option[nt.Width],
+    height: Option[nt.Height],
+    duration: Option[nt.Duration],
+    hasSpoiler: Option[nt.HasSpoiler]
+  )
+
   export InputPollMedia.{encoder as inputPollMediaEncoder}
   export InputPollOptionMedia.{encoder as inputPollOptionMediaEncoder}
 
   private given captionEntitiesEncoder: Encoder[Vector[MessageEntity]] = stelegram.OptionalVector.encoder
-  given encoder: Encoder.AsObject[InputMediaAnimation] = ConfiguredEncoder.derived
+  given encoder: Encoder.AsObject[InputMediaAnimation] =
+    ConfiguredEncoder.derived[Wire].contramapObject { value =>
+      Wire(
+        `type` = value.`type`,
+        media = value.media,
+        thumbnail = value.thumbnail,
+        caption = value.caption.content,
+        parseMode = value.caption.formatting.parseMode,
+        captionEntities = value.caption.formatting.entities,
+        showCaptionAboveMedia = value.caption.above,
+        width = value.width,
+        height = value.height,
+        duration = value.duration,
+        hasSpoiler = value.hasSpoiler
+      )
+    }
 
   given mediaEncoder: Encoder[InputMediaAnimation | InputMediaAudio | InputMediaDocument | InputMediaPhoto | InputMediaVideo | InputMediaVoiceNote] = Encoder.instance {
     case item: InputMediaAnimation => item.asJson

@@ -12,12 +12,11 @@ import stelegram.types as nt
 /** [Telegram Bot API · KeyboardButtonRequestChat](https://core.telegram.org/bots/api#keyboardbuttonrequestchat) */
 final case class KeyboardButtonRequestChat(
   requestId: nt.RequestId,
-  chatIsChannel: nt.ChatIsChannel,
-  chatIsForum: Option[nt.ChatIsForum] = None,
+  kind: KeyboardButtonRequestChat.Kind,
   chatHasUsername: Option[nt.ChatHasUsername] = None,
   chatIsCreated: Option[nt.ChatIsCreated] = None,
-  userAdministratorRights: Option[ChatAdministratorRights] = None,
-  botAdministratorRights: Option[ChatAdministratorRights] = None,
+  userAdministratorRights: Option[bot.ChatAdministratorRights] = None,
+  botAdministratorRights: Option[bot.ChatAdministratorRights] = None,
   botIsMember: Option[nt.BotIsMember] = None,
   requestTitle: Option[nt.RequestTitle] = None,
   requestUsername: Option[nt.RequestUsername] = None,
@@ -25,4 +24,40 @@ final case class KeyboardButtonRequestChat(
 )
 
 object KeyboardButtonRequestChat:
-  given encoder: Encoder.AsObject[KeyboardButtonRequestChat] = ConfiguredEncoder.derived
+  enum Kind:
+    case Channel
+    case Group(chatIsForum: Option[nt.ChatIsForum] = None)
+
+  private final case class Wire(
+    requestId: nt.RequestId,
+    chatIsChannel: nt.ChatIsChannel,
+    chatIsForum: Option[nt.ChatIsForum],
+    chatHasUsername: Option[nt.ChatHasUsername],
+    chatIsCreated: Option[nt.ChatIsCreated],
+    userAdministratorRights: Option[bot.ChatAdministratorRights],
+    botAdministratorRights: Option[bot.ChatAdministratorRights],
+    botIsMember: Option[nt.BotIsMember],
+    requestTitle: Option[nt.RequestTitle],
+    requestUsername: Option[nt.RequestUsername],
+    requestPhoto: Option[nt.RequestPhoto]
+  )
+
+  given encoder: Encoder.AsObject[KeyboardButtonRequestChat] =
+    ConfiguredEncoder.derived[Wire].contramapObject { value =>
+      val (chatIsChannel, chatIsForum) = value.kind match
+        case Kind.Channel => (nt.ChatIsChannel(true), None)
+        case Kind.Group(chatIsForum) => (nt.ChatIsChannel(false), chatIsForum)
+      Wire(
+        requestId = value.requestId,
+        chatIsChannel = chatIsChannel,
+        chatIsForum = chatIsForum,
+        chatHasUsername = value.chatHasUsername,
+        chatIsCreated = value.chatIsCreated,
+        userAdministratorRights = value.userAdministratorRights,
+        botAdministratorRights = value.botAdministratorRights,
+        botIsMember = value.botIsMember,
+        requestTitle = value.requestTitle,
+        requestUsername = value.requestUsername,
+        requestPhoto = value.requestPhoto
+      )
+    }

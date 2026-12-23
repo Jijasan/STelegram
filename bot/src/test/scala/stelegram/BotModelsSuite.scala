@@ -4,13 +4,22 @@ import munit.CatsEffectSuite
 import scala.compiletime.testing.typeChecks
 
 class BotModelsSuite extends CatsEffectSuite:
+  test("a TL marker and its payload must be present together") {
+    import tl.MessageReplies.MessageReplies
+    val thread = MessageReplies.CommentThread.Present(types.ChannelId(27))
+    val replies = MessageReplies(thread, types.Replies(3), types.RepliesPts(12))
+    assertEquals(replies.constructorId, types.ConstructorId(-2083123262))
+    assert(!typeChecks("replies.copy(comments = true)"))
+    assert(!typeChecks("MessageReplies.CommentThread.Present()"))
+  }
+
   private val userId = types.UserId(5000000000L)
   private val user = bot.User(userId, isBot = types.IsBot(false), firstName = types.FirstName("Ada"))
   private val data: bot.MessageContent.Data = bot.MessageContent.Text(types.Text("hello"))
   private val message: bot.MessageContent = bot.Message(
     bot.MessageContent.Identity.Regular(types.MessageId(7)),
     date = types.Date(42),
-    chat = bot.Chat(types.ChatId(3), types.Type("private")),
+    chat = bot.Chat(types.ChatId(3), bot.Chat.Kind.Private()),
     content = data
   )
 

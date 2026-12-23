@@ -26,7 +26,13 @@ object SponsoredMessage:
     buttonText: nt.ButtonText,
     sponsorInfo: Option[nt.SponsorInfo] = None,
     additionalInfo: Option[nt.AdditionalInfo] = None,
-    minDisplayDuration: Option[nt.MinDisplayDuration] = None,
-    maxDisplayDuration: Option[nt.MaxDisplayDuration] = None
+    displayDuration: SponsoredMessage.DisplayDuration = SponsoredMessage.DisplayDuration.Absent
   ) extends stelegram.tl.core.commerce.promotions.SponsoredMessage:
     val constructorId: nt.ConstructorId = nt.ConstructorId(2109703795)
+
+  object SponsoredMessage:
+
+    /** flags.15 controls min_display_duration, max_display_duration. */
+    enum DisplayDuration:
+      case Absent
+      case Present(minDisplayDuration: nt.MinDisplayDuration, maxDisplayDuration: nt.MaxDisplayDuration)

@@ -9,6 +9,10 @@ import stelegram.types as nt
 /** [Telegram Bot API · InlineQueryResultsButton](https://core.telegram.org/bots/api#inlinequeryresultsbutton) */
 final case class InlineQueryResultsButton(
   text: nt.Text,
-  webApp: Option[WebAppInfo] = None,
-  startParameter: Option[nt.StartParameter] = None
+  action: InlineQueryResultsButton.Action
 )
+
+object InlineQueryResultsButton:
+  enum Action:
+    case WebApp(webApp: bot.WebAppInfo)
+    case StartParameter(startParameter: nt.StartParameter)

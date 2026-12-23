@@ -13,10 +13,24 @@ import stelegram.types as nt
 final case class InputChecklistTask(
   id: nt.InputChecklistTaskId,
   text: nt.Text,
-  parseMode: Option[nt.ParseMode] = None,
-  textEntities: Vector[MessageEntity] = Vector.empty
+  textFormat: bot.TextFormat[nt.ParseMode] = bot.TextFormat.Plain
 )
 
 object InputChecklistTask:
+  private final case class Wire(
+    id: nt.InputChecklistTaskId,
+    text: nt.Text,
+    parseMode: Option[nt.ParseMode],
+    textEntities: Vector[bot.MessageEntity]
+  )
+
   private given textEntitiesEncoder: Encoder[Vector[MessageEntity]] = stelegram.OptionalVector.encoder
-  given encoder: Encoder.AsObject[InputChecklistTask] = ConfiguredEncoder.derived
+  given encoder: Encoder.AsObject[InputChecklistTask] =
+    ConfiguredEncoder.derived[Wire].contramapObject { value =>
+      Wire(
+        id = value.id,
+        text = value.text,
+        parseMode = value.textFormat.parseMode,
+        textEntities = value.textFormat.entities
+      )
+    }

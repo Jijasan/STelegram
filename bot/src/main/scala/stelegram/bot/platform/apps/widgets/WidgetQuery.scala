@@ -12,16 +12,49 @@ import stelegram.types as nt
 /** [Telegram Bot API · WidgetQuery](https://core.telegram.org/bots/api#widgetquery) */
 final case class WidgetQuery(
   id: nt.WidgetQueryId,
-  from: User,
-  chat: Option[Chat] = None,
-  messageId: Option[nt.MessageId] = None,
-  inlineMessageId: Option[nt.InlineMessageId] = None,
+  from: bot.User,
   chatInstance: nt.ChatInstance,
-  chatType: Option[nt.ChatType] = None,
-  `type`: WidgetQueryType,
+  `type`: bot.WidgetQueryType,
   data: nt.Data,
+  origin: WidgetQuery.Origin,
   widgetId: Option[nt.WidgetId] = None
 )
 
 object WidgetQuery:
-  given decoder: Decoder[WidgetQuery] = ConfiguredDecoder.derived
+  enum Origin:
+    case Chat(chat: bot.Chat, messageId: nt.MessageId)
+    case Inline(inlineMessageId: nt.InlineMessageId, chatType: Option[nt.ChatType] = None)
+
+  private final case class Wire(
+    id: nt.WidgetQueryId,
+    from: bot.User,
+    chat: Option[bot.Chat],
+    messageId: Option[nt.MessageId],
+    inlineMessageId: Option[nt.InlineMessageId],
+    chatInstance: nt.ChatInstance,
+    chatType: Option[nt.ChatType],
+    `type`: bot.WidgetQueryType,
+    data: nt.Data,
+    widgetId: Option[nt.WidgetId]
+  )
+
+  private def readOrigin(w: Wire): Either[String, Origin] =
+    (w.chat, w.messageId, w.inlineMessageId, w.chatType) match
+      case (Some(chat), Some(messageId), None, None) => Right(Origin.Chat(chat, messageId))
+      case (None, None, Some(inlineMessageId), chatType) => Right(Origin.Inline(inlineMessageId, chatType))
+      case _ => Left("Invalid WidgetQuery.origin combination")
+
+  given decoder: Decoder[WidgetQuery] =
+    ConfiguredDecoder.derived[Wire].emap { w =>
+      for
+        origin <- readOrigin(w)
+      yield WidgetQuery(
+        w.id,
+        w.from,
+        w.chatInstance,
+        w.`type`,
+        w.data,
+        origin,
+        w.widgetId
+      )
+    }

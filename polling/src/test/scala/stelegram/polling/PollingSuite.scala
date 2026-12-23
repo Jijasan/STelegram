@@ -27,7 +27,7 @@ class PollingSuite extends CatsEffectSuite:
   test("the echo handler needs only the text service") {
     val incoming = bot.MessageContent(
       bot.MessageContent.Identity.Regular(nt.MessageId(7)), date = nt.Date(42),
-      chat = bot.Chat(nt.ChatId(chatId), nt.Type("private")), content = bot.MessageContent.Text(nt.Text("hello"))
+      chat = bot.Chat(nt.ChatId(chatId), bot.Chat.Kind.Private()), content = bot.MessageContent.Text(nt.Text("hello"))
     )
     for
       captured <- Ref.of[IO, Vector[SendMessageRequest]](Vector.empty)
@@ -39,7 +39,7 @@ class PollingSuite extends CatsEffectSuite:
       calls <- captured.get
     yield assertEquals(calls, Vector(SendMessageRequest(
       nt.Text("hello"), chatId = Some(nt.ChatId(chatId)),
-      replyParameters = Some(bot.ReplyParameters(messageId = Some(incoming.messageId)))
+      replyParameters = Some(bot.ReplyParameters(bot.ReplyParameters.Target.Message(incoming.messageId)))
     )))
   }
 

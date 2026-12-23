@@ -12,13 +12,19 @@ object Authorization:
 
   /** [Telegram TL constructor · auth.authorization](https://core.telegram.org/constructor/auth.authorization) */
   final case class Authorization(
-    setupPasswordRequired: nt.SetupPasswordRequired = nt.SetupPasswordRequired(false),
-    otherwiseReloginDays: Option[nt.OtherwiseReloginDays] = None,
+    passwordSetup: Authorization.PasswordSetup = Authorization.PasswordSetup.Absent,
     tmpSessions: Option[nt.TmpSessions] = None,
     futureAuthToken: Option[nt.FutureAuthToken] = None,
     user: tl.User
   ) extends stelegram.tl.namespaces.access.auth.Authorization:
     val constructorId: nt.ConstructorId = nt.ConstructorId(782418132)
+
+  object Authorization:
+
+    /** flags.1 controls setup_password_required, otherwise_relogin_days. */
+    enum PasswordSetup:
+      case Absent
+      case Present(otherwiseReloginDays: nt.OtherwiseReloginDays)
 
   /** [Telegram TL constructor · auth.authorizationSignUpRequired](https://core.telegram.org/constructor/auth.authorizationSignUpRequired) */
   final case class AuthorizationSignUpRequired(

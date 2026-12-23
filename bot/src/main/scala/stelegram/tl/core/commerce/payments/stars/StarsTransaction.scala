@@ -34,8 +34,7 @@ object StarsTransaction:
     title: Option[nt.Title] = None,
     description: Option[nt.Description] = None,
     photo: Option[tl.WebDocument] = None,
-    transactionDate: Option[nt.TransactionDate] = None,
-    transactionUrl: Option[nt.TransactionUrl] = None,
+    payment: StarsTransaction.Payment = StarsTransaction.Payment.Absent,
     botPayload: Option[nt.BotPayload] = None,
     msgId: Option[nt.MsgId] = None,
     extendedMedia: Option[Vector[tl.MessageMedia]] = None,
@@ -44,11 +43,26 @@ object StarsTransaction:
     stargift: Option[tl.StarGift] = None,
     floodskipNumber: Option[nt.FloodskipNumber] = None,
     starrefCommissionPermille: Option[nt.StarrefCommissionPermille] = None,
-    starrefPeer: Option[tl.Peer] = None,
-    starrefAmount: Option[tl.StarsAmount] = None,
+    referral: StarsTransaction.Referral = StarsTransaction.Referral.Absent,
     paidMessages: Option[nt.PaidMessages] = None,
     premiumGiftMonths: Option[nt.PremiumGiftMonths] = None,
-    adsProceedsFromDate: Option[nt.AdsProceedsFromDate] = None,
-    adsProceedsToDate: Option[nt.AdsProceedsToDate] = None
+    adPeriod: StarsTransaction.AdPeriod = StarsTransaction.AdPeriod.Absent
   ) extends stelegram.tl.core.commerce.payments.stars.StarsTransaction:
     val constructorId: nt.ConstructorId = nt.ConstructorId(325426864)
+
+  object StarsTransaction:
+
+    /** flags.5 controls transaction_date, transaction_url. */
+    enum Payment:
+      case Absent
+      case Present(transactionDate: nt.TransactionDate, transactionUrl: nt.TransactionUrl)
+
+    /** flags.17 controls starref_peer, starref_amount. */
+    enum Referral:
+      case Absent
+      case Present(starrefPeer: tl.Peer, starrefAmount: tl.StarsAmount)
+
+    /** flags.23 controls ads_proceeds_from_date, ads_proceeds_to_date. */
+    enum AdPeriod:
+      case Absent
+      case Present(adsProceedsFromDate: nt.AdsProceedsFromDate, adsProceedsToDate: nt.AdsProceedsToDate)

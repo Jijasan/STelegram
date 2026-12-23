@@ -16,7 +16,13 @@ object PollAnswerVoters:
     chosen: nt.Chosen = nt.Chosen(false),
     correct: nt.Correct = nt.Correct(false),
     option: nt.Option,
-    voters: Option[nt.Voters] = None,
-    recentVoters: Option[Vector[tl.Peer]] = None
+    totals: PollAnswerVoters.Totals = PollAnswerVoters.Totals.Absent
   ) extends stelegram.tl.core.messaging.content.polls.answers.PollAnswerVoters:
     val constructorId: nt.ConstructorId = nt.ConstructorId(910500618)
+
+  object PollAnswerVoters:
+
+    /** flags.2 controls voters, recent_voters. */
+    enum Totals:
+      case Absent
+      case Present(voters: nt.Voters, recentVoters: Vector[tl.Peer])

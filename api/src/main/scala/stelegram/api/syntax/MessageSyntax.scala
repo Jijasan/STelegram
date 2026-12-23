@@ -42,7 +42,7 @@ extension (message: bot.MessageContent)
         draft.toRequest(message.chat.id).map(_.copy(
           businessConnectionId = message.businessConnectionId,
           messageThreadId = thread,
-          replyParameters = Some(bot.ReplyParameters(messageId = Some(id)))
+          replyParameters = Some(bot.ReplyParameters(bot.ReplyParameters.Target.Message(id)))
         ))
     request.liftTo[F].flatMap(InteractiveService[F].sendPoll)
 
@@ -50,25 +50,27 @@ extension (message: bot.MessageContent)
   def reply[F[_]: TextService](request: SendMessageRequest): F[SendMessageResponse] =
     import bot.MessageContent.{Identity, Topic}
 
-    val reply = request.replyParameters.getOrElse(bot.ReplyParameters())
+    import bot.ReplyParameters.Target
     val (target, ephemeral) = message.identity match
       case Identity.Regular(id) =>
-        (reply.copy(chatId = None, messageId = Some(id), ephemeralMessageId = None), request.ephemeralMessageParameters)
+        (Target.Message(id), request.ephemeralMessageParameters)
       case Identity.Ephemeral(id, receiver) =>
         val recipient = message.from.filterNot(_.isBot.value).orElse(receiver)
-        val params = bot.EphemeralMessageParameters(receiverUserId = recipient.map(user => nt.ReceiverUserId(user.id.value)))
-        (reply.copy(chatId = None, messageId = None, ephemeralMessageId = Some(id)), Some(params))
-    val (threadId, directId) = message.topic match
-      case Topic.Forum(id) => (Some(id), None)
-      case Topic.Direct(topic) => (None, Some(topic.topicId))
-      case _ => (None, None)
+        val params = recipient.map { user =>
+          bot.EphemeralMessageParameters(bot.EphemeralMessageParameters.Target.User(nt.ReceiverUserId(user.id.value)))
+        }
+        (Target.Ephemeral(id), params)
+    val reply = request.replyParameters.fold(bot.ReplyParameters(target))(_.copy(target = target))
+    val topic = message.topic match
+      case Topic.Forum(id) => bot.DeliveryTopic.Forum(id)
+      case Topic.Direct(topic) => bot.DeliveryTopic.Direct(topic.topicId)
+      case _ => bot.DeliveryTopic.Default
     TextService[F].sendMessage(request.copy(
       chatId = Some(message.chat.id),
       businessConnectionId = message.businessConnectionId,
-      messageThreadId = threadId,
-      directMessagesTopicId = directId,
+      topic = topic,
       ephemeralMessageParameters = ephemeral,
-      replyParameters = Some(target)
+      replyParameters = Some(reply)
     ))
 
   def forwardTo[F[_]: ForwardingService](chat: nt.ChatId | nt.ChatIdString): F[ForwardMessageResponse] =
@@ -88,10 +90,7 @@ extension (message: bot.MessageContent)
 
   def unpin[F[_]: PinnedMessagesService]: F[UnpinChatMessageResponse] =
     PinnedMessagesService[F].unpinChatMessage(
-      message.into[UnpinChatMessageRequest]
-        .enableMethodAccessors
-        .withFieldComputed(_.chatId, _.chat.id)
-        .transform
+      UnpinChatMessageRequest(message.chat.id, UnpinChatMessageRequest.Target.Message(message.messageId, message.businessConnectionId))
     )
 
   def react[F[_]: ChatActionsService](emoji: nt.Emoji): F[SetMessageReactionResponse] =

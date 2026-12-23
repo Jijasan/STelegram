@@ -13,12 +13,28 @@ import stelegram.types as nt
 final case class InputSharedWidgetMessageContent(
   widgetId: nt.WidgetId,
   chatData: Option[nt.ChatData] = None,
-  caption: Option[nt.Caption] = None,
-  parseMode: Option[nt.ParseMode] = None,
-  captionEntities: Vector[MessageEntity] = Vector.empty,
-  showCaptionAboveMedia: Option[nt.ShowCaptionAboveMedia] = None
+  caption: bot.InputCaption = bot.InputCaption.Omitted
 )
 
 object InputSharedWidgetMessageContent:
+  private final case class Wire(
+    widgetId: nt.WidgetId,
+    chatData: Option[nt.ChatData],
+    caption: Option[nt.Caption],
+    parseMode: Option[nt.ParseMode],
+    captionEntities: Vector[bot.MessageEntity],
+    showCaptionAboveMedia: Option[nt.ShowCaptionAboveMedia]
+  )
+
   private given captionEntitiesEncoder: Encoder[Vector[MessageEntity]] = stelegram.OptionalVector.encoder
-  given encoder: Encoder.AsObject[InputSharedWidgetMessageContent] = ConfiguredEncoder.derived
+  given encoder: Encoder.AsObject[InputSharedWidgetMessageContent] =
+    ConfiguredEncoder.derived[Wire].contramapObject { value =>
+      Wire(
+        widgetId = value.widgetId,
+        chatData = value.chatData,
+        caption = value.caption.content,
+        parseMode = value.caption.formatting.parseMode,
+        captionEntities = value.caption.formatting.entities,
+        showCaptionAboveMedia = value.caption.above
+      )
+    }

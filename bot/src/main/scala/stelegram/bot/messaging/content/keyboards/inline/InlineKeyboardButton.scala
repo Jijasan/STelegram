@@ -13,21 +13,96 @@ import stelegram.types as nt
 /** [Telegram Bot API · InlineKeyboardButton](https://core.telegram.org/bots/api#inlinekeyboardbutton) */
 final case class InlineKeyboardButton(
   text: nt.Text,
+  action: InlineKeyboardButton.Action,
   iconCustomEmojiId: Option[nt.IconCustomEmojiId] = None,
-  style: Option[nt.Style] = None,
-  url: Option[nt.Url] = None,
-  callbackData: Option[nt.CallbackData] = None,
-  webApp: Option[WebAppInfo] = None,
-  loginUrl: Option[LoginUrl] = None,
-  switchInlineQuery: Option[nt.SwitchInlineQuery] = None,
-  switchInlineQueryCurrentChat: Option[nt.SwitchInlineQueryCurrentChat] = None,
-  switchInlineQueryChosenChat: Option[SwitchInlineQueryChosenChat] = None,
-  copyText: Option[CopyTextButton] = None,
-  callbackGame: Option[CallbackGame] = None,
-  pay: Option[nt.Pay] = None,
-  disabled: Option[DisabledButton] = None
+  style: Option[nt.Style] = None
 )
 
 object InlineKeyboardButton:
-  given encoder: Encoder.AsObject[InlineKeyboardButton] = ConfiguredEncoder.derived
-  given decoder: Decoder[InlineKeyboardButton] = ConfiguredDecoder.derived
+  enum Action:
+    case Url(url: nt.Url)
+    case CallbackData(callbackData: nt.CallbackData)
+    case WebApp(webApp: bot.WebAppInfo)
+    case LoginUrl(loginUrl: bot.LoginUrl)
+    case SwitchInlineQuery(switchInlineQuery: nt.SwitchInlineQuery)
+    case SwitchInlineQueryCurrentChat(switchInlineQueryCurrentChat: nt.SwitchInlineQueryCurrentChat)
+    case SwitchInlineQueryChosenChat(switchInlineQueryChosenChat: bot.SwitchInlineQueryChosenChat)
+    case CopyText(copyText: bot.CopyTextButton)
+    case Disabled(disabled: bot.DisabledButton)
+    case CallbackGame(callbackGame: bot.CallbackGame)
+    case Pay
+
+  private final case class Wire(
+    text: nt.Text,
+    iconCustomEmojiId: Option[nt.IconCustomEmojiId],
+    style: Option[nt.Style],
+    url: Option[nt.Url],
+    callbackData: Option[nt.CallbackData],
+    webApp: Option[bot.WebAppInfo],
+    loginUrl: Option[bot.LoginUrl],
+    switchInlineQuery: Option[nt.SwitchInlineQuery],
+    switchInlineQueryCurrentChat: Option[nt.SwitchInlineQueryCurrentChat],
+    switchInlineQueryChosenChat: Option[bot.SwitchInlineQueryChosenChat],
+    copyText: Option[bot.CopyTextButton],
+    callbackGame: Option[bot.CallbackGame],
+    pay: Option[nt.Pay],
+    disabled: Option[bot.DisabledButton]
+  )
+
+  private def readAction(w: Wire): Either[String, Action] =
+    (w.url, w.callbackData, w.webApp, w.loginUrl, w.switchInlineQuery, w.switchInlineQueryCurrentChat, w.switchInlineQueryChosenChat, w.copyText, w.disabled, w.callbackGame, w.pay.map(_.value)) match
+      case (Some(url), None, None, None, None, None, None, None, None, None, None) => Right(Action.Url(url))
+      case (None, Some(callbackData), None, None, None, None, None, None, None, None, None) => Right(Action.CallbackData(callbackData))
+      case (None, None, Some(webApp), None, None, None, None, None, None, None, None) => Right(Action.WebApp(webApp))
+      case (None, None, None, Some(loginUrl), None, None, None, None, None, None, None) => Right(Action.LoginUrl(loginUrl))
+      case (None, None, None, None, Some(switchInlineQuery), None, None, None, None, None, None) => Right(Action.SwitchInlineQuery(switchInlineQuery))
+      case (None, None, None, None, None, Some(switchInlineQueryCurrentChat), None, None, None, None, None) => Right(Action.SwitchInlineQueryCurrentChat(switchInlineQueryCurrentChat))
+      case (None, None, None, None, None, None, Some(switchInlineQueryChosenChat), None, None, None, None) => Right(Action.SwitchInlineQueryChosenChat(switchInlineQueryChosenChat))
+      case (None, None, None, None, None, None, None, Some(copyText), None, None, None) => Right(Action.CopyText(copyText))
+      case (None, None, None, None, None, None, None, None, Some(disabled), None, None) => Right(Action.Disabled(disabled))
+      case (None, None, None, None, None, None, None, None, None, Some(callbackGame), None) => Right(Action.CallbackGame(callbackGame))
+      case (None, None, None, None, None, None, None, None, None, None, Some(true)) => Right(Action.Pay)
+      case _ => Left("Invalid InlineKeyboardButton.action combination")
+
+  given encoder: Encoder.AsObject[InlineKeyboardButton] =
+    ConfiguredEncoder.derived[Wire].contramapObject { value =>
+      val (url, callbackData, webApp, loginUrl, switchInlineQuery, switchInlineQueryCurrentChat, switchInlineQueryChosenChat, copyText, disabled, callbackGame, pay) = value.action match
+        case Action.Url(url) => (Some(url), None, None, None, None, None, None, None, None, None, None)
+        case Action.CallbackData(callbackData) => (None, Some(callbackData), None, None, None, None, None, None, None, None, None)
+        case Action.WebApp(webApp) => (None, None, Some(webApp), None, None, None, None, None, None, None, None)
+        case Action.LoginUrl(loginUrl) => (None, None, None, Some(loginUrl), None, None, None, None, None, None, None)
+        case Action.SwitchInlineQuery(switchInlineQuery) => (None, None, None, None, Some(switchInlineQuery), None, None, None, None, None, None)
+        case Action.SwitchInlineQueryCurrentChat(switchInlineQueryCurrentChat) => (None, None, None, None, None, Some(switchInlineQueryCurrentChat), None, None, None, None, None)
+        case Action.SwitchInlineQueryChosenChat(switchInlineQueryChosenChat) => (None, None, None, None, None, None, Some(switchInlineQueryChosenChat), None, None, None, None)
+        case Action.CopyText(copyText) => (None, None, None, None, None, None, None, Some(copyText), None, None, None)
+        case Action.Disabled(disabled) => (None, None, None, None, None, None, None, None, Some(disabled), None, None)
+        case Action.CallbackGame(callbackGame) => (None, None, None, None, None, None, None, None, None, Some(callbackGame), None)
+        case Action.Pay => (None, None, None, None, None, None, None, None, None, None, Some(nt.Pay(true)))
+      Wire(
+        text = value.text,
+        iconCustomEmojiId = value.iconCustomEmojiId,
+        style = value.style,
+        url = url,
+        callbackData = callbackData,
+        webApp = webApp,
+        loginUrl = loginUrl,
+        switchInlineQuery = switchInlineQuery,
+        switchInlineQueryCurrentChat = switchInlineQueryCurrentChat,
+        switchInlineQueryChosenChat = switchInlineQueryChosenChat,
+        copyText = copyText,
+        callbackGame = callbackGame,
+        pay = pay,
+        disabled = disabled
+      )
+    }
+  given decoder: Decoder[InlineKeyboardButton] =
+    ConfiguredDecoder.derived[Wire].emap { w =>
+      for
+        action <- readAction(w)
+      yield InlineKeyboardButton(
+        w.text,
+        action,
+        w.iconCustomEmojiId,
+        w.style
+      )
+    }

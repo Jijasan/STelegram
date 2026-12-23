@@ -11,23 +11,57 @@ import stelegram.types as nt
 
 /** [Telegram Bot API · InlineQueryResultMpeg4Gif](https://core.telegram.org/bots/api#inlinequeryresultmpeg4gif) */
 final case class InlineQueryResultMpeg4Gif(
-  `type`: "mpeg4_gif" = "mpeg4_gif",
   id: nt.InlineQueryResultMpeg4GifId,
   mpeg4Url: nt.Mpeg4Url,
+  thumbnailUrl: nt.ThumbnailUrl,
+  `type`: "mpeg4_gif" = "mpeg4_gif",
   mpeg4Width: Option[nt.Mpeg4Width] = None,
   mpeg4Height: Option[nt.Mpeg4Height] = None,
   mpeg4Duration: Option[nt.Mpeg4Duration] = None,
-  thumbnailUrl: nt.ThumbnailUrl,
   thumbnailMimeType: Option[nt.ThumbnailMimeType] = None,
   title: Option[nt.Title] = None,
-  caption: Option[nt.Caption] = None,
-  parseMode: Option[nt.ParseMode] = None,
-  captionEntities: Vector[MessageEntity] = Vector.empty,
-  showCaptionAboveMedia: Option[nt.ShowCaptionAboveMedia] = None,
-  replyMarkup: Option[InlineKeyboardMarkup] = None,
-  inputMessageContent: Option[InputMessageContent] = None
+  replyMarkup: Option[bot.InlineKeyboardMarkup] = None,
+  inputMessageContent: Option[bot.InputMessageContent] = None,
+  caption: bot.InputCaption = bot.InputCaption.Omitted
 )
 
 object InlineQueryResultMpeg4Gif:
+  private final case class Wire(
+    `type`: "mpeg4_gif",
+    id: nt.InlineQueryResultMpeg4GifId,
+    mpeg4Url: nt.Mpeg4Url,
+    mpeg4Width: Option[nt.Mpeg4Width],
+    mpeg4Height: Option[nt.Mpeg4Height],
+    mpeg4Duration: Option[nt.Mpeg4Duration],
+    thumbnailUrl: nt.ThumbnailUrl,
+    thumbnailMimeType: Option[nt.ThumbnailMimeType],
+    title: Option[nt.Title],
+    caption: Option[nt.Caption],
+    parseMode: Option[nt.ParseMode],
+    captionEntities: Vector[bot.MessageEntity],
+    showCaptionAboveMedia: Option[nt.ShowCaptionAboveMedia],
+    replyMarkup: Option[bot.InlineKeyboardMarkup],
+    inputMessageContent: Option[bot.InputMessageContent]
+  )
+
   private given captionEntitiesEncoder: Encoder[Vector[MessageEntity]] = stelegram.OptionalVector.encoder
-  given encoder: Encoder.AsObject[InlineQueryResultMpeg4Gif] = ConfiguredEncoder.derived
+  given encoder: Encoder.AsObject[InlineQueryResultMpeg4Gif] =
+    ConfiguredEncoder.derived[Wire].contramapObject { value =>
+      Wire(
+        `type` = value.`type`,
+        id = value.id,
+        mpeg4Url = value.mpeg4Url,
+        mpeg4Width = value.mpeg4Width,
+        mpeg4Height = value.mpeg4Height,
+        mpeg4Duration = value.mpeg4Duration,
+        thumbnailUrl = value.thumbnailUrl,
+        thumbnailMimeType = value.thumbnailMimeType,
+        title = value.title,
+        caption = value.caption.content,
+        parseMode = value.caption.formatting.parseMode,
+        captionEntities = value.caption.formatting.entities,
+        showCaptionAboveMedia = value.caption.above,
+        replyMarkup = value.replyMarkup,
+        inputMessageContent = value.inputMessageContent
+      )
+    }

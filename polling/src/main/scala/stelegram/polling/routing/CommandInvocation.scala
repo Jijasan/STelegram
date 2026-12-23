@@ -17,7 +17,7 @@ private[routing] object CommandInvocation:
       replace: (Option[String], Vector[MessageEntity]) => MessageContent.Data
     ): Option[CommandInvocation] =
       for
-        entity <- entities.find(e => e.offset.value == 0 && e.`type`.value == "bot_command")
+        entity <- entities.find(e => e.offset.value == 0 && e.kind == MessageEntity.Kind.BotCommand)
         length = entity.length.value
         if length > 1 && length <= text.length && text.startsWith("/")
         (name, suffix) = text.substring(1, length.toInt).span(_ != '@')

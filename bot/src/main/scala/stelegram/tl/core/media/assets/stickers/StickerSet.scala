@@ -25,11 +25,16 @@ object StickerSet:
     accessHash: nt.AccessHash,
     title: nt.Title,
     shortName: nt.ShortName,
-    thumbs: Option[Vector[tl.PhotoSize]] = None,
-    thumbDcId: Option[nt.ThumbDcId] = None,
-    thumbVersion: Option[nt.ThumbVersion] = None,
+    thumbnails: StickerSet.Thumbnails = StickerSet.Thumbnails.Absent,
     thumbDocumentId: Option[nt.ThumbDocumentId] = None,
     count: nt.Count,
     hash: nt.HashInt
   ) extends stelegram.tl.core.media.assets.stickers.StickerSet:
     val constructorId: nt.ConstructorId = nt.ConstructorId(768691932)
+
+  object StickerSet:
+
+    /** flags.4 controls thumbs, thumb_dc_id, thumb_version. */
+    enum Thumbnails:
+      case Absent
+      case Present(thumbs: Vector[tl.PhotoSize], thumbDcId: nt.ThumbDcId, thumbVersion: nt.ThumbVersion)

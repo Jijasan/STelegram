@@ -34,6 +34,9 @@ object BotApi:
     private val base = uri"https://api.telegram.org" / s"bot${token.value}"
 
     def call[Q, A](input: Q)(using endpoint: BotMethod[Q, A]): F[A] =
+      endpoint.validate(input).liftTo[F] *> async.defer(send[Q, A](input))
+
+    private def send[Q, A](input: Q)(using endpoint: BotMethod[Q, A]): F[A] =
       import endpoint.given
       val method = endpoint.name.value
       val request = Request[F](Method.POST, base / method)

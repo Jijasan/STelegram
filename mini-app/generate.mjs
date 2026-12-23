@@ -104,7 +104,33 @@ export function miniApps(html, { emit, scalar, ident, camel, params, strip, pasc
       if (optional && t.startsWith('Map[')) return field + t + ' = Map.empty'
       return field + (optional ? 'Option[' + t + '] = None' : t)
     })
-    write(name, 'final case class ' + name + params(fields))
+    if (name === 'PopupButton') {
+      assert.deepEqual(rows.map(([key]) => key), ['id', 'type', 'text'])
+      write(name, 'final case class PopupButton(kind: PopupButton.Kind, ' + fields[0] + '):',
+        '  def `type`: PopupButtonType = kind match',
+        '    case PopupButton.Kind.Default(_) => "default"',
+        '    case PopupButton.Kind.Destructive(_) => "destructive"',
+        '    case PopupButton.Kind.Ok => "ok"',
+        '    case PopupButton.Kind.Close => "close"',
+        '    case PopupButton.Kind.Cancel => "cancel"', '',
+        'object PopupButton:',
+        '  enum Kind:',
+        '    case Default(text: nt.Text)',
+        '    case Destructive(text: nt.Text)',
+        '    case Ok, Close, Cancel')
+    } else if (name === 'WebAppInitData') {
+      const base = fields.filter(f => !/^(receiver|chat|chatType|chatInstance|chatJoinRequestQueryId):/.test(f))
+      write(name, 'final case class WebAppInitData' + params([
+        ...base, 'launch: WebAppInitData.Launch = WebAppInitData.Launch.Unspecified'
+      ]), '', 'object WebAppInitData:',
+      '  enum Launch:',
+      '    case Unspecified',
+      '    case PrivateMenu(receiver: WebAppUser)',
+      '    case ChatMenu(chat: WebAppChat)',
+      '    case JoinRequest(queryId: nt.ChatJoinRequestQueryId, chat: Option[WebAppChat] = None)',
+      '    case Direct(chatType: LaunchChatType, chatInstance: Option[nt.ChatInstance] = None)',
+      '    case DirectInstance(chatInstance: nt.ChatInstance)')
+    } else write(name, 'final case class ' + name + params(fields))
   }
   write('OpenLinkOptions', 'final case class OpenLinkOptions(tryInstantView: Option[' +
     nt('try_instant_view', 'Boolean') + '] = None)')

@@ -14,11 +14,10 @@ object Boost:
   /** [Telegram TL constructor · boost](https://core.telegram.org/constructor/boost) */
   final case class Boost(
     gift: nt.Gift = nt.Gift(false),
-    giveaway: nt.Giveaway = nt.Giveaway(false),
+    giveawaySource: Boost.GiveawaySource = Boost.GiveawaySource.Absent,
     unclaimed: nt.Unclaimed = nt.Unclaimed(false),
     id: nt.BoostId,
     userId: Option[nt.UserId] = None,
-    giveawayMsgId: Option[nt.GiveawayMsgId] = None,
     date: nt.DateInt,
     expires: nt.Expires,
     usedGiftSlug: Option[nt.UsedGiftSlug] = None,
@@ -26,3 +25,10 @@ object Boost:
     stars: Option[nt.Stars] = None
   ) extends stelegram.tl.core.chats.boosts.Boost:
     val constructorId: nt.ConstructorId = nt.ConstructorId(1262359766)
+
+  object Boost:
+
+    /** flags.2 controls giveaway, giveaway_msg_id. */
+    enum GiveawaySource:
+      case Absent
+      case Present(giveawayMsgId: nt.GiveawayMsgId)

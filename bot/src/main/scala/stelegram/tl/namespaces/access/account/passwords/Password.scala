@@ -14,10 +14,7 @@ object Password:
   final case class Password(
     hasRecovery: nt.HasRecovery = nt.HasRecovery(false),
     hasSecureValues: nt.HasSecureValues = nt.HasSecureValues(false),
-    hasPassword: nt.HasPassword = nt.HasPassword(false),
-    currentAlgo: Option[tl.PasswordKdfAlgo] = None,
-    srpB: Option[nt.SrpB] = None,
-    srpId: Option[nt.SrpId] = None,
+    passwordState: Password.PasswordState = Password.PasswordState.Absent,
     hint: Option[nt.Hint] = None,
     emailUnconfirmedPattern: Option[nt.EmailUnconfirmedPattern] = None,
     newAlgo: tl.PasswordKdfAlgo,
@@ -27,3 +24,10 @@ object Password:
     loginEmailPattern: Option[nt.LoginEmailPattern] = None
   ) extends stelegram.tl.namespaces.access.account.passwords.Password:
     val constructorId: nt.ConstructorId = nt.ConstructorId(-1787080453)
+
+  object Password:
+
+    /** flags.2 controls has_password, current_algo, srp_B, srp_id. */
+    enum PasswordState:
+      case Absent
+      case Present(currentAlgo: tl.PasswordKdfAlgo, srpB: nt.SrpB, srpId: nt.SrpId)

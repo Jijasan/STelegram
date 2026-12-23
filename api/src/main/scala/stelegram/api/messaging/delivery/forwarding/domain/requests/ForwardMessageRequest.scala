@@ -15,16 +15,42 @@ final case class ForwardMessageRequest(
   chatId: nt.ChatId | nt.ChatIdString,
   fromChatId: nt.ChatId | nt.ChatIdString,
   messageId: nt.MessageId,
-  messageThreadId: Option[nt.MessageThreadId] = None,
-  directMessagesTopicId: Option[nt.TopicId] = None,
   videoStartTimestamp: Option[nt.StartTimestamp] = None,
   disableNotification: Option[nt.DisableNotification] = None,
   protectContent: Option[nt.ProtectContent] = None,
   messageEffectId: Option[nt.EffectId] = None,
-  suggestedPostParameters: Option[bot.SuggestedPostParameters] = None
+  suggestedPostParameters: Option[bot.SuggestedPostParameters] = None,
+  topic: bot.DeliveryTopic = bot.DeliveryTopic.Default
 )
 
 object ForwardMessageRequest:
-  given encoder: Encoder.AsObject[ForwardMessageRequest] = ConfiguredEncoder.derived
+  private final case class Wire(
+    chatId: nt.ChatId | nt.ChatIdString,
+    fromChatId: nt.ChatId | nt.ChatIdString,
+    messageId: nt.MessageId,
+    messageThreadId: Option[nt.MessageThreadId],
+    directMessagesTopicId: Option[nt.TopicId],
+    videoStartTimestamp: Option[nt.StartTimestamp],
+    disableNotification: Option[nt.DisableNotification],
+    protectContent: Option[nt.ProtectContent],
+    messageEffectId: Option[nt.EffectId],
+    suggestedPostParameters: Option[bot.SuggestedPostParameters]
+  )
+
+  given encoder: Encoder.AsObject[ForwardMessageRequest] =
+    ConfiguredEncoder.derived[Wire].contramapObject { value =>
+      Wire(
+        chatId = value.chatId,
+        fromChatId = value.fromChatId,
+        messageId = value.messageId,
+        messageThreadId = value.topic.threadId,
+        directMessagesTopicId = value.topic.directId,
+        videoStartTimestamp = value.videoStartTimestamp,
+        disableNotification = value.disableNotification,
+        protectContent = value.protectContent,
+        messageEffectId = value.messageEffectId,
+        suggestedPostParameters = value.suggestedPostParameters
+      )
+    }
   given method: BotMethod[ForwardMessageRequest, ForwardMessageResponse] =
     BotMethod(nt.BotMethodName("forwardMessage"))
