@@ -4,6 +4,7 @@ import { posix } from 'node:path'
 import { miniApps } from '../mini-app/generate.mjs'
 import { botType, camel, emptyVector, member, readMethods } from './method-schema.mjs'
 import { botCodecs, codecImports } from './bot-codecs.mjs'
+import { keyboardButton, keyboardButtonPollType } from './keyboard-buttons.mjs'
 import { updates } from './updates/generate.mjs'
 import { messages } from './updates/message.mjs'
 import { family, folderFor, miniFamily, scalarDirectory, scalarFolders, tlFamily } from './layout.mjs'
@@ -203,10 +204,12 @@ function emitBotModels(models, version, codecs) {
         '/** Compatibility alias for [[MessageContent]]. */',
         'export stelegram.bot.' + family('MessageContent') + '.{MessageContent as Message}')
     }
-    const instances = codecs.model(name)
+    const custom = name === 'KeyboardButton' ? keyboardButton(fields, params)
+      : name === 'KeyboardButtonPollType' ? keyboardButtonPollType(fields) : undefined
+    const instances = custom ? [] : codecs.model(name)
     emit('bot', botType(name), reference,
       '/** [Telegram Bot API · ' + name + '](https://core.telegram.org/bots/api#' + name.toLowerCase() + ') */',
-      ...lines,
+      ...(custom ?? lines),
       ...(instances.length ? ['', ...(name === 'RichText' || message ? [] : ['object ' + botType(name) + ':']), ...instances] : []))
   }
 }

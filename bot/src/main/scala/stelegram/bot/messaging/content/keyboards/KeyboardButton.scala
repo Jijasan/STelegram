@@ -10,18 +10,103 @@ import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · KeyboardButton](https://core.telegram.org/bots/api#keyboardbutton) */
-final case class KeyboardButton(
-  text: nt.Text,
-  iconCustomEmojiId: Option[nt.IconCustomEmojiId] = None,
-  style: Option[nt.Style] = None,
-  requestUsers: Option[KeyboardButtonRequestUsers] = None,
-  requestChat: Option[KeyboardButtonRequestChat] = None,
-  requestManagedBot: Option[KeyboardButtonRequestManagedBot] = None,
-  requestContact: Option[nt.RequestContact] = None,
-  requestLocation: Option[nt.RequestLocation] = None,
-  requestPoll: Option[KeyboardButtonPollType] = None,
-  webApp: Option[WebAppInfo] = None
-)
+enum KeyboardButton:
+  def text: nt.Text
+  def iconCustomEmojiId: Option[nt.IconCustomEmojiId]
+  def style: Option[KeyboardButton.Style]
+
+  case Text(
+    text: nt.Text,
+    iconCustomEmojiId: Option[nt.IconCustomEmojiId] = None,
+    style: Option[KeyboardButton.Style] = None
+  )
+  case RequestUsers(
+    text: nt.Text,
+    requestUsers: bot.KeyboardButtonRequestUsers,
+    iconCustomEmojiId: Option[nt.IconCustomEmojiId] = None,
+    style: Option[KeyboardButton.Style] = None
+  )
+  case RequestChat(
+    text: nt.Text,
+    requestChat: bot.KeyboardButtonRequestChat,
+    iconCustomEmojiId: Option[nt.IconCustomEmojiId] = None,
+    style: Option[KeyboardButton.Style] = None
+  )
+  case RequestManagedBot(
+    text: nt.Text,
+    requestManagedBot: bot.KeyboardButtonRequestManagedBot,
+    iconCustomEmojiId: Option[nt.IconCustomEmojiId] = None,
+    style: Option[KeyboardButton.Style] = None
+  )
+  case RequestContact(
+    text: nt.Text,
+    iconCustomEmojiId: Option[nt.IconCustomEmojiId] = None,
+    style: Option[KeyboardButton.Style] = None
+  )
+  case RequestLocation(
+    text: nt.Text,
+    iconCustomEmojiId: Option[nt.IconCustomEmojiId] = None,
+    style: Option[KeyboardButton.Style] = None
+  )
+  case RequestPoll(
+    text: nt.Text,
+    requestPoll: bot.KeyboardButtonPollType = bot.KeyboardButtonPollType.AnyPoll,
+    iconCustomEmojiId: Option[nt.IconCustomEmojiId] = None,
+    style: Option[KeyboardButton.Style] = None
+  )
+  case WebApp(
+    text: nt.Text,
+    webApp: bot.WebAppInfo,
+    iconCustomEmojiId: Option[nt.IconCustomEmojiId] = None,
+    style: Option[KeyboardButton.Style] = None
+  )
+
+  def withStyle(value: KeyboardButton.Style): KeyboardButton = decorated(iconCustomEmojiId, Some(value))
+  def withIcon(id: nt.IconCustomEmojiId): KeyboardButton = decorated(Some(id), style)
+
+  private def decorated(icon: Option[nt.IconCustomEmojiId], color: Option[KeyboardButton.Style]): KeyboardButton =
+    this match
+      case b: KeyboardButton.Text => b.copy(iconCustomEmojiId = icon, style = color)
+      case b: KeyboardButton.RequestUsers => b.copy(iconCustomEmojiId = icon, style = color)
+      case b: KeyboardButton.RequestChat => b.copy(iconCustomEmojiId = icon, style = color)
+      case b: KeyboardButton.RequestManagedBot => b.copy(iconCustomEmojiId = icon, style = color)
+      case b: KeyboardButton.RequestContact => b.copy(iconCustomEmojiId = icon, style = color)
+      case b: KeyboardButton.RequestLocation => b.copy(iconCustomEmojiId = icon, style = color)
+      case b: KeyboardButton.RequestPoll => b.copy(iconCustomEmojiId = icon, style = color)
+      case b: KeyboardButton.WebApp => b.copy(iconCustomEmojiId = icon, style = color)
 
 object KeyboardButton:
-  given encoder: Encoder.AsObject[KeyboardButton] = ConfiguredEncoder.derived
+  enum Style(val value: nt.Style):
+    case Danger extends Style(nt.Style("danger"))
+    case Success extends Style(nt.Style("success"))
+    case Primary extends Style(nt.Style("primary"))
+
+  def apply(text: nt.Text): KeyboardButton = Text(text)
+
+  // Keep the flat Telegram fields private. The public cases select exactly one shape.
+  private final case class Wire(
+    text: nt.Text,
+    iconCustomEmojiId: Option[nt.IconCustomEmojiId] = None,
+    style: Option[nt.Style] = None,
+    requestUsers: Option[bot.KeyboardButtonRequestUsers] = None,
+    requestChat: Option[bot.KeyboardButtonRequestChat] = None,
+    requestManagedBot: Option[bot.KeyboardButtonRequestManagedBot] = None,
+    requestContact: Option[nt.RequestContact] = None,
+    requestLocation: Option[nt.RequestLocation] = None,
+    requestPoll: Option[bot.KeyboardButtonPollType] = None,
+    webApp: Option[bot.WebAppInfo] = None
+  )
+
+  private val wireEncoder = ConfiguredEncoder.derived[Wire]
+  given encoder[A <: KeyboardButton]: Encoder.AsObject[A] = wireEncoder.contramapObject { key =>
+    val base = Wire(key.text, key.iconCustomEmojiId, key.style.map(_.value))
+    key match
+      case _: Text => base
+      case button: RequestUsers => base.copy(requestUsers = Some(button.requestUsers))
+      case button: RequestChat => base.copy(requestChat = Some(button.requestChat))
+      case button: RequestManagedBot => base.copy(requestManagedBot = Some(button.requestManagedBot))
+      case _: RequestContact => base.copy(requestContact = Some(nt.RequestContact(true)))
+      case _: RequestLocation => base.copy(requestLocation = Some(nt.RequestLocation(true)))
+      case button: RequestPoll => base.copy(requestPoll = Some(button.requestPoll))
+      case button: WebApp => base.copy(webApp = Some(button.webApp))
+  }

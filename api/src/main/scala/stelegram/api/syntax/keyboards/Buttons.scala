@@ -7,7 +7,8 @@ final class InlineKey private[keyboards] (
   private[keyboards] val button: Either[IllegalArgumentException, bot.InlineKeyboardButton]
 )
 
-final class ReplyKey private[keyboards] (private[keyboards] val button: bot.KeyboardButton)
+/** Existing reply-key annotations refer directly to the Bot API enum. */
+type ReplyKey = bot.KeyboardButton
 
 object Buttons:
   extension (label: nt.Text)
@@ -43,20 +44,22 @@ object Buttons:
     def switchInlineHere(query: nt.SwitchInlineQueryCurrentChat): InlineKey =
       new InlineKey(Right(bot.InlineKeyboardButton(label, switchInlineQueryCurrentChat = Some(query))))
 
-    def requestContact: ReplyKey =
-      new ReplyKey(bot.KeyboardButton(label, requestContact = Some(nt.RequestContact(true))))
+    def requestContact: bot.KeyboardButton = bot.KeyboardButton.RequestContact(label)
 
-    def requestLocation: ReplyKey =
-      new ReplyKey(bot.KeyboardButton(label, requestLocation = Some(nt.RequestLocation(true))))
+    def requestLocation: bot.KeyboardButton = bot.KeyboardButton.RequestLocation(label)
 
-    def requestPoll: ReplyKey =
-      new ReplyKey(bot.KeyboardButton(label, requestPoll = Some(bot.KeyboardButtonPollType())))
+    def requestPoll: bot.KeyboardButton = bot.KeyboardButton.RequestPoll(label)
 
-    def requestUsers(users: bot.KeyboardButtonRequestUsers): ReplyKey =
-      new ReplyKey(bot.KeyboardButton(label, requestUsers = Some(users)))
+    def requestPoll(kind: bot.KeyboardButtonPollType): bot.KeyboardButton =
+      bot.KeyboardButton.RequestPoll(label, kind)
 
-    def requestChat(chat: bot.KeyboardButtonRequestChat): ReplyKey =
-      new ReplyKey(bot.KeyboardButton(label, requestChat = Some(chat)))
+    def requestUsers(users: bot.KeyboardButtonRequestUsers): bot.KeyboardButton =
+      bot.KeyboardButton.RequestUsers(label, users)
 
-    def requestWebApp(app: bot.WebAppInfo): ReplyKey =
-      new ReplyKey(bot.KeyboardButton(label, webApp = Some(app)))
+    def requestChat(chat: bot.KeyboardButtonRequestChat): bot.KeyboardButton =
+      bot.KeyboardButton.RequestChat(label, chat)
+
+    def requestManagedBot(settings: bot.KeyboardButtonRequestManagedBot): bot.KeyboardButton =
+      bot.KeyboardButton.RequestManagedBot(label, settings)
+
+    def requestWebApp(app: bot.WebAppInfo): bot.KeyboardButton = bot.KeyboardButton.WebApp(label, app)

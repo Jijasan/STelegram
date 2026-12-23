@@ -18,6 +18,43 @@ Scaladoc lists the defining packages.
   Models represent WebApp state, parameters, and event payloads. Objects with
   only JavaScript methods are empty records. No JavaScript bridge is required.
 
+## Reply keyboard buttons
+
+The [KeyboardButton enum](../bot/src/main/scala/stelegram/bot/messaging/content/keyboards/KeyboardButton.scala)
+models [Telegram's mutually exclusive actions](https://core.telegram.org/bots/api#keyboardbutton).
+Every button has a `Text` label. All cases support an optional custom emoji icon
+and a style of `Primary`, `Success` or `Danger`. For example, a contact button
+can have both an icon and a style. Adding a location request to it fails to compile.
+
+| KeyboardButton case | Shortcut with `stelegram.api.syntax.*` | Telegram action field |
+| --- | --- | --- |
+| `Text(label)` | Pass `label` to `replyKeyboard.row` | None |
+| `RequestUsers(label, users)` | `label.requestUsers(users)` | `request_users` |
+| `RequestChat(label, chat)` | `label.requestChat(chat)` | `request_chat` |
+| `RequestManagedBot(label, settings)` | `label.requestManagedBot(settings)` | `request_managed_bot` |
+| `RequestContact(label)` | `label.requestContact` | `request_contact` |
+| `RequestLocation(label)` | `label.requestLocation` | `request_location` |
+| `RequestPoll(label, kind)` | `label.requestPoll(kind)` | `request_poll` |
+| `WebApp(label, app)` | `label.requestWebApp(app)` | `web_app` |
+
+### Migrating existing buttons
+
+Keep `KeyboardButton(label)` for a simple text button. Replace optional action
+arguments with the corresponding case. For example, replace
+`KeyboardButton(label, requestContact = Some(RequestContact(true)))` with
+`KeyboardButton.RequestContact(label)`. The existing `ReplyKey` name aliases
+`KeyboardButton`.
+
+Use `KeyboardButtonPollType.AnyPoll`, `.Regular` or `.Quiz` for the
+[poll picker](https://core.telegram.org/bots/api#keyboardbuttonpolltype).
+`KeyboardButton.RequestPoll(label)` allows either kind and sends
+`"request_poll": {}`. Telegram asks the user to create that poll. To send
+one owned by the bot, use [the poll builder](../README.md#native-polls-and-quizzes).
+
+The [generator](../tools/keyboard-buttons.mjs) keeps the wire records private.
+Circe encodes flat snake_case fields without enum tags. Telegram still checks
+chat availability, icon eligibility and bot permissions.
+
 ## Message data and operations
 
 Updates, API responses, nested messages and handlers use `MessageContent`.

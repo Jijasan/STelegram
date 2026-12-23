@@ -21,14 +21,14 @@ object replyKeyboard:
   object remove extends KeyboardLayout:
     def build: Either[IllegalArgumentException, bot.ReplyKeyboardRemove] = Right(bot.ReplyKeyboardRemove())
 
-  def row(first: nt.Text | ReplyKey, rest: (nt.Text | ReplyKey)*): ReplyRows =
+  def row(first: nt.Text | bot.KeyboardButton, rest: (nt.Text | bot.KeyboardButton)*): ReplyRows =
     new ReplyRows(bot.ReplyKeyboardMarkup(Vector.empty)).row(first, rest*)
 
 final class ReplyRows private[keyboards] (markup: bot.ReplyKeyboardMarkup) extends KeyboardLayout:
-  def row(first: nt.Text | ReplyKey, rest: (nt.Text | ReplyKey)*): ReplyRows =
+  def row(first: nt.Text | bot.KeyboardButton, rest: (nt.Text | bot.KeyboardButton)*): ReplyRows =
     val buttons = (first +: rest.toVector).map {
-      case key: ReplyKey => key.button
-      case text: nt.Text @unchecked => bot.KeyboardButton(text)
+      case key: bot.KeyboardButton => key
+      case text: nt.Text @unchecked => bot.KeyboardButton.Text(text)
     }
     new ReplyRows(markup.copy(keyboard = markup.keyboard :+ buttons))
 

@@ -19,7 +19,7 @@ object LunchHandler:
   private val menuLabel = nt.Text("Lunch menu")
   private val hideLabel = nt.Text("Hide keyboard")
   private val shortcuts = replyKeyboard
-    .row(menuLabel, hideLabel)
+    .row(bot.KeyboardButton.Text(menuLabel).withStyle(bot.KeyboardButton.Style.Primary), hideLabel)
     .row(nt.Text("Create my own poll").requestPoll)
     .row(nt.Text("Share location").requestLocation, nt.Text("Share phone").requestContact)
     .resized.oneTime.placeholder(nt.InputFieldPlaceholder("Tap Lunch menu"))

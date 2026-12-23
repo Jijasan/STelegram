@@ -10,9 +10,15 @@ import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · KeyboardButtonPollType](https://core.telegram.org/bots/api#keyboardbuttonpolltype) */
-final case class KeyboardButtonPollType(
-  `type`: Option[nt.Type] = None
-)
+enum KeyboardButtonPollType:
+  case AnyPoll, Regular, Quiz
 
 object KeyboardButtonPollType:
-  given encoder: Encoder.AsObject[KeyboardButtonPollType] = ConfiguredEncoder.derived
+  private final case class Wire(`type`: Option[nt.Type])
+
+  private val wireEncoder = ConfiguredEncoder.derived[Wire]
+  given encoder[A <: KeyboardButtonPollType]: Encoder.AsObject[A] = wireEncoder.contramapObject {
+    case AnyPoll => Wire(None)
+    case Regular => Wire(Some(nt.Type("regular")))
+    case Quiz => Wire(Some(nt.Type("quiz")))
+  }

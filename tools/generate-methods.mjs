@@ -32,7 +32,9 @@ const models = new Map(scalaSources('bot', (s, name) => {
   if (alias) return [[name, { variants: [alias[1]] }]]
   if (definition.includes('enum ' + name + ':')) {
     const variants = [...new Set([...definition.matchAll(/\bbot\.(\w+)/g)].map(m => m[1]))]
-    assert(variants.length, 'Missing payloads for ' + name)
+
+    // Enums made up of parameterless cases have no referenced payload models.
+    assert(variants.length || /^  case \w+(?:, \w+)*$/m.test(definition), 'Missing payloads for ' + name)
     return [[name, { variants }]]
   }
   const union = definition.match(/type \w+ =\n  ([^]*?)(?=\n\n|\n$)/)

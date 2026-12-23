@@ -60,6 +60,7 @@ class LunchBotSuite extends CatsEffectSuite:
       assertEquals(keys.get[Boolean]("one_time_keyboard").toOption, Some(true))
       val rows = keys.downField("keyboard").downArray
       assertEquals(rows.downArray.get[String]("text").toOption, Some("Lunch menu"))
+      assertEquals(rows.downArray.get[String]("style").toOption, Some("primary"))
       assertEquals(rows.right.downArray.downField("request_poll").focus, Some(Json.obj()))
       val share = rows.right.right.downArray
       assertEquals(share.get[Boolean]("request_location").toOption, Some(true))

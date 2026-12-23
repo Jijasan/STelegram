@@ -296,13 +296,23 @@ have types `A => CallbackData` and `Data => Option[A]`. For a raw tag, pass
 
 ```scala
 import stelegram.api.syntax.*
+import stelegram.bot.{KeyboardButton, KeyboardButtonPollType}
 import stelegram.types.{InputFieldPlaceholder, Text}
 
 val contact = replyKeyboard
-  .row(Text("Share phone").requestContact, Text("Skip"))
+  .row(Text("Share phone").requestContact.withStyle(KeyboardButton.Style.Primary), Text("Skip"))
   .row(Text("Share location").requestLocation)
   .resized.oneTime.placeholder(InputFieldPlaceholder("Choose an option"))
+
+val quizOnly = KeyboardButton.RequestPoll(Text("Create quiz"), KeyboardButtonPollType.Quiz)
+val activities = replyKeyboard.row(quizOnly, Text("Create any poll").requestPoll)
 ```
+
+Each [KeyboardButton](https://core.telegram.org/bots/api#keyboardbutton) enum
+case represents one action. `Text("Phone").requestContact` constructs
+`KeyboardButton.RequestContact(Text("Phone"))`. Both forms work in
+`replyKeyboard.row`, raw `ReplyKeyboardMarkup` and `SavePreparedKeyboardButtonRequest`.
+Use `.withStyle` and `.withIcon` on any case. See [all eight cases and migration examples](docs/models.md#reply-keyboard-buttons).
 
 In a private chat, use `chat.sendMessage[F](tg"How can we reach you?", contact)`
 and later `chat.sendMessage[F](tg"Thanks!", replyKeyboard.remove)`.
