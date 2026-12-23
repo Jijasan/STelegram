@@ -252,6 +252,10 @@ corresponding Telegram definitions. Press Ctrl+C to stop the server.
 See [collection defaults](docs/models.md#collection-defaults) for fields where
 omitting a list differs from sending an empty one.
 
+## Design notes
+
+[Seven Telegram bot libraries compared](docs/telegram-libraries.md) covers common features and proposed Scala syntax for typed callbacks, text matching and command aliases.
+
 ## Verify
 
 Run `sbt test` for all MUnit suites across the four modules. Run `sbt checkModels`
