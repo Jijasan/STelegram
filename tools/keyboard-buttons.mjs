@@ -9,16 +9,20 @@ export function keyboardButton(fields, params) {
     'requestUsers', 'requestChat', 'requestManagedBot', 'requestContact', 'requestLocation', 'requestPoll', 'webApp'
   ], 'Review new Telegram keyboard button actions')
 
-  const variants = [{ name: 'Text' }, ...actions.map(({ id, type, key }) => {
+  const variants = actions.map(({ id, type, key }) => {
     const payload = type.match(/^Option\[(\w+(?:\.\w+)?)\]$/)[1]
     const flag = id === 'requestContact' || id === 'requestLocation'
-    const defaultPoll = id === 'requestPoll' ? ' = bot.KeyboardButtonPollType.AnyPoll' : ''
+    const name = pascal(key)
+    const parameter = flag ? '' : '(' + id + ': bot.' + payload + ')'
+    const pattern = flag ? name : name + '(value)'
     return {
-      name: pascal(key),
-      parameter: flag ? undefined : id + ': bot.' + payload + defaultPoll,
-      assignment: id + ' = Some(' + (flag ? payload + '(true)' : 'button.' + id) + ')',
+      name,
+      payload: flag ? undefined : 'bot.' + payload,
+      declaration: '    case ' + name + parameter,
+      encode: '      case Action.' + pattern + ' => base.copy(' + id +
+        ' = Some(' + (flag ? payload + '(true)' : 'value') + '))',
     }
-  })]
+  })
   const common = ['iconCustomEmojiId: ' + icon.type + ' = None', 'style: Option[KeyboardButton.Style] = None']
   const wire = fields.map(({ id, type }) => {
     const qualified = type.replace(/Option\[(\w+)\]/, 'Option[bot.$1]')
@@ -26,32 +30,44 @@ export function keyboardButton(fields, params) {
   })
 
   return [
-    'enum KeyboardButton:',
-    '  def text: nt.Text',
-    '  def iconCustomEmojiId: Option[nt.IconCustomEmojiId]',
-    '  def style: Option[KeyboardButton.Style]', '',
-    ...variants.map(({ name, parameter }) => '  case ' + name +
-      params(['text: nt.Text', ...(parameter ? [parameter] : []), ...common], '  ')), '',
-    '  def withStyle(value: KeyboardButton.Style): KeyboardButton = decorated(iconCustomEmojiId, Some(value))',
-    '  def withIcon(id: nt.IconCustomEmojiId): KeyboardButton = decorated(Some(id), style)', '',
-    '  private def decorated(icon: Option[nt.IconCustomEmojiId], color: Option[KeyboardButton.Style]): KeyboardButton =',
-    '    this match',
-    ...variants.map(({ name }) => '      case b: KeyboardButton.' + name +
-      ' => b.copy(iconCustomEmojiId = icon, style = color)'), '',
+    'final case class KeyboardButton' + params([
+      'text: ' + text.type,
+      'action: KeyboardButton.Action = KeyboardButton.Action.Text',
+      ...common
+    ]) + ':',
+    '  def withStyle(value: KeyboardButton.Style): KeyboardButton = copy(style = Some(value))',
+    '  def withIcon(id: nt.IconCustomEmojiId): KeyboardButton = copy(iconCustomEmojiId = Some(id))', '',
     'object KeyboardButton:',
+    '  enum Action:',
+    '    case Text',
+    ...variants.map(v => v.declaration), '',
     '  enum Style(val value: nt.Style):',
     '    case Danger extends Style(nt.Style("danger"))',
     '    case Success extends Style(nt.Style("success"))',
     '    case Primary extends Style(nt.Style("primary"))', '',
-    '  def apply(text: nt.Text): KeyboardButton = Text(text)', '',
-    '  // Keep the flat Telegram fields private. The public cases select exactly one shape.',
+    '  // Keep the original label-first constructors available to callers.',
+    '  sealed abstract class SimpleButton(action: Action):',
+    '    def apply(text: nt.Text, ' + common.join(', ') + '): KeyboardButton =',
+    '      KeyboardButton(text, action, iconCustomEmojiId, style)', '',
+    '  sealed abstract class ButtonWith[A](action: A => Action):',
+    '    def apply(text: nt.Text, value: A, ' + common.join(', ') + '): KeyboardButton =',
+    '      KeyboardButton(text, action(value), iconCustomEmojiId, style)', '',
+    '  object Text extends SimpleButton(Action.Text)',
+    ...variants.map(({ name, payload }) => {
+      if (!payload) return '  object ' + name + ' extends SimpleButton(Action.' + name + ')'
+      const factory = '  object ' + name + ' extends ButtonWith[' + payload + '](Action.' + name + '.apply)'
+      return name === 'RequestPoll'
+        ? factory + ':\n    def apply(text: nt.Text): KeyboardButton = apply(text, bot.KeyboardButtonPollType.AnyPoll)'
+        : factory
+    }), '',
+    '  // Telegram flattens the selected action into the same object as the label.',
     '  private final case class Wire' + params(wire, '  '), '',
     '  private val wireEncoder = ConfiguredEncoder.derived[Wire]',
-    '  given encoder[A <: KeyboardButton]: Encoder.AsObject[A] = wireEncoder.contramapObject { key =>',
+    '  given encoder: Encoder.AsObject[KeyboardButton] = wireEncoder.contramapObject { key =>',
     '    val base = Wire(key.text, key.iconCustomEmojiId, key.style.map(_.value))',
-    '    key match',
-    ...variants.map(({ name, parameter, assignment }) => '      case ' + (parameter ? 'button' : '_') +
-      ': ' + name + ' => base' + (assignment ? '.copy(' + assignment + ')' : '')),
+    '    key.action match',
+    '      case Action.Text => base',
+    ...variants.map(v => v.encode),
     '  }'
   ]
 }

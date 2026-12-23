@@ -42,7 +42,14 @@ const models = new Map(scalaSources('bot', (s, name) => {
   const fields = [...definition.matchAll(/^  \x60?(\w+)\x60?: ([^,\n]+?)(?: = .*?)?,?$/gm)]
     .map(([, key, type]) => ({ key, type }))
   assert(fields.length || s.includes('()') || s.includes('class InputFile('), s)
-  return [[name, { fields }]]
+
+  // Follow model references in nested enums such as KeyboardButton.Action.
+  const payloads = fields.flatMap(({ type }) => {
+    if (!type.startsWith(name + '.')) return []
+    const cases = s.split('\n  enum ' + type.slice(name.length + 1) + ':\n')[1]?.split('\n\n')[0] ?? ''
+    return [...cases.matchAll(/\bbot\.(\w+)/g)].map(([, model]) => ({ type: model }))
+  })
+  return [[name, { fields: [...fields, ...payloads] }]]
 }))
 
 // Group by capability. The exact-set check below catches missing or duplicate methods.

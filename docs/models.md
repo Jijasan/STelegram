@@ -20,30 +20,47 @@ Scaladoc lists the defining packages.
 
 ## Reply keyboard buttons
 
-The [KeyboardButton enum](../bot/src/main/scala/stelegram/bot/messaging/content/keyboards/KeyboardButton.scala)
-models [Telegram's mutually exclusive actions](https://core.telegram.org/bots/api#keyboardbutton).
-Every button has a `Text` label. All cases support an optional custom emoji icon
-and a style of `Primary`, `Success` or `Danger`. For example, a contact button
-can have both an icon and a style. Adding a location request to it fails to compile.
+The [KeyboardButton case class](../bot/src/main/scala/stelegram/bot/messaging/content/keyboards/KeyboardButton.scala)
+owns the text, optional custom emoji icon and optional style. The nested
+`KeyboardButton.Action` enum represents [Telegram's mutually exclusive actions](https://core.telegram.org/bots/api#keyboardbutton).
+Only actions that need extra information carry a value.
 
-| KeyboardButton case | Shortcut with `stelegram.api.syntax.*` | Telegram action field |
+```scala
+import stelegram.bot.KeyboardButton
+import stelegram.bot.KeyboardButton.{Action, Style}
+import stelegram.types.Text
+
+val contact = KeyboardButton(Text("Share phone"), Action.RequestContact).withStyle(Style.Primary)
+val location = contact.copy(text = Text("Share location"), action = Action.RequestLocation)
+```
+
+Both buttons keep the primary style. The location button requests only a location.
+
+| KeyboardButton.Action | Shortcut with `stelegram.api.syntax.*` | Telegram action field |
 | --- | --- | --- |
-| `Text(label)` | Pass `label` to `replyKeyboard.row` | None |
-| `RequestUsers(label, users)` | `label.requestUsers(users)` | `request_users` |
-| `RequestChat(label, chat)` | `label.requestChat(chat)` | `request_chat` |
-| `RequestManagedBot(label, settings)` | `label.requestManagedBot(settings)` | `request_managed_bot` |
-| `RequestContact(label)` | `label.requestContact` | `request_contact` |
-| `RequestLocation(label)` | `label.requestLocation` | `request_location` |
-| `RequestPoll(label, kind)` | `label.requestPoll(kind)` | `request_poll` |
-| `WebApp(label, app)` | `label.requestWebApp(app)` | `web_app` |
+| `Text` | Pass `label` to `replyKeyboard.row` | None |
+| `RequestUsers(users)` | `label.requestUsers(users)` | `request_users` |
+| `RequestChat(chat)` | `label.requestChat(chat)` | `request_chat` |
+| `RequestManagedBot(settings)` | `label.requestManagedBot(settings)` | `request_managed_bot` |
+| `RequestContact` | `label.requestContact` | `request_contact` |
+| `RequestLocation` | `label.requestLocation` | `request_location` |
+| `RequestPoll(kind)` | `label.requestPoll(kind)` | `request_poll` |
+| `WebApp(app)` | `label.requestWebApp(app)` | `web_app` |
 
 ### Migrating existing buttons
 
-Keep `KeyboardButton(label)` for a simple text button. Replace optional action
-arguments with the corresponding case. For example, replace
-`KeyboardButton(label, requestContact = Some(RequestContact(true)))` with
-`KeyboardButton.RequestContact(label)`. The existing `ReplyKey` name aliases
-`KeyboardButton`.
+Keep `KeyboardButton(label)`, `KeyboardButton.RequestContact(label)` and
+`KeyboardButton.RequestUsers(label, users)` for construction. For named arguments
+use `KeyboardButton(text = label, action = Action.RequestUsers(users))`.
+The existing `ReplyKey` name aliases `KeyboardButton`.
+
+Match on `button.action` and read shared fields directly from `button`.
+
+```scala
+def requestedPoll(button: KeyboardButton) = button.action match
+  case Action.RequestPoll(kind) => Some(kind)
+  case _ => None
+```
 
 Use `KeyboardButtonPollType.AnyPoll`, `.Regular` or `.Quiz` for the
 [poll picker](https://core.telegram.org/bots/api#keyboardbuttonpolltype).

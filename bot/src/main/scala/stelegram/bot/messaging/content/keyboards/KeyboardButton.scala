@@ -10,80 +10,51 @@ import stelegram.TelegramJson.given
 import stelegram.types as nt
 
 /** [Telegram Bot API · KeyboardButton](https://core.telegram.org/bots/api#keyboardbutton) */
-enum KeyboardButton:
-  def text: nt.Text
-  def iconCustomEmojiId: Option[nt.IconCustomEmojiId]
-  def style: Option[KeyboardButton.Style]
-
-  case Text(
-    text: nt.Text,
-    iconCustomEmojiId: Option[nt.IconCustomEmojiId] = None,
-    style: Option[KeyboardButton.Style] = None
-  )
-  case RequestUsers(
-    text: nt.Text,
-    requestUsers: bot.KeyboardButtonRequestUsers,
-    iconCustomEmojiId: Option[nt.IconCustomEmojiId] = None,
-    style: Option[KeyboardButton.Style] = None
-  )
-  case RequestChat(
-    text: nt.Text,
-    requestChat: bot.KeyboardButtonRequestChat,
-    iconCustomEmojiId: Option[nt.IconCustomEmojiId] = None,
-    style: Option[KeyboardButton.Style] = None
-  )
-  case RequestManagedBot(
-    text: nt.Text,
-    requestManagedBot: bot.KeyboardButtonRequestManagedBot,
-    iconCustomEmojiId: Option[nt.IconCustomEmojiId] = None,
-    style: Option[KeyboardButton.Style] = None
-  )
-  case RequestContact(
-    text: nt.Text,
-    iconCustomEmojiId: Option[nt.IconCustomEmojiId] = None,
-    style: Option[KeyboardButton.Style] = None
-  )
-  case RequestLocation(
-    text: nt.Text,
-    iconCustomEmojiId: Option[nt.IconCustomEmojiId] = None,
-    style: Option[KeyboardButton.Style] = None
-  )
-  case RequestPoll(
-    text: nt.Text,
-    requestPoll: bot.KeyboardButtonPollType = bot.KeyboardButtonPollType.AnyPoll,
-    iconCustomEmojiId: Option[nt.IconCustomEmojiId] = None,
-    style: Option[KeyboardButton.Style] = None
-  )
-  case WebApp(
-    text: nt.Text,
-    webApp: bot.WebAppInfo,
-    iconCustomEmojiId: Option[nt.IconCustomEmojiId] = None,
-    style: Option[KeyboardButton.Style] = None
-  )
-
-  def withStyle(value: KeyboardButton.Style): KeyboardButton = decorated(iconCustomEmojiId, Some(value))
-  def withIcon(id: nt.IconCustomEmojiId): KeyboardButton = decorated(Some(id), style)
-
-  private def decorated(icon: Option[nt.IconCustomEmojiId], color: Option[KeyboardButton.Style]): KeyboardButton =
-    this match
-      case b: KeyboardButton.Text => b.copy(iconCustomEmojiId = icon, style = color)
-      case b: KeyboardButton.RequestUsers => b.copy(iconCustomEmojiId = icon, style = color)
-      case b: KeyboardButton.RequestChat => b.copy(iconCustomEmojiId = icon, style = color)
-      case b: KeyboardButton.RequestManagedBot => b.copy(iconCustomEmojiId = icon, style = color)
-      case b: KeyboardButton.RequestContact => b.copy(iconCustomEmojiId = icon, style = color)
-      case b: KeyboardButton.RequestLocation => b.copy(iconCustomEmojiId = icon, style = color)
-      case b: KeyboardButton.RequestPoll => b.copy(iconCustomEmojiId = icon, style = color)
-      case b: KeyboardButton.WebApp => b.copy(iconCustomEmojiId = icon, style = color)
+final case class KeyboardButton(
+  text: nt.Text,
+  action: KeyboardButton.Action = KeyboardButton.Action.Text,
+  iconCustomEmojiId: Option[nt.IconCustomEmojiId] = None,
+  style: Option[KeyboardButton.Style] = None
+):
+  def withStyle(value: KeyboardButton.Style): KeyboardButton = copy(style = Some(value))
+  def withIcon(id: nt.IconCustomEmojiId): KeyboardButton = copy(iconCustomEmojiId = Some(id))
 
 object KeyboardButton:
+  enum Action:
+    case Text
+    case RequestUsers(requestUsers: bot.KeyboardButtonRequestUsers)
+    case RequestChat(requestChat: bot.KeyboardButtonRequestChat)
+    case RequestManagedBot(requestManagedBot: bot.KeyboardButtonRequestManagedBot)
+    case RequestContact
+    case RequestLocation
+    case RequestPoll(requestPoll: bot.KeyboardButtonPollType)
+    case WebApp(webApp: bot.WebAppInfo)
+
   enum Style(val value: nt.Style):
     case Danger extends Style(nt.Style("danger"))
     case Success extends Style(nt.Style("success"))
     case Primary extends Style(nt.Style("primary"))
 
-  def apply(text: nt.Text): KeyboardButton = Text(text)
+  // Keep the original label-first constructors available to callers.
+  sealed abstract class SimpleButton(action: Action):
+    def apply(text: nt.Text, iconCustomEmojiId: Option[nt.IconCustomEmojiId] = None, style: Option[KeyboardButton.Style] = None): KeyboardButton =
+      KeyboardButton(text, action, iconCustomEmojiId, style)
 
-  // Keep the flat Telegram fields private. The public cases select exactly one shape.
+  sealed abstract class ButtonWith[A](action: A => Action):
+    def apply(text: nt.Text, value: A, iconCustomEmojiId: Option[nt.IconCustomEmojiId] = None, style: Option[KeyboardButton.Style] = None): KeyboardButton =
+      KeyboardButton(text, action(value), iconCustomEmojiId, style)
+
+  object Text extends SimpleButton(Action.Text)
+  object RequestUsers extends ButtonWith[bot.KeyboardButtonRequestUsers](Action.RequestUsers.apply)
+  object RequestChat extends ButtonWith[bot.KeyboardButtonRequestChat](Action.RequestChat.apply)
+  object RequestManagedBot extends ButtonWith[bot.KeyboardButtonRequestManagedBot](Action.RequestManagedBot.apply)
+  object RequestContact extends SimpleButton(Action.RequestContact)
+  object RequestLocation extends SimpleButton(Action.RequestLocation)
+  object RequestPoll extends ButtonWith[bot.KeyboardButtonPollType](Action.RequestPoll.apply):
+    def apply(text: nt.Text): KeyboardButton = apply(text, bot.KeyboardButtonPollType.AnyPoll)
+  object WebApp extends ButtonWith[bot.WebAppInfo](Action.WebApp.apply)
+
+  // Telegram flattens the selected action into the same object as the label.
   private final case class Wire(
     text: nt.Text,
     iconCustomEmojiId: Option[nt.IconCustomEmojiId] = None,
@@ -98,15 +69,15 @@ object KeyboardButton:
   )
 
   private val wireEncoder = ConfiguredEncoder.derived[Wire]
-  given encoder[A <: KeyboardButton]: Encoder.AsObject[A] = wireEncoder.contramapObject { key =>
+  given encoder: Encoder.AsObject[KeyboardButton] = wireEncoder.contramapObject { key =>
     val base = Wire(key.text, key.iconCustomEmojiId, key.style.map(_.value))
-    key match
-      case _: Text => base
-      case button: RequestUsers => base.copy(requestUsers = Some(button.requestUsers))
-      case button: RequestChat => base.copy(requestChat = Some(button.requestChat))
-      case button: RequestManagedBot => base.copy(requestManagedBot = Some(button.requestManagedBot))
-      case _: RequestContact => base.copy(requestContact = Some(nt.RequestContact(true)))
-      case _: RequestLocation => base.copy(requestLocation = Some(nt.RequestLocation(true)))
-      case button: RequestPoll => base.copy(requestPoll = Some(button.requestPoll))
-      case button: WebApp => base.copy(webApp = Some(button.webApp))
+    key.action match
+      case Action.Text => base
+      case Action.RequestUsers(value) => base.copy(requestUsers = Some(value))
+      case Action.RequestChat(value) => base.copy(requestChat = Some(value))
+      case Action.RequestManagedBot(value) => base.copy(requestManagedBot = Some(value))
+      case Action.RequestContact => base.copy(requestContact = Some(nt.RequestContact(true)))
+      case Action.RequestLocation => base.copy(requestLocation = Some(nt.RequestLocation(true)))
+      case Action.RequestPoll(value) => base.copy(requestPoll = Some(value))
+      case Action.WebApp(value) => base.copy(webApp = Some(value))
   }

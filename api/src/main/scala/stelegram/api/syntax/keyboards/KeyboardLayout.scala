@@ -28,7 +28,7 @@ final class ReplyRows private[keyboards] (markup: bot.ReplyKeyboardMarkup) exten
   def row(first: nt.Text | bot.KeyboardButton, rest: (nt.Text | bot.KeyboardButton)*): ReplyRows =
     val buttons = (first +: rest.toVector).map {
       case key: bot.KeyboardButton => key
-      case text: nt.Text @unchecked => bot.KeyboardButton.Text(text)
+      case text: nt.Text @unchecked => bot.KeyboardButton(text)
     }
     new ReplyRows(markup.copy(keyboard = markup.keyboard :+ buttons))
 

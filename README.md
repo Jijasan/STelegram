@@ -304,15 +304,16 @@ val contact = replyKeyboard
   .row(Text("Share location").requestLocation)
   .resized.oneTime.placeholder(InputFieldPlaceholder("Choose an option"))
 
-val quizOnly = KeyboardButton.RequestPoll(Text("Create quiz"), KeyboardButtonPollType.Quiz)
+val quizOnly = KeyboardButton(Text("Create quiz"), KeyboardButton.Action.RequestPoll(KeyboardButtonPollType.Quiz))
 val activities = replyKeyboard.row(quizOnly, Text("Create any poll").requestPoll)
 ```
 
-Each [KeyboardButton](https://core.telegram.org/bots/api#keyboardbutton) enum
-case represents one action. `Text("Phone").requestContact` constructs
-`KeyboardButton.RequestContact(Text("Phone"))`. Both forms work in
+Each [KeyboardButton](https://core.telegram.org/bots/api#keyboardbutton) has
+a label, an optional icon and style, and one `KeyboardButton.Action`.
+`Text("Phone").requestContact` constructs
+`KeyboardButton(Text("Phone"), KeyboardButton.Action.RequestContact)`. Both forms work in
 `replyKeyboard.row`, raw `ReplyKeyboardMarkup` and `SavePreparedKeyboardButtonRequest`.
-Use `.withStyle` and `.withIcon` on any case. See [all eight cases and migration examples](docs/models.md#reply-keyboard-buttons).
+Use `.withStyle` and `.withIcon` on any button. See [all eight actions and migration examples](docs/models.md#reply-keyboard-buttons).
 
 In a private chat, use `chat.sendMessage[F](tg"How can we reach you?", contact)`
 and later `chat.sendMessage[F](tg"Thanks!", replyKeyboard.remove)`.
