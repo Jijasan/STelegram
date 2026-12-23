@@ -47,16 +47,22 @@ object UpdateEvent:
   private def field[A: Decoder](key: String, wrap: A => UpdateEvent): (String, Decoder[UpdateEvent]) =
     key -> Decoder[A].at(key).map(wrap)
 
+  private def messageField(key: String, wrap: bot.MessageContent => UpdateEvent): (String, Decoder[UpdateEvent]) =
+    key -> Decoder[bot.MessageContent].at(key).emap { message =>
+      Either.cond(message.guestQueryId.isDefined == (key == "guest_message"), wrap(message),
+        "guest_query_id must be present exactly for guest_message updates")
+    }
+
   private val fields = Map(
-    field("message", MessageReceived.apply),
-    field("edited_message", MessageEdited.apply),
-    field("channel_post", ChannelPost.apply),
-    field("edited_channel_post", EditedChannelPost.apply),
+    messageField("message", MessageReceived.apply),
+    messageField("edited_message", MessageEdited.apply),
+    messageField("channel_post", ChannelPost.apply),
+    messageField("edited_channel_post", EditedChannelPost.apply),
     field("business_connection", BusinessConnection.apply),
-    field("business_message", BusinessMessage.apply),
-    field("edited_business_message", EditedBusinessMessage.apply),
+    messageField("business_message", BusinessMessage.apply),
+    messageField("edited_business_message", EditedBusinessMessage.apply),
     field("deleted_business_messages", DeletedBusinessMessages.apply),
-    field("guest_message", GuestMessage.apply),
+    messageField("guest_message", GuestMessage.apply),
     field("message_reaction", MessageReaction.apply),
     field("message_reaction_count", MessageReactionCount.apply),
     field("inline_query", InlineQuery.apply),

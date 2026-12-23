@@ -80,7 +80,7 @@ class MessageContentSuite extends CatsEffectSuite:
       case Animation(value, doc, None, Spoiler.Visible) => assertEquals(value.fileId, doc.fileId)
       case _ => fail("Missing animation or document")
     read(live).content match
-      case LivePhoto(value, sizes, None, Spoiler.Visible) => assertEquals(sizes.head.width, value.width)
+      case LivePhoto(value, sizes, None, Spoiler.Visible, Album.Single) => assertEquals(sizes.head.width, value.width)
       case _ => fail("Missing live photo or sizes")
     read(Json.obj("venue" -> venue, "location" -> location)).content match
       case Venue(value, coordinates) => assertEquals(value.location, coordinates)
@@ -109,10 +109,26 @@ class MessageContentSuite extends CatsEffectSuite:
       assert(decode(body.deepMerge(above)).isLeft)
       assert(decode(body.deepMerge(Json.obj("caption_entities" -> Json.arr(span)))).isLeft)
     read(photo.deepMerge(caption).deepMerge(above).deepMerge(spoiler)).content match
-      case Photo(_, Some(Caption.Above(value, spans)), Spoiler.Hidden) =>
+      case Photo(_, Some(Caption.Above(value, spans)), Spoiler.Hidden, Album.Single) =>
         assertEquals(value, nt.Caption("Hi"))
         assertEquals(spans.size, 1)
       case _ => fail("Missing caption position or spoiler")
+  }
+
+  test("album membership belongs to supported media, including live photos") {
+    val album = Json.obj("media_group_id" -> "album".asJson)
+    val expected = nt.MediaGroupId("album")
+    for body <- List(photo, live, video, audio, document) do
+      val grouped = body.deepMerge(album)
+      val source = read(grouped)
+      assertEquals(source.mediaGroupId, Some(expected))
+      assertEquals(grouped.as[MessageContent.Data].map(_.mediaGroupId), Right(Some(expected)))
+      assertEquals(read(body).mediaGroupId, None)
+    for body <- List(voice, widget, paid, animation, Json.obj("text" -> "hi".asJson), Json.obj()) do
+      assert(decode(body.deepMerge(album)).isLeft)
+      assert(body.deepMerge(album).as[MessageContent.Data].isLeft)
+    assert(!typeChecks("""Text(nt.Text("hi"), album = Album.Grouped(nt.MediaGroupId("id")))"""))
+    assert(!typeChecks("""def bad(m: MessageContent) = m.copy(mediaGroupId = None)"""))
   }
 
   test("service events are content, independent of sender, reply data and keyboard") {

@@ -135,8 +135,10 @@ active usernames. `command` accepts an optional fixed username.
 
 Handlers, updates and API results use `MessageContent`. Construct a source with
 `MessageContent.Identity.Regular(id)` or `MessageContent.Identity.Ephemeral(id, receiver)`.
-Use `message.topic`, `message.replyTarget`, `message.guestCaller`, `message.business`
+Use `message.source`, `message.sender`, `message.topic`, `message.replyTarget`, `message.guest`, `message.business`
 and `message.forward` to match the [message context](docs/models.md#message-context).
+For an ordinary user message, pass `source = Source.Ordinary(chat, Sender.User(user))`
+after importing `stelegram.bot.MessageContent.*`.
 
 The `content` field
 holds the `MessageContent.Data` enum. Replace old named arguments such as
@@ -161,6 +163,8 @@ The [echo bot](polling/src/main/scala/stelegram/example/EchoHandler.scala) uses
 Use `handler.onlyFrom(userId)` to accept one sender or
 `handler.exceptFrom(userId)` to exclude them. Updates without a sender pass
 through `exceptFrom` and `ignoreSelf`. The latter requires `Ask[F, BotInfo]`.
+These filters use `message.sender.user`. Telegram's compatibility user in
+`message.from` never counts as the author of a message sent on behalf of a chat.
 
 Use `handler.filter(_.event.isDefined)` for a custom predicate.
 `handler.run(update)` returns Cats `OptionT[F, Unit]`. A custom handler can

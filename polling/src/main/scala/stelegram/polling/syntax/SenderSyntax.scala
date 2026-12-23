@@ -8,7 +8,7 @@ import stelegram.types.UserId
 
 private def sentBy(id: UserId)(update: Update): Boolean =
   update.event.exists {
-    case event: UpdateEvent.WithMessage => event.message.from.exists(_.id == id)
+    case event: UpdateEvent.WithMessage => event.message.sender.user.exists(_.id == id)
     case _ => false
   }
 

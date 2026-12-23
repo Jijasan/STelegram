@@ -11,29 +11,25 @@ import stelegram.types as nt
 /** [Telegram Bot API · Message](https://core.telegram.org/bots/api#message) */
 final case class MessageContent(
   identity: MessageContext.Identity,
-  from: Option[bot.User] = None,
-  senderChat: Option[bot.Chat] = None,
-  senderBoostCount: Option[nt.SenderBoostCount] = None,
-  senderTag: Option[nt.SenderTag] = None,
+  source: MessageContext.Source,
   date: nt.Date,
-  guestQueryId: Option[nt.GuestQueryId] = None,
-  chat: bot.Chat,
   viaBot: Option[bot.User] = None,
   editDate: Option[nt.EditDate] = None,
-  mediaGroupId: Option[nt.MediaGroupId] = None,
-  authorSignature: Option[nt.AuthorSignature] = None,
   paidStarCount: Option[nt.PaidStarCount] = None,
-  suggestedPostInfo: Option[bot.SuggestedPostInfo] = None,
-  effectId: Option[nt.EffectId] = None,
   replyMarkup: Option[bot.InlineKeyboardMarkup] = None,
-  guestCaller: MessageContext.GuestCaller = MessageContext.GuestCaller.Absent,
+  guest: MessageContext.Guest = MessageContext.Guest.Absent,
   business: MessageContext.Business = MessageContext.Business.Personal,
   forward: MessageContext.Forward = MessageContext.Forward.Original,
   conversation: MessageContext.Conversation = MessageContext.Conversation.InChat(),
   flags: Set[MessageContext.Flag] = Set.empty,
   content: MessageContent.Data = MessageContent.Empty
 ):
+  export source.{chat, sender, senderTag, senderBoostCount, authorSignature, suggestedPostInfo, effectId}
+  export source.sender.{from, senderChat}
+  export guest.{guestCaller, guestQueryId}
+
   def messageId: nt.MessageId = identity.messageId
+  def mediaGroupId: Option[nt.MediaGroupId] = content.mediaGroupId
   def businessConnectionId: Option[nt.BusinessConnectionId] = business.connectionId
   def topic: MessageContext.Topic = conversation.topic
   def replyTarget: MessageContext.ReplyTarget = conversation.target
@@ -45,6 +41,12 @@ final case class MessageContent(
 
 object MessageContent:
   export MessageContext.*
+
+  def apply(identity: Identity, date: nt.Date, chat: bot.Chat, content: Data): MessageContent =
+    MessageContent(identity, Source.Ordinary(chat), date, content = content)
+
+  def apply(identity: Identity, date: nt.Date, chat: bot.Chat): MessageContent =
+    MessageContent(identity, date, chat, Empty)
 
   /** Standalone data without a source identity or Telegram operations. */
   enum Data:
@@ -63,18 +65,21 @@ object MessageContent:
     ) extends Data with MessageContent.Captioned
     case Audio(
       value: bot.Audio,
-      caption: Option[MessageContent.Caption.Below] = None
-    ) extends Data with MessageContent.Captioned
+      caption: Option[MessageContent.Caption.Below] = None,
+      album: Album = Album.Single
+    ) extends Data with MessageContent.AlbumMedia
     case Document(
       value: bot.Document,
-      caption: Option[MessageContent.Caption.Below] = None
-    ) extends Data with MessageContent.Captioned
+      caption: Option[MessageContent.Caption.Below] = None,
+      album: Album = Album.Single
+    ) extends Data with MessageContent.AlbumMedia
     case LivePhoto(
       value: bot.LivePhoto,
       photo: Vector[bot.PhotoSize],
       caption: Option[MessageContent.Caption] = None,
-      spoiler: Spoiler = Spoiler.Visible
-    ) extends Data with MessageContent.Captioned
+      spoiler: Spoiler = Spoiler.Visible,
+      album: Album = Album.Single
+    ) extends Data with MessageContent.AlbumMedia
     case PaidMedia(
       value: bot.PaidMediaInfo,
       caption: Option[MessageContent.Caption] = None
@@ -82,15 +87,17 @@ object MessageContent:
     case Photo(
       value: Vector[bot.PhotoSize],
       caption: Option[MessageContent.Caption] = None,
-      spoiler: Spoiler = Spoiler.Visible
-    ) extends Data with MessageContent.Captioned
+      spoiler: Spoiler = Spoiler.Visible,
+      album: Album = Album.Single
+    ) extends Data with MessageContent.AlbumMedia
     case Sticker(value: bot.Sticker)
     case Story(value: bot.Story)
     case Video(
       value: bot.Video,
       caption: Option[MessageContent.Caption] = None,
-      spoiler: Spoiler = Spoiler.Visible
-    ) extends Data with MessageContent.Captioned
+      spoiler: Spoiler = Spoiler.Visible,
+      album: Album = Album.Single
+    ) extends Data with MessageContent.AlbumMedia
     case VideoNote(value: bot.VideoNote)
     case Voice(
       value: bot.Voice,
@@ -175,6 +182,12 @@ object MessageContent:
     given dataDecoder: Decoder[Data] = TelegramMessage.dataDecoder
 
     extension (content: Data)
+      def mediaGroupId: Option[nt.MediaGroupId] = content match
+        case media: AlbumMedia => media.album match
+          case Album.Grouped(id) => Some(id)
+          case Album.Single => None
+        case _ => None
+
       def text: Option[nt.Text] = content match
         case Text(value, _, _) => Some(value)
         case _ => None
@@ -190,7 +203,7 @@ object MessageContent:
       def caption: Option[nt.Caption] = formattedCaption.map(_.text)
       def captionEntities: Vector[bot.MessageEntity] = formattedCaption.fold(Vector.empty[bot.MessageEntity])(_.entities)
 
-  export Data.{text as _, entities as _, caption as _, captionEntities as _, *}
+  export Data.{text as _, entities as _, caption as _, captionEntities as _, mediaGroupId as _, *}
 
   /** Only supported media can place their caption above the attachment. */
   enum Caption:
@@ -198,6 +211,9 @@ object MessageContent:
     def entities: Vector[bot.MessageEntity]
     case Below(text: nt.Caption, entities: Vector[bot.MessageEntity] = Vector.empty)
     case Above(text: nt.Caption, entities: Vector[bot.MessageEntity] = Vector.empty)
+
+  sealed trait AlbumMedia extends Captioned:
+    def album: Album
 
   sealed trait Captioned:
     def caption: Option[Caption]

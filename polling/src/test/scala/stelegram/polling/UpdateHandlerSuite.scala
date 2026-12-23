@@ -25,7 +25,8 @@ class UpdateHandlerSuite extends CatsEffectSuite:
     content: bot.MessageContent.Data = bot.MessageContent.Empty,
     from: Option[bot.User] = None
   ): bot.MessageContent =
-    bot.MessageContent(Identity.Regular(types.MessageId(1)), date = types.Date(1), chat = chat, from = from, content = content)
+    val sender = from.fold[bot.MessageContent.Sender](bot.MessageContent.Sender.Unknown)(bot.MessageContent.Sender.User(_))
+    message.copy(source = bot.MessageContent.Source.Ordinary(chat, sender), content = content)
 
   test("the first matching event handler wins, including partial functions") {
     val user = bot.User(types.UserId(42), types.IsBot(false), types.FirstName("Ada"))
@@ -102,7 +103,9 @@ class UpdateHandlerSuite extends CatsEffectSuite:
   test("sender filters compose and define behavior for messages without a sender") {
     val ada = bot.User(types.UserId(1), types.IsBot(false), types.FirstName("Ada"))
     val bob = bot.User(types.UserId(2), types.IsBot(false), types.FirstName("Bob"))
+    val byChat = message.copy(source = bot.MessageContent.Source.Ordinary(chat, bot.MessageContent.Sender.Chat(chat, Some(ada))))
     val updates = List(
+      update.copy(event = Some(MessageReceived(byChat))),
       update.copy(event = Some(MessageReceived(received(from = Some(ada))))),
       update.copy(event = Some(MessageEdited(received(from = Some(bob))))),
       update.copy(event = Some(MessageReceived(message))), update
@@ -114,7 +117,7 @@ class UpdateHandlerSuite extends CatsEffectSuite:
       handler = record.onlyFrom(ada.id) |+| other.exceptFrom(ada.id)
       _ <- updates.traverse_(handler.handle)
       result <- calls.get
-    yield assertEquals(result, Vector("Ada", "other", "other", "other"))
+    yield assertEquals(result, Vector("other", "Ada", "other", "other", "other"))
   }
 
   test("left-biased choice is associative and has an identity") {
@@ -231,7 +234,7 @@ class UpdateHandlerSuite extends CatsEffectSuite:
     val body = "🌍 link /next  "
     val link = bot.MessageEntity(types.Offset(3), types.Length(4), bot.MessageEntity.Kind.TextLink(types.Url("https://example.org")))
     val next = bot.MessageEntity(types.Offset(8), types.Length(5), bot.MessageEntity.Kind.BotCommand)
-    val original = bot.MessageContent(Identity.Regular(types.MessageId(2)), date = types.Date(1), chat = chat,
+    val original = message.copy(identity = Identity.Regular(types.MessageId(2)),
       conversation = Conversation.InChat(target = bot.MessageContent.ReplyTarget.Local(message)),
       content = bot.MessageContent.Text(types.Text(prefix + body), Vector(
         bot.MessageEntity(types.Offset(0), types.Length(prefix.length + 2), bot.MessageEntity.Kind.Bold),
@@ -260,8 +263,11 @@ class UpdateHandlerSuite extends CatsEffectSuite:
       bot.MessageEntity(types.Offset(0), types.Length(5), bot.MessageEntity.Kind.BotCommand),
       bot.MessageEntity(types.Offset(7), types.Length(2), bot.MessageEntity.Kind.Bold)
     ))
-    val image: bot.MessageContent.Photo = bot.MessageContent.Photo(Vector(photo), Some(caption), spoiler = bot.MessageContent.Spoiler.Hidden)
-    val original = bot.MessageContent(Identity.Regular(types.MessageId(1)), date = types.Date(1), chat = chat,
+    val image: bot.MessageContent.Photo = bot.MessageContent.Photo(
+      Vector(photo), Some(caption), spoiler = bot.MessageContent.Spoiler.Hidden,
+      album = bot.MessageContent.Album.Grouped(types.MediaGroupId("album"))
+    )
+    val original = message.copy(
       business = Business.Connected(types.BusinessConnectionId("business")),
       content = image
     )
@@ -273,6 +279,7 @@ class UpdateHandlerSuite extends CatsEffectSuite:
         assert(source eq original)
         assertEquals(args.caption, Some(types.Caption("📦")))
         assertEquals(args.captionEntities, trimmed.entities)
+        assertEquals(args.mediaGroupId, Some(types.MediaGroupId("album")))
         assertEquals(args, expected)
       }
     }

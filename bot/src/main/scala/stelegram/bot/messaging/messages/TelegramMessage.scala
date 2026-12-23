@@ -42,7 +42,6 @@ private[messages] final case class TelegramMessage(
   hasProtectedContent: Option[true],
   isFromOffline: Option[true],
   isPaidPost: Option[true],
-  mediaGroupId: Option[nt.MediaGroupId],
   authorSignature: Option[nt.AuthorSignature],
   paidStarCount: Option[nt.PaidStarCount],
   suggestedPostInfo: Option[bot.SuggestedPostInfo],
@@ -52,6 +51,9 @@ private[messages] final case class TelegramMessage(
 
 private[messages] object TelegramMessage:
   import MessageContent.*
+
+  private def readAlbum(c: HCursor): Decoder.Result[Album] =
+    c.get[Option[nt.MediaGroupId]]("media_group_id").map(_.fold[Album](Album.Single)(Album.Grouped(_)))
 
   private def readEntities(c: HCursor, key: String): Decoder.Result[Vector[bot.MessageEntity]] =
     c.get[Vector[bot.MessageEntity]](key)(using stelegram.OptionalVector.decoder)
@@ -81,17 +83,20 @@ private[messages] object TelegramMessage:
     ).mapN(Animation.apply)),
     "audio" -> (c => (
       c.get[bot.Audio]("audio"),
-      below(c)
+      below(c),
+      readAlbum(c)
     ).mapN(Audio.apply)),
     "document" -> (c => (
       c.get[bot.Document]("document"),
-      below(c)
+      below(c),
+      readAlbum(c)
     ).mapN(Document.apply)),
     "live_photo" -> (c => (
       c.get[bot.LivePhoto]("live_photo"),
       c.get[Vector[bot.PhotoSize]]("photo"),
       mediaCaption(c),
-      c.get[Option[true]]("has_media_spoiler").map(_.fold(Spoiler.Visible)(_ => Spoiler.Hidden))
+      c.get[Option[true]]("has_media_spoiler").map(_.fold(Spoiler.Visible)(_ => Spoiler.Hidden)),
+      readAlbum(c)
     ).mapN(LivePhoto.apply)),
     "paid_media" -> (c => (
       c.get[bot.PaidMediaInfo]("paid_media"),
@@ -100,14 +105,16 @@ private[messages] object TelegramMessage:
     "photo" -> (c => (
       c.get[Vector[bot.PhotoSize]]("photo"),
       mediaCaption(c),
-      c.get[Option[true]]("has_media_spoiler").map(_.fold(Spoiler.Visible)(_ => Spoiler.Hidden))
+      c.get[Option[true]]("has_media_spoiler").map(_.fold(Spoiler.Visible)(_ => Spoiler.Hidden)),
+      readAlbum(c)
     ).mapN(Photo.apply)),
     "sticker" -> (c => c.get[bot.Sticker]("sticker").map(Sticker.apply)),
     "story" -> (c => c.get[bot.Story]("story").map(Story.apply)),
     "video" -> (c => (
       c.get[bot.Video]("video"),
       mediaCaption(c),
-      c.get[Option[true]]("has_media_spoiler").map(_.fold(Spoiler.Visible)(_ => Spoiler.Hidden))
+      c.get[Option[true]]("has_media_spoiler").map(_.fold(Spoiler.Visible)(_ => Spoiler.Hidden)),
+      readAlbum(c)
     ).mapN(Video.apply)),
     "video_note" -> (c => c.get[bot.VideoNote]("video_note").map(VideoNote.apply)),
     "voice" -> (c => (
@@ -196,6 +203,8 @@ private[messages] object TelegramMessage:
   private val above = Set("animation", "live_photo", "paid_media", "photo", "video", "widget")
   private val spoilers = Set("animation", "live_photo", "photo", "video")
 
+  private val album = Set("audio", "document", "live_photo", "photo", "video")
+
   val dataDecoder: Decoder[Data] = Decoder.instance { c =>
     val present = c.keys.iterator.flatten.filter { key =>
       c.downField(key).focus.exists { value =>
@@ -205,6 +214,7 @@ private[messages] object TelegramMessage:
     val primary = present.intersect(readers.keySet) -- present.flatMap(paired.get)
     def invalid(reason: String) = Left(DecodingFailure(reason, c.history))
     if primary.size > 1 then invalid("Conflicting message content: " + primary.toList.sorted.mkString(", "))
+    else if present("media_group_id") && !primary.exists(album) then invalid("Unsupported album content")
     else if (present("entities") || present("link_preview_options")) && !primary("text") then
       invalid("Text formatting requires a text message")
     else if present("caption") && !primary.exists(captioned) then invalid("Unsupported message caption")

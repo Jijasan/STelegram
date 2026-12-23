@@ -55,7 +55,7 @@ extension (message: bot.MessageContent)
       case Identity.Regular(id) =>
         (Target.Message(id), request.ephemeralMessageParameters)
       case Identity.Ephemeral(id, receiver) =>
-        val recipient = message.from.filterNot(_.isBot.value).orElse(receiver)
+        val recipient = message.sender.user.filterNot(_.isBot.value).orElse(receiver)
         val params = recipient.map { user =>
           bot.EphemeralMessageParameters(bot.EphemeralMessageParameters.Target.User(nt.ReceiverUserId(user.id.value)))
         }

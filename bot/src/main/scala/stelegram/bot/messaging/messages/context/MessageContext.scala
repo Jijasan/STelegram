@@ -4,6 +4,8 @@ import stelegram.{bot, types as nt}
 
 /** Metadata of a Telegram message, also exposed through MessageContent. */
 object MessageContext:
+  export stelegram.bot.messaging.messages.context.{MessageSource as Source, Sender}
+
   enum Identity:
 
     /** Zero without an ephemeral identifier is possible for a scheduled message. */
@@ -18,6 +20,20 @@ object MessageContext:
     case Absent
     case User(user: bot.User)
     case Chat(chat: bot.Chat)
+
+  /** A query identifies the chat in which a guest bot was summoned. */
+  enum Guest(val guestCaller: GuestCaller):
+    case Absent extends Guest(GuestCaller.Absent)
+    case Query(id: nt.GuestQueryId, caller: GuestCaller = GuestCaller.Absent) extends Guest(caller)
+    case Response(caller: GuestCaller.User | GuestCaller.Chat) extends Guest(caller)
+
+    def guestQueryId: Option[nt.GuestQueryId] = this match
+      case Query(id, _) => Some(id)
+      case _ => None
+
+  enum Album:
+    case Single
+    case Grouped(id: nt.MediaGroupId)
 
   enum Business:
     case Personal

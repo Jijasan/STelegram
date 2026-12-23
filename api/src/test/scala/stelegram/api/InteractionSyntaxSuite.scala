@@ -16,7 +16,7 @@ class InteractionSyntaxSuite extends CatsEffectSuite:
   private val chat = bot.Chat(nt.ChatId(-101), bot.Chat.Kind.Supergroup())
   private val privateChat = bot.Chat(nt.ChatId(8), bot.Chat.Kind.Private())
   private val message = bot.MessageContent(
-    Identity.Regular(nt.MessageId(7)), date = nt.Date(42), chat = chat,
+    Identity.Regular(nt.MessageId(7)), Source.Ordinary(chat), nt.Date(42),
     business = Business.Connected(nt.BusinessConnectionId("biz")),
     conversation = Conversation.InChat(Topic.Forum(nt.MessageThreadId(3)))
   )

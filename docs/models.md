@@ -124,12 +124,27 @@ when decoding a message, including nested replies.
 | Field | Allowed values |
 | --- | --- |
 | `identity` | `Regular(id)` or `Ephemeral(id, receiver)`. Ephemeral messages always expose `messageId` zero. A scheduled message may also have ID zero. |
-| `guestCaller` | Absent, one user or one chat. Telegram can independently supply both `from` and `senderChat` for compatibility. |
+| `source` | [Chat and author](../bot/src/main/scala/stelegram/bot/messaging/messages/context/MessageSource.scala) with chat-specific fields. Tags and user boosts belong to supergroups. Channel posts and anonymous group admins can carry signatures. Effects belong to private chats. Suggested post info belongs to a channel's direct messages chat. |
+| `sender` | [Unknown, user or chat](../bot/src/main/scala/stelegram/bot/messaging/messages/context/Sender.scala). `sender.user` returns the actual user author. `from` preserves the compatibility user Telegram can send alongside `sender_chat`. |
+| `guest` | Absent, a query with an ID, or a response with a user or chat caller. `guestQueryId` and `guestCaller` are read accessors. |
 | `business` | Personal or connected with a connection ID and optional sending bot. |
 | `forward` | Original, manually forwarded or automatically forwarded. Both forward cases carry the origin. |
 | `topic` | General, thread, forum or direct. Reply syntax passes a thread ID for forum topics and a topic ID for direct messages. |
 | `replyTarget` | No reply, a story, a local or external message, or details of an unavailable message. A message reply may refer to a checklist task or a poll option. |
 | `flags` | A set of independent `ProtectedContent`, `PaidPost` and `FromOffline` flags. |
+
+Use `source` when constructing or copying a message. The read accessors
+`chat`, `from`, `senderChat`, `senderTag`, `senderBoostCount`, `authorSignature`,
+`effectId` and `suggestedPostInfo` come from this one value. The four independent
+options are `viaBot`, `editDate`, `paidStarCount` and `replyMarkup`.
+
+```scala
+import stelegram.{bot, types as nt}
+import stelegram.bot.MessageContent.*
+
+def original(chat: bot.Chat, user: bot.User, id: nt.MessageId, date: nt.Date, body: nt.Text): bot.MessageContent =
+  bot.MessageContent(Identity.Regular(id), Source.Ordinary(chat, Sender.User(user)), date, content = Text(body))
+```
 
 `Conversation.WithRoot` preserves an [implicit thread root](https://github.com/tdlib/telegram-bot-api/blob/d94d4fb96a00377d068ba2e306e0ce782250d0f5/telegram-bot-api/Client.cpp#L20817-L20846)
 alongside an external or story reply. Use `message.replyToMessage` for the
@@ -161,9 +176,14 @@ can accompany the content independently.
 | `Audio`, `Document`, `Voice` | Below | No |
 | All other cases | No caption | No |
 
+Only `Audio`, `Document`, `LivePhoto`, `Photo` and `Video` accept an `album`
+argument. It defaults to `Album.Single`. Use `Album.Grouped(id)` for a member
+of a [media group](https://core.telegram.org/bots/api#sendmediagroup).
+Read its ID with `message.mediaGroupId`.
+
 Use `MessageContent.Caption.Above` or `MessageContent.Caption.Below` to keep
 the caption and its entities together. Removing a command from a caption
-preserves the attachment and any spoiler. If the command has no arguments,
+preserves the attachment, album membership and any spoiler. If the command has no arguments,
 the caption disappears. Create standalone text with `MessageContent.Text(text)`.
 
 ## Update decoding
@@ -175,7 +195,9 @@ Replace `Update(id, message = Some(msg))` with
 is `UpdateEvent.MessageEdited(msg)`. Other cases use the Telegram field name
 in PascalCase, such as `UpdateEvent.CallbackQuery(query)`.
 
-Circe reads Telegram's original top-level fields. Conflicting known events
+Circe reads Telegram's original top-level fields. Among top-level message
+updates, only `guest_message` carries a required `guest_query_id`.
+Conflicting known events
 and malformed known payloads fail decoding. An update with no known event
 retains its ID and decodes to `None` for the event, so polling can advance
 past a future event kind. The [update generator](../tools/updates/generate.mjs)

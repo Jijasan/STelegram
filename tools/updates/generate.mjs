@@ -40,8 +40,16 @@ export function updates(fields) {
     '    def message: bot.MessageContent', '',
     '  private def field[A: Decoder](key: String, wrap: A => UpdateEvent): (String, Decoder[UpdateEvent]) =',
     '    key -> Decoder[A].at(key).map(wrap)', '',
+    '  private def messageField(key: String, wrap: bot.MessageContent => UpdateEvent): (String, Decoder[UpdateEvent]) =',
+    '    key -> Decoder[bot.MessageContent].at(key).emap { message =>',
+    '      Either.cond(message.guestQueryId.isDefined == (key == "guest_message"), wrap(message),',
+    '        "guest_query_id must be present exactly for guest_message updates")',
+    '    }', '',
     '  private val fields = Map(',
-    events.map(({ key, variant }) => '    field("' + key + '", ' + variant + '.apply)').join(',\n'),
+    events.map(({ key, variant, payload }) => {
+      const read = payload === 'MessageContent' ? 'messageField' : 'field'
+      return '    ' + read + '("' + key + '", ' + variant + '.apply)'
+    }).join(',\n'),
     '  )', '',
     '  // Ignore unfamiliar fields, but never silently pick one of two known events.',
     '  private[updates] val optional: Decoder[Option[UpdateEvent]] = Decoder.instance { c =>',

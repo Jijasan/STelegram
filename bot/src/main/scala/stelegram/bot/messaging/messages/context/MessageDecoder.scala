@@ -1,6 +1,7 @@
 package stelegram.bot.messaging.messages.context
 
 import io.scalaland.chimney.dsl.*
+import stelegram.bot
 import stelegram.bot.messaging.messages.{MessageContent, TelegramMessage}
 import stelegram.bot.messaging.messages.context.MessageContext.*
 
@@ -8,14 +9,16 @@ private[messages] object MessageDecoder:
   def decode(header: TelegramMessage, content: MessageContent.Data): Either[String, MessageContent] =
     for
       id <- identity(header)
-      caller <- guestCaller(header)
+      origin <- source(header)
+      guestContext <- guest(header)
       connection <- business(header)
       forwarding <- forward(header)
       topic <- messageTopic(header)
       conversation <- reply(header, topic)
     yield header.into[MessageContent]
       .withFieldConst(_.identity, id)
-      .withFieldConst(_.guestCaller, caller)
+      .withFieldConst(_.source, origin)
+      .withFieldConst(_.guest, guestContext)
       .withFieldConst(_.business, connection)
       .withFieldConst(_.forward, forwarding)
       .withFieldConst(_.conversation, conversation)
@@ -30,11 +33,38 @@ private[messages] object MessageDecoder:
       case (Some(id), receiver) if m.messageId.value == 0 => Right(Identity.Ephemeral(id, receiver))
       case _ => Left("An ephemeral message requires message_id 0")
 
-  private def guestCaller(m: TelegramMessage): Either[String, GuestCaller] =
+  private def source(m: TelegramMessage): Either[String, Source] =
+    val author = Sender(m.from, m.senderChat)
+    val id = m.chat.id
+    (m.chat.kind, m.senderTag, m.senderBoostCount, m.authorSignature, m.suggestedPostInfo, m.effectId) match
+      case (_, None, None, None, None, None) => Right(Source.Ordinary(m.chat, author))
+      case (p: bot.Chat.Kind.Private, None, None, None, None, Some(effect)) =>
+        Right(Source.PrivateEffect(id, p, author, effect))
+      case (p: bot.Chat.Kind.Channel, None, None, Some(signature), None, None) =>
+        Right(Source.SignedPost(id, p, author, signature))
+      case (p: bot.Chat.Kind.Group, None, None, Some(signature), None, None) =>
+        author match
+          case by: Sender.Chat => Right(Source.AnonymousGroup(id, p, by, signature))
+          case _ => Left("An anonymous group signature requires sender_chat")
+      case (p: bot.Chat.Kind.Supergroup, None, None, None, Some(info), None) if p.isDirectMessages.isDefined =>
+        Right(Source.SuggestedPost(id, p, author, info))
+      case (p: bot.Chat.Kind.Supergroup, tag, boosts, signature, None, None) =>
+        val member = (author, tag, boosts, signature) match
+          case (by, Some(label), None, None) => Right(Source.Member.Tagged(by, label))
+          case (by: Sender.User, _, Some(count), None) => Right(Source.Member.Boosted(by, count, tag))
+          case (by: Sender.Chat, _, None, Some(value)) => Right(Source.Member.Anonymous(by, value, tag))
+          case _ => Left("Invalid supergroup sender_boost_count or author_signature")
+        member.map(Source.Supergroup(id, p, _))
+      case _ => Left("Invalid sender_tag, sender_boost_count, author_signature, suggested_post_info or effect_id for chat")
+
+  private def guest(m: TelegramMessage): Either[String, Guest] =
+    def response(caller: GuestCaller.User | GuestCaller.Chat): Guest =
+      m.guestQueryId.fold[Guest](Guest.Response(caller))(Guest.Query(_, caller))
+
     (m.guestBotCallerUser, m.guestBotCallerChat) match
-      case (None, None) => Right(GuestCaller.Absent)
-      case (Some(user), None) => Right(GuestCaller.User(user))
-      case (None, Some(chat)) => Right(GuestCaller.Chat(chat))
+      case (None, None) => Right(m.guestQueryId.fold[Guest](Guest.Absent)(Guest.Query(_)))
+      case (Some(user), None) => Right(response(GuestCaller.User(user)))
+      case (None, Some(chat)) => Right(response(GuestCaller.Chat(chat)))
       case _ => Left("Conflicting guest bot callers")
 
   private def business(m: TelegramMessage): Either[String, Business] =

@@ -44,7 +44,7 @@ class SyntaxSuite extends CatsEffectSuite:
     overrideService(using TextService(api))
   }
   private val message = bot.MessageContent(
-    Identity.Regular(nt.MessageId(7)), date = nt.Date(42), chat = chat, from = Some(sender),
+    Identity.Regular(nt.MessageId(7)), Source.Ordinary(chat, Sender.User(sender)), nt.Date(42),
     conversation = Conversation.InChat(Topic.Thread(nt.MessageThreadId(3)))
   )
 
@@ -139,7 +139,7 @@ class SyntaxSuite extends CatsEffectSuite:
     given TextService[Capture] = TextService(api)
     val source = message.copy(
       identity = Identity.Ephemeral(nt.EphemeralMessageId(23), Some(sender)),
-      from = None,
+      source = Source.Ordinary(chat),
       conversation = Conversation.InChat(Topic.Direct(bot.DirectMessagesTopic(nt.TopicId(5))))
     )
     assertEquals(source.reply(nt.Text("ok"))._2, Json.obj(
