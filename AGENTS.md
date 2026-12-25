@@ -22,3 +22,8 @@ After every prompt, run an sbt build to validate the project before replying. Ru
 - Leave a blank line before an explanatory comment.
 - If any type from a package uses a package prefix, qualify all types from that package consistently.
 - Match package declarations to the directory beneath the Scala source root.
+
+## Package architecture
+
+- Keep `syntax/` exclusively for syntactic extensions, thin DSL entry points, and re-exports. Place domain models, state, codecs, and validation in their logical domain packages; domain packages must not depend on `syntax/`.
+- Every package may contain at most five immediate files and five immediate subpackages. Organize new classes into a logical domain hierarchy rather than growing a flat package. Check both limits for affected packages before finishing the work; do not add to pre-existing over-limit packages.
