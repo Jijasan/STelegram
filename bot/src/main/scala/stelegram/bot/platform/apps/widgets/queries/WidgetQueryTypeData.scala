@@ -15,6 +15,6 @@ final case class WidgetQueryTypeData(
 )
 
 object WidgetQueryTypeData:
-  export WidgetQueryType.{decoder as widgetQueryTypeDecoder}
+  export stelegram.bot.platform.apps.widgets.queries.WidgetQueryType.{decoder as widgetQueryTypeDecoder}
 
   given decoder: Decoder[WidgetQueryTypeData] = ConfiguredDecoder.derived

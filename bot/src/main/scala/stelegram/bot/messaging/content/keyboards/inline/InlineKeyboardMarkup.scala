@@ -21,9 +21,9 @@ object InlineKeyboardMarkup:
   given encoder: Encoder.AsObject[InlineKeyboardMarkup] = ConfiguredEncoder.derived
   given decoder: Decoder[InlineKeyboardMarkup] = ConfiguredDecoder.derived
 
-  given replyMarkupEncoder: Encoder[InlineKeyboardMarkup | ReplyKeyboardMarkup | ReplyKeyboardRemove | ForceReply] = Encoder.instance {
-    case item: InlineKeyboardMarkup => item.asJson
-    case item: ReplyKeyboardMarkup => item.asJson
-    case item: ReplyKeyboardRemove => item.asJson
-    case item: ForceReply => item.asJson
+  given replyMarkupEncoder: Encoder[stelegram.bot.messaging.content.keyboards.inline.InlineKeyboardMarkup | stelegram.bot.messaging.content.keyboards.ReplyKeyboardMarkup | stelegram.bot.messaging.content.keyboards.ReplyKeyboardRemove | stelegram.bot.messaging.content.keyboards.ForceReply] = Encoder.instance {
+    case item: stelegram.bot.messaging.content.keyboards.inline.InlineKeyboardMarkup => item.asJson
+    case item: stelegram.bot.messaging.content.keyboards.ReplyKeyboardMarkup => item.asJson
+    case item: stelegram.bot.messaging.content.keyboards.ReplyKeyboardRemove => item.asJson
+    case item: stelegram.bot.messaging.content.keyboards.ForceReply => item.asJson
   }

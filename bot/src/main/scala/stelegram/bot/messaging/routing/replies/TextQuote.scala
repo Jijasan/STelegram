@@ -19,6 +19,6 @@ final case class TextQuote(
 )
 
 object TextQuote:
-  private given entitiesDecoder: Decoder[Vector[MessageEntity]] = stelegram.OptionalVector.decoder
-  private given richTextsDecoder: Decoder[Vector[RichText]] = stelegram.OptionalVector.decoder
+  private given entitiesDecoder: Decoder[Vector[stelegram.bot.messaging.messages.entities.MessageEntity]] = stelegram.OptionalVector.decoder
+  private given richTextsDecoder: Decoder[Vector[stelegram.bot.messaging.content.rich.text.RichText]] = stelegram.OptionalVector.decoder
   given decoder: Decoder[TextQuote] = ConfiguredDecoder.derived

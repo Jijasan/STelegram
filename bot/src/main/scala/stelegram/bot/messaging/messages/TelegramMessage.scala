@@ -55,8 +55,8 @@ private[messages] object TelegramMessage:
   private def readAlbum(c: HCursor): Decoder.Result[Album] =
     c.get[Option[nt.MediaGroupId]]("media_group_id").map(_.fold[Album](Album.Single)(Album.Grouped(_)))
 
-  private def readEntities(c: HCursor, key: String): Decoder.Result[Vector[bot.MessageEntity]] =
-    c.get[Vector[bot.MessageEntity]](key)(using stelegram.OptionalVector.decoder)
+  private def readEntities(c: HCursor, key: String): Decoder.Result[Vector[bot.messaging.messages.entities.MessageEntity]] =
+    c.get[Vector[bot.messaging.messages.entities.MessageEntity]](key)(using stelegram.OptionalVector.decoder)
 
   private def below(c: HCursor): Decoder.Result[Option[Caption.Below]] =
     (c.get[Option[nt.Caption]]("caption"), readEntities(c, "caption_entities")).mapN { (text, spans) =>

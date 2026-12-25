@@ -31,7 +31,7 @@ object InputRichMessage:
     skipEntityDetection: Option[nt.SkipEntityDetection]
   )
 
-  private given mediaEncoder: Encoder[Vector[InputRichMessageMedia]] = stelegram.OptionalVector.encoder
+  private given mediaEncoder: Encoder[Vector[stelegram.bot.messaging.content.rich.messages.InputRichMessageMedia]] = stelegram.OptionalVector.encoder
   given encoder: Encoder.AsObject[InputRichMessage] =
     ConfiguredEncoder.derived[Wire].contramapObject { value =>
       val (blocks, html, media, markdown) = value.content match

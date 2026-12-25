@@ -24,7 +24,7 @@ object InputPollOption:
     media: Option[bot.InputPollOptionMedia]
   )
 
-  private given textEntitiesEncoder: Encoder[Vector[MessageEntity]] = stelegram.OptionalVector.encoder
+  private given textEntitiesEncoder: Encoder[Vector[stelegram.bot.messaging.messages.entities.MessageEntity]] = stelegram.OptionalVector.encoder
   given encoder: Encoder.AsObject[InputPollOption] =
     ConfiguredEncoder.derived[Wire].contramapObject { value =>
       Wire(

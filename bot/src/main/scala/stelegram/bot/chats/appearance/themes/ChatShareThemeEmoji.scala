@@ -17,6 +17,6 @@ final case class ChatShareThemeEmoji(
 )
 
 object ChatShareThemeEmoji:
-  export ChatShareTheme.{decoder as chatShareThemeDecoder}
+  export stelegram.bot.chats.appearance.themes.ChatShareTheme.{decoder as chatShareThemeDecoder}
 
   given decoder: Decoder[ChatShareThemeEmoji] = ConfiguredDecoder.derived

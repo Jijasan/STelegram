@@ -43,7 +43,7 @@ object PollOption:
       case (None, Some(additionDate), Some(addedByChat)) => Right(Origin.Chat(addedByChat, additionDate))
       case _ => Left("Invalid PollOption.origin combination")
 
-  private given textEntitiesDecoder: Decoder[Vector[MessageEntity]] = stelegram.OptionalVector.decoder
+  private given textEntitiesDecoder: Decoder[Vector[stelegram.bot.messaging.messages.entities.MessageEntity]] = stelegram.OptionalVector.decoder
   given decoder: Decoder[PollOption] =
     ConfiguredDecoder.derived[Wire].emap { w =>
       for

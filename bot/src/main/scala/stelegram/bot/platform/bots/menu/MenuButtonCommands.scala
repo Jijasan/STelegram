@@ -15,8 +15,8 @@ final case class MenuButtonCommands(
 )
 
 object MenuButtonCommands:
-  export MenuButton.{encoder as menuButtonEncoder}
-  export MenuButton.{decoder as menuButtonDecoder}
+  export stelegram.bot.platform.bots.menu.MenuButton.{encoder as menuButtonEncoder}
+  export stelegram.bot.platform.bots.menu.MenuButton.{decoder as menuButtonDecoder}
 
   given encoder: Encoder.AsObject[MenuButtonCommands] = ConfiguredEncoder.derived
   given decoder: Decoder[MenuButtonCommands] = ConfiguredDecoder.derived

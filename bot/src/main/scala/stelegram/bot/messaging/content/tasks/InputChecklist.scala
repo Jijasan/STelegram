@@ -28,7 +28,7 @@ object InputChecklist:
     othersCanMarkTasksAsDone: Option[nt.OthersCanMarkTasksAsDone]
   )
 
-  private given titleEntitiesEncoder: Encoder[Vector[MessageEntity]] = stelegram.OptionalVector.encoder
+  private given titleEntitiesEncoder: Encoder[Vector[stelegram.bot.messaging.messages.entities.MessageEntity]] = stelegram.OptionalVector.encoder
   given encoder: Encoder.AsObject[InputChecklist] =
     ConfiguredEncoder.derived[Wire].contramapObject { value =>
       Wire(

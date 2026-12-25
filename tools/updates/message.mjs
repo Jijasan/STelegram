@@ -59,9 +59,9 @@ export function messages(fields, declarations, params) {
     '  def replyTarget: MessageContext.ReplyTarget = conversation.target',
     '  def replyToMessage: Option[bot.MessageContent] = conversation.replyToMessage',
     '  def text: Option[nt.Text] = content.text',
-    '  def entities: Vector[bot.MessageEntity] = content.entities',
+    '  def entities: Vector[bot.messaging.messages.entities.MessageEntity] = content.entities',
     '  def caption: Option[nt.Caption] = content.caption',
-    '  def captionEntities: Vector[bot.MessageEntity] = content.captionEntities'
+    '  def captionEntities: Vector[bot.messaging.messages.entities.MessageEntity] = content.captionEntities'
   ]
   const decoder = ['  given decoder: Decoder[MessageContent] = TelegramMessage.decoder']
   const cases = []
@@ -79,7 +79,7 @@ export function messages(fields, declarations, params) {
       reads.push('c.get[' + other + '](' + quote(field) + ')')
     }
     if (key === 'text') {
-      inputs.push('entities: Vector[bot.MessageEntity] = Vector.empty',
+      inputs.push('entities: Vector[bot.messaging.messages.entities.MessageEntity] = Vector.empty',
         'linkPreviewOptions: Option[bot.LinkPreviewOptions] = None')
       reads.push('readEntities(c, "entities")', 'c.get[Option[bot.LinkPreviewOptions]]("link_preview_options")')
     }
@@ -126,27 +126,27 @@ export function messages(fields, declarations, params) {
     '      def text: Option[nt.Text] = content match',
     '        case Text(value, _, _) => Some(value)',
     '        case _ => None', '',
-    '      def entities: Vector[bot.MessageEntity] = content match',
+    '      def entities: Vector[bot.messaging.messages.entities.MessageEntity] = content match',
     '        case Text(_, spans, _) => spans',
     '        case _ => Vector.empty', '',
     '      private def formattedCaption: Option[Caption] = content match',
     '        case media: Captioned => media.caption',
     '        case _ => None', '',
     '      def caption: Option[nt.Caption] = formattedCaption.map(_.text)',
-    '      def captionEntities: Vector[bot.MessageEntity] = formattedCaption.fold(Vector.empty[bot.MessageEntity])(_.entities)', '',
+    '      def captionEntities: Vector[bot.messaging.messages.entities.MessageEntity] = formattedCaption.fold(Vector.empty[bot.messaging.messages.entities.MessageEntity])(_.entities)', '',
     '  export Data.{text as _, entities as _, caption as _, captionEntities as _, mediaGroupId as _, *}', '',
     '  /** Only supported media can place their caption above the attachment. */',
     '  enum Caption:',
     '    def text: nt.Caption',
-    '    def entities: Vector[bot.MessageEntity]',
-    '    case Below(text: nt.Caption, entities: Vector[bot.MessageEntity] = Vector.empty)',
-    '    case Above(text: nt.Caption, entities: Vector[bot.MessageEntity] = Vector.empty)', '',
+    '    def entities: Vector[bot.messaging.messages.entities.MessageEntity]',
+    '    case Below(text: nt.Caption, entities: Vector[bot.messaging.messages.entities.MessageEntity] = Vector.empty)',
+    '    case Above(text: nt.Caption, entities: Vector[bot.messaging.messages.entities.MessageEntity] = Vector.empty)', '',
     '  sealed trait AlbumMedia extends Captioned:',
     '    def album: Album', '',
     '  sealed trait Captioned:',
     '    def caption: Option[Caption]', '',
     '    /** Replace or remove the caption without changing the attachment or its presentation. */',
-    '    final def withCaption(text: Option[nt.Caption], entities: Vector[bot.MessageEntity]): Data =',
+    '    final def withCaption(text: Option[nt.Caption], entities: Vector[bot.messaging.messages.entities.MessageEntity]): Data =',
     '      val below: Option[Caption.Below] = text.map(Caption.Below(_, entities))',
     '      val positioned = caption match',
     '        case Some(_: Caption.Above) => text.map(Caption.Above(_, entities))',
@@ -163,8 +163,8 @@ export function messages(fields, declarations, params) {
     '  import MessageContent.*', '',
     '  private def readAlbum(c: HCursor): Decoder.Result[Album] =',
     '    c.get[Option[nt.MediaGroupId]]("media_group_id").map(_.fold[Album](Album.Single)(Album.Grouped(_)))', '',
-    '  private def readEntities(c: HCursor, key: String): Decoder.Result[Vector[bot.MessageEntity]] =',
-    '    c.get[Vector[bot.MessageEntity]](key)(using stelegram.OptionalVector.decoder)', '',
+    '  private def readEntities(c: HCursor, key: String): Decoder.Result[Vector[bot.messaging.messages.entities.MessageEntity]] =',
+    '    c.get[Vector[bot.messaging.messages.entities.MessageEntity]](key)(using stelegram.OptionalVector.decoder)', '',
     '  private def below(c: HCursor): Decoder.Result[Option[Caption.Below]] =',
     '    (c.get[Option[nt.Caption]]("caption"), readEntities(c, "caption_entities")).mapN { (text, spans) =>',
     '      text.map(Caption.Below(_, spans))',

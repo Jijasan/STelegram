@@ -29,7 +29,7 @@ final case class OwnedGiftRegular(
 )
 
 object OwnedGiftRegular:
-  export OwnedGift.{decoder as ownedGiftDecoder}
+  export stelegram.bot.commerce.gifts.owned.OwnedGift.{decoder as ownedGiftDecoder}
 
-  private given entitiesDecoder: Decoder[Vector[MessageEntity]] = stelegram.OptionalVector.decoder
+  private given entitiesDecoder: Decoder[Vector[stelegram.bot.messaging.messages.entities.MessageEntity]] = stelegram.OptionalVector.decoder
   given decoder: Decoder[OwnedGiftRegular] = ConfiguredDecoder.derived

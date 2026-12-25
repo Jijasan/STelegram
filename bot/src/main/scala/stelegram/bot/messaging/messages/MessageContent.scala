@@ -35,9 +35,9 @@ final case class MessageContent(
   def replyTarget: MessageContext.ReplyTarget = conversation.target
   def replyToMessage: Option[bot.MessageContent] = conversation.replyToMessage
   def text: Option[nt.Text] = content.text
-  def entities: Vector[bot.MessageEntity] = content.entities
+  def entities: Vector[bot.messaging.messages.entities.MessageEntity] = content.entities
   def caption: Option[nt.Caption] = content.caption
-  def captionEntities: Vector[bot.MessageEntity] = content.captionEntities
+  def captionEntities: Vector[bot.messaging.messages.entities.MessageEntity] = content.captionEntities
 
 object MessageContent:
   export MessageContext.*
@@ -53,7 +53,7 @@ object MessageContent:
     case Empty
     case Text(
       value: nt.Text,
-      entities: Vector[bot.MessageEntity] = Vector.empty,
+      entities: Vector[bot.messaging.messages.entities.MessageEntity] = Vector.empty,
       linkPreviewOptions: Option[bot.LinkPreviewOptions] = None
     )
     case RichMessage(value: bot.RichMessage)
@@ -192,7 +192,7 @@ object MessageContent:
         case Text(value, _, _) => Some(value)
         case _ => None
 
-      def entities: Vector[bot.MessageEntity] = content match
+      def entities: Vector[bot.messaging.messages.entities.MessageEntity] = content match
         case Text(_, spans, _) => spans
         case _ => Vector.empty
 
@@ -201,16 +201,16 @@ object MessageContent:
         case _ => None
 
       def caption: Option[nt.Caption] = formattedCaption.map(_.text)
-      def captionEntities: Vector[bot.MessageEntity] = formattedCaption.fold(Vector.empty[bot.MessageEntity])(_.entities)
+      def captionEntities: Vector[bot.messaging.messages.entities.MessageEntity] = formattedCaption.fold(Vector.empty[bot.messaging.messages.entities.MessageEntity])(_.entities)
 
   export Data.{text as _, entities as _, caption as _, captionEntities as _, mediaGroupId as _, *}
 
   /** Only supported media can place their caption above the attachment. */
   enum Caption:
     def text: nt.Caption
-    def entities: Vector[bot.MessageEntity]
-    case Below(text: nt.Caption, entities: Vector[bot.MessageEntity] = Vector.empty)
-    case Above(text: nt.Caption, entities: Vector[bot.MessageEntity] = Vector.empty)
+    def entities: Vector[bot.messaging.messages.entities.MessageEntity]
+    case Below(text: nt.Caption, entities: Vector[bot.messaging.messages.entities.MessageEntity] = Vector.empty)
+    case Above(text: nt.Caption, entities: Vector[bot.messaging.messages.entities.MessageEntity] = Vector.empty)
 
   sealed trait AlbumMedia extends Captioned:
     def album: Album
@@ -219,7 +219,7 @@ object MessageContent:
     def caption: Option[Caption]
 
     /** Replace or remove the caption without changing the attachment or its presentation. */
-    final def withCaption(text: Option[nt.Caption], entities: Vector[bot.MessageEntity]): Data =
+    final def withCaption(text: Option[nt.Caption], entities: Vector[bot.messaging.messages.entities.MessageEntity]): Data =
       val below: Option[Caption.Below] = text.map(Caption.Below(_, entities))
       val positioned = caption match
         case Some(_: Caption.Above) => text.map(Caption.Above(_, entities))
@@ -235,6 +235,6 @@ object MessageContent:
         case m: Document => m.copy(caption = below)
         case m: Voice => m.copy(caption = below)
 
-  export MaybeInaccessibleMessage.{decoder as maybeInaccessibleMessageDecoder}
+  export stelegram.bot.messaging.messages.inaccessible.MaybeInaccessibleMessage.{decoder as maybeInaccessibleMessageDecoder}
 
   given decoder: Decoder[MessageContent] = TelegramMessage.decoder

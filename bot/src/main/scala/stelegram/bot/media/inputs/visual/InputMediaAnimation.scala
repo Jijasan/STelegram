@@ -37,10 +37,10 @@ object InputMediaAnimation:
     hasSpoiler: Option[nt.HasSpoiler]
   )
 
-  export InputPollMedia.{encoder as inputPollMediaEncoder}
-  export InputPollOptionMedia.{encoder as inputPollOptionMediaEncoder}
+  export stelegram.bot.messaging.content.polls.media.InputPollMedia.{encoder as inputPollMediaEncoder}
+  export stelegram.bot.messaging.content.polls.options.InputPollOptionMedia.{encoder as inputPollOptionMediaEncoder}
 
-  private given captionEntitiesEncoder: Encoder[Vector[MessageEntity]] = stelegram.OptionalVector.encoder
+  private given captionEntitiesEncoder: Encoder[Vector[stelegram.bot.messaging.messages.entities.MessageEntity]] = stelegram.OptionalVector.encoder
   given encoder: Encoder.AsObject[InputMediaAnimation] =
     ConfiguredEncoder.derived[Wire].contramapObject { value =>
       Wire(
@@ -58,11 +58,11 @@ object InputMediaAnimation:
       )
     }
 
-  given mediaEncoder: Encoder[InputMediaAnimation | InputMediaAudio | InputMediaDocument | InputMediaPhoto | InputMediaVideo | InputMediaVoiceNote] = Encoder.instance {
-    case item: InputMediaAnimation => item.asJson
-    case item: InputMediaAudio => item.asJson
-    case item: InputMediaDocument => item.asJson
-    case item: InputMediaPhoto => item.asJson
-    case item: InputMediaVideo => item.asJson
-    case item: InputMediaVoiceNote => item.asJson
+  given mediaEncoder: Encoder[stelegram.bot.media.inputs.visual.InputMediaAnimation | stelegram.bot.media.inputs.InputMediaAudio | stelegram.bot.media.inputs.InputMediaDocument | stelegram.bot.media.inputs.visual.InputMediaPhoto | stelegram.bot.media.inputs.visual.InputMediaVideo | stelegram.bot.media.inputs.InputMediaVoiceNote] = Encoder.instance {
+    case item: stelegram.bot.media.inputs.visual.InputMediaAnimation => item.asJson
+    case item: stelegram.bot.media.inputs.InputMediaAudio => item.asJson
+    case item: stelegram.bot.media.inputs.InputMediaDocument => item.asJson
+    case item: stelegram.bot.media.inputs.visual.InputMediaPhoto => item.asJson
+    case item: stelegram.bot.media.inputs.visual.InputMediaVideo => item.asJson
+    case item: stelegram.bot.media.inputs.InputMediaVoiceNote => item.asJson
   }

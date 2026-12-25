@@ -26,6 +26,6 @@ final case class Video(
 )
 
 object Video:
-  private given coverDecoder: Decoder[Vector[PhotoSize]] = stelegram.OptionalVector.decoder
-  private given qualitiesDecoder: Decoder[Vector[VideoQuality]] = stelegram.OptionalVector.decoder
+  private given coverDecoder: Decoder[Vector[stelegram.bot.media.assets.photos.PhotoSize]] = stelegram.OptionalVector.decoder
+  private given qualitiesDecoder: Decoder[Vector[stelegram.bot.media.assets.recordings.video.VideoQuality]] = stelegram.OptionalVector.decoder
   given decoder: Decoder[Video] = ConfiguredDecoder.derived

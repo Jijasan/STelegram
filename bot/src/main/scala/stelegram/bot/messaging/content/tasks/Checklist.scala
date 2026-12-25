@@ -19,5 +19,5 @@ final case class Checklist(
 )
 
 object Checklist:
-  private given titleEntitiesDecoder: Decoder[Vector[MessageEntity]] = stelegram.OptionalVector.decoder
+  private given titleEntitiesDecoder: Decoder[Vector[stelegram.bot.messaging.messages.entities.MessageEntity]] = stelegram.OptionalVector.decoder
   given decoder: Decoder[Checklist] = ConfiguredDecoder.derived

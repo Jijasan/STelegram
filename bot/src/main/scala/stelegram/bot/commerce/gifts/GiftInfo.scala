@@ -24,5 +24,5 @@ final case class GiftInfo(
 )
 
 object GiftInfo:
-  private given entitiesDecoder: Decoder[Vector[MessageEntity]] = stelegram.OptionalVector.decoder
+  private given entitiesDecoder: Decoder[Vector[stelegram.bot.messaging.messages.entities.MessageEntity]] = stelegram.OptionalVector.decoder
   given decoder: Decoder[GiftInfo] = ConfiguredDecoder.derived

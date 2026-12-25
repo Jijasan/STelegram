@@ -45,14 +45,14 @@ object KeyboardButton:
       KeyboardButton(text, action(value), iconCustomEmojiId, style)
 
   object Text extends SimpleButton(Action.Text)
-  object RequestUsers extends ButtonWith[bot.KeyboardButtonRequestUsers](Action.RequestUsers.apply)
-  object RequestChat extends ButtonWith[bot.KeyboardButtonRequestChat](Action.RequestChat.apply)
-  object RequestManagedBot extends ButtonWith[bot.KeyboardButtonRequestManagedBot](Action.RequestManagedBot.apply)
+  object RequestUsers extends ButtonWith[bot.messaging.content.keyboards.requests.KeyboardButtonRequestUsers](Action.RequestUsers.apply)
+  object RequestChat extends ButtonWith[bot.messaging.content.keyboards.requests.KeyboardButtonRequestChat](Action.RequestChat.apply)
+  object RequestManagedBot extends ButtonWith[bot.platform.bots.managed.KeyboardButtonRequestManagedBot](Action.RequestManagedBot.apply)
   object RequestContact extends SimpleButton(Action.RequestContact)
   object RequestLocation extends SimpleButton(Action.RequestLocation)
-  object RequestPoll extends ButtonWith[bot.KeyboardButtonPollType](Action.RequestPoll.apply):
+  object RequestPoll extends ButtonWith[bot.messaging.content.keyboards.requests.KeyboardButtonPollType](Action.RequestPoll.apply):
     def apply(text: nt.Text): KeyboardButton = apply(text, bot.KeyboardButtonPollType.AnyPoll)
-  object WebApp extends ButtonWith[bot.WebAppInfo](Action.WebApp.apply)
+  object WebApp extends ButtonWith[bot.platform.apps.WebAppInfo](Action.WebApp.apply)
 
   // Telegram flattens the selected action into the same object as the label.
   private final case class Wire(

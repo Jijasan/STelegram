@@ -73,7 +73,7 @@ object EncryptedPassportElement:
       case ("email", None, None, None, Vector(), None, Vector(), None, Some(email)) => Right(Kind.Email(email))
       case _ => Left("Invalid EncryptedPassportElement.kind combination")
 
-  private given filesDecoder: Decoder[Vector[PassportFile]] = stelegram.OptionalVector.decoder
+  private given filesDecoder: Decoder[Vector[stelegram.bot.platform.identity.passport.PassportFile]] = stelegram.OptionalVector.decoder
   given decoder: Decoder[EncryptedPassportElement] =
     ConfiguredDecoder.derived[Wire].emap { w =>
       for

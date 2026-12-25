@@ -20,5 +20,5 @@ final case class Game(
 )
 
 object Game:
-  private given textEntitiesDecoder: Decoder[Vector[MessageEntity]] = stelegram.OptionalVector.decoder
+  private given textEntitiesDecoder: Decoder[Vector[stelegram.bot.messaging.messages.entities.MessageEntity]] = stelegram.OptionalVector.decoder
   given decoder: Decoder[Game] = ConfiguredDecoder.derived

@@ -16,6 +16,6 @@ final case class EmojiTypeEmoji(
 )
 
 object EmojiTypeEmoji:
-  export EmojiType.{decoder as emojiTypeDecoder}
+  export stelegram.bot.media.entertainment.emoji.EmojiType.{decoder as emojiTypeDecoder}
 
   given decoder: Decoder[EmojiTypeEmoji] = ConfiguredDecoder.derived

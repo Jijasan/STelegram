@@ -15,6 +15,6 @@ final case class ChatBoostSourcePremium(
 )
 
 object ChatBoostSourcePremium:
-  export ChatBoostSource.{decoder as chatBoostSourceDecoder}
+  export stelegram.bot.chats.boosts.sources.ChatBoostSource.{decoder as chatBoostSourceDecoder}
 
   given decoder: Decoder[ChatBoostSourcePremium] = ConfiguredDecoder.derived

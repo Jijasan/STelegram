@@ -32,9 +32,9 @@ object InlineQueryResultCachedAudio:
     inputMessageContent: Option[bot.InputMessageContent]
   )
 
-  export InlineQueryResult.{encoder as inlineQueryResultEncoder}
+  export stelegram.bot.messaging.content.inline.results.InlineQueryResult.{encoder as inlineQueryResultEncoder}
 
-  private given captionEntitiesEncoder: Encoder[Vector[MessageEntity]] = stelegram.OptionalVector.encoder
+  private given captionEntitiesEncoder: Encoder[Vector[stelegram.bot.messaging.messages.entities.MessageEntity]] = stelegram.OptionalVector.encoder
   given encoder: Encoder.AsObject[InlineQueryResultCachedAudio] =
     ConfiguredEncoder.derived[Wire].contramapObject { value =>
       Wire(

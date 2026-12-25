@@ -16,6 +16,6 @@ final case class InputProfilePhotoStatic(
 )
 
 object InputProfilePhotoStatic:
-  export InputProfilePhoto.{encoder as inputProfilePhotoEncoder}
+  export stelegram.bot.media.assets.photos.profiles.InputProfilePhoto.{encoder as inputProfilePhotoEncoder}
 
   given encoder: Encoder.AsObject[InputProfilePhotoStatic] = ConfiguredEncoder.derived

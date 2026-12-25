@@ -65,7 +65,7 @@ object Poll:
       case ("quiz", correctOptionIds, explanation, explanationEntities, explanationMedia) => Right(Kind.Quiz(correctOptionIds, explanation, explanationEntities, explanationMedia))
       case _ => Left("Invalid Poll.kind combination")
 
-  private given questionEntitiesDecoder: Decoder[Vector[MessageEntity]] = stelegram.OptionalVector.decoder
+  private given questionEntitiesDecoder: Decoder[Vector[stelegram.bot.messaging.messages.entities.MessageEntity]] = stelegram.OptionalVector.decoder
   private given countryCodesDecoder: Decoder[Vector[nt.CountryCodes]] = stelegram.OptionalVector.decoder
   given decoder: Decoder[Poll] =
     ConfiguredDecoder.derived[Wire].emap { w =>

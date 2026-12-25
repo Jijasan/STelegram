@@ -17,6 +17,6 @@ final case class MessageOriginUser(
 )
 
 object MessageOriginUser:
-  export MessageOrigin.{decoder as messageOriginDecoder}
+  export stelegram.bot.messaging.routing.origins.MessageOrigin.{decoder as messageOriginDecoder}
 
   given decoder: Decoder[MessageOriginUser] = ConfiguredDecoder.derived

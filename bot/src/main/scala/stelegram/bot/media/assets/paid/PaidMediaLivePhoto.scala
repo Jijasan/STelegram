@@ -15,6 +15,6 @@ final case class PaidMediaLivePhoto(
 )
 
 object PaidMediaLivePhoto:
-  export PaidMedia.{decoder as paidMediaDecoder}
+  export stelegram.bot.media.assets.paid.PaidMedia.{decoder as paidMediaDecoder}
 
   given decoder: Decoder[PaidMediaLivePhoto] = ConfiguredDecoder.derived

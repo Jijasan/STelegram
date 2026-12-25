@@ -21,5 +21,5 @@ final case class TonNft(
 )
 
 object TonNft:
-  private given attributesDecoder: Decoder[Vector[TonNftAttribute]] = stelegram.OptionalVector.decoder
+  private given attributesDecoder: Decoder[Vector[stelegram.bot.commerce.wallet.TonNftAttribute]] = stelegram.OptionalVector.decoder
   given decoder: Decoder[TonNft] = ConfiguredDecoder.derived

@@ -17,8 +17,8 @@ final case class ReactionTypeEmoji(
 )
 
 object ReactionTypeEmoji:
-  export ReactionType.{encoder as reactionTypeEncoder}
-  export ReactionType.{decoder as reactionTypeDecoder}
+  export stelegram.bot.messaging.reactions.types.ReactionType.{encoder as reactionTypeEncoder}
+  export stelegram.bot.messaging.reactions.types.ReactionType.{decoder as reactionTypeDecoder}
 
   given encoder: Encoder.AsObject[ReactionTypeEmoji] = ConfiguredEncoder.derived
   given decoder: Decoder[ReactionTypeEmoji] = ConfiguredDecoder.derived

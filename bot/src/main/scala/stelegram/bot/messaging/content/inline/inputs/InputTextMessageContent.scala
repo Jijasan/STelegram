@@ -24,9 +24,9 @@ object InputTextMessageContent:
     linkPreviewOptions: Option[bot.LinkPreviewOptions]
   )
 
-  export InputMessageContent.{encoder as inputMessageContentEncoder}
+  export stelegram.bot.messaging.messages.composition.InputMessageContent.{encoder as inputMessageContentEncoder}
 
-  private given entitiesEncoder: Encoder[Vector[MessageEntity]] = stelegram.OptionalVector.encoder
+  private given entitiesEncoder: Encoder[Vector[stelegram.bot.messaging.messages.entities.MessageEntity]] = stelegram.OptionalVector.encoder
   given encoder: Encoder.AsObject[InputTextMessageContent] =
     ConfiguredEncoder.derived[Wire].contramapObject { value =>
       Wire(

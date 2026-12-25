@@ -40,7 +40,7 @@ object ChecklistTask:
       case (None, Some(completedByChat)) => Right(CompletedBy.Chat(completedByChat))
       case _ => Left("Invalid ChecklistTask.completedBy combination")
 
-  private given textEntitiesDecoder: Decoder[Vector[MessageEntity]] = stelegram.OptionalVector.decoder
+  private given textEntitiesDecoder: Decoder[Vector[stelegram.bot.messaging.messages.entities.MessageEntity]] = stelegram.OptionalVector.decoder
   given decoder: Decoder[ChecklistTask] =
     ConfiguredDecoder.derived[Wire].emap { w =>
       for

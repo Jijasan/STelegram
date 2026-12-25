@@ -15,6 +15,6 @@ final case class RichBlockParagraph(
 )
 
 object RichBlockParagraph:
-  export RichBlock.{decoder as richBlockDecoder}
+  export stelegram.bot.messaging.content.rich.blocks.RichBlock.{decoder as richBlockDecoder}
 
   given decoder: Decoder[RichBlockParagraph] = ConfiguredDecoder.derived

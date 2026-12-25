@@ -46,7 +46,7 @@ object InlineQueryResultDocument:
     thumbnailHeight: Option[nt.ThumbnailHeight]
   )
 
-  private given captionEntitiesEncoder: Encoder[Vector[MessageEntity]] = stelegram.OptionalVector.encoder
+  private given captionEntitiesEncoder: Encoder[Vector[stelegram.bot.messaging.messages.entities.MessageEntity]] = stelegram.OptionalVector.encoder
   given encoder: Encoder.AsObject[InlineQueryResultDocument] =
     ConfiguredEncoder.derived[Wire].contramapObject { value =>
       val (thumbnailUrl, thumbnailWidth, thumbnailHeight) = value.thumbnail match

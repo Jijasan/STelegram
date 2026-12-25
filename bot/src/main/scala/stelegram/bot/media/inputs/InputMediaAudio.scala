@@ -35,7 +35,7 @@ object InputMediaAudio:
     title: Option[nt.Title]
   )
 
-  private given captionEntitiesEncoder: Encoder[Vector[MessageEntity]] = stelegram.OptionalVector.encoder
+  private given captionEntitiesEncoder: Encoder[Vector[stelegram.bot.messaging.messages.entities.MessageEntity]] = stelegram.OptionalVector.encoder
   given encoder: Encoder.AsObject[InputMediaAudio] =
     ConfiguredEncoder.derived[Wire].contramapObject { value =>
       Wire(
@@ -51,10 +51,10 @@ object InputMediaAudio:
       )
     }
 
-  given mediaEncoder: Encoder[InputMediaAudio | InputMediaDocument | InputMediaLivePhoto | InputMediaPhoto | InputMediaVideo] = Encoder.instance {
-    case item: InputMediaAudio => item.asJson
-    case item: InputMediaDocument => item.asJson
-    case item: InputMediaLivePhoto => item.asJson
-    case item: InputMediaPhoto => item.asJson
-    case item: InputMediaVideo => item.asJson
+  given mediaEncoder: Encoder[stelegram.bot.media.inputs.InputMediaAudio | stelegram.bot.media.inputs.InputMediaDocument | stelegram.bot.media.inputs.visual.InputMediaLivePhoto | stelegram.bot.media.inputs.visual.InputMediaPhoto | stelegram.bot.media.inputs.visual.InputMediaVideo] = Encoder.instance {
+    case item: stelegram.bot.media.inputs.InputMediaAudio => item.asJson
+    case item: stelegram.bot.media.inputs.InputMediaDocument => item.asJson
+    case item: stelegram.bot.media.inputs.visual.InputMediaLivePhoto => item.asJson
+    case item: stelegram.bot.media.inputs.visual.InputMediaPhoto => item.asJson
+    case item: stelegram.bot.media.inputs.visual.InputMediaVideo => item.asJson
   }

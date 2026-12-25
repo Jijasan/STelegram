@@ -18,6 +18,6 @@ final case class ChatMemberOwner(
 )
 
 object ChatMemberOwner:
-  export ChatMember.{decoder as chatMemberDecoder}
+  export stelegram.bot.chats.members.ChatMember.{decoder as chatMemberDecoder}
 
   given decoder: Decoder[ChatMemberOwner] = ConfiguredDecoder.derived

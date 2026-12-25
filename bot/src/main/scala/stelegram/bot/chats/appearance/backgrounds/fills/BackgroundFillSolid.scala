@@ -16,6 +16,6 @@ final case class BackgroundFillSolid(
 )
 
 object BackgroundFillSolid:
-  export BackgroundFill.{decoder as backgroundFillDecoder}
+  export stelegram.bot.chats.appearance.backgrounds.fills.BackgroundFill.{decoder as backgroundFillDecoder}
 
   given decoder: Decoder[BackgroundFillSolid] = ConfiguredDecoder.derived

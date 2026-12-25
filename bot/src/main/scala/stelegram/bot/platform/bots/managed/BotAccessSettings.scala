@@ -16,5 +16,5 @@ final case class BotAccessSettings(
 )
 
 object BotAccessSettings:
-  private given addedUsersDecoder: Decoder[Vector[User]] = stelegram.OptionalVector.decoder
+  private given addedUsersDecoder: Decoder[Vector[stelegram.bot.platform.identity.users.User]] = stelegram.OptionalVector.decoder
   given decoder: Decoder[BotAccessSettings] = ConfiguredDecoder.derived

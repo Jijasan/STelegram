@@ -17,6 +17,6 @@ final case class InputPaidMediaLivePhoto(
 )
 
 object InputPaidMediaLivePhoto:
-  export InputPaidMedia.{encoder as inputPaidMediaEncoder}
+  export stelegram.bot.media.inputs.paid.InputPaidMedia.{encoder as inputPaidMediaEncoder}
 
   given encoder: Encoder.AsObject[InputPaidMediaLivePhoto] = ConfiguredEncoder.derived

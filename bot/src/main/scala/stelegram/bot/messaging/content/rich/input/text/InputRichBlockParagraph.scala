@@ -15,6 +15,6 @@ final case class InputRichBlockParagraph(
 )
 
 object InputRichBlockParagraph:
-  export InputRichBlock.{encoder as inputRichBlockEncoder}
+  export stelegram.bot.messaging.content.rich.input.InputRichBlock.{encoder as inputRichBlockEncoder}
 
   given encoder: Encoder.AsObject[InputRichBlockParagraph] = ConfiguredEncoder.derived

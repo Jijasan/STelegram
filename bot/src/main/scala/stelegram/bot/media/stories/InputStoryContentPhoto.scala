@@ -16,6 +16,6 @@ final case class InputStoryContentPhoto(
 )
 
 object InputStoryContentPhoto:
-  export InputStoryContent.{encoder as inputStoryContentEncoder}
+  export stelegram.bot.media.stories.InputStoryContent.{encoder as inputStoryContentEncoder}
 
   given encoder: Encoder.AsObject[InputStoryContentPhoto] = ConfiguredEncoder.derived

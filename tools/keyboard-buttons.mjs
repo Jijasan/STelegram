@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { family } from './layout.mjs'
 import { pascal } from './method-schema.mjs'
 
 // A reply button has three independent presentation fields and at most one action.
@@ -17,7 +18,7 @@ export function keyboardButton(fields, params) {
     const pattern = flag ? name : name + '(value)'
     return {
       name,
-      payload: flag ? undefined : 'bot.' + payload,
+      payload: flag ? undefined : 'bot.' + family(payload) + '.' + payload,
       declaration: '    case ' + name + parameter,
       encode: '      case Action.' + pattern + ' => base.copy(' + id +
         ' = Some(' + (flag ? payload + '(true)' : 'value') + '))',

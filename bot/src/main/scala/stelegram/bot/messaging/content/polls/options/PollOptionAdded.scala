@@ -18,5 +18,5 @@ final case class PollOptionAdded(
 )
 
 object PollOptionAdded:
-  private given optionTextEntitiesDecoder: Decoder[Vector[MessageEntity]] = stelegram.OptionalVector.decoder
+  private given optionTextEntitiesDecoder: Decoder[Vector[stelegram.bot.messaging.messages.entities.MessageEntity]] = stelegram.OptionalVector.decoder
   given decoder: Decoder[PollOptionAdded] = ConfiguredDecoder.derived

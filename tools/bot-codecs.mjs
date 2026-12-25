@@ -1,9 +1,14 @@
 import assert from 'node:assert/strict'
+import { family } from './layout.mjs'
 import { botType, reachable, vectorCodecs } from './method-schema.mjs'
 
 // Generate only the directions used by the Bot API. In particular, receiving a
 // token in a response does not imply it should have a JSON encoder.
 export function botCodecs(models, methods) {
+
+  // Companion signatures are resolved before the bot package exports are available.
+  const qualified = name => 'stelegram.bot.' + family(name) + '.' + name
+  const vectorType = type => type.replace(/Vector\[(\w+)\]/, (_, name) => 'Vector[' + qualified(name) + ']')
   const all = [...methods.values()]
   const requests = all.flatMap(m => m.fields.map(f => f.type))
   const responses = all.map(m => m.result)
@@ -26,8 +31,8 @@ export function botCodecs(models, methods) {
     const first = variants[0]
     const prefix = name[0].toLowerCase() + name.slice(1)
     const lines = exports.get(first) ?? []
-    if (inputs.has(name)) lines.push('  export ' + name + '.{encoder as ' + prefix + 'Encoder}')
-    if (outputs.has(name)) lines.push('  export ' + name + '.{decoder as ' + prefix + 'Decoder}')
+    if (inputs.has(name)) lines.push('  export ' + qualified(name) + '.{encoder as ' + prefix + 'Encoder}')
+    if (outputs.has(name)) lines.push('  export ' + qualified(name) + '.{decoder as ' + prefix + 'Decoder}')
     exports.set(first, lines)
   }
 
@@ -75,18 +80,20 @@ export function botCodecs(models, methods) {
         '    case _ => Json.Null',
         '  }')
     } else if (inputs.has(name)) {
-      lines.push(...vectorCodecs(fields, 'Encoder'))
+      lines.push(...vectorCodecs(fields, 'Encoder', vectorType))
       if (variants) lines.push(...unionEncoder('encoder', name, variants))
       else lines.push('  given encoder: Encoder.AsObject[' + name + '] = ConfiguredEncoder.derived')
     }
     if (outputs.has(name)) {
-      lines.push(...vectorCodecs(fields, 'Decoder'))
+      lines.push(...vectorCodecs(fields, 'Decoder', vectorType))
       if (variants) lines.push(...(inputs.has(name) ? [''] : []), ...unionDecoder(models, name, variants))
       else if (fields.length > 40) lines.push(...largeDecoder(name, fields))
       else lines.push('  given decoder: Decoder[' + name + '] = ConfiguredDecoder.derived')
     }
-    for (const [union, { label, variants }] of inline) {
-      if (variants[0] === name) lines.push('', ...unionEncoder(label, union, variants))
+    for (const { label, variants } of inline.values()) {
+      if (variants[0] !== name) continue
+      const types = variants.map(qualified)
+      lines.push('', ...unionEncoder(label, types.join(' | '), types))
     }
     return lines
   }

@@ -18,6 +18,6 @@ final case class StoryAreaTypeLocation(
 )
 
 object StoryAreaTypeLocation:
-  export StoryAreaType.{encoder as storyAreaTypeEncoder}
+  export stelegram.bot.media.stories.areas.StoryAreaType.{encoder as storyAreaTypeEncoder}
 
   given encoder: Encoder.AsObject[StoryAreaTypeLocation] = ConfiguredEncoder.derived

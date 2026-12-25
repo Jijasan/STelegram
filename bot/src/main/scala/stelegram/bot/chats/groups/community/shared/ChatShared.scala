@@ -19,5 +19,5 @@ final case class ChatShared(
 )
 
 object ChatShared:
-  private given photoDecoder: Decoder[Vector[PhotoSize]] = stelegram.OptionalVector.decoder
+  private given photoDecoder: Decoder[Vector[stelegram.bot.media.assets.photos.PhotoSize]] = stelegram.OptionalVector.decoder
   given decoder: Decoder[ChatShared] = ConfiguredDecoder.derived

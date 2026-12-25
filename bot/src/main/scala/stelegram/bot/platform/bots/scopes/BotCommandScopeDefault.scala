@@ -14,6 +14,6 @@ final case class BotCommandScopeDefault(
 )
 
 object BotCommandScopeDefault:
-  export BotCommandScope.{encoder as botCommandScopeEncoder}
+  export stelegram.bot.platform.bots.scopes.BotCommandScope.{encoder as botCommandScopeEncoder}
 
   given encoder: Encoder.AsObject[BotCommandScopeDefault] = ConfiguredEncoder.derived

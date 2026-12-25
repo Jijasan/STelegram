@@ -34,7 +34,7 @@ object InlineQueryResultCachedVoice:
     inputMessageContent: Option[bot.InputMessageContent]
   )
 
-  private given captionEntitiesEncoder: Encoder[Vector[MessageEntity]] = stelegram.OptionalVector.encoder
+  private given captionEntitiesEncoder: Encoder[Vector[stelegram.bot.messaging.messages.entities.MessageEntity]] = stelegram.OptionalVector.encoder
   given encoder: Encoder.AsObject[InlineQueryResultCachedVoice] =
     ConfiguredEncoder.derived[Wire].contramapObject { value =>
       Wire(

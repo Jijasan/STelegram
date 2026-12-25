@@ -65,7 +65,7 @@ object UniqueGiftInfo:
       case (Some(ownedGiftId), Some(transferStarCount), nextTransferDate) => Right(Ownership.Transferable(ownedGiftId, transferStarCount, nextTransferDate))
       case _ => Left("Invalid UniqueGiftInfo.ownership combination")
 
-  private given entitiesDecoder: Decoder[Vector[MessageEntity]] = stelegram.OptionalVector.decoder
+  private given entitiesDecoder: Decoder[Vector[stelegram.bot.messaging.messages.entities.MessageEntity]] = stelegram.OptionalVector.decoder
   given decoder: Decoder[UniqueGiftInfo] =
     ConfiguredDecoder.derived[Wire].emap { w =>
       for

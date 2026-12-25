@@ -46,8 +46,8 @@ object ReplyParameters:
     pollOptionId: Option[nt.PollOptionId]
   )
 
-  private given quoteEntitiesEncoder: Encoder[Vector[MessageEntity]] = stelegram.OptionalVector.encoder
-  private given quoteRichTextsEncoder: Encoder[Vector[RichText]] = stelegram.OptionalVector.encoder
+  private given quoteEntitiesEncoder: Encoder[Vector[stelegram.bot.messaging.messages.entities.MessageEntity]] = stelegram.OptionalVector.encoder
+  private given quoteRichTextsEncoder: Encoder[Vector[stelegram.bot.messaging.content.rich.text.RichText]] = stelegram.OptionalVector.encoder
   given encoder: Encoder.AsObject[ReplyParameters] =
     ConfiguredEncoder.derived[Wire].contramapObject { value =>
       val (messageId, chatId, ephemeralMessageId) = value.target match

@@ -13,7 +13,7 @@ enum MessageSource(val chat: bot.Chat, val sender: Sender):
     extends MessageSource(bot.Chat(id, profile), author)
   case Supergroup(id: nt.ChatId, profile: bot.Chat.Kind.Supergroup, member: MessageSource.Member)
     extends MessageSource(bot.Chat(id, profile), member.sender)
-  case SuggestedPost(id: nt.ChatId, profile: bot.Chat.Kind.Supergroup, author: Sender, info: bot.SuggestedPostInfo)
+  case SuggestedPost(id: nt.ChatId, profile: bot.Chat.Kind.Supergroup, author: Sender, info: bot.messaging.messages.posts.SuggestedPostInfo)
     extends MessageSource(bot.Chat(id, profile.copy(isDirectMessages = Some(true))), author)
 
   def senderTag: Option[nt.SenderTag] = this match
@@ -30,7 +30,7 @@ enum MessageSource(val chat: bot.Chat, val sender: Sender):
     case Supergroup(_, _, MessageSource.Member.Anonymous(_, signature, _)) => Some(signature)
     case _ => None
 
-  def suggestedPostInfo: Option[bot.SuggestedPostInfo] = this match
+  def suggestedPostInfo: Option[bot.messaging.messages.posts.SuggestedPostInfo] = this match
     case SuggestedPost(_, _, _, info) => Some(info)
     case _ => None
 

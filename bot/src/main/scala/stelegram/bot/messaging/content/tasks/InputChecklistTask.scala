@@ -24,7 +24,7 @@ object InputChecklistTask:
     textEntities: Vector[bot.MessageEntity]
   )
 
-  private given textEntitiesEncoder: Encoder[Vector[MessageEntity]] = stelegram.OptionalVector.encoder
+  private given textEntitiesEncoder: Encoder[Vector[stelegram.bot.messaging.messages.entities.MessageEntity]] = stelegram.OptionalVector.encoder
   given encoder: Encoder.AsObject[InputChecklistTask] =
     ConfiguredEncoder.derived[Wire].contramapObject { value =>
       Wire(

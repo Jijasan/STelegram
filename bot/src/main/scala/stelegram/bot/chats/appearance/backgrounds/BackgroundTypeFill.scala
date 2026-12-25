@@ -17,6 +17,6 @@ final case class BackgroundTypeFill(
 )
 
 object BackgroundTypeFill:
-  export BackgroundType.{decoder as backgroundTypeDecoder}
+  export stelegram.bot.chats.appearance.backgrounds.BackgroundType.{decoder as backgroundTypeDecoder}
 
   given decoder: Decoder[BackgroundTypeFill] = ConfiguredDecoder.derived
