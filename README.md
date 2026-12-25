@@ -297,6 +297,40 @@ tags across renames, or two enums with the same simple name. The functions
 have types `A => CallbackData` and `Data => Option[A]`. For a raw tag, pass
 `CallbackData` directly to `.callback`.
 
+### Reusable rows and typed menus
+
+Choose a callback protocol once with `keyboard.of`. A URL works in any menu.
+The menu checks the actions in each row and encodes them with its own codec.
+The existing `keyboard.row` builder uses each button’s codec and can mix protocols.
+
+```scala
+import stelegram.api.syntax.*
+import stelegram.types.{Text, Url}
+
+enum Choice derives CallbackCodec:
+  case Yes, No, Back
+
+val menu = keyboard.of[Choice]
+val yes = Text("Yes").callback(Choice.Yes)
+val no = Text("No").callback(Choice.No)
+val back = Text("Back").callback(Choice.Back)
+val help = Text("Help").url(Url("https://example.org"))
+
+val choices = menu(row(yes, no), back | help)
+
+def buttons(items: List[Choice], showHelp: Boolean) =
+  val footer = row(back).addWhen(showHelp)(help)
+  menu.grid(items, 2)(item => Text(item.toString).callback(item))
+    .map(section => menu(section, footer))
+```
+
+Use `row(a, b)` or `a | b` for a nonempty row. A single button passed to
+`menu` occupies its own row. `grid` returns `Left(LayoutError.InvalidWidth(n))`
+for a nonpositive width. An empty input leaves only the footer above.
+For a screen without a footer, `menu.from(section)` returns `None` for an
+empty section. Call `layout.validate` to inspect typed errors with zero-based
+button positions, or use `layout.build` for the existing exception-based result.
+
 ### Reply keyboards
 
 ```scala
@@ -308,6 +342,11 @@ val contact = replyKeyboard
   .row(Text("Share phone").requestContact.withStyle(KeyboardButton.Style.Primary), Text("Skip"))
   .row(Text("Share location").requestLocation)
   .resized.oneTime.placeholder(InputFieldPlaceholder("Choose an option"))
+
+val primary = row(Text("Share phone").requestContact, Text("Skip"))
+def reusable(allowLocation: Boolean) = replyKeyboard(primary)
+  .appendWhen(allowLocation)(Text("Share location").requestLocation)
+  .resized.oneTime
 
 val quizOnly = KeyboardButton(Text("Create quiz"), KeyboardButton.Action.RequestPoll(KeyboardButtonPollType.Quiz))
 val activities = replyKeyboard.row(quizOnly, Text("Create any poll").requestPoll)

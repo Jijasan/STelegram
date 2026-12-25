@@ -3,7 +3,9 @@ package stelegram.api.syntax
 import stelegram.api.messaging.delivery.text.domain.requests.SendMessageRequest
 import stelegram.types.Text
 
-export keyboards.{keyboard, replyKeyboard, CallbackCodec, KeyboardLayout, InlineRows, ReplyRows, InlineKey, ReplyKey}
+export keyboards.{keyboard, replyKeyboard, CallbackCodec, InlineKey, InlineLayout, InlineRows, Key, KeyboardLayout,
+  LayoutError, Line, Menu, ReplyElement, ReplyKey, ReplyLine, ReplyRow, ReplyRows, ReplySection, Row, Section}
+export keyboards.RowSyntax.*
 export keyboards.Buttons.*
 export polls.{poll, PollDraft, Correct}
 export polls.poll.correct

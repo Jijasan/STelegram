@@ -1,4 +1,4 @@
-package stelegram.api.syntax.keyboards
+package stelegram.api.messaging.interactions.keyboards.domain.callback
 
 import scala.compiletime.{constValue, constValueTuple, erasedValue, summonInline}
 import scala.deriving.Mirror

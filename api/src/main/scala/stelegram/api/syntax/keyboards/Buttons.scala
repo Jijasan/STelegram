@@ -1,48 +1,18 @@
 package stelegram.api.syntax.keyboards
 
-import java.nio.charset.StandardCharsets
 import stelegram.{bot, types as nt}
-
-final class InlineKey private[keyboards] (
-  private[keyboards] val button: Either[IllegalArgumentException, bot.InlineKeyboardButton]
-)
-
-/** Existing reply-key annotations refer directly to the Bot API enum. */
-type ReplyKey = bot.KeyboardButton
 
 object Buttons:
   extension (label: nt.Text)
-    def callback[A: CallbackCodec as codec](action: A): InlineKey =
-      val data = codec.encode(action)
-      val size = data.value.getBytes(StandardCharsets.UTF_8).length
-      new InlineKey(Either.cond(
-        size >= 1 && size <= 64,
-        bot.InlineKeyboardButton(label, bot.InlineKeyboardButton.Action.CallbackData(data)),
-        new IllegalArgumentException(s"callback_data must be 1–64 UTF-8 bytes, got $size")
-      ))
-
-    def url(target: nt.Url): InlineKey =
-      new InlineKey(Right(bot.InlineKeyboardButton(label, bot.InlineKeyboardButton.Action.Url(target))))
-
-    def copyText(value: nt.Text): InlineKey =
-      val length = value.value.codePointCount(0, value.value.length)
-      new InlineKey(Either.cond(
-        length >= 1 && length <= 256,
-        bot.InlineKeyboardButton(label, bot.InlineKeyboardButton.Action.CopyText(bot.CopyTextButton(value))),
-        new IllegalArgumentException("Clipboard text must be 1–256 characters")
-      ))
-
-    def login(target: bot.LoginUrl): InlineKey =
-      new InlineKey(Right(bot.InlineKeyboardButton(label, bot.InlineKeyboardButton.Action.LoginUrl(target))))
-
-    def webApp(app: bot.WebAppInfo): InlineKey =
-      new InlineKey(Right(bot.InlineKeyboardButton(label, bot.InlineKeyboardButton.Action.WebApp(app))))
-
-    def switchInline(query: nt.SwitchInlineQuery): InlineKey =
-      new InlineKey(Right(bot.InlineKeyboardButton(label, bot.InlineKeyboardButton.Action.SwitchInlineQuery(query))))
-
-    def switchInlineHere(query: nt.SwitchInlineQueryCurrentChat): InlineKey =
-      new InlineKey(Right(bot.InlineKeyboardButton(label, bot.InlineKeyboardButton.Action.SwitchInlineQueryCurrentChat(query))))
+    def callback[A: CallbackCodec](action: A): Key[A] = Key.callback(label, action)
+    def url(target: nt.Url): Key[Nothing] = Key.url(label, target)
+    def copyText(value: nt.Text): Key[Nothing] = Key.copyText(label, value)
+    def login(target: bot.LoginUrl): Key[Nothing] = Key.login(label, target)
+    def webApp(app: bot.WebAppInfo): Key[Nothing] = Key.webApp(label, app)
+    def switchInline(query: nt.SwitchInlineQuery): Key[Nothing] = Key.switchInline(label, query)
+    def switchInlineHere(query: nt.SwitchInlineQueryCurrentChat): Key[Nothing] = Key.switchInlineHere(label, query)
+    def switchInlineChosen(target: bot.SwitchInlineQueryChosenChat): Key[Nothing] = Key.switchInlineChosen(label, target)
+    def disabled(settings: bot.DisabledButton): Key[Nothing] = Key.disabled(label, settings)
 
     def requestContact: bot.KeyboardButton = bot.KeyboardButton.RequestContact(label)
 
